@@ -3,7 +3,7 @@ import random
 import unittest
 
 from omega_collapse.eval.judge import (Excerpt, blind_excerpt, build_prompt, calibration_set, judge_pair,
-                                       parse_verdict, plan_pairs, weighted_kappa)
+                                       parse_verdict, plan_pairs, repeatability, weighted_kappa)
 from omega_collapse.metrics.utterances import Utterance
 
 
@@ -94,3 +94,52 @@ class Calibration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BlindingCase(unittest.TestCase):
+    def test_lower_and_upper_case_names_replaced(self):
+        u = [Utterance(101, "Ana", "", "ana said so, and ANA agrees; banana stays."),
+             Utterance(101, "Bo", "", "ok")]
+        e = blind_excerpt(u, "A_s0", "A", 11)
+        self.assertNotRegex(e.text.lower(), r"\bana\b")
+        self.assertIn("Speaker 1 said so, and Speaker 1 agrees; banana stays.", e.text)
+
+
+class Repeatability(unittest.TestCase):
+    def pairs(self):
+        a = Excerpt("D_s0", "D", 11, "a text")
+        b = Excerpt("B_s0", "B", 11, "b text")
+        return [(a, b), (b, a)]
+
+    def test_perfectly_stable_judge(self):
+        llm = lambda p: reply(S(4, 3, ["x"]), S(2, 5, []), "Y")
+        r = repeatability(llm, self.pairs(), repeats=3)
+        self.assertEqual(r["calls"], 6)
+        self.assertEqual(r["score_items"], 2 * 2 * 2 * 2)  # pairs x extra repeats x sides x criteria
+        self.assertEqual(r["exact_agreement"], 1.0)
+        self.assertEqual(r["preference_agreement"], 1.0)
+        self.assertEqual(r["mean_abs_delta_quality"], 0.0)
+
+    def test_noisy_judge_known_answer(self):
+        # call 1: (4,3)/(2,5) X ; call 2: (5,3)/(2,3) Y -> per pair 4 items, 2 equal, 1 off by 1, 1 off by 2
+        seq = iter([reply(S(4, 3, []), S(2, 5, []), "X"), reply(S(5, 3, []), S(2, 3, []), "Y")] * 2)
+        r = repeatability(lambda p: next(seq), self.pairs(), repeats=2)
+        self.assertEqual(r["exact_agreement"], 0.5)
+        self.assertEqual(r["within1_agreement"], 0.75)
+        self.assertEqual(r["preference_agreement"], 0.0)
+        self.assertAlmostEqual(r["mean_abs_delta_quality"], 0.75)  # |3.5-4|=0.5, |3.5-2.5|=1.0
+        self.assertLess(r["weighted_kappa"], 1.0)
+
+    def test_refuses_single_repeat(self):
+        with self.assertRaises(ValueError):
+            repeatability(lambda p: "", self.pairs(), repeats=1)
+
+
+class FamilyCheck(unittest.TestCase):
+    def test_openai_family_refused(self):
+        from omega_collapse.eval.judge_runs import same_family_as_agents as f
+        for m in ("gpt-4o-mini", "gpt-4o", "gpt-5.1", "o3", "o4-mini", "openai/gpt-oss-120b", "azure/gpt-4o"):
+            self.assertTrue(f(m), m)
+        for m in ("deepseek/deepseek-v4-flash-0731", "qwen/qwen3.8-27b", "google/gemma-4-31b-it",
+                  "claude-opus-4", "minimax/minimax-m3", "olmo-2"):
+            self.assertFalse(f(m), m)

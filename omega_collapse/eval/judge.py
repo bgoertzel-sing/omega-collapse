@@ -86,11 +86,13 @@ def blind_excerpt(utts: Sequence[Utterance], run_id: str, arm: str, window: int,
     # Also blind names of all speakers seen anywhere in the run.
     for u in utts:
         names.setdefault(u.speaker, f"Speaker {len(names) + 1}")
-    pat = re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True) if n) + r")\b") \
-        if names else None
+    # Case-insensitive: "ana", "ANA" and "Ana" are all replaced (review 1 nit).
+    low = {n.lower(): v for n, v in names.items() if n}
+    pat = re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(low, key=len, reverse=True)) + r")\b",
+                     re.IGNORECASE) if low else None
     lines = []
     for u in sel:
-        t = pat.sub(lambda m: names[m.group(1)], u.text) if pat else u.text
+        t = pat.sub(lambda m: low[m.group(1).lower()], u.text) if pat else u.text
         lines.append(f"[Round {u.round_id - lo + 1}] {names[u.speaker]}: {t}")
     return Excerpt(run_id, arm, window, "\n".join(lines))
 
@@ -133,6 +135,17 @@ def parse_verdict(reply: str) -> Dict[str, object]:
     return {"X": _side(d.get("X"), "X"), "Y": _side(d.get("Y"), "Y"), "more_interesting": mi}
 
 
+def _verdict(llm: Callable[[str], str], x: Excerpt, y: Excerpt, retries: int = 1) -> Tuple[Dict[str, object], int]:
+    """One strict judge call (X = x, Y = y) with retries; returns (verdict, calls)."""
+    last_err: Optional[Exception] = None
+    for i in range(retries + 1):
+        try:
+            return parse_verdict(llm(build_prompt(x, y))), i + 1
+        except (ValueError, json.JSONDecodeError) as e:
+            last_err = e
+    raise RuntimeError(f"judge reply unusable after {retries + 1} tries: {last_err}")
+
+
 def judge_pair(llm: Callable[[str], str], a: Excerpt, b: Excerpt, rng: random.Random,
                both_orders: bool = True, retries: int = 1) -> Dict[str, object]:
     """Judge a vs b. Returns per-excerpt mean coherence/interesting/idea count,
@@ -147,16 +160,8 @@ def judge_pair(llm: Callable[[str], str], a: Excerpt, b: Excerpt, rng: random.Ra
     pref_a = []
     calls = 0
     for x, y in orders:
-        last_err: Optional[Exception] = None
-        for _ in range(retries + 1):
-            calls += 1
-            try:
-                v = parse_verdict(llm(build_prompt(x, y)))
-                break
-            except (ValueError, json.JSONDecodeError) as e:
-                last_err = e
-        else:
-            raise RuntimeError(f"judge reply unusable after {retries + 1} tries: {last_err}")
+        v, n = _verdict(llm, x, y, retries)
+        calls += n
         acc[id(x)].append(v["X"])
         acc[id(y)].append(v["Y"])
         w = v["more_interesting"]
@@ -238,3 +243,57 @@ def calibration_set(excerpts: Sequence[Excerpt], n: int = 50, seed: int = 0) -> 
     key = [{"item_id": f"c{j:03d}", "run_id": e.run_id, "arm": e.arm, "window": e.window}
            for j, e in enumerate(picked)]
     return sheet, key
+
+
+def repeatability(llm: Callable[[str], str], pairs: Sequence[Tuple[Excerpt, Excerpt]], repeats: int = 2,
+                  retries: int = 1) -> Dict[str, object]:
+    """Judge-repeatability check (order Do 3 / acceptance 3): send each pair's
+    *identical* prompt `repeats` times and measure how often the judge agrees
+    with itself. Same presentation order every time, so only judge noise is
+    measured (position bias is handled separately by both-order averaging).
+
+    Returns per-score agreement over every (pair, side, criterion) item,
+    comparing each repeat with the first: exact and within-1 agreement,
+    quadratic-weighted kappa, mean |delta quality| per excerpt, and the
+    agreement of the more_interesting choice."""
+    if repeats < 2:
+        raise ValueError("repeats must be >= 2")
+    if not pairs:
+        raise ValueError("no pairs")
+    first: List[int] = []
+    other: List[int] = []
+    dq: List[float] = []
+    pref_same = 0
+    pref_n = 0
+    calls = 0
+    items = []
+    for a, b in pairs:
+        reps = []
+        for _ in range(repeats):
+            v, n = _verdict(llm, a, b, retries)
+            calls += n
+            reps.append(v)
+        v0 = reps[0]
+        for v in reps[1:]:
+            for side in ("X", "Y"):
+                for k in ("coherence", "interesting"):
+                    first.append(int(v0[side][k]))
+                    other.append(int(v[side][k]))
+                q0 = (v0[side]["coherence"] + v0[side]["interesting"]) / 2.0
+                q1 = (v[side]["coherence"] + v[side]["interesting"]) / 2.0
+                dq.append(abs(q0 - q1))
+            pref_n += 1
+            pref_same += int(v["more_interesting"] == v0["more_interesting"])
+        items.append({"a": [a.run_id, a.window], "b": [b.run_id, b.window],
+                      "scores": [{s: {k: r[s][k] for k in ("coherence", "interesting")} for s in ("X", "Y")}
+                                 for r in reps],
+                      "more_interesting": [r["more_interesting"] for r in reps]})
+    n = len(first)
+    return {"pairs": len(pairs), "repeats": repeats, "score_items": n, "calls": calls,
+            "exact_agreement": sum(x == y for x, y in zip(first, other)) / n,
+            "within1_agreement": sum(abs(x - y) <= 1 for x, y in zip(first, other)) / n,
+            "weighted_kappa": weighted_kappa(first, other),
+            "mean_abs_delta_quality": sum(dq) / len(dq),
+            "max_abs_delta_quality": max(dq),
+            "preference_agreement": pref_same / pref_n,
+            "items": items}

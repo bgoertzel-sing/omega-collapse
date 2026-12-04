@@ -17,11 +17,24 @@ import argparse
 import json
 import os
 import random
+import re
+import urllib.request
 from pathlib import Path
 from typing import Callable, Dict, List
 
 from ..metrics.utterances import read_transcript_jsonl
-from .judge import Excerpt, blind_excerpt, judge_pair, plan_pairs
+from .judge import Excerpt, blind_excerpt, judge_pair, plan_pairs, repeatability
+
+# The agents are gpt-4o-mini (OpenAI). Review 1: refusing only "gpt-4o-mini"
+# let gpt-4o / gpt-5.x / o3 / gpt-oss through. Refuse the whole OpenAI family,
+# with or without a provider prefix ("openai/gpt-oss-120b", "azure/gpt-4o").
+_OPENAI_FAMILY = re.compile(r"(^|/)(openai/|gpt|chatgpt|o[1-9](\b|-|$)|text-davinci|davinci|babbage|codex)",
+                            re.IGNORECASE)
+
+
+def same_family_as_agents(model: str) -> bool:
+    m = model.strip()
+    return m.lower().startswith("openai/") or bool(_OPENAI_FAMILY.search(m))
 
 
 def collect_excerpts(runs_dir: Path, windows: List[int]) -> List[Excerpt]:
@@ -60,19 +73,39 @@ def judge_all(runs_dir: Path, llm: Callable[[str], str], ref_arm: str = "B", n_w
     return out
 
 
-def openai_compatible_llm(base_url: str, model: str, key_env: str, log: Path) -> Callable[[str], str]:
-    from openai import OpenAI
-    client = OpenAI(base_url=base_url or None, api_key=os.environ[key_env])
+def openai_compatible_llm(base_url: str, model: str, key_env: str, log: Path,
+                          max_tokens: int = 1500) -> Callable[[str], str]:
+    """Stdlib client for any OpenAI-compatible /chat/completions endpoint
+    (no `openai` package needed). temperature 0; usage logged per call."""
+    url = (base_url or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    key = os.environ[key_env]
 
     def call(prompt: str) -> str:
-        r = client.chat.completions.create(model=model, temperature=0,
-                                           messages=[{"role": "user", "content": prompt}])
-        u = getattr(r, "usage", None)
+        body = json.dumps({"model": model, "temperature": 0, "max_tokens": max_tokens,
+                           "messages": [{"role": "user", "content": prompt}]}).encode()
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
+                                                              "Authorization": "Bearer " + key})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            d = json.load(r)
+        u = d.get("usage") or {}
         with open(log, "a") as fh:
-            fh.write(json.dumps({"model": model, "in": getattr(u, "prompt_tokens", None),
-                                 "out": getattr(u, "completion_tokens", None)}) + "\n")
-        return r.choices[0].message.content or ""
+            fh.write(json.dumps({"model": model, "in": u.get("prompt_tokens"),
+                                 "out": u.get("completion_tokens")}) + "\n")
+        return d["choices"][0]["message"].get("content") or ""
     return call
+
+
+def repeat_check(runs_dir: Path, llm: Callable[[str], str], n_pairs: int = 4, repeats: int = 2,
+                 ref_arm: str = "B", seed: int = 0) -> Dict[str, object]:
+    """Judge n_pairs planned pairs `repeats` times each (identical prompt) and
+    write runs_dir/judge_repeatability.json (acceptance 3)."""
+    rng = random.Random(seed)
+    windows = sorted(rng.sample(range(11, 21), 2))
+    pairs = plan_pairs(collect_excerpts(runs_dir, windows), ref_arm, seed)
+    rng.shuffle(pairs)
+    r = repeatability(llm, pairs[:n_pairs], repeats)
+    (runs_dir / "judge_repeatability.json").write_text(json.dumps(r, indent=1))
+    return r
 
 
 def main(argv=None) -> int:
@@ -83,10 +116,18 @@ def main(argv=None) -> int:
     ap.add_argument("--key-env", default="JUDGE_API_KEY")
     ap.add_argument("--ref-arm", default="B")
     ap.add_argument("--windows", type=int, default=5)
+    ap.add_argument("--repeat-check", type=int, default=0, metavar="N",
+                    help="only run the repeatability check on N pairs (judge_repeatability.json)")
+    ap.add_argument("--repeats", type=int, default=2)
     a = ap.parse_args(argv)
-    if a.model.startswith("gpt-4o-mini"):
-        raise SystemExit("judge must be from a different model family than the agents (gpt-4o-mini)")
+    if same_family_as_agents(a.model):
+        raise SystemExit(f"judge {a.model!r} is OpenAI family, like the agents (gpt-4o-mini); "
+                         "the design requires a different family")
     llm = openai_compatible_llm(a.base_url, a.model, a.key_env, a.runs_dir / "judge_log.jsonl")
+    if a.repeat_check:
+        r = repeat_check(a.runs_dir, llm, a.repeat_check, a.repeats, a.ref_arm)
+        print(json.dumps({k: v for k, v in r.items() if k != "items"}, indent=1))
+        return 0
     print(json.dumps(judge_all(a.runs_dir, llm, a.ref_arm, a.windows), indent=1))
     return 0
 
