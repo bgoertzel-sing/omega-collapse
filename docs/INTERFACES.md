@@ -32,7 +32,10 @@ class MoveHook(Protocol):
 `context_items` (atom/memory texts placed in the context slot), `scores`. The harness builds the prompt with ONE template
 for every arm: system prompt (arm's prompt, identical for B/P/C/D) + context slot + user turn. For D the context slot =
 memory context + `move.context_items`, and the user turn = `move.task`; for C the user turn is the harness default.
-No other field of a Move may reach the model.
+No other field of a Move may reach the model (`Move.model_visible()` returns exactly task + context_items).
+If `move.hide_current_round` is true (collapse mode, scoping s2 step 4), the harness leaves other agents'
+current-round turns out of that agent's transcript tail. For D the memory query is the move's task.
+Reference wiring: `omega_collapse/memgoal/smoke.py` (`build_prompt`, `run`).
 
 ## 4. Embeddings and LLM (injectable, mockable)
 - `Embedder.embed(texts: list[str]) -> np.ndarray` (rows L2-normalised). Real: local bge-small-en-v1.5

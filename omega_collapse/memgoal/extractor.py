@@ -118,7 +118,7 @@ class MockLLM:
         for k, cue in (("Objection", "Objection to"), ("Prediction", "Prediction for")):
             for t, x in re.findall(cue + r" (P\d+): ([^.?!]+)", text, re.I):
                 atoms.append({"kind": k, "target": t.upper(), "text": x.strip()})
-        for t in re.findall(r"building on ([TP]\d+)", text, re.I):
+        for t in re.findall(r"building on ([TPQ]\d+)", text, re.I):
             atoms.append({"kind": "Link", "target": t.upper()})
         for t in re.findall(r"(P\d+) is a dead end", text, re.I):
             atoms.append({"kind": "DeadEnd", "target": t.upper()})
