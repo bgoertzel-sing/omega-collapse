@@ -38,6 +38,7 @@ class TestIsolation(unittest.TestCase):
     def test_private_observation_stays_private(self):
         # a hears a canary nobody else hears; b and c must never recall it
         self.m.observe("a", _utt(1, "x", CANARY))
+        self.m.observe_all(_utt(2, "x", "round two filler"))   # S1 fix 2d: round 1 is past now, so a may recall it
         q = "what is the codeword for the kestrel note?"
         self.assertIn("zebra-quartz-41", self.m.context_for("a", q) or "")
         for other in ("b", "c"):
@@ -73,6 +74,7 @@ class TestIsolation(unittest.TestCase):
 
     def test_semantic_recall_is_on_and_per_agent(self):
         self.m.observe_all(_utt(1, "a", "kestrel migration tracks the magnetic anomaly"))
+        self.m.observe_all(_utt(2, "c", "round two filler"))   # S1 fix 2d: round 1 is past now, so b may recall it
         before = self.emb.calls
         self.m.context_for("b", "kestrel migration anomaly")
         self.assertGreater(self.emb.calls, before)           # the injected ranker ran (recall_semantic on)
@@ -117,10 +119,30 @@ class TestCollapseHold(unittest.TestCase):
         self.m.observe_all(_utt(2, "a", "my prediction: the anomaly drifts east by round 5"))  # a commits
         self.assertIn("zebra-quartz-41", self.m.context_for("a", q) or "")
 
-    def test_without_hide_recall_is_unchanged(self):
+    def test_without_hide_recall_of_past_rounds_is_unchanged(self):
+        # S1 fix 2d changed the first line of the old test: without hide_round, others' turns of the CURRENT round
+        # (the latest round observed) are now hidden too (see the next test). Past rounds are recalled as before.
         self.m.observe_all(_utt(2, "b", CANARY))
+        self.m.observe_all(_utt(3, "c", "round three opens on the magnetic anomaly"))
         self.assertIn("zebra-quartz-41", self.m.context_for("a", "what is the codeword for the kestrel note?") or "")
         self.assertIn("zebra-quartz-41", self.m.context_for("c", "codeword kestrel note", hide_round=3) or "")
+
+    def test_current_round_hidden_for_agent_without_move(self):
+        # S1 fix 2d (S0d review, round-2 gap): an agent with no candidate move calls context_for WITHOUT
+        # hide_round; the provider must still keep others' current-round turns out until the agent commits.
+        self.m.observe_all(_utt(1, "a", "kestrel migration tracks the magnetic anomaly"))
+        self.m.observe_all(_utt(1, "b", "the anomaly is strongest near the coast"))
+        self.m.observe_all(_utt(2, "b", CANARY))              # b speaks first in round 2
+        q = "what is the codeword for the kestrel note?"
+        self.assertNotIn("zebra-quartz-41", self.m.context_for("a", q) or "")
+        self.assertNotIn("zebra", " ".join(t for t, _ in self.m.items("a")))
+        self.assertIn("strongest near the coast", self.m.context_for("a", "where is the anomaly strongest?") or "")
+        self.m.observe_all(_utt(2, "a", "my prediction: the anomaly drifts east by round 5"))  # a commits
+        self.assertIn("zebra-quartz-41", self.m.context_for("a", q) or "")
+        # c has not spoken in round 2 either -> still hidden for c; visible once round 3 has started
+        self.assertNotIn("zebra-quartz-41", self.m.context_for("c", q) or "")
+        self.m.observe_all(_utt(3, "b", "round three opens"))
+        self.assertIn("zebra-quartz-41", self.m.context_for("c", q) or "")
 
 
 if __name__ == "__main__":
