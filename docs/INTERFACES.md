@@ -9,7 +9,8 @@ One JSON object per utterance, `runs/<run_id>/transcript.jsonl`:
 {"run_id": str, "arm": "A0|A|B|P|C|D|...", "round": int (1-based), "turn": int (global, 0-based),
  "speaker": str (agent name), "text": str, "move": dict | null (D only: the chosen Move.to_dict())}
 ```
-`turn_id` everywhere = `f"{run_id}:{turn}"`.
+`turn_id` across runs = `f"{run_id}:{turn}"`. Inside one run the agenda atoms use the run-local `"T{turn}"`
+(docs/S0b.md). A record may also carry `"redo_of": {"draft", "move"} | null` (D: the discarded first draft).
 
 ## 2. Memory provider hook (S0a calls, S0b/P implement)
 ```python

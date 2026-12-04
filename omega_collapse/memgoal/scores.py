@@ -3,7 +3,7 @@
 All scores use local embeddings (bge; HashEmbedder in tests) and agenda atoms, no LLM judge, so the controller cannot
 be tuned to the evaluation metrics (3-large, judge).
 
-- new(t)     = 1 - max cos(t, {a's WMTM items} U {all earlier turns}) + fraction of t's extracted atoms that unify
+- new(t)     = 1 - max cos(t, {a's WMTM active working set} U {all earlier turns}) + fraction of t's extracted atoms that unify
                with no existing atom (0 when t yields no atoms). Range [0, 2].
 - related(t) = 1 if t has an explicit Link to an earlier turn or proposal, or if max cos(t, turns of the last 3
                rounds) lies in the band [0.35, 0.80]; else 0.
