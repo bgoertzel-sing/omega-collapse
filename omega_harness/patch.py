@@ -6,9 +6,9 @@ the scaffold looks up at call time; `uninstall()` restores the originals.
 Hooks (all no-ops at their defaults, see tests/test_noop.py):
   * system prompt: topic line and prompt_suffix are appended to the SystemMessage of the
     main and reaction turns (A0: nothing is appended)
-  * memory_provider: replaces agents.MemoryStore (S0b plugs WMTM in here)
-  * move_hook(agent, round, messages) -> messages: called on the main-turn messages just
-    before generation (S0b's goal controller chooses what to talk about)
+  * memory_provider / move_hook: the shared S0b contract (docs/INTERFACES.md s2/s3), served by shared.py
+  * memory_store_factory: low level, replaces agents.MemoryStore (needs the vendored surface, INTERFACES.md)
+  * message_hook(agent, round, messages) -> messages: low level, main-turn messages just before generation
   * packer: "standard" = the vendored pack_context; "diversity" = arm P (diversity_pack.py)
 Zero-embedding guard (always on, Do 3): see guard.py.
 """
@@ -83,19 +83,19 @@ def install(cfg):
 
     def main(self, current_round, ctx):
         msgs = _append_system(orig_main(self, current_round, ctx), extra)
-        if cfg.move_hook is not None:
-            msgs = cfg.move_hook(self, current_round, msgs)
+        if cfg.message_hook is not None:
+            msgs = cfg.message_hook(self, current_round, msgs)
         return msgs
 
     def react(self, current_round, actor_name, action_name, referee_desc, display_text):
         msgs = orig_react(self, current_round, actor_name, action_name, referee_desc, display_text)
         return _append_system(msgs, extra)
 
-    if extra or cfg.move_hook is not None:
+    if extra or cfg.message_hook is not None:
         FA._build_chat_messages_for_main = main
         FA._build_chat_messages_for_reaction = react
-    if cfg.memory_provider is not None:
-        agents.MemoryStore = cfg.memory_provider
+    if cfg.memory_store_factory is not None:
+        agents.MemoryStore = cfg.memory_store_factory
     if cfg.packer == "diversity":
         from .diversity_pack import DiversityPacker
         agents.pack_context = DiversityPacker().pack_context

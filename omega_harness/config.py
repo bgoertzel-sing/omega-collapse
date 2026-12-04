@@ -15,7 +15,7 @@ def _read(name: str) -> str:
         return f.read().strip("\n")
 
 
-# Placeholder until the goal owner confirms the exact wording (see docs/INTERFACES.md, "B prompt").
+# Ben's goal sentence, verbatim (cos answer 2, protobots msg 1717).
 BEN_GOAL_SENTENCE_FILE = "ben_goal.txt"
 
 
@@ -26,8 +26,11 @@ class RunConfig:
     topic: Optional[str] = None     # run seed topic (open research question); None for A0
     prompt_suffix: str = ""         # extra system-prompt text (B, P, C, D)
     packer: str = "standard"        # standard (paper baseline) | diversity (arm P, SI 2.5)
-    memory_provider: Optional[Callable] = None   # agent_name -> MemoryStore-like (S0b WMTM)
-    move_hook: Optional[Callable] = None         # (agent, round, messages) -> messages (S0b controller)
+    memory_provider: Optional[object] = None     # INTERFACES.md s2 MemoryProvider (observe/context_for/run_flags)
+    move_hook: Optional[object] = None           # INTERFACES.md s3 MoveHook (after_utterance/choose_move/check)
+    memory_store_factory: Optional[Callable] = None  # low level: agent_name -> object with the vendored MemoryStore surface
+    message_hook: Optional[Callable] = None      # low level: (agent, round, messages) -> messages, main turn, pre-gen
+    write_jsonl: bool = True                     # INTERFACES.md s1 transcript.jsonl next to transcript.txt
     total_rounds: Optional[int] = None           # None = vendored config TOTAL_ROUND (200)
     out_dir: str = "runs/tmp"
     agent_models: Optional[tuple] = None         # (A, B, C) model ids; None = vendored gpt-4o-mini x3

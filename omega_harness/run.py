@@ -47,7 +47,11 @@ def run(cfg: RunConfig) -> str:
         random.seed(cfg.seed)
         patch.install(cfg)
         try:
-            from simulation import agents, runner
+            from simulation import agents, environment, runner
+            from . import shared
+            if cfg.write_jsonl or cfg.memory_provider is not None or cfg.move_hook is not None:
+                run_id = os.path.basename(os.path.normpath(out))
+                shared.install(cfg, agents, environment, run_id, "transcript.jsonl")
             if cfg.packer == "diversity":
                 from .diversity_pack import DiversityPacker
                 agents.pack_context = DiversityPacker(emb_lookup=_chroma_lookup()).pack_context
@@ -55,13 +59,17 @@ def run(cfg: RunConfig) -> str:
                 json.dump({"arm": cfg.arm, "seed": cfg.seed, "topic": cfg.topic,
                            "packer": cfg.packer, "prompt_suffix": cfg.prompt_suffix,
                            "total_rounds": cfg.total_rounds,
-                           "memory_provider": getattr(cfg.memory_provider, "__name__", None),
-                           "move_hook": getattr(cfg.move_hook, "__name__", None),
+                           "memory_provider": type(cfg.memory_provider).__name__ if cfg.memory_provider is not None else None,
+                           "move_hook": type(cfg.move_hook).__name__ if cfg.move_hook is not None else None,
+                           "memory_flags": cfg.memory_provider.run_flags() if hasattr(cfg.memory_provider, "run_flags") else None,
                            "agent_models": cfg.agent_models, "referee_model": cfg.referee_model,
                            "embedder": getattr(cfg.embed_fn, "__name__", None),
                            "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25"}, f, indent=1)
             runner.main()
         finally:
+            from simulation import agents as _ag, environment as _env
+            from . import shared as _sh
+            _sh.uninstall(_ag, _env)
             patch.uninstall()
     return os.path.join(out, "transcript.txt")
 

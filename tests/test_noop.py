@@ -58,7 +58,7 @@ def test_uninstall_restores_vendored_functions():
               agents.pack_context, llm_clients._get_embedding, memory._get_embedding,
               retrieval._get_embedding, runner.TOTAL_ROUND)
     patch.install(RunConfig(arm="P", topic="t", prompt_suffix="x", packer="diversity",
-                            move_hook=lambda a, r, m: m, total_rounds=3))
+                            message_hook=lambda a, r, m: m, total_rounds=3))
     patch.uninstall()
     after = (agents.FreeAgent._build_chat_messages_for_main, agents.MemoryStore,
              agents.pack_context, llm_clients._get_embedding, memory._get_embedding,
@@ -81,7 +81,7 @@ def test_hooks_on_change_prompt(tmp_path):
     try:
         random.seed(7)
         patch.install(RunConfig(arm="B", topic="Why do tides lag the moon?", prompt_suffix="SUFFIX-X",
-                                move_hook=move_hook, total_rounds=2))
+                                message_hook=move_hook, total_rounds=2))
         runner.main()
     finally:
         patch.uninstall(); os.chdir(old)
