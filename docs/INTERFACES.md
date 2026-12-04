@@ -44,3 +44,29 @@ Reference wiring: `omega_collapse/memgoal/smoke.py` (`build_prompt`, `run`).
 
 ## 5. Pins
 WMTM: see docs/PINS.md. Every run records the WMTM commit in flags.json.
+
+## 6. Run-directory files for the metrics and the GO rule (S0c, 2026-12-04)
+Written by S0c (protomega2). Read by `omega_collapse.eval.pipeline` and `omega_collapse.eval.judge_runs`.
+
+**`runs/<run_id>/gate.json`: written by the harness (S0a)** at the end of every run, from its own counters:
+```
+{"seed": int, "zero_embeddings": int, "records_written": int, "records_indexed": int}
+```
+- `zero_embeddings`: memory/RAG vectors the run stored that were all zeros (design s4 sanity gate).
+- `records_written` / `records_indexed`: utterances written to memory vs found in the index.
+- No gate.json, `zero_embeddings > 0` or `records_indexed < records_written` => the run fails the gate and the
+  pilot decision is STOP_HARNESS. A missing file is never assumed OK.
+- `run_id` ends in `_s<seed>` (e.g. `D_s1`), one directory per run, transcript as in section 1.
+- Every round of a run must have one MAIN turn per agent: Vendi needs >= 30 utterances in each 10-round window
+  (3 agents x 10 rounds = exactly 30). A window with a missing turn is left out of Vendi and listed; more than 2 such
+  late windows make the run unscorable (STOP_HARNESS, with the run named).
+
+**`runs/<run_id>/judge.json`: written by `python3 -m omega_collapse.eval.judge_runs`** (S0c), never by hand:
+```
+{"quality": float, "ideas": float, "coherence": float, "interesting": float, "n_judgments": int, "windows": [int]}
+```
+`quality` = mean(coherence, interesting) on 1-5, the scale of the design's 0.3 non-inferiority margin.
+`runs/judge_repeatability.json` (from `judge_runs --repeat-check N`) holds the judge self-agreement numbers.
+
+**Outputs**: `pipeline --out metrics.json` = per-run metrics, `failed_runs` (with reasons), `cross_run` per arm,
+the frozen thresholds and the decision (`outcome`, `checks`, `reasons`).
