@@ -4,3 +4,4 @@ runs/
 .pytest_cache/
 *.key
 .env
+.fakepy_*/
