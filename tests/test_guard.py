@@ -55,3 +55,15 @@ def test_check_vector():
     with pytest.raises(EmbeddingFailure):
         check_vector([float("nan"), 1.0])
     assert check_vector([0.0, 1.0]) == [0.0, 1.0]
+
+
+def test_check_vector_accepts_numpy_and_normalizes():
+    """Review 1 finding 4: a local embedder returning numpy is validated, not rejected."""
+    import numpy as np
+    import pytest
+    from omega_harness.guard import EmbeddingFailure, check_vector
+    out = check_vector(np.array([0.1, -0.2, 0.3], dtype=np.float32))
+    assert isinstance(out, list) and all(isinstance(x, float) for x in out) and len(out) == 3
+    for bad in (np.zeros(4), np.array([]), np.array([np.nan, 1.0]), None, np.ones((2, 2))):
+        with pytest.raises(EmbeddingFailure):
+            check_vector(bad)

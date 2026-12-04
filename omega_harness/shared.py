@@ -5,7 +5,8 @@ Installed by patch.install(cfg) only when cfg.memory_provider or cfg.move_hook i
 
 Call order per utterance (vendored FreeAgent.decide_next / decide_reaction):
   main turn:  mv = move_hook.choose_move(agent, round)            (None for arms A..C)
-              ctx = memory_provider.context_for(agent, mv.task if mv else <vendored user turn>)
+              ctx = memory_provider.context_for(agent, mv.task if mv else <last utterance text, or the topic>)
+                    (the same query rule as S0b's smoke.py)
               prompt: vendored system prompt + topic/suffix + "Context:" block (ctx + mv.context_items),
                       user turn = mv.task if mv else the vendored "Describe what you do next."
               draft = LLM; if move_hook.check(agent, draft) returns a Move: ONE redo with that move
@@ -47,6 +48,7 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
         rec = {"run_id": run_id, "arm": cfg.arm, "round": int(rnd), "turn": _STATE["turn"],
                "speaker": agent.name, "text": text, "move": move.to_dict() if move is not None else None}
         _STATE["turn"] += 1
+        _STATE["last_text"] = text
         jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush()
         if mp is not None:
             for n in _STATE["names"] or [agent.name]:
@@ -86,7 +88,8 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
 
     def decide_next(self, current_round, context_info):
         mv = hook.choose_move(self.name, current_round) if hook is not None else None
-        ctx = mp.context_for(self.name, mv.task if mv is not None else _vendored_user_turn()) if mp is not None else None
+        query = mv.task if mv is not None else (_STATE.get("last_text") or cfg.topic or _vendored_user_turn())
+        ctx = mp.context_for(self.name, query) if mp is not None else None
         _STATE["pending"] = {"agent": self, "move": mv, "ctx": ctx, "round": current_round, "ctx_info": context_info}
         try:
             text = _STATE["orig_next"](self, current_round, context_info)

@@ -29,8 +29,19 @@ def strict_embedding(orig):
 
 
 def check_vector(emb, text: str = ""):
-    """Raise EmbeddingFailure on an empty, non-finite or all-zero vector; else return it."""
+    """Raise EmbeddingFailure on an empty, non-finite or all-zero vector; else return it as list[float].
+
+    Accepts any 1-D sequence (list, tuple, numpy array from a local embedder) and normalizes it to
+    list[float], the type the vendored MemoryStore/chromadb path expects."""
     import math
+    if emb is None:
+        raise EmbeddingFailure(f"no embedding (None) for text[:60]={text[:60]!r}")
+    if hasattr(emb, "tolist"):
+        emb = emb.tolist()
+    try:
+        emb = [float(x) for x in emb]
+    except (TypeError, ValueError) as e:
+        raise EmbeddingFailure(f"embedding is not a 1-D numeric vector: {e}") from None
     if not emb:
         raise EmbeddingFailure(f"empty embedding for text[:60]={text[:60]!r}")
     if not all(math.isfinite(float(x)) for x in emb):
