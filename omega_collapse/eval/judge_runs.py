@@ -74,7 +74,7 @@ def judge_all(runs_dir: Path, llm: Callable[[str], str], ref_arm: str = "B", n_w
 
 
 def openai_compatible_llm(base_url: str, model: str, key_env: str, log: Path,
-                          max_tokens: int = 1500) -> Callable[[str], str]:
+                          max_tokens: int = 6000) -> Callable[[str], str]:
     """Stdlib client for any OpenAI-compatible /chat/completions endpoint
     (no `openai` package needed). temperature 0; usage logged per call."""
     url = (base_url or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"

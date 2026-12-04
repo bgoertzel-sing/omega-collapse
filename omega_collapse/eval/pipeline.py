@@ -34,7 +34,7 @@ from typing import Dict, List, Sequence
 
 import numpy as np
 
-from ..metrics import lexical, semantic, vendi
+from ..metrics import lexical, semantic, vendi, unigram
 from ..metrics.embed import CachedEmbeddings, embed_utterances
 from ..metrics.utterances import Utterance, read_transcript_jsonl
 from .go_rule import RunSummary, Thresholds, decide
@@ -143,6 +143,7 @@ def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, obj
         "vendi_short_windows": short,
         "vendi_qc_ok": all(r["h_range_ok"] and r["s_eff_range_ok"] and r["norm_vendi_range_ok"] for r in vrows),
         "lexical": lexical.lexical_plateau(cum),
+        "unigram_reference": unigram.unigram_reference(tb, run_dir.name)[1],
         "ngram4_repetition_late": float(np.nanmean([rep[k] for k in late_w if k in rep])),
         "gate_ok": ok, "gate_reason": why, "judge_quality": jq,
         "_log": log,

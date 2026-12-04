@@ -1,0 +1,11 @@
+/hive/protomega2/work/tmp/s0c/paper/lexical_unigram_reference/analyze_unigram_baseline.py:425: RuntimeWarning: invalid value encountered in scalar divide
+  observed_segment_rate = 100.0 * part["observed_new_unique_unigrams"].sum() / denominator
+/hive/protomega2/work/tmp/s0c/paper/lexical_unigram_reference/analyze_unigram_baseline.py:427: RuntimeWarning: invalid value encountered in scalar divide
+  100.0 * part["unigram_expected_new_unique_unigrams"].sum() / denominator
+synth_v1 intervals 20 ok
+synth_v2 intervals 20 ok
+synth_v3 intervals 20 ok
+zipf0 intervals 100 ok
+zipf1 intervals 100 ok
+zipf2 intervals 100 ok
+compared 5457 values, max abs diff 7.11e-15

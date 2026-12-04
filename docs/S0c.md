@@ -30,3 +30,23 @@ python3 -m unittest discover -s tests -t .
 python3 -m omega_collapse.eval.canary --work /tmp/s0c-canary            # offline, ~1-2 min
 OPENAI_API_KEY=... python3 -m omega_collapse.eval.pipeline --runs-dir runs --cache-dir cache/emb --out metrics.json
 ```
+
+## Comparability notes (review 1)
+- **Lexical parsing.** The paper's lexical scripts read simulator logs with a fuzzy regex that expects a `->` line
+  after each `said:` line. The pipeline's rendered log has no `->` lines, so the paper's lexical *parser* must not be
+  run on it (it would read the whole file as one round). The port does not use that parser: `lexical.tokens_by_window`
+  and `unigram.unigram_reference` take the utterances straight from transcript.jsonl and apply the paper's tokeniser
+  (`[a-z]+`, 2-20 chars, same stopwords). Note: the tokeniser drops digits, so numbers and identifiers are invisible
+  to every lexical metric.
+- **IID unigram reference** (`metrics/unigram.py`): port of `lexical_unigram_reference/analyze_unigram_baseline.py`;
+  per run, observed new types per 100 tokens vs the expectation under IID draws from the run's own unigram
+  distribution. Diffed against the paper's script, imported unchanged: `tools/ref_diff/unigram_ref.py`
+  (3 synthetic 200-round logs + 3 Zipf 1000-round streams, 5,457 values, max abs diff 7e-15; log in
+  `tools/ref_diff/out/`). Pilot segments are early 1-5 / late 11-20 (the paper's 1-20 / 81-100 need 1000 rounds).
+  Reported per run in metrics.json (`unigram_reference`); not part of the GO rule.
+- **Vendi RNG stream.** The paper draws one RNG stream across a cohort's runs and windows 1-20. The pipeline seeds a
+  fresh `default_rng(20260537)` per run and scores windows 11-20 only (short windows skipped), so for windows with
+  more than 30 utterances the draws differ from the paper's (measured by review 1: max 9e-4 in mean_norm_vendi).
+  For the pilot's exact-30 windows rarefaction is deterministic and the difference is 0.
+- **Short windows.** See INTERFACES s6: <= 2 short late windows are skipped and listed (`vendi_short_windows`);
+  more make the run unscorable (reported in `failed_runs`, decision STOP_HARNESS), never a crash.
