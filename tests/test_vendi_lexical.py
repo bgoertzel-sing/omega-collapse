@@ -72,5 +72,20 @@ class ParserKnownAnswers(unittest.TestCase):
                          [(1, "Alice", "I walk north. Then I sing."), (2, "Bob", "Hello")])
 
 
+class JsonlReader(unittest.TestCase):
+    def test_jsonl(self):
+        import json, os, tempfile
+        from omega_collapse.metrics.utterances import read_transcript_jsonl
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "transcript.jsonl")
+            with open(p, "w") as fh:
+                for r, sp, t in ((1, "Ana", "Hi  there"), (1, "Bo", ""), (2, "Cy", "x")):
+                    fh.write(json.dumps({"run_id": "r", "arm": "B", "round": r, "turn": 0,
+                                         "speaker": sp, "text": t, "move": None}) + "\n")
+            utts, rounds = read_transcript_jsonl(p)
+            self.assertEqual(rounds, [1, 2])
+            self.assertEqual([u.text for u in utts], ["Hi there", "x"])
+
+
 if __name__ == "__main__":
     unittest.main()

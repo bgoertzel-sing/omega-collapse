@@ -127,3 +127,27 @@ def parse_utterances(text: str) -> Tuple[List[Utterance], List[int]]:
 def window_of(round_id: int, window_rounds: int = 10) -> int:
     """1-based interval id of a round (rounds 1..10 -> 1)."""
     return (round_id - 1) // window_rounds + 1
+
+
+def read_transcript_jsonl(path) -> Tuple[List[Utterance], List[int]]:
+    """Read runs/<run_id>/transcript.jsonl (docs/INTERFACES.md s1): one JSON
+    object per utterance with round, speaker, text. Same output shape as
+    parse_utterances; whitespace normalized; empty texts dropped. Refuses
+    records without round/speaker/text (structural check)."""
+    import json
+    out: List[Utterance] = []
+    rounds: set = set()
+    with open(path, "r", encoding="utf-8") as fh:
+        for n, line in enumerate(fh, 1):
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            for k in ("round", "speaker", "text"):
+                if k not in rec:
+                    raise ValueError(f"{path}:{n}: missing {k!r}")
+            r = int(rec["round"])
+            rounds.add(r)
+            t = normalize_message_text(str(rec["text"] or ""))
+            if t:
+                out.append(Utterance(r, str(rec["speaker"]), str(rec.get("arm", "")), t))
+    return out, sorted(rounds)
