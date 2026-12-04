@@ -21,3 +21,21 @@
 {"model": "deepseek/deepseek-v4-flash-0731", "in": 1895, "out": 8000}
 {"model": "deepseek/deepseek-v4-flash-0731", "in": 1895, "out": 5467}
 {"model": "qwen/qwen3.8-27b", "in": 1923, "out": 1519}
+{"model": "minimax/minimax-m3", "in": 1960, "out": 353, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1960, "out": 396, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1960, "out": 416, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1944, "out": 749, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1944, "out": 873, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1944, "out": 670, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2003, "out": 736, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2003, "out": 726, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2003, "out": 605, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2117, "out": 1488, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2117, "out": 1709, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2117, "out": 1668, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1960, "out": 307, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1960, "out": 407, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1944, "out": 625, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 1944, "out": 493, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2003, "out": 824, "max_tokens": 8000, "finish": "stop"}
+{"model": "minimax/minimax-m3", "in": 2003, "out": 1008, "max_tokens": 8000, "finish": "stop"}
