@@ -26,6 +26,8 @@ class Thresholds:
     a0_max_abs_late_slope: float = 0.02  # per 100 rounds; paper late slope 0.0011/100 (SI 2.7)
     a0_within_range: tuple = (0.09, 0.20)  # 0.144 baseline (SI 3.7) +/- ~1/3
     transfer_b_minus_a: float = 0.06     # "far above": 2x the GO margin
+    # Pre-registered in S0d (docs/PREREG.md):
+    seed_disagreement: float = 0.03      # two seeds whose GO metric differs by >= this -> run a third seed first
 
 
 @dataclass
@@ -43,7 +45,7 @@ class RunSummary:
 
 @dataclass
 class Decision:
-    outcome: str                   # STOP_HARNESS / RESCOPE_TRANSFER / RESCOPE_P / GO / NO_GO_D_EQUALS_P / NO_GO
+    outcome: str                   # STOP_HARNESS / RESCOPE_TRANSFER / RESCOPE_P / RUN_THIRD_SEED / GO / NO_GO_D_EQUALS_P / NO_GO
     checks: Dict[str, bool] = field(default_factory=dict)
     reasons: List[str] = field(default_factory=list)
 
@@ -116,6 +118,14 @@ def decide(runs: Sequence[RunSummary], cross_run: Dict[str, float],
                 raise ValueError(f"arm {arm} seed {s}: expected 1 run, got {len(v)}")
             return v[0]
         margins[s] = one("D") - max(one("B"), one("P"))
+    spread = max(margins.values()) - min(margins.values())
+    seeds_agree = len(seeds) >= 3 or round(spread, 9) < th.seed_disagreement
+    dec.checks["seeds_agree"] = seeds_agree
+    if not seeds_agree:
+        dec.outcome = "RUN_THIRD_SEED"
+        R.append("D - max(B,P) by seed: " + ", ".join(f"s{s}={m:+.4f}" for s, m in margins.items())
+                 + f"; seeds differ by {spread:.4f} >= {th.seed_disagreement}: run a third seed before deciding")
+        return dec
     margin_ok = all(m >= th.go_margin for m in margins.values())
     cross_ok = cross_run["D"] >= cross_run["B"]
     vd = _mean(r.vendi_late for r in by["D"])

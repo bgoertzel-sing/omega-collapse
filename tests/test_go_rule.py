@@ -25,7 +25,30 @@ class GoRule(unittest.TestCase):
         self.assertEqual(dec.outcome, "GO", dec.reasons)
 
     def test_margin_must_hold_in_both_seeds(self):
-        self.assertEqual(decide(pilot(d_seed1=0.14), CROSS).outcome, "NO_GO")
+        # seeds differ by 0.025 (< 0.03, no third seed); seed 1 misses the margin -> NO_GO.
+        # (S0d: was d_seed1=0.14, which differs by 0.03 and now triggers the pre-registered third seed.)
+        self.assertEqual(decide(pilot(d_seed1=0.145), CROSS).outcome, "NO_GO")
+
+    def test_seed_rule_third_seed(self):   # S0d / PREREG.md: seeds differ by >= 0.03 on the GO metric -> 3rd seed
+        dec = decide(pilot(d_seed1=0.14), CROSS)            # margins +0.05 / +0.02
+        self.assertEqual(dec.outcome, "RUN_THIRD_SEED", dec.reasons)
+        self.assertFalse(dec.checks["seeds_agree"])
+        self.assertEqual(decide(pilot(d_seed1=0.20), CROSS).outcome, "RUN_THIRD_SEED")   # also when both pass
+        third = [RunSummary(r.arm, 2, r.within_late_reanchored, r.within_late_first, r.late_slope_per100,
+                            r.vendi_late, r.lexical_plateau, r.judge_quality, r.zero_embedding_ok)
+                 for r in pilot() if r.arm != "A0" and r.seed == 0]
+        self.assertEqual(decide(pilot(d_seed1=0.20) + third, CROSS).outcome, "GO")   # with 3 seeds it decides
+        self.assertTrue(decide(pilot(d_seed1=0.165), CROSS).checks["seeds_agree"])    # 0.005 apart: no 3rd seed
+
+    def test_prereg_md_matches_code(self):   # docs/PREREG.md is the frozen copy of Thresholds
+        import re
+        from pathlib import Path
+        from omega_collapse.eval.go_rule import Thresholds
+        md = (Path(__file__).resolve().parents[1] / "docs" / "PREREG.md").read_text()
+        frozen = dict(re.findall(r"^\| `(\w+)` \| `([^`]+)` \|", md, re.M))
+        th = Thresholds()
+        want = {k: repr(getattr(th, k)) for k in th.__dataclass_fields__}
+        self.assertEqual(frozen, want)
 
     def test_d_equals_p(self):
         self.assertEqual(decide(pilot(d=0.13), CROSS).outcome, "NO_GO_D_EQUALS_P")
