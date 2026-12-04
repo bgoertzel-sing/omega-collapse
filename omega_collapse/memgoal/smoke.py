@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .agenda import Agenda
 from .controller import ThinD
-from .embed import HashEmbedder
+from .embed import BgeEmbedder, HashEmbedder
 from .extractor import AgendaExtractor, MockLLM
 from .scores import Scorer
 from .wmtm_memory import WMTMMemory
@@ -67,11 +67,14 @@ class MockAgentLLM:
         return f"I propose that birds rely on {w1} and {w2}."
 
 
-def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), vendi_threshold=None, div_threshold=None):
+def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), vendi_threshold=None, div_threshold=None,
+        bge=False):
+    """bge=True: the real local bge-small model (WMTM's own per-agent EmbedIndex for recall, BgeEmbedder for the
+    controller); needs the project venv (scripts/setup_bge_venv.sh) and fails if the model is not cached."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    emb = HashEmbedder()
-    mem = WMTMMemory(out, agents, embedder=emb)
+    emb = BgeEmbedder() if bge else HashEmbedder()
+    mem = WMTMMemory(out, agents, embedder=None if bge else emb)
     hook = ThinD(agents, emb, AgendaExtractor(MockLLM(), Agenda(), embedder=emb), memory=mem,
                  scorer=Scorer(emb, vendi_threshold=vendi_threshold, div_threshold=div_threshold)) if arm == "D" else None
     llm, rng, transcript, turn = MockAgentLLM(), random.Random(seed), [], 0
@@ -126,7 +129,8 @@ if __name__ == "__main__":
     ap.add_argument("--rounds", type=int, default=10)
     ap.add_argument("--out", default=None)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--bge", action="store_true", help="real local bge-small (project venv) instead of HashEmbedder")
     a = ap.parse_args()
-    r = run(a.arm, a.rounds, a.out or f"runs/smoke-{a.arm}", a.seed)
+    r = run(a.arm, a.rounds, a.out or f"runs/smoke-{a.arm}", a.seed, bge=a.bge)
     kinds = [u["move"]["kind"] for u in r["transcript"] if u["move"]]
     print(json.dumps({"arm": a.arm, "turns": len(r["transcript"]), "moves": {k: kinds.count(k) for k in set(kinds)}}))

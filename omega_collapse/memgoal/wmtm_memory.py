@@ -65,7 +65,7 @@ def _bge_ranker(state_dir, wpath):
     from wmtm import embed_index
     if not embed_index.available():
         return None
-    return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz").rank
+    return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz")
 
 
 class WMTMMemory:
@@ -96,7 +96,7 @@ class WMTMMemory:
                 if self._recall_bridge is not None and self.ranker is not None:
                     self._recall_bridge._semantic_ranker = self.ranker
 
-        self.mem, self.state_dirs = {}, {}
+        self.mem, self.state_dirs, self._indices = {}, {}, {}
         for a in self.agents:
             sd = self.run_dir / "agents" / a / "wmtm"
             sd.mkdir(parents=True, exist_ok=True)
@@ -105,7 +105,10 @@ class WMTMMemory:
             cfg = WMTMConfig(state_dir=sd, journal=PettaJournal(sd / "_journal"), capacity=capacity,
                              reasoner=reasoner, journal_refresh_interval=0.0)
             m = _AgentWMTM(cfg)
-            m.ranker = (_embedder_ranker(embedder) if embedder is not None else _bge_ranker(sd, self.path)) \
+            idx = _bge_ranker(sd, self.path) if semantic and embedder is None else None
+            if idx is not None:
+                self._indices[a] = idx                # per-agent vector cache, saved to <state_dir> in close()
+            m.ranker = (_embedder_ranker(embedder) if embedder is not None else (idx.rank if idx else None)) \
                 if semantic else None
             if semantic and m.ranker is None and not allow_keyword_only:
                 # WMTM itself would silently fall back to keyword-only recall; arm C requires embedding recall on
@@ -184,3 +187,5 @@ class WMTMMemory:
                 m.save(); m.close()
             except Exception:
                 pass
+        for idx in self._indices.values():           # EmbedIndex.rank only fills memory; persist it per agent
+            idx.save()
