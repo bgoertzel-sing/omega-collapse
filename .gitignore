@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 runs/
+.pytest_cache/
+*.key
+.env
+.fakepy_*/
