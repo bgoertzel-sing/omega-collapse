@@ -18,10 +18,11 @@ Paper code ported: Kong & Lai, github.com/TeerryKkkk/semantic-collapse-replicati
 | `eval/canary.py` | known-answer canary through the CLI (4 scenarios) | itself |
 
 ## Run-directory contract (harness writes, S0c reads)
+Contract for gate.json and judge.json: docs/INTERFACES.md section 6 (summary below).
 `runs/<run_id>/transcript.jsonl` (INTERFACES s1), `runs/<run_id>/gate.json`:
 `{"seed": int, "zero_embeddings": int, "records_written": int, "records_indexed": int}`.
 No gate.json, zero_embeddings > 0 or indexed < written => the run fails the gate (never assumed OK).
-After judging: `runs/<run_id>/judge.json` `{"quality": float, "ideas": float}`.
+After judging: `runs/<run_id>/judge.json` `{"quality": float, "ideas": float, ...}` (full form in INTERFACES s6).
 
 ## Commands
 ```
