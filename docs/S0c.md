@@ -50,3 +50,13 @@ OPENAI_API_KEY=... python3 -m omega_collapse.eval.pipeline --runs-dir runs --cac
   For the pilot's exact-30 windows rarefaction is deterministic and the difference is 0.
 - **Short windows.** See INTERFACES s6: <= 2 short late windows are skipped and listed (`vendi_short_windows`);
   more make the run unscorable (reported in `failed_runs`, decision STOP_HARNESS), never a crash.
+
+## Judge procedure for the pilot (v2)
+1. Pick a judge from a different family than the agents (`judge_runs` refuses OpenAI-family names).
+2. Repeatability first, on the pilot's own excerpts:
+   `python3 -m omega_collapse.eval.judge_runs --runs-dir runs --model <judge> --base-url <url> --key-env <VAR> --repeat-check 4 --repeats 3`
+   -> `runs/judge_repeatability.json` (exact / within-1 agreement, weighted kappa, |delta quality|, preference agreement).
+   Report it next to the human-calibration kappa. If |delta quality| is large compared with the 0.3 non-inferiority
+   margin, the judge is too noisy for the rule: change the judge before scoring.
+3. Score: the same command without `--repeat-check` writes `runs/<run_id>/judge.json`.
+Live reference numbers ($0, hive endpoint): `tools/live_check/judge_repeat_live.py`, results in `tools/live_check/data/`.
