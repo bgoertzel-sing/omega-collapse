@@ -78,7 +78,8 @@ class Scorer:
         new_sem = 1.0 - (float(np.max(np.stack(pool) @ v)) if pool else 0.0)
         n_atoms = extracted.n if extracted is not None else 0
         new_atoms = (len(extracted.new) / n_atoms) if n_atoms else 0.0
-        links = [a.target for a in (extracted.new if extracted else []) if a.kind == "Link"]
+        links = list(getattr(extracted, "links", None) or
+                     [a.target for a in (extracted.new if extracted else []) if a.kind == "Link"])
         recent = [i for i in earlier if self.rounds[i] >= utt["round"] - (self.window - 1)]
         mc = float(np.max(self._mat(recent) @ v)) if recent else None
         related = int(bool(links) or (mc is not None and self.band[0] <= mc <= self.band[1]))
