@@ -34,4 +34,4 @@ every original function (tests/test_noop.py checks identity).
 
 ## Running the tests
 `env -u PYTHONPATH TMPDIR=/tmp ../venv/bin/python -m pytest -q --basetemp=/tmp/oc_bt tests/`
-Keep basetemp on local or tmpfs storage. On the /hive network mount each sqlite commit takes about 0.6 s, and chromadb then hits "disk I/O error" (5 tests failed, 9.5 min). On /tmp: 19 passed in 4.9 s.
+Keep basetemp on local or tmpfs storage. On the /hive network mount each sqlite commit takes about 0.6 s, (measured: 5 commits in 3.1 s), which is the probable cause of the chromadb "disk I/O error" seen earlier. On /tmp: 19 passed in 4.9 s.
