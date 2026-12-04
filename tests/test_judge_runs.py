@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from omega_collapse.eval.canary import build_pilot
-from omega_collapse.eval.judge_runs import judge_all
+from omega_collapse.eval.judge_runs import judge_all, main, repeat_check
 
 
 class JudgeRuns(unittest.TestCase):
@@ -25,6 +25,33 @@ class JudgeRuns(unittest.TestCase):
             self.assertGreater(out["D_s0"]["quality"], out["B_s0"]["quality"])
             self.assertTrue((runs / "D_s0" / "judge.json").exists())
             self.assertEqual(out["D_s0"]["n_judgments"], 2)  # 2 windows (each averaged over both orders)
+
+
+class RepeatCheck(unittest.TestCase):
+    def test_repeat_check_writes_file_and_counts_calls(self):
+        n = {"calls": 0}
+
+        def llm(prompt):  # alternates "interesting" 3/4 between calls -> imperfect agreement
+            n["calls"] += 1
+            i = 3 + n["calls"] % 2
+            side = {"coherence": 4, "interesting": i, "ideas": []}
+            return json.dumps({"X": side, "Y": side, "more_interesting": "tie"})
+        with tempfile.TemporaryDirectory() as d:
+            runs = build_pilot(Path(d) / "runs", {"A0": .2, "A": .2, "B": .2, "P": .2, "D": .5}, 3.5)
+            r = repeat_check(runs, llm, n_pairs=3, repeats=2)
+            self.assertEqual(n["calls"], 6)
+            self.assertEqual(r["pairs"], 3)
+            self.assertLess(r["exact_agreement"], 1.0)
+            self.assertEqual(r["within1_agreement"], 1.0)
+            saved = json.loads((runs / "judge_repeatability.json").read_text())
+            self.assertEqual(saved["score_items"], r["score_items"])
+
+    def test_cli_refuses_openai_family(self):
+        with tempfile.TemporaryDirectory() as d:
+            for m in ("gpt-4o", "openai/gpt-oss-120b"):
+                with self.assertRaises(SystemExit) as cm:
+                    main(["--runs-dir", d, "--model", m])
+                self.assertIn("OpenAI family", str(cm.exception))
 
 
 if __name__ == "__main__":
