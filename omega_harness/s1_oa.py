@@ -70,8 +70,6 @@ def main(argv=None):
     ap.add_argument("--reserve", type=float, default=2.0)
     a = ap.parse_args(argv)
     arm, out = a.arm.upper(), os.path.abspath(a.out)
-    if arm == "D":
-        raise SystemExit("D on OpenAI not wired yet (needs LazyD on gpt-4o-mini); refusing")
     if os.path.lexists(out) and os.listdir(out):
         raise SystemExit(f"refusing: {out} exists and is not empty")
     with open(a.key_file) as f:
@@ -85,8 +83,28 @@ def main(argv=None):
     meter.wrap(lc.client_embed.embeddings, "embed")
     from .config import arm_config
     from . import run as hrun
-    cfg = arm_config(arm, seed=a.seed, topic=None if arm == "A0" else a.topic, total_rounds=a.rounds,
-                     out_dir=out, write_jsonl=True)
+    kw = dict(seed=a.seed, topic=None if arm == "A0" else a.topic, total_rounds=a.rounds,
+              out_dir=out, write_jsonl=True)
+    if arm == "D":   # D-thin: extractor = the agent model (gpt-4o-mini) on api.openai.com, metered
+        from .dthin import LazyD, HiveChatLLM
+
+        def metered_llm(model):
+            llm = HiveChatLLM(model, base_url="https://api.openai.com/v1", key_env="OPENAI_API_KEY",
+                              no_reasoning=False)
+            orig = llm.complete
+
+            def complete(prompt, **k):
+                meter.check()
+                before = dict(llm.usage)
+                r = orig(prompt, **k)
+                meter.add(model, llm.usage["prompt_tokens"] - before["prompt_tokens"],
+                          llm.usage["completion_tokens"] - before["completion_tokens"])
+                return r
+            llm.complete = complete
+            return llm
+        lazy = LazyD(out, "gpt-4o-mini", llm_factory=metered_llm)
+        kw.update(memory_provider=lazy, move_hook=lazy)
+    cfg = arm_config(arm, **kw)
     t0, status, err, zero = time.time(), "ok", None, 0
     try:
         hrun.run(cfg)

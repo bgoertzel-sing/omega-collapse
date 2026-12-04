@@ -13,16 +13,18 @@ from pathlib import Path
 
 
 class HiveChatLLM:
-    def __init__(self, model, base_url=None, key_env="EMBEDDING_API_KEY"):
-        self.model, self.key_env = model, key_env
+    def __init__(self, model, base_url=None, key_env="EMBEDDING_API_KEY", no_reasoning=True):
+        self.model, self.key_env, self.no_reasoning = model, key_env, no_reasoning
         self.url = (base_url or os.environ["EMBEDDING_BASE_URL"]).rstrip("/") + "/chat/completions"
         self.calls, self.usage, self.retries = 0, {"prompt_tokens": 0, "completion_tokens": 0}, 0
 
     def complete(self, prompt, temperature=0, max_tokens=400, **_):
-        body = json.dumps({"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
-                           "reasoning_effort": "none",   # same reason as hive_endpoint.NO_REASONING
-                           "response_format": {"type": "json_object"},
-                           "messages": [{"role": "user", "content": prompt}]}).encode()
+        req_body = {"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
+                    "response_format": {"type": "json_object"},
+                    "messages": [{"role": "user", "content": prompt}]}
+        if self.no_reasoning:   # hive endpoint only; same reason as hive_endpoint.NO_REASONING
+            req_body["reasoning_effort"] = "none"
+        body = json.dumps(req_body).encode()
         delay = 2.0
         for i in range(8):
             try:
@@ -45,8 +47,8 @@ class HiveChatLLM:
 class LazyD:
     """One object serving both s2 (memory_provider) and s3 (move_hook) for arm D-thin."""
 
-    def __init__(self, run_dir, model):
-        self.run_dir, self.model = Path(run_dir), model
+    def __init__(self, run_dir, model, llm_factory=None):
+        self.run_dir, self.model, self.llm_factory = Path(run_dir), model, llm_factory
         self.mem = self.hook = self.llm = None
 
     def _build(self):
@@ -62,7 +64,7 @@ class LazyD:
         if len(names) < 2:
             raise RuntimeError(f"agent names unknown at first call: {names}")
         emb = BgeEmbedder()
-        self.llm = HiveChatLLM(self.model)
+        self.llm = self.llm_factory(self.model) if self.llm_factory else HiveChatLLM(self.model)
         self.mem = WMTMMemory(self.run_dir / "dthin", names)          # bge-small recall (embedder=None)
         self.hook = ThinD(names, emb, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem)
 
