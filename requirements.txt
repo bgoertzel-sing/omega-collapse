@@ -1,0 +1,14 @@
+# omega-collapse harness (omega_harness/) + vendored scaffold + vendored within-run metric.
+# Simulation (versions verified here: tests/ 20+ pass on Python 3.10 with these)
+openai==3.63.0
+chromadb==1.5.9
+azure-ai-inference==1.0.0b9
+numpy==2.2.6
+tiktoken==0.14.0
+# Metric step of scripts/run_a0.sh (vendor/.../metrics/compute_within_run_semantic_similarity.py).
+# Not exercised offline; run_a0.sh refuses to start (exit 2) if these are missing.
+pandas
+matplotlib
+scikit-learn
+# Tests
+pytest==9.2.0
