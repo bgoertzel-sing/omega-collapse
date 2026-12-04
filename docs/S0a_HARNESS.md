@@ -42,6 +42,6 @@ Setup and tests: `python3 -m venv venv && venv/bin/pip install -r requirements.t
 `env -u PYTHONPATH TMPDIR=/tmp venv/bin/python -m pytest -q --basetemp=/dev/shm/oc_bt tests/`. Keep basetemp and run dirs on tmpfs:
 on network or disk mounts each chromadb add takes about 0.6-0.8 s and the suite can take more than 10 min. tests/test_wmtm_memory.py needs the pinned WMTM checkout (docs/PINS.md).
 
-A0 gate: `OPENAI_API_KEY=... sh scripts/run_a0.sh` or `sh scripts/run_a0.sh --key-file PATH` (the key is exported to every step, including the vendored metric).
+A0 gate: `OPENAI_API_KEY=... sh scripts/run_a0.sh` or `sh scripts/run_a0.sh --key-file PATH` (the key is exported to every step, including the vendored metric). Interpreter: `.venv/bin/python` (the repo venv: `sh scripts/setup_bge_venv.sh` then `.venv/bin/pip install -r requirements.txt`), or `PY=/path/to/python`.
 It runs 3 seeds x 200 rounds of gpt-4o-mini, then the vendored within-run similarity metric. It refuses (exit 2) without a key or without pandas/matplotlib/scikit-learn.
 Compare runs/a0_s*/metrics/*.csv with SI 2.7 / ED1.
