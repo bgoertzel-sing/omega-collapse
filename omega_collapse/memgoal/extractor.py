@@ -35,6 +35,7 @@ UTTERANCE ({tid}, speaker {speaker}):
 class Extracted:
     new: list = field(default_factory=list)        # atoms added to the agenda
     unified: list = field(default_factory=list)    # ids of existing atoms the utterance repeated
+    links: list = field(default_factory=list)      # targets of every Link stated, new or repeated (related/stim)
     error: str = ""
 
     @property
@@ -78,7 +79,9 @@ class AgendaExtractor:
                 continue
             if k in ("Proposal", "OpenQuestion", "Objection", "Prediction") and not text:
                 continue
-            same = self.agenda.unifies(k, text, self.embedder) if k in ("Proposal", "OpenQuestion") else None
+            if k == "Link" and tgt not in out.links:
+                out.links.append(tgt)               # a repeated Link is not novel but still links this turn
+            same = self.agenda.unifies(k, text, self.embedder, target=tgt)
             if same:
                 a = self.agenda.atoms[same]
                 a.sti += 0.5

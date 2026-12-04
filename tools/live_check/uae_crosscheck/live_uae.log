@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/eval/pipeline.py", line 201, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/eval/pipeline.py", line 185, in main
+    scored = [score_run(r, emb) for r in runs]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/eval/pipeline.py", line 185, in <listcomp>
+    scored = [score_run(r, emb) for r in runs]
+              ^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/eval/pipeline.py", line 97, in score_run
+    w = semantic.within_run(log, embedder, run_dir.name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/metrics/semantic.py", line 124, in within_run
+    W = embed_windows_within(embedder, build_window_texts(corpus, windows))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/metrics/semantic.py", line 112, in embed_windows_within
+    E = np.vstack([_embed_within(embedder, t) for t in window_texts]).astype("float32")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/metrics/semantic.py", line 112, in <listcomp>
+    E = np.vstack([_embed_within(embedder, t) for t in window_texts]).astype("float32")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/metrics/semantic.py", line 106, in _embed_within
+    resp = embedder.create(model=MODEL, input=parts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/work/omega-collapse/omega_collapse/metrics/embed.py", line 89, in create
+    resp = self.client.create(model=model, input=[texts[i] for i in miss], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/iter-port-omega/vendor/openai/resources/embeddings.py", line 113, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/hive/protomega2/iter-port-omega/vendor/openai/_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega2/iter-port-omega/vendor/openai/_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'code': 'rate_limit_exceeded', 'message': 'You have exceeded the rate limits. Please try again later.', 'param': None, 'type': None}}

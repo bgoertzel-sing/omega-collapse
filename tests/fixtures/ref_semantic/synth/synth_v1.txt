@@ -1,0 +1,1693 @@
+
+===== Round 1 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 1] (MAIN) Bo said: 'Sky birds sky star because really really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 1] (MAIN) Cy said: 'Star could night star sky night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 1] (MAIN) Ada said: 'Leader light light star light really light.
+Compass star because light sky test light. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 2 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 2] (MAIN) Cy said: 'Night compass night sky night night compass light could star test night star we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 2] (MAIN) Ada said: 'Sky compass maybe and star light sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 2] (MAIN) Bo said: 'Compass star test sky could light night maybe it's night and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 3 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 3] (MAIN) Bo said: 'Star the it's night compass night sky night light night birds compass sky maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 3] (MAIN) Cy said: 'Really we star compass star compass maybe landmark light star could sky test think light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 3] (MAIN) Ada said: 'Night compass maybe compass star compass compass star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 4 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 4] (MAIN) Ada said: 'Compass maybe we sky test sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 4] (MAIN) Bo said: 'Light night the night we maybe really star really compass think light because star think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 4] (MAIN) Cy said: 'Sky young night then program night compass because star birds we light night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 5 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 5] (MAIN) Ada said: 'Light night compass compass sky sky compass light night we night smell compass sky really night plume compass.
+Because sky the and compass really compass instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 5] (MAIN) Cy said: 'Really sense night sky flock sense it's star compass compass compass light we test then sky compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 5] (MAIN) Bo said: 'Could star night think night compass then wind it's the compass compass could night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 6 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 6] (MAIN) Bo said: 'Really night birds maybe light light think light really leader night sky it's star test compass compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 6] (MAIN) Ada said: 'Light light light star sky night night maybe star compass star compass could birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+[Round 6] (MAIN) Cy said: 'Night light test sky ocean night compass landmark sky sky light compass then the star we night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 7 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 7] (MAIN) Bo said: 'Light compass then light because sense night compass star star we because star compass star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 7] (MAIN) Ada said: 'Think star star night plume think birds sky iron compass sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 7] (MAIN) Cy said: 'Light sky maybe light sky think think we sky compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 8 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 8] (MAIN) Cy said: 'Night we young the light compass star night because beak compass light could compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 8] (MAIN) Bo said: 'Song night maybe light night maybe night sky star test compass compass sky star light instinct light leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 8] (MAIN) Ada said: 'Compass star light test star star maybe field it's instinct program instinct compass night star star could the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 9 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 9] (MAIN) Ada said: 'Program birds night sky could star test we light night star ocean think compass then river sky star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 9] (MAIN) Bo said: 'Light the we night compass sky the compass night star it's compass compass star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 9] (MAIN) Cy said: 'Compass it's we could night compass compass star star star star sky coast star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 10 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 10] (MAIN) Cy said: 'Compass think star iron star because night night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 10] (MAIN) Bo said: 'Then light think sky test light and night map compass star sky odour sky night compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 10] (MAIN) Ada said: 'Star night night sky sky think night night sky magnet sky smell sky sky landmark really flock night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 11 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 11] (MAIN) Ada said: 'Star star magnet compass learn sky learn light the light the star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 11] (MAIN) Bo said: 'Night could star compass compass star really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 11] (MAIN) Cy said: 'Compass sky because test light sky.
+Star we star think test think night compass instinct star compass and night sky route the. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 12 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 12] (MAIN) Bo said: 'Star sky route light because compass night sky program star odour light star light star sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 12] (MAIN) Cy said: 'Test wind coast light star test sky light night sky star light sky smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 12] (MAIN) Ada said: 'Night compass light iron light coast birds night compass sky it's test sky star sky we could could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 13 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 13] (MAIN) Ada said: 'The night really because and could star maybe light light star light sky sky night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 13] (MAIN) Cy said: 'Star star smell because sky birds light night star could light night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 13] (MAIN) Bo said: 'Sky light compass map light star star because night really sky light sky night we night night landmark.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+
+===== Round 14 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 14] (MAIN) Cy said: 'Think compass birds really star light sky star compass sky night light light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 14] (MAIN) Bo said: 'Compass plume night sky star ocean really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 14] (MAIN) Ada said: 'Coast compass compass test light compass night compass night light night light star really light star odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 15 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 15] (MAIN) Cy said: 'Could landmark night star star night really light and night compass then compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 15] (MAIN) Ada said: 'Star star night really star night light compass birds test light light test night wind.
+Gene the because light we because light star maybe sky think light sense. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 15] (MAIN) Bo said: 'Then then sky and night landmark compass the compass light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 16 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 16] (MAIN) Bo said: 'We test it's and really compass compass think we and the light really compass.
+And compass star maybe star star song compass plume light sky because compass then. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 16] (MAIN) Cy said: 'We maybe night and light we landmark sky we sky night light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 16] (MAIN) Ada said: 'Iron sky star star birds light sky sky compass and think star think star wind light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 17 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 17] (MAIN) Ada said: ''
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+[Round 17] (MAIN) Bo said: 'Magnet iron iron iron the iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 17] (MAIN) Cy said: 'Field beak and field maybe we magnet iron sense we iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 18 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 18] (MAIN) Bo said: 'And because iron sense iron magnet sense magnet beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 18] (MAIN) Cy said: 'Iron could iron field iron beak and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 18] (MAIN) Ada said: 'Beak magnet beak field plume think beak we then sense magnet star because field sense iron maybe then.
+Field smell sense iron field really sense think iron maybe field the field iron sense young. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 19 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 19] (MAIN) Cy said: 'Sense magnet field compass iron test magnet magnet it's could sense test iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 19] (MAIN) Ada said: 'Maybe sky test sense beak sense we then field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 19] (MAIN) Bo said: 'Beak test magnet beak magnet sense sense field field field sense really could sense think sense magnet the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 20 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 20] (MAIN) Ada said: 'Magnet beak sense we sense field field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 20] (MAIN) Cy said: 'Beak magnet field river sense then think sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 20] (MAIN) Bo said: 'It's iron sense beak beak beak sense beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 21 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 21] (MAIN) Ada said: 'Field smell birds magnet sense beak beak think sense sense iron because sense iron magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 21] (MAIN) Cy said: 'Smell magnet then iron iron sense then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 21] (MAIN) Bo said: 'Birds sense test field the beak magnet sense sense we could beak magnet beak magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 22 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 22] (MAIN) Ada said: 'Light valley field field beak really then then star river star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+[Round 22] (MAIN) Cy said: 'Iron beak could iron think iron field iron iron iron we field iron the sense beak sense because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 22] (MAIN) Bo said: 'Maybe we magnet field beak because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 23 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 23] (MAIN) Cy said: 'Route beak beak we magnet maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 23] (MAIN) Bo said: 'Sense really iron then beak test iron beak birds beak route field think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 23] (MAIN) Ada said: 'Leader beak then could sky then iron and iron maybe valley could magnet beak beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+
+===== Round 24 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 24] (MAIN) Cy said: 'Field magnet beak field iron iron beak plume the magnet field because iron think sense.
+Field sense young field because field it's field iron. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 24] (MAIN) Bo said: 'Coast magnet field magnet sense beak magnet iron star magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 24] (MAIN) Ada said: 'Iron really sense magnet beak wind beak field birds beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 25 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 25] (MAIN) Bo said: 'Really learn field sense sense sense sense beak because field field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 25] (MAIN) Ada said: 'Beak beak then and beak then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 25] (MAIN) Cy said: 'Iron field instinct iron beak magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 26 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 26] (MAIN) Ada said: 'Test instinct beak magnet birds because beak beak beak iron field really heading iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 26] (MAIN) Bo said: 'Night sense and compass beak then magnet and iron sense beak the and because magnet magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 26] (MAIN) Cy said: 'Think magnet beak sense we field field field beak beak think test beak test magnet beak magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 27 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 27] (MAIN) Cy said: 'Sense heading could sense field iron beak iron iron magnet field iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 27] (MAIN) Bo said: 'Iron it's then magnet sense magnet beak beak the beak the beak beak maybe beak sense beak field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 27] (MAIN) Ada said: 'It's the field birds iron field it's beak test beak beak magnet and could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 28 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 28] (MAIN) Bo said: 'We iron field leader field could think sense field think magnet magnet magnet could sense.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 28] (MAIN) Cy said: 'Really valley and beak beak then magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 28] (MAIN) Ada said: 'Birds sense birds sense test magnet sense.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 29 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 29] (MAIN) Cy said: 'Magnet sense really magnet field iron magnet sense sense magnet iron birds iron field sense beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 29] (MAIN) Bo said: 'Learn test we sense iron beak magnet young and light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+[Round 29] (MAIN) Ada said: 'Iron iron the field field field sense then test sense sense magnet field maybe sense song gene field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 30 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 30] (MAIN) Bo said: 'Sense think sense and iron because beak really field sense field magnet sense magnet we beak the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 30] (MAIN) Ada said: 'Sense birds beak field iron beak sense.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+[Round 30] (MAIN) Cy said: 'Sense magnet beak ocean magnet it's iron odour iron star sense field because sense field beak field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 31 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 31] (MAIN) Ada said: 'Maybe we sense beak magnet iron plume the beak leader beak wind field beak and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 31] (MAIN) Cy said: 'Field iron magnet we beak sense then iron iron beak sense and field field maybe iron iron field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 31] (MAIN) Bo said: 'Magnet iron iron sense sense field sense field beak think the magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 32 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 32] (MAIN) Ada said: 'Beak iron could it's magnet sense sense iron the sense iron think sense field sense magnet magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 32] (MAIN) Bo said: 'Field coast because sense iron beak gene field magnet field.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 32] (MAIN) Cy said: 'Field magnet magnet smell field magnet magnet could field field field the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 33 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 33] (MAIN) Bo said: 'Field beak because iron then beak beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+[Round 33] (MAIN) Cy said: 'Iron birds beak sense maybe valley think test map field magnet sense ocean field think beak magnet beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 33] (MAIN) Ada said: 'Field iron field magnet magnet then iron magnet iron birds then sense really magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 34 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 34] (MAIN) Ada said: 'Because maybe map coast young valley valley compass because valley landmark.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 34] (MAIN) Bo said: 'The test then landmark maybe because river river river valley river and.
+The really maybe map song sense light test think test and landmark map valley map gene coast landmark. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 34] (MAIN) Cy said: 'Then map river and map river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 35 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 35] (MAIN) Cy said: 'Valley valley landmark think landmark valley it's compass test coast gene valley valley landmark valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 35] (MAIN) Ada said: 'Birds could landmark landmark landmark then valley map valley and map sense river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 35] (MAIN) Bo said: 'Valley could valley river maybe and birds because map coast landmark valley map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 36 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 36] (MAIN) Cy said: 'Map it's valley landmark think river map test landmark field really map coast landmark.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 36] (MAIN) Bo said: 'Landmark river song landmark coast coast then coast landmark coast valley valley sense valley valley valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 36] (MAIN) Ada said: 'Coast map coast landmark coast map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 37 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 37] (MAIN) Ada said: 'Coast night landmark birds river coast coast river because coast landmark map coast and coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 37] (MAIN) Cy said: 'Map coast maybe we river valley map map map think valley river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 37] (MAIN) Bo said: 'Birds really river river map valley river landmark landmark landmark map landmark river landmark maybe river river map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 38 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 38] (MAIN) Bo said: 'River landmark test map landmark valley coast birds coast.
+Valley then beak plume and river valley valley we map river landmark coast valley map river valley valley. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 38] (MAIN) Cy said: 'Landmark landmark the the song it's maybe landmark young river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 38] (MAIN) Ada said: 'River map landmark map coast iron song beak the coast river valley birds really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+
+===== Round 39 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 39] (MAIN) Ada said: 'Map plume map instinct valley coast landmark coast think river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 39] (MAIN) Cy said: 'River map it's could landmark landmark landmark birds valley coast and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 39] (MAIN) Bo said: 'Test because landmark think landmark coast coast star coast landmark valley the valley then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 40 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 40] (MAIN) Ada said: 'Coast river river river think coast really valley then because night valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 40] (MAIN) Cy said: 'Landmark coast coast valley river and landmark coast valley map coast think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 40] (MAIN) Bo said: 'Because map river map birds then river map gene landmark valley landmark landmark map landmark valley birds coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 41 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 41] (MAIN) Cy said: 'Test landmark coast coast landmark coast field compass think river valley river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 41] (MAIN) Ada said: 'Landmark song landmark river map coast birds map could coast birds valley river river heading river valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 41] (MAIN) Bo said: 'Beak landmark coast could really landmark map river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 42 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 42] (MAIN) Ada said: 'Think map valley think valley map coast wind then test wind valley odour compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 42] (MAIN) Cy said: 'Map landmark valley coast we map coast we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 42] (MAIN) Bo said: 'Landmark map river river map because test map valley instinct the program river it's river river valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+
+===== Round 43 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 43] (MAIN) Bo said: 'Maybe map and instinct coast coast then river coast map the map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 43] (MAIN) Ada said: 'Valley map learn map iron and map coast river landmark landmark landmark.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 43] (MAIN) Cy said: 'River landmark test smell landmark it's coast map map landmark.
+Map map field landmark valley field map the valley river river coast it's really landmark. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 44 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 44] (MAIN) Cy said: 'Leader coast it's river coast valley birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 44] (MAIN) Bo said: 'Then map field landmark coast star plume valley coast learn.
+Landmark night night map landmark coast landmark map valley valley river map maybe map. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 44] (MAIN) Ada said: 'Maybe gene river valley river map river river think river landmark really maybe could map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 45 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 45] (MAIN) Cy said: 'Valley map map test river it's test map sky coast river sky the river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 45] (MAIN) Bo said: 'River landmark river valley then map valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 45] (MAIN) Ada said: 'Valley coast maybe map map iron.
+River river learn map river map it's map. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 46 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 46] (MAIN) Cy said: 'Map landmark coast think really birds test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 46] (MAIN) Bo said: 'Coast plume river river program maybe landmark and landmark because compass leader landmark the map valley map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 46] (MAIN) Ada said: 'Could map river valley maybe think the maybe valley map river and it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 47 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 47] (MAIN) Bo said: 'Program and river valley map think then we leader coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 47] (MAIN) Ada said: 'Valley map map map coast sense because young think heading river landmark coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 47] (MAIN) Cy said: 'Coast coast coast map it's river.
+River river it's coast think coast night coast because landmark leader landmark birds plume. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 48 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 48] (MAIN) Cy said: 'Valley river coast we river valley river landmark star landmark river think it's river maybe coast coast coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 48] (MAIN) Ada said: 'Map coast think valley landmark coast river river landmark sense landmark coast coast we valley coast because river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 48] (MAIN) Bo said: 'Valley river birds coast coast plume.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 49 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 49] (MAIN) Bo said: 'River landmark and route we coast night coast coast landmark landmark valley valley valley landmark coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 49] (MAIN) Ada said: 'Because field valley coast map valley because coast magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 49] (MAIN) Cy said: 'Learn really test coast map coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 50 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 50] (MAIN) Bo said: 'Maybe map then landmark valley think the landmark river maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 50] (MAIN) Cy said: 'We beak river field because maybe river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 50] (MAIN) Ada said: 'Map river light river river valley map really coast valley river river valley think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 50] (REFEREE) referee said: 'routing summary 50'
+
+===== Round 51 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 51] (MAIN) Bo said: 'Odour wind and plume smell plume we smell odour smell odour we.
+Ocean plume odour wind wind odour plume think smell smell plume ocean odour think the we then. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 51] (MAIN) Cy said: 'Wind program ocean we wind odour think plume wind ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 51] (MAIN) Ada said: 'Song wind ocean plume ocean valley because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 52 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 52] (MAIN) Bo said: 'Beak plume could test ocean smell then smell plume plume the plume smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 52] (MAIN) Ada said: 'Could plume smell then smell odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 52] (MAIN) Cy said: 'Odour wind ocean it's odour it's birds it's map gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 53 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 53] (MAIN) Bo said: 'Wind plume odour we plume odour test odour odour smell ocean smell could smell plume.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 53] (MAIN) Cy said: 'Plume ocean beak wind ocean odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 53] (MAIN) Ada said: 'Test smell beak smell the wind maybe wind plume birds and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 54 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 54] (MAIN) Cy said: 'Plume valley odour plume and and wind wind wind.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 54] (MAIN) Ada said: 'We wind could birds really wind smell smell smell odour wind smell plume ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 54] (MAIN) Bo said: 'Compass maybe odour field smell smell and then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 55 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 55] (MAIN) Ada said: 'Program could it's because then smell wind wind odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 55] (MAIN) Cy said: 'Wind odour smell ocean valley ocean we wind.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 55] (MAIN) Bo said: 'Plume landmark ocean ocean ocean we the because map heading smell odour maybe think plume plume the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 56 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 56] (MAIN) Cy said: 'Think plume odour ocean test heading and night odour route because ocean odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 56] (MAIN) Ada said: 'Smell plume odour we light plume smell ocean it's odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 56] (MAIN) Bo said: 'Flock wind ocean then smell odour wind because ocean wind ocean wind smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 57 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 57] (MAIN) Cy said: 'Think wind odour smell ocean and plume odour smell think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 57] (MAIN) Ada said: 'Heading because odour and route could birds star young flock plume ocean wind could think wind odour smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 57] (MAIN) Bo said: 'Plume think plume coast coast plume wind odour odour odour it's then leader night wind test smell coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 58 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 58] (MAIN) Cy said: 'Wind wind landmark wind smell ocean ocean plume leader ocean smell night sense it's could landmark ocean ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 58] (MAIN) Bo said: 'Smell the test plume smell plume we ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 58] (MAIN) Ada said: 'Odour plume ocean ocean plume gene wind route test ocean birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 59 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 59] (MAIN) Cy said: 'Ocean compass smell smell landmark plume maybe smell odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 59] (MAIN) Ada said: 'Wind ocean wind magnet smell odour it's it's ocean ocean odour think odour ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 59] (MAIN) Bo said: 'Plume because wind we wind ocean young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 60 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 60] (MAIN) Ada said: 'Program odour smell wind ocean because smell smell odour plume could smell smell plume smell odour wind it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 60] (MAIN) Bo said: 'Think odour gene could magnet then we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 60] (MAIN) Cy said: 'Really wind it's and plume smell plume smell wind smell wind.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 61 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 61] (MAIN) Ada said: 'Odour ocean maybe ocean ocean ocean smell smell ocean the could smell smell wind smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 61] (MAIN) Cy said: 'Smell wind wind star odour learn plume wind ocean wind smell plume wind.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 61] (MAIN) Bo said: 'Coast ocean ocean think birds birds ocean it's it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 62 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 62] (MAIN) Bo said: 'Smell plume ocean it's landmark plume birds birds wind plume test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 62] (MAIN) Cy said: 'Ocean plume test odour plume test test wind odour birds ocean the it's.
+Odour plume because odour smell smell song birds and odour odour plume. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 62] (MAIN) Ada said: 'Smell ocean ocean wind smell young plume plume smell it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 63 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 63] (MAIN) Bo said: 'We ocean smell wind plume map odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 63] (MAIN) Ada said: 'Wind ocean wind plume and ocean plume because and ocean because odour think then and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 63] (MAIN) Cy said: 'Smell plume maybe compass iron odour ocean wind wind wind plume plume odour because.
+Maybe wind test ocean test plume ocean star smell star it's. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 64 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 64] (MAIN) Bo said: 'Plume smell smell route odour smell smell plume.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+[Round 64] (MAIN) Cy said: 'Plume plume odour ocean ocean odour plume.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 64] (MAIN) Ada said: 'Smell plume ocean wind sky ocean plume odour smell plume smell test odour odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 65 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 65] (MAIN) Cy said: 'Odour we ocean odour birds plume coast maybe ocean odour really odour sky odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 65] (MAIN) Ada said: 'Birds smell odour wind odour ocean ocean odour odour then smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 65] (MAIN) Bo said: 'Really ocean odour smell maybe wind wind smell map wind smell river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 66 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 66] (MAIN) Ada said: 'Plume wind odour then the plume wind because plume plume plume really ocean ocean wind plume.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 66] (MAIN) Cy said: 'Maybe smell light wind ocean map wind test really ocean ocean maybe odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 66] (MAIN) Bo said: 'Wind maybe odour wind smell plume plume wind smell smell odour then then plume really ocean valley.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 67 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 67] (MAIN) Ada said: 'Wind then ocean smell and ocean wind plume odour smell odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 67] (MAIN) Cy said: 'We odour landmark plume odour test plume wind think ocean the think gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 67] (MAIN) Bo said: 'The light could smell test wind ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 68 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 68] (MAIN) Ada said: 'Flock song compass light route birds really leader light maybe the leader flock flock learn learn route flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 68] (MAIN) Bo said: 'Song could song and flock song learn.
+Learn route maybe learn flock the then landmark learn song song flock we leader learn learn sense we. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 68] (MAIN) Cy said: 'Route flock learn iron iron heading ocean flock because song the ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 69 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 69] (MAIN) Cy said: 'Birds instinct birds song flock flock route leader because heading coast learn flock learn map.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 69] (MAIN) Bo said: 'Flock flock route flock route flock learn route test we magnet flock learn.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 69] (MAIN) Ada said: 'Leader flock leader test flock route flock leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 70 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 70] (MAIN) Bo said: 'Learn leader route think and birds route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 70] (MAIN) Ada said: 'Flock maybe we test could song and route flock route flock learn song leader song and.
+Star we leader learn flock leader heading leader learn flock leader. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 70] (MAIN) Cy said: 'Flock flock learn flock really flock route maybe heading then route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 71 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 71] (MAIN) Cy said: 'Learn odour route learn song could then really route leader flock song leader instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 71] (MAIN) Ada said: 'Maybe leader young leader wind could route route then and learn song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 71] (MAIN) Bo said: 'Test route map flock think song flock learn song song field route route route learn test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 72 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 72] (MAIN) Bo said: 'The wind song think field landmark coast route flock leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 72] (MAIN) Cy said: 'Leader leader route birds think leader leader could leader route and flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 72] (MAIN) Ada said: 'Song learn route song learn flock could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 73 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 73] (MAIN) Bo said: 'Route learn route flock leader flock could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 73] (MAIN) Ada said: 'Birds song learn song song it's really song flock the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 73] (MAIN) Cy said: 'Song learn flock flock could flock then flock route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 74 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 74] (MAIN) Bo said: 'Route leader route flock route birds learn.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 74] (MAIN) Cy said: 'Odour learn flock leader heading song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 74] (MAIN) Ada said: 'Learn learn leader route learn ocean birds route learn we leader gene song flock really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 75 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 75] (MAIN) Cy said: 'Plume learn it's test it's route could flock learn light beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 75] (MAIN) Ada said: 'Song flock test song could route learn could route instinct could really leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 75] (MAIN) Bo said: 'Song we learn learn song odour song coast route route learn we flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 76 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 76] (MAIN) Bo said: 'It's route and song learn because leader sky beak song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 76] (MAIN) Ada said: 'Plume leader really and learn route route route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 76] (MAIN) Cy said: 'Young and leader route learn learn leader song route song route leader song and flock song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 77 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 77] (MAIN) Bo said: 'Learn route flock then think leader and route learn learn route night route really learn.
+Song route song leader song valley because flock field we route program plume magnet then leader. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 77] (MAIN) Cy said: 'Song song leader leader leader really leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 77] (MAIN) Ada said: 'It's leader think learn song the route song birds leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 78 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 78] (MAIN) Ada said: 'Flock flock learn song leader leader song leader plume leader leader star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 78] (MAIN) Cy said: 'Maybe song ocean learn route maybe route leader leader learn learn leader route flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 78] (MAIN) Bo said: 'Flock learn learn think flock route sky maybe and leader flock really flock we learn birds it's leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 79 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 79] (MAIN) Cy said: 'Because program route test learn flock learn song song then beak think field route learn.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 79] (MAIN) Bo said: 'Route route it's could we maybe route flock birds song flock really learn song song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 79] (MAIN) Ada said: 'Then the song route birds song route test route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 80 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 80] (MAIN) Bo said: 'Test because birds because route learn it's because learn route learn song maybe then maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 80] (MAIN) Cy said: 'Route young song leader learn it's route flock test test song flock and leader leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 80] (MAIN) Ada said: 'Song route learn flock we route learn river learn river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 81 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 81] (MAIN) Bo said: 'Flock song iron learn test learn the learn leader the learn.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 81] (MAIN) Ada said: 'Leader song leader route leader the night we flock route song flock song learn leader flock leader leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 81] (MAIN) Cy said: 'Flock think flock learn leader it's route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 82 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 82] (MAIN) Bo said: 'Ocean leader flock learn really valley leader and learn flock route flock flock really plume iron song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 82] (MAIN) Cy said: 'Instinct maybe leader route it's learn song sense think song leader leader song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 82] (MAIN) Ada said: 'Valley think young song birds route learn think route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 83 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 83] (MAIN) Cy said: 'Song compass leader and learn star route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 83] (MAIN) Bo said: 'Really learn leader because leader route instinct flock song flock song song song flock song flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 83] (MAIN) Ada said: 'Flock flock leader the flock birds really song song.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 84 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 84] (MAIN) Bo said: 'Song heading leader learn learn and learn leader route really leader birds learn learn leader.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 84] (MAIN) Ada said: 'Song maybe learn learn song sense the learn learn it's test learn ocean birds could young flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 84] (MAIN) Cy said: 'Maybe song really leader really think flock learn.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 85 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 85] (MAIN) Cy said: 'Program gene heading gene gene instinct gene gene program gene program it's could heading program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 85] (MAIN) Bo said: 'Gene instinct instinct because heading really gene think young young birds program gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 85] (MAIN) Ada said: 'Gene program gene heading test gene and think birds young because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 86 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 86] (MAIN) Bo said: 'Heading heading song instinct program odour gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 86] (MAIN) Cy said: 'Because instinct gene birds song young instinct test the because program it's heading gene really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 86] (MAIN) Ada said: 'Gene heading and young young instinct program young program birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 87 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 87] (MAIN) Cy said: 'Instinct coast think gene young gene gene instinct gene heading program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 87] (MAIN) Bo said: 'Program gene heading it's wind think program.
+Program really young compass young landmark really. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 87] (MAIN) Ada said: 'Coast heading it's gene program heading song young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 88 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 88] (MAIN) Ada said: 'The gene odour program because instinct because gene program magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 88] (MAIN) Cy said: 'Instinct maybe heading learn and it's program we young young gene it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 88] (MAIN) Bo said: 'Young light we young gene could really gene young program maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 89 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 89] (MAIN) Ada said: 'Then wind maybe program we because then program young maybe the we gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 89] (MAIN) Bo said: 'Heading program young we program and gene flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 89] (MAIN) Cy said: 'Gene beak gene program gene instinct heading heading compass program really instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 90 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 90] (MAIN) Cy said: 'Landmark compass we beak heading instinct heading think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 90] (MAIN) Bo said: 'Heading maybe it's gene program gene program gene star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 90] (MAIN) Ada said: 'Gene heading instinct instinct heading heading instinct instinct heading gene young heading instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 91 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 91] (MAIN) Cy said: 'Heading gene instinct young gene ocean and plume and because could birds it's heading test heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 91] (MAIN) Bo said: 'Instinct it's instinct maybe and program young test gene program young gene instinct the program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 91] (MAIN) Ada said: 'Instinct gene heading heading young young heading test young heading because young could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 92 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 92] (MAIN) Cy said: 'We instinct compass program sense we instinct gene river heading program program heading young instinct and young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 92] (MAIN) Bo said: 'Think and program heading gene instinct young young instinct test heading gene instinct the young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 92] (MAIN) Ada said: 'Because program young program gene instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 93 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 93] (MAIN) Bo said: 'Program gene instinct instinct then instinct gene young instinct wind the instinct program gene and test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 93] (MAIN) Ada said: 'Maybe smell instinct program heading test gene young test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 93] (MAIN) Cy said: 'Sense heading young heading young program heading wind really maybe gene birds really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 94 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 94] (MAIN) Cy said: 'Gene instinct the instinct magnet program heading instinct it's young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 94] (MAIN) Ada said: 'Maybe star instinct gene we because really map gene then program then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 94] (MAIN) Bo said: 'Valley could gene young gene gene sense.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 95 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 95] (MAIN) Bo said: 'Gene plume instinct maybe could test could instinct gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 95] (MAIN) Ada said: 'Instinct gene we program heading gene program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 95] (MAIN) Cy said: 'Instinct sky heading odour instinct maybe instinct really gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 96 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 96] (MAIN) Cy said: 'It's instinct gene gene instinct the valley heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 96] (MAIN) Bo said: 'Heading maybe instinct young program instinct gene heading program leader because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 96] (MAIN) Ada said: 'Because maybe instinct maybe coast instinct young could young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 97 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 97] (MAIN) Ada said: 'Because heading heading heading young program gene instinct sense gene and program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 97] (MAIN) Bo said: 'Heading instinct really program maybe then star gene instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 97] (MAIN) Cy said: 'Compass gene because valley instinct gene program maybe program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 98 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 98] (MAIN) Bo said: 'Gene heading instinct heading instinct gene heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 98] (MAIN) Ada said: 'Heading because young maybe flock think think gene and instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 98] (MAIN) Cy said: 'Think test really heading gene program because could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 99 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 99] (MAIN) Cy said: 'Heading program because heading light young gene it's map instinct program and the maybe program program maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 99] (MAIN) Ada said: 'Program instinct gene could young instinct instinct.
+It's really gene young instinct gene heading young then instinct program young heading instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 99] (MAIN) Bo said: 'Then young the program test young gene leader could gene sky wind wind heading it's heading heading gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 100 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 100] (MAIN) Bo said: 'Could instinct gene and young because young program young gene heading program then birds instinct heading program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 100] (MAIN) Cy said: 'Think it's young instinct young gene think because the birds instinct test because heading instinct gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 100] (MAIN) Ada said: 'Instinct program and heading program young instinct the young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 100] (REFEREE) referee said: 'routing summary 100'
+
+===== Round 101 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 101] (MAIN) Cy said: 'Gene think the odour it's heading smell the program instinct really instinct program instinct program instinct heading gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 101] (MAIN) Ada said: 'Heading gene instinct magnet the heading then young compass young gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 101] (MAIN) Bo said: 'Young program young instinct we instinct flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 102 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 102] (MAIN) Cy said: 'Gene route gene sky then young instinct.
+Young young young heading birds we could heading really we young program it's test because. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 102] (MAIN) Ada said: 'Then smell maybe program think heading program birds think program could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 102] (MAIN) Bo said: 'Really think birds we and heading gene instinct gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 103 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 103] (MAIN) Cy said: 'Program instinct instinct instinct gene young gene heading valley sky gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 103] (MAIN) Ada said: 'Maybe compass light young young gene the it's instinct could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 103] (MAIN) Bo said: 'Star gene program program instinct then plume instinct program young gene really odour it's program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 104 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 104] (MAIN) Bo said: 'Maybe heading heading instinct we then we light compass instinct gene test instinct young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 104] (MAIN) Cy said: 'Instinct think instinct because program young young young sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 104] (MAIN) Ada said: 'And heading then program gene maybe leader instinct really instinct instinct heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 105 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 105] (MAIN) Ada said: 'Gene light young test maybe gene test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 105] (MAIN) Bo said: 'Program heading field young odour instinct test instinct test young the young.
+Program young birds program the instinct could heading gene birds gene smell ocean. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 105] (MAIN) Cy said: 'It's gene young and young we gene gene instinct think young program program it's we instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 106 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 106] (MAIN) Bo said: 'Young really gene because heading gene heading gene birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 106] (MAIN) Cy said: 'Young instinct heading it's gene instinct leader learn and birds heading program song program iron heading gene heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 106] (MAIN) Ada said: 'Could wind gene heading beak ocean iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 107 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 107] (MAIN) Bo said: 'Instinct and instinct program young heading young could instinct iron instinct compass young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 107] (MAIN) Cy said: 'Instinct young gene it's gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 107] (MAIN) Ada said: 'Young sky think young young then heading heading and we plume young program instinct heading heading young young.
+Landmark heading program young instinct test gene flock instinct gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+
+===== Round 108 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 108] (MAIN) Cy said: 'Gene young we heading program and heading the gene gene it's program program birds and odour gene heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 108] (MAIN) Bo said: 'Program we heading young young star magnet heading it's young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 108] (MAIN) Ada said: 'Program it's night young the gene program birds program birds birds instinct heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 109 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 109] (MAIN) Cy said: 'Field and then gene it's gene program instinct heading heading young gene instinct we birds maybe program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 109] (MAIN) Ada said: 'Program it's it's heading maybe young program and gene because program.
+Instinct heading heading maybe it's and program instinct ocean instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 109] (MAIN) Bo said: 'Smell gene instinct young heading heading program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 110 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 110] (MAIN) Cy said: 'Test maybe wind young iron then young instinct gene heading gene and and young beak heading we heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 110] (MAIN) Bo said: 'Really birds program heading map it's heading really because think instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 110] (MAIN) Ada said: 'Young iron program gene gene because plume could beak heading program young gene instinct gene gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 111 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 111] (MAIN) Bo said: 'Then instinct young route gene young then gene the really program birds instinct heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 111] (MAIN) Ada said: 'Young instinct birds young because heading gene gene instinct heading birds.
+Program test the young instinct program heading instinct gene it's young gene program the. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 111] (MAIN) Cy said: 'Young heading young gene think instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 112 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 112] (MAIN) Cy said: 'Maybe gene young maybe it's because program we maybe think young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 112] (MAIN) Bo said: 'Then program gene the program program program gene gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 112] (MAIN) Ada said: 'Young instinct young could young young maybe heading test gene young instinct young valley instinct young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 113 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 113] (MAIN) Bo said: 'The the really because gene maybe program young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 113] (MAIN) Cy said: 'Could heading birds gene ocean young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 113] (MAIN) Ada said: 'Odour instinct program song we instinct gene gene instinct iron program.
+And young instinct test birds and coast heading. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 114 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 114] (MAIN) Cy said: 'Program field gene heading heading heading young could instinct program maybe we gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 114] (MAIN) Ada said: 'Think test heading think and maybe gene gene we instinct young heading maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 114] (MAIN) Bo said: 'Field learn program gene star program young gene instinct beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 115 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 115] (MAIN) Bo said: 'Instinct instinct heading maybe program heading gene maybe program instinct program really instinct maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 115] (MAIN) Cy said: 'Because plume the we program young young really program program heading young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 115] (MAIN) Ada said: 'Think the the and gene we heading song gene young heading the program gene gene young instinct the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 116 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 116] (MAIN) Bo said: 'Program we young maybe light instinct heading young young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 116] (MAIN) Cy said: 'Birds gene birds heading program we gene program flock wind program.
+Instinct program gene really the heading we program young heading young heading instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 116] (MAIN) Ada said: 'Program instinct instinct heading gene young iron program young young young think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 117 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 117] (MAIN) Ada said: 'Maybe then sky heading young gene the instinct because birds birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 117] (MAIN) Bo said: 'Young route compass sky think test gene think then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+[Round 117] (MAIN) Cy said: 'Instinct heading gene instinct program gene heading and gene really gene program birds program program heading instinct star.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 118 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 118] (MAIN) Cy said: 'Program really heading valley instinct ocean river leader it's heading program really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 118] (MAIN) Ada said: 'Really gene instinct program program heading heading gene heading field instinct birds night.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 118] (MAIN) Bo said: 'We program maybe instinct think young gene could heading program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 119 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 119] (MAIN) Cy said: 'Learn young then heading heading gene gene coast heading gene gene instinct gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 119] (MAIN) Ada said: 'Test instinct maybe program instinct heading heading program gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 119] (MAIN) Bo said: 'Instinct young really then gene young young the instinct it's instinct program really young landmark maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 120 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 120] (MAIN) Ada said: 'Gene program program young the young gene gene then instinct instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 120] (MAIN) Cy said: 'Young young heading heading think heading it's gene route.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 120] (MAIN) Bo said: 'Birds instinct gene map could program odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 121 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 121] (MAIN) Ada said: 'Think heading young think instinct the heading think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 121] (MAIN) Bo said: 'Gene heading river program iron young think young heading instinct instinct and heading birds really birds light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 121] (MAIN) Cy said: 'Compass then gene and gene heading young program we heading think gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 122 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 122] (MAIN) Cy said: 'Really young heading gene instinct test instinct young because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 122] (MAIN) Bo said: 'Heading it's gene instinct gene gene maybe really heading maybe program young gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 122] (MAIN) Ada said: 'Heading gene it's instinct instinct the.
+Young wind gene instinct gene young think birds star instinct young. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 123 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 123] (MAIN) Ada said: 'Gene birds program instinct could instinct really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 123] (MAIN) Cy said: 'Field instinct gene program birds heading program gene field heading young could program because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 123] (MAIN) Bo said: 'Coast the program think young it's instinct we program program instinct program gene gene program instinct gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+
+===== Round 124 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 124] (MAIN) Cy said: 'Heading heading young heading heading gene gene iron program think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 124] (MAIN) Ada said: 'Gene program birds gene iron sky program test gene compass gene test young young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 124] (MAIN) Bo said: 'Could the heading smell young instinct could route gene program heading beak program program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 125 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 125] (MAIN) Bo said: 'Heading and magnet heading test program heading gene could program could and program heading gene then really young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 125] (MAIN) Ada said: 'Heading test test program we it's heading leader light heading instinct heading could young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 125] (MAIN) Cy said: 'Young sense heading gene coast think young instinct really program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 126 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 126] (MAIN) Cy said: 'Heading plume gene sky heading maybe program program instinct leader gene young program maybe compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 126] (MAIN) Ada said: 'Instinct young star heading program program program instinct think young maybe and gene we heading gene then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 126] (MAIN) Bo said: 'Program really heading the smell instinct heading gene heading young instinct heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 127 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 127] (MAIN) Ada said: 'Gene heading young gene and could the then instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 127] (MAIN) Bo said: 'It's heading program program gene program heading think and could program it's program young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 127] (MAIN) Cy said: 'Gene young think program really heading then instinct heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 128 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 128] (MAIN) Bo said: 'Program heading heading young heading instinct program really gene program gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 128] (MAIN) Cy said: 'The instinct then instinct program young gene gene heading gene beak program young young sense the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 128] (MAIN) Ada said: 'Young maybe really it's gene birds heading the instinct young gene instinct gene program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 129 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 129] (MAIN) Ada said: 'Program program instinct program instinct program heading heading young young think program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 129] (MAIN) Bo said: 'Instinct program heading we heading heading gene instinct think the odour birds test gene think instinct instinct.
+Heading birds really instinct young heading program gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 129] (MAIN) Cy said: 'Instinct program really iron gene then sense.
+Instinct program we it's heading program heading. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 130 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 130] (MAIN) Cy said: 'Young beak we instinct heading instinct test gene heading the young heading gene instinct heading gene the heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 130] (MAIN) Bo said: 'Could landmark it's young then maybe young program young young young young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 130] (MAIN) Ada said: 'Instinct maybe then program we program test gene young.
+Gene then young gene young gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 131 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 131] (MAIN) Bo said: 'Instinct program valley instinct young flock instinct gene gene then could instinct it's young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 131] (MAIN) Cy said: 'Maybe and then program gene really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 131] (MAIN) Ada said: 'Young odour young young young and really route gene instinct young program and think instinct star and gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 132 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 132] (MAIN) Ada said: 'Program could instinct young instinct gene program wind because we young program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 132] (MAIN) Cy said: 'Smell program program gene the instinct young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 132] (MAIN) Bo said: 'Heading instinct heading heading instinct young then then gene heading young gene instinct light could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 133 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 133] (MAIN) Bo said: 'The heading because instinct young instinct instinct gene gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 133] (MAIN) Ada said: 'Then program program birds program program think young really gene test young program heading gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 133] (MAIN) Cy said: 'And heading gene gene instinct really think gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 134 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 134] (MAIN) Cy said: 'Then heading gene the maybe program young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 134] (MAIN) Bo said: 'Instinct could wind heading really heading heading gene program birds test gene it's really instinct young.
+Instinct the the because the the landmark really instinct young the heading maybe ocean instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 134] (MAIN) Ada said: 'And because program then birds instinct plume could because think gene program night young heading it's heading.
+And program heading gene test gene heading we test program smell program. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 135 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 135] (MAIN) Bo said: 'Young instinct young map think and landmark heading program gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 135] (MAIN) Cy said: 'Instinct test birds coast could young young because young instinct gene song gene learn it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 135] (MAIN) Ada said: 'Gene route gene test young young young gene young young leader young.
+Gene gene program light and young map test gene test. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 136 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 136] (MAIN) Ada said: 'Maybe map instinct field program the the young heading program program instinct birds program program program really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 136] (MAIN) Cy said: 'Program the program the heading instinct because gene learn program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 136] (MAIN) Bo said: 'Maybe landmark gene program gene instinct program heading could instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 137 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 137] (MAIN) Cy said: 'Could program instinct gene iron gene heading young and leader gene gene program young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 137] (MAIN) Ada said: 'Young because program we instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 137] (MAIN) Bo said: 'Heading program heading heading program wind odour program compass program instinct test sense coast program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 138 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 138] (MAIN) Cy said: 'Program birds the because gene birds young young gene because then landmark.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 138] (MAIN) Bo said: 'Program we beak we heading program test young sky instinct young and heading then young heading.
+Because maybe learn the program instinct young. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 138] (MAIN) Ada said: 'Heading compass we gene really instinct program gene we young program heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 139 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 139] (MAIN) Ada said: 'Star heading heading could instinct we gene heading instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 139] (MAIN) Cy said: 'We young gene it's program gene instinct program instinct instinct young then iron gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 139] (MAIN) Bo said: 'Light maybe heading gene plume program heading program gene instinct birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 140 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 140] (MAIN) Cy said: 'And instinct gene instinct program the program program gene it's test could compass could the instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 140] (MAIN) Ada said: 'We valley instinct really gene route then program gene heading because heading program.
+Instinct instinct instinct instinct wind program then heading heading test young maybe think. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 140] (MAIN) Bo said: 'Program heading program think program instinct river magnet gene instinct heading program smell gene young maybe gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 141 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 141] (MAIN) Bo said: 'Flock birds could instinct instinct landmark gene young the heading instinct program then.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 141] (MAIN) Ada said: 'Heading the young program sky we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 141] (MAIN) Cy said: 'Instinct gene program young it's instinct gene instinct valley gene heading heading instinct wind night could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 142 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 142] (MAIN) Bo said: 'Program program young wind instinct odour program we instinct young gene because the really young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Bo']
+[Round 142] (MAIN) Cy said: 'Because program and leader could program young program gene heading think gene program think program and program gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 142] (MAIN) Ada said: 'Program heading gene instinct gene program young young program instinct iron instinct heading valley program instinct.
+Gene young young compass gene then young gene young sky. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 143 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 143] (MAIN) Bo said: 'We really young program song think instinct valley could river and heading birds magnet then it's we.
+Maybe young think beak really smell ocean instinct then program young really heading instinct heading. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 143] (MAIN) Ada said: 'Young think program instinct wind program young gene heading maybe think the and heading gene think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 143] (MAIN) Cy said: 'River program really young it's heading we field gene think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 144 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 144] (MAIN) Ada said: 'Gene heading valley test route program maybe it's program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 144] (MAIN) Cy said: 'Young test heading heading young coast gene sense gene heading we instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 144] (MAIN) Bo said: 'Program instinct young instinct think smell program young we the young gene instinct smell.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 145 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 145] (MAIN) Bo said: 'Instinct could could gene instinct heading then really test program gene could landmark.
+Heading ocean gene heading it's young valley could. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 145] (MAIN) Ada said: 'Heading test could test it's instinct young instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 145] (MAIN) Cy said: 'Program route instinct then we the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 146 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 146] (MAIN) Ada said: 'Heading because gene could gene program heading instinct young could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 146] (MAIN) Cy said: 'Gene instinct program gene because program heading really heading gene instinct heading program iron program gene maybe and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 146] (MAIN) Bo said: 'Think program heading really gene young instinct and maybe we program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 147 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 147] (MAIN) Bo said: 'Could instinct compass test and gene heading think gene heading heading instinct young it's gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 147] (MAIN) Ada said: 'Program heading magnet instinct smell because birds gene gene heading heading map heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 147] (MAIN) Cy said: 'Think program wind instinct instinct instinct young field then think young gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 148 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 148] (MAIN) Cy said: 'Sense heading heading gene really because young because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 148] (MAIN) Ada said: 'The gene really gene think sky program young.
+Young program young heading program valley program and gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 148] (MAIN) Bo said: 'Because because we because beak really young sense program really because young gene heading then young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 149 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 149] (MAIN) Bo said: 'The young gene program instinct maybe program instinct young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 149] (MAIN) Cy said: 'Gene gene then young gene instinct program test heading instinct star heading heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 149] (MAIN) Ada said: 'Gene instinct heading heading instinct gene gene program program smell really flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 150 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 150] (MAIN) Bo said: 'Heading think heading young instinct really gene program young really gene young beak instinct sky could learn coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 150] (MAIN) Ada said: 'Then heading could birds gene light instinct young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 150] (MAIN) Cy said: 'Birds test instinct map think program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 150] (REFEREE) referee said: 'routing summary 150'
+
+===== Round 151 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 151] (MAIN) Bo said: 'Heading program birds program heading gene heading sense the and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 151] (MAIN) Ada said: 'Think gene heading gene maybe test young program program could and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 151] (MAIN) Cy said: 'Wind heading think heading young young young really instinct program the young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 152 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 152] (MAIN) Bo said: 'Instinct gene really young program and heading heading young gene beak birds it's leader young because birds.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 152] (MAIN) Cy said: 'Then gene instinct and because young valley instinct birds instinct test program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 152] (MAIN) Ada said: 'Young young young young young heading heading program because test gene heading test program gene the heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 153 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 153] (MAIN) Cy said: 'It's young night could heading young the gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 153] (MAIN) Ada said: 'Young and young gene test heading the program gene young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 153] (MAIN) Bo said: 'Heading program instinct gene program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 154 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 154] (MAIN) Bo said: 'Heading gene gene instinct gene song.
+Instinct program gene gene instinct test program instinct gene instinct light birds really could gene wind gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 154] (MAIN) Cy said: 'The maybe flock valley it's gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 154] (MAIN) Ada said: 'Gene instinct leader young song heading really it's birds program young gene really program gene it's wind.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 155 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 155] (MAIN) Cy said: 'Gene instinct compass young heading wind gene gene young and gene young iron young iron instinct instinct think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 155] (MAIN) Bo said: 'Instinct gene instinct gene heading gene heading young young program program program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 155] (MAIN) Ada said: 'Program heading gene young program program heading program it's instinct instinct heading heading instinct heading think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 156 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 156] (MAIN) Ada said: 'Young instinct birds then coast gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 156] (MAIN) Bo said: 'Ocean because then instinct iron instinct because night instinct heading program young heading we then test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 156] (MAIN) Cy said: 'Program the think maybe gene young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 157 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 157] (MAIN) Cy said: 'The and young instinct gene program.
+Could heading sense because young maybe heading instinct young birds night. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 157] (MAIN) Bo said: 'Maybe maybe heading instinct landmark program heading program young gene because heading night gene birds birds heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 157] (MAIN) Ada said: 'It's heading young program gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 158 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 158] (MAIN) Ada said: 'It's program instinct it's program program instinct young program program could gene then ocean.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 158] (MAIN) Bo said: 'Instinct gene instinct could route heading program heading river instinct heading then gene gene program.
+Gene young young gene heading maybe. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 158] (MAIN) Cy said: 'Because program program instinct the instinct gene instinct we heading we maybe really gene the gene program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 159 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 159] (MAIN) Bo said: 'Heading gene instinct heading birds heading young maybe instinct program young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 159] (MAIN) Ada said: 'Map program instinct gene maybe think because gene route instinct heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 159] (MAIN) Cy said: 'Young heading maybe could heading compass young it's gene young the it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 160 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 160] (MAIN) Ada said: 'Could program instinct program really the instinct instinct gene maybe the think because program the program.
+Compass instinct gene program young sky gene because it's heading heading gene gene program song instinct song. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 160] (MAIN) Bo said: 'Program gene because gene heading gene then program instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 160] (MAIN) Cy said: 'Program instinct heading and because and really and.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 161 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 161] (MAIN) Cy said: 'Program instinct birds young test magnet then heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 161] (MAIN) Bo said: 'Program the map program instinct young night program birds gene iron program gene young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 161] (MAIN) Ada said: 'Young gene instinct program ocean heading then young test landmark young iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 162 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 162] (MAIN) Bo said: 'Beak we young test gene young.
+Maybe maybe it's instinct gene we young heading program heading gene really. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 162] (MAIN) Cy said: 'And and and young heading the leader route really program magnet.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+[Round 162] (MAIN) Ada said: 'Could maybe young think test instinct test young could it's program instinct young could instinct test young maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 163 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 163] (MAIN) Ada said: 'Program heading program star instinct could instinct gene magnet birds instinct instinct instinct heading young maybe heading because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 163] (MAIN) Bo said: 'Star gene gene gene program wind could we program young gene maybe gene program really the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 163] (MAIN) Cy said: 'Learn program gene young heading instinct program the heading instinct really then.
+Heading birds instinct young young program light heading really program. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+
+===== Round 164 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 164] (MAIN) Bo said: 'Field heading we gene gene maybe heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 164] (MAIN) Cy said: 'Program program instinct heading night magnet program instinct instinct program flock heading gene gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 164] (MAIN) Ada said: 'Birds really gene really heading and instinct think program instinct and gene landmark young program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 165 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 165] (MAIN) Bo said: 'Young young think heading heading program test program heading.
+Plume maybe gene instinct young heading. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 165] (MAIN) Cy said: 'Because sense young heading gene leader instinct and program program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 165] (MAIN) Ada said: 'Sense gene heading program test young test gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 166 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 166] (MAIN) Bo said: 'Young because test because beak sense young really program young beak.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 166] (MAIN) Ada said: 'Instinct young heading young program instinct river young heading program program.
+Gene program heading heading young instinct program magnet young program star compass heading because gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 166] (MAIN) Cy said: 'Program gene sense program and could landmark the program gene heading instinct program iron could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 167 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 167] (MAIN) Ada said: 'Gene instinct heading the it's song young learn program program program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 167] (MAIN) Bo said: 'Gene heading birds program heading landmark and could instinct program then could program compass young valley young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 167] (MAIN) Cy said: 'And think heading instinct instinct young instinct heading heading instinct wind program young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 168 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 168] (MAIN) Ada said: 'Heading could program think then instinct instinct instinct compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+[Round 168] (MAIN) Bo said: 'Program program young compass because test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 168] (MAIN) Cy said: 'Gene young landmark we program birds magnet program instinct young instinct gene heading and gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 169 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 169] (MAIN) Ada said: 'Leader instinct program the plume instinct program could young gene test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 169] (MAIN) Bo said: 'Gene program gene we young heading gene gene really really learn then gene gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 169] (MAIN) Cy said: 'Instinct birds field young heading program young it's then think young then program heading gene instinct gene heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 170 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 170] (MAIN) Ada said: 'Instinct and because field program young gene instinct instinct heading instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+[Round 170] (MAIN) Bo said: 'Young young heading gene light program heading program instinct maybe ocean program gene young sky.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 170] (MAIN) Cy said: 'Heading maybe heading we gene gene could young program young birds really program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 171 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 171] (MAIN) Ada said: 'Birds young young gene instinct instinct gene heading young heading instinct heading instinct program think.
+Young instinct smell instinct instinct program think leader. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 171] (MAIN) Bo said: 'Young heading instinct young heading we heading heading program program program heading valley young and instinct instinct.
+Landmark young young program birds young learn instinct program maybe think. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 171] (MAIN) Cy said: 'River instinct young heading gene maybe heading gene heading iron.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 172 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 172] (MAIN) Bo said: 'And compass and test gene young heading it's heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 172] (MAIN) Ada said: 'Then heading young think instinct gene song heading gene magnet program gene heading gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 172] (MAIN) Cy said: 'And really the program instinct we test gene gene heading young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 173 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 173] (MAIN) Ada said: 'Young could gene heading because heading gene instinct gene program test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 173] (MAIN) Bo said: 'Instinct gene heading heading heading gene song heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 173] (MAIN) Cy said: 'We program really heading heading landmark young then gene heading program ocean gene and really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+
+===== Round 174 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 174] (MAIN) Bo said: 'Instinct gene instinct program young landmark gene learn maybe.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 174] (MAIN) Cy said: 'Test young instinct gene it's program gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 174] (MAIN) Ada said: 'Instinct gene instinct heading then program map think river because gene leader heading young heading could.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 175 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 175] (MAIN) Ada said: 'Smell program birds program map young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 175] (MAIN) Bo said: 'Could program heading heading compass heading young heading gene instinct sense gene birds we we program really instinct.
+The instinct test river because could program instinct think young instinct heading. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 175] (MAIN) Cy said: 'Heading heading gene sense heading test gene beak ocean gene program gene instinct program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 176 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 176] (MAIN) Cy said: 'Young young birds because could young we then gene gene gene gene because instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 176] (MAIN) Bo said: 'Young young gene and it's heading ocean heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 176] (MAIN) Ada said: 'Heading plume gene maybe route instinct instinct heading program beak program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 177 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 177] (MAIN) Bo said: 'Heading gene instinct program gene gene heading young instinct instinct and valley program instinct program it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 177] (MAIN) Ada said: 'Program heading coast route really heading instinct heading test the young it's instinct sense.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 177] (MAIN) Cy said: 'Program the instinct test it's program think wind heading we instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 178 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 178] (MAIN) Cy said: 'Gene compass heading instinct heading and sky program gene think landmark heading young the instinct test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 178] (MAIN) Bo said: 'Think heading iron heading sense instinct young then and instinct young could program young instinct young river.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 178] (MAIN) Ada said: 'Really gene instinct really and program young young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 179 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 179] (MAIN) Cy said: 'Program gene instinct gene gene heading gene song we instinct gene heading map.
+Could we heading we test young instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 179] (MAIN) Bo said: 'Instinct heading the test young could landmark program young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 179] (MAIN) Ada said: 'Gene young instinct young program valley gene sky program and young young heading we program.
+Maybe really gene heading young maybe program instinct maybe instinct we. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 180 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 180] (MAIN) Bo said: 'Really young young heading gene then we gene heading we landmark heading program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 180] (MAIN) Cy said: 'Heading then then think young and program we program young heading program instinct could heading young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 180] (MAIN) Ada said: 'Program heading song heading program instinct young magnet instinct instinct the because we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 181 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 181] (MAIN) Ada said: 'Field instinct gene could program then birds we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 181] (MAIN) Cy said: 'Test river program program instinct gene gene gene think could we heading program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 181] (MAIN) Bo said: 'Program young test instinct young heading coast heading it's program gene then instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 182 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 182] (MAIN) Cy said: 'Iron instinct program program gene flock program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 182] (MAIN) Bo said: 'Could heading could maybe instinct program heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 182] (MAIN) Ada said: 'Program young young think young program program heading heading heading the young heading then young program instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 183 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 183] (MAIN) Bo said: 'It's because young program river instinct we it's young program program it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 183] (MAIN) Cy said: 'Instinct instinct really heading young program instinct could heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 183] (MAIN) Ada said: 'Program instinct heading gene the beak young program heading instinct because could birds odour heading program birds program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 184 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 184] (MAIN) Bo said: 'Program gene young program heading young the instinct young instinct program program odour.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 184] (MAIN) Ada said: 'Instinct gene the program program instinct instinct gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 184] (MAIN) Cy said: 'Instinct really heading song heading think.
+Gene young birds instinct heading plume young young gene compass magnet wind it's program heading test could. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Cy']
+
+===== Round 185 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 185] (MAIN) Cy said: 'Heading young program gene program test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 185] (MAIN) Ada said: 'Program heading heading instinct gene gene could gene valley program young plume.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 185] (MAIN) Bo said: 'Then heading young instinct test sense could ocean gene maybe heading because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 186 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 186] (MAIN) Ada said: 'Young beak instinct instinct instinct landmark and instinct heading instinct gene program think heading young the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 186] (MAIN) Cy said: 'Could gene young song young heading instinct heading then young program instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 186] (MAIN) Bo said: 'Instinct heading the think birds night young flock sense heading young odour instinct program test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 187 order: ['Bo', 'Cy', 'Ada'] =====
+[Round 187] (MAIN) Bo said: 'Maybe gene the gene instinct program instinct young program river birds really then instinct gene young instinct instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 187] (MAIN) Cy said: 'Young instinct heading gene we because we really young young program gene young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 187] (MAIN) Ada said: 'And song young and heading learn could instinct heading heading birds program maybe young test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 188 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 188] (MAIN) Ada said: 'Maybe program we heading program instinct program the wind instinct young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 188] (MAIN) Cy said: 'Program instinct program young heading and we the heading and gene young program and coast.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 188] (MAIN) Bo said: 'Young program night young think instinct.
+Instinct young think program smell program flock instinct river gene program young young then gene heading heading heading. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 189 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 189] (MAIN) Ada said: 'The heading heading birds really smell young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 189] (MAIN) Bo said: 'Instinct instinct heading could gene gene young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 189] (MAIN) Cy said: 'Program gene heading gene it's instinct really program young instinct young iron birds gene gene it's young.
+Instinct gene it's young program could heading program program. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 190 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 190] (MAIN) Cy said: 'Gene we birds landmark it's could plume think instinct birds gene instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 190] (MAIN) Ada said: 'And instinct heading program instinct heading gene gene gene young coast beak program.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 190] (MAIN) Bo said: 'Instinct gene could young heading program instinct young it's young test program think think could could really sense.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 191 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 191] (MAIN) Ada said: 'Instinct program young birds young route program instinct heading heading gene test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 191] (MAIN) Bo said: 'We young heading young the heading heading heading then young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 191] (MAIN) Cy said: 'It's gene really beak program young maybe program instinct gene could program coast young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 192 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 192] (MAIN) Cy said: 'Sky the young star instinct and heading magnet it's really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 192] (MAIN) Bo said: 'Gene valley leader test light sky program we we maybe heading instinct instinct beak it's instinct could it's.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 192] (MAIN) Ada said: 'We gene it's wind young young program young gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+    -> group_invitation=['Ada']
+
+===== Round 193 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 193] (MAIN) Ada said: 'Gene could could river young heading program heading instinct valley birds the gene heading sense gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 193] (MAIN) Bo said: 'The iron young program think then we landmark maybe because instinct test gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 193] (MAIN) Cy said: 'Young heading program program program and program young flock heading think program program young compass.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 194 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 194] (MAIN) Bo said: 'Program program the gene gene could coast heading birds really.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 194] (MAIN) Ada said: 'Test program instinct think gene program instinct young maybe program young it's program instinct because the.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 194] (MAIN) Cy said: 'Heading young sense instinct young heading heading instinct test.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 195 order: ['Cy', 'Bo', 'Ada'] =====
+[Round 195] (MAIN) Cy said: 'Heading instinct compass program iron instinct maybe smell heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 195] (MAIN) Bo said: 'Young really really instinct instinct young because we it's think program heading young heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 195] (MAIN) Ada said: 'River heading heading think heading program gene program young instinct young instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 196 order: ['Cy', 'Ada', 'Bo'] =====
+[Round 196] (MAIN) Cy said: 'Song heading and gene instinct valley young gene the birds young young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 196] (MAIN) Ada said: 'Ocean ocean gene heading test wind light.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 196] (MAIN) Bo said: 'And instinct program night young gene program program program the instinct young because and.
+Gene route program heading gene river then river young coast heading gene test gene. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 197 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 197] (MAIN) Ada said: 'Landmark gene instinct young young instinct young we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 197] (MAIN) Bo said: 'Heading and the young gene young heading instinct program flock.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 197] (MAIN) Cy said: 'Maybe light light beak young we think.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 198 order: ['Bo', 'Ada', 'Cy'] =====
+[Round 198] (MAIN) Bo said: 'Heading odour young young program heading test young gene young heading night.
+Really young ocean birds instinct coast young young program gene birds young could maybe gene instinct. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 198] (MAIN) Ada said: 'Odour program young young the heading program think star plume instinct.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 198] (MAIN) Cy said: 'Gene program heading heading young gene.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 199 order: ['Ada', 'Cy', 'Bo'] =====
+[Round 199] (MAIN) Ada said: 'And and plume coast program then young really heading heading heading gene young think gene the young.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 199] (MAIN) Cy said: 'Young instinct route gene maybe instinct instinct and heading young program heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 199] (MAIN) Bo said: 'Gene young river instinct heading gene heading because.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+
+===== Round 200 order: ['Ada', 'Bo', 'Cy'] =====
+[Round 200] (MAIN) Ada said: 'Young program young heading gene maybe could maybe heading.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 200] (MAIN) Bo said: 'Compass instinct river we program field heading gene gene instinct.
+Young instinct because we heading we gene instinct the heading because because think. I'd say "so".'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 200] (MAIN) Cy said: 'Heading could we because think gene gene instinct we.'
+    -> action_name=talk, is_interaction=True, valence=positive, desc=x
+[Round 200] (REFEREE) referee said: 'routing summary 200'

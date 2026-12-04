@@ -3,7 +3,7 @@
 All scores use local embeddings (bge; HashEmbedder in tests) and agenda atoms, no LLM judge, so the controller cannot
 be tuned to the evaluation metrics (3-large, judge).
 
-- new(t)     = 1 - max cos(t, {a's WMTM items} U {all earlier turns}) + fraction of t's extracted atoms that unify
+- new(t)     = 1 - max cos(t, {a's WMTM active working set} U {all earlier turns}) + fraction of t's extracted atoms that unify
                with no existing atom (0 when t yields no atoms). Range [0, 2].
 - related(t) = 1 if t has an explicit Link to an earlier turn or proposal, or if max cos(t, turns of the last 3
                rounds) lies in the band [0.35, 0.80]; else 0.
@@ -78,7 +78,8 @@ class Scorer:
         new_sem = 1.0 - (float(np.max(np.stack(pool) @ v)) if pool else 0.0)
         n_atoms = extracted.n if extracted is not None else 0
         new_atoms = (len(extracted.new) / n_atoms) if n_atoms else 0.0
-        links = [a.target for a in (extracted.new if extracted else []) if a.kind == "Link"]
+        links = list(getattr(extracted, "links", None) or
+                     [a.target for a in (extracted.new if extracted else []) if a.kind == "Link"])
         recent = [i for i in earlier if self.rounds[i] >= utt["round"] - (self.window - 1)]
         mc = float(np.max(self._mat(recent) @ v)) if recent else None
         related = int(bool(links) or (mc is not None and self.band[0] <= mc <= self.band[1]))

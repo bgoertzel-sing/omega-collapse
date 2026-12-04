@@ -39,6 +39,19 @@ class TestExtractor(unittest.TestCase):
         r = self.x.extract(U(1, 1, "b", "I propose that Kestrels navigate by MAGNETITE!"))
         self.assertEqual((len(r.new), r.unified), (0, ["P1"]))
 
+    def test_repeat_targeted_atoms_unify(self):    # S0d 1b: Link/Objection/Prediction/DeadEnd repeats are not novel
+        self.x.extract(U(0, 1, "a", "I propose that kestrels navigate by magnetite."))
+        r1 = self.x.extract(U(1, 1, "b", "Objection to P1: pigeons lacking magnetite still home. Building on T0. "
+                                         "Prediction for P1: a magnetic pulse disrupts homing. P1 is a dead end."))
+        self.assertEqual(sorted(a.kind for a in r1.new), ["DeadEnd", "Link", "Objection", "Prediction"])
+        r2 = self.x.extract(U(2, 1, "c", "Objection to P1: Pigeons lacking magnetite STILL home! Building on T0. "
+                                         "Prediction for P1: a magnetic pulse disrupts homing. P1 is a dead end."))
+        self.assertEqual(r2.new, [])
+        self.assertEqual(sorted(r2.unified), sorted(a.id for a in r1.new))
+        self.assertEqual(r2.links, ["T0"])            # still counts as a link for related/stim
+        r3 = self.x.extract(U(3, 2, "d", "Objection to P1: the timing of migrations does not fit."))
+        self.assertEqual([a.kind for a in r3.new], ["Objection"])   # a different objection to the same target is new
+
     def test_unknown_targets_and_bad_json_are_dropped(self):
         r = self.x.extract(U(0, 1, "a", "Objection to P9: no such proposal. Building on T7."))
         self.assertEqual((r.new, r.unified), ([], []))

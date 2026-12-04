@@ -1,0 +1,256 @@
+{
+ "runs": [
+  {
+   "run_id": "A0_s0",
+   "arm": "A0",
+   "seed": 0,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.09152163863182068,
+   "within_late_reanchored": 0.06491249203681945,
+   "divergence_late": 0.07750089764595032,
+   "late_slope_per100": 0.013687924905256802,
+   "vendi_late": 0.06521850841644053,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.4271708683473389,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "A_s0",
+   "arm": "A",
+   "seed": 0,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.07757737636566162,
+   "within_late_reanchored": 0.1064011812210083,
+   "divergence_late": 0.07788243889808655,
+   "late_slope_per100": 0.010442170229825097,
+   "vendi_late": 0.06562147583775516,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.42549019607843136,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.5
+  },
+  {
+   "run_id": "A_s1",
+   "arm": "A",
+   "seed": 1,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.0738804280757904,
+   "within_late_reanchored": 0.081263667345047,
+   "divergence_late": 0.09249061346054077,
+   "late_slope_per100": -0.03483758911941979,
+   "vendi_late": 0.06515137854471711,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.43165266106442574,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.5
+  },
+  {
+   "run_id": "B_s0",
+   "arm": "B",
+   "seed": 0,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.08042906522750855,
+   "within_late_reanchored": 0.08169671893119812,
+   "divergence_late": 0.0712982177734375,
+   "late_slope_per100": -0.004876721989024759,
+   "vendi_late": 0.06461095356594097,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.42212885154061625,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.5
+  },
+  {
+   "run_id": "B_s1",
+   "arm": "B",
+   "seed": 1,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.0709828794002533,
+   "within_late_reanchored": 0.0947884202003479,
+   "divergence_late": 0.08359221816062927,
+   "late_slope_per100": -0.004271734844554605,
+   "vendi_late": 0.06541303262639306,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.4364145658263306,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.5
+  },
+  {
+   "run_id": "D_s0",
+   "arm": "D",
+   "seed": 0,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.09453333020210267,
+   "within_late_reanchored": 0.07492275834083557,
+   "divergence_late": 0.07884441614151001,
+   "late_slope_per100": -1.401251012622966e-05,
+   "vendi_late": 0.0621378865899493,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 180.0,
+    "late_new_per_window": 180.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.0319327731092437,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.4
+  },
+  {
+   "run_id": "D_s1",
+   "arm": "D",
+   "seed": 1,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.09007496237754822,
+   "within_late_reanchored": 0.07265844345092773,
+   "divergence_late": 0.08335685729980469,
+   "late_slope_per100": -0.02066165389436658,
+   "vendi_late": 0.06295431571201936,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 180.0,
+    "late_new_per_window": 180.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.03473389355742297,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.4
+  },
+  {
+   "run_id": "P_s0",
+   "arm": "P",
+   "seed": 0,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.0837346851825714,
+   "within_late_reanchored": 0.09037525653839111,
+   "divergence_late": 0.06658152937889099,
+   "late_slope_per100": -0.003805099111614747,
+   "vendi_late": 0.06565135318819401,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.43389355742296914,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.5
+  },
+  {
+   "run_id": "P_s1",
+   "arm": "P",
+   "seed": 1,
+   "n_utterances": 600,
+   "n_rounds": 200,
+   "within_late_first": 0.07233849167823792,
+   "within_late_reanchored": 0.08603241443634033,
+   "divergence_late": 0.06549978852272034,
+   "late_slope_per100": -0.0006806669813213549,
+   "vendi_late": 0.06479949215533908,
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 60.0,
+    "late_new_per_window": 60.0,
+    "late_early_ratio": 1.0,
+    "plateau": false
+   },
+   "ngram4_repetition_late": 0.43501400560224096,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": 3.5
+  }
+ ],
+ "cross_run": {
+  "A": 0.08325406312942504,
+  "B": 0.08422627449035644,
+  "D": 0.08622814416885376,
+  "P": 0.06829191446304321
+ },
+ "thresholds": {
+  "go_margin": 0.03,
+  "judge_noninferiority": 0.3,
+  "p_vs_b_band": 0.03,
+  "d_equals_p_band": 0.03,
+  "a0_max_abs_late_slope": 0.02,
+  "a0_within_range": [
+   0.09,
+   0.2
+  ],
+  "transfer_b_minus_a": 0.06
+ },
+ "embedding": {
+  "api_calls": 310,
+  "api_texts": 3260,
+  "cache_hits": 2480,
+  "est_cost_usd": 0.0398653775,
+  "fake": false,
+  "served_model": "WhereIsAI/UAE-Large-V1"
+ },
+ "decision": {
+  "outcome": "NO_GO_D_EQUALS_P",
+  "checks": {
+   "zero_embedding_ok": true,
+   "a0_plateau": true,
+   "a0_in_paper_range": true,
+   "transfer": true,
+   "p_near_b": true,
+   "margin_all_seeds": false,
+   "cross_run_d_ge_b": true,
+   "vendi_d_ge_max_bp": false,
+   "no_lexical_plateau": true,
+   "judge_noninferior": true
+  },
+  "reasons": [
+   "D - max(B,P) by seed: s0=-0.0155, s1=-0.0221",
+   "D - P = -0.0144: D is one more context controller; write up as a negative result"
+  ]
+ }
+}

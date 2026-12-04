@@ -62,10 +62,22 @@ class Agenda:
     def of(self, kind, status=None):
         return [a for a in self.atoms.values() if a.kind == kind and (status is None or a.status == status)]
 
-    def unifies(self, kind, text, embedder=None) -> str | None:
-        """id of an existing atom of the same kind with the same normalised text (or cos >= unify_cos), else None."""
+    def unifies(self, kind, text, embedder=None, target=None) -> str | None:
+        """id of an existing atom this one repeats, else None (S0d: every atom kind unifies).
+
+        Proposal / OpenQuestion: same kind and same normalised text (or cos >= unify_cos).
+        Link / DeadEnd: same kind and same target (they carry no claim of their own).
+        Objection / Prediction: same kind, same target, and same normalised text (or cos >= unify_cos);
+        a different objection or prediction about the same target is still new.
+        """
+        if kind in ("Link", "DeadEnd"):
+            for a in self.atoms.values():
+                if a.kind == kind and a.target == target:
+                    return a.id
+            return None
         nt = norm_text(text)
-        same = [a for a in self.atoms.values() if a.kind == kind and a.text]
+        same = [a for a in self.atoms.values() if a.kind == kind and a.text
+                and (kind not in ("Objection", "Prediction") or a.target == target)]
         for a in same:
             if norm_text(a.text) == nt and nt:
                 return a.id
