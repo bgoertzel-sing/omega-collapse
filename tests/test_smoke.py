@@ -76,5 +76,21 @@ class TestSmoke(unittest.TestCase):
         self.assertGreater(len(flagged), 0)
 
 
+    def test_collapse_mode_memory_recall_has_no_current_round_turns(self):
+        # S0d Do 1a: with collapse forced, nothing another agent said this round reaches the agent through WMTM
+        # recall (mem context) before its own turn; checked on every hidden call, including redos
+        tr, n = self.Dc["transcript"], 0
+        for a, rnd, _s, items, mctx, _tail, task, mv in self.Dc["calls"]:
+            if mv is None or not mv.hide_current_round:
+                continue
+            mine = next(u["turn"] for u in tr if u["round"] == rnd and u["speaker"] == a)
+            seen = "\n".join([mctx or ""] + list(items) + [task])
+            for u in tr:
+                if u["round"] == rnd and u["speaker"] != a and u["turn"] < mine:
+                    n += 1
+                    self.assertNotIn(u["text"], seen, (a, rnd))
+        self.assertGreater(n, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

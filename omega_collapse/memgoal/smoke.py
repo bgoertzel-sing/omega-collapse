@@ -84,7 +84,8 @@ def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), ve
             system = SYSTEM_B.format(name=a, topic=TOPIC)
             mv = hook.choose_move(a, rnd) if hook else None
             vis = mv.model_visible() if mv else {"task": DEFAULT_USER, "context_items": []}
-            mctx = mem.context_for(a, vis["task"] if mv else (transcript[-1]["text"] if transcript else TOPIC))
+            mctx = mem.context_for(a, vis["task"] if mv else (transcript[-1]["text"] if transcript else TOPIC),
+                                 hide_round=rnd if mv and mv.hide_current_round else None)
             tail = [u for u in transcript[-6:] if not (mv and mv.hide_current_round and u["round"] == rnd)]
             ctx = "\n".join(x for x in [mctx or ""] + vis["context_items"] if x)
             llm.calls.append((a, rnd, system, list(vis["context_items"]), mctx, list(tail), vis["task"], mv))

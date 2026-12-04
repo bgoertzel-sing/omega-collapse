@@ -15,7 +15,8 @@ One JSON object per utterance, `runs/<run_id>/transcript.jsonl`:
 ```python
 class MemoryProvider(Protocol):
     def observe(self, agent: str, utt: dict) -> None      # every utterance, for every agent (utt = transcript record)
-    def context_for(self, agent: str, prompt: str) -> str | None   # before agent's turn; text placed in the context slot
+    def context_for(self, agent: str, prompt: str, hide_round: int | None = None) -> str | None
+                                                          # before agent's turn; text placed in the context slot
     def run_flags(self) -> dict                           # recorded in runs/<run_id>/flags.json
 ```
 - Arm A/B: the paper's RAG provider. Arm P: packing provider. Arm C/D: `omega_collapse.memgoal.wmtm_memory.WMTMMemory`
@@ -34,7 +35,9 @@ for every arm: system prompt (arm's prompt, identical for B/P/C/D) + context slo
 memory context + `move.context_items`, and the user turn = `move.task`; for C the user turn is the harness default.
 No other field of a Move may reach the model (`Move.model_visible()` returns exactly task + context_items).
 If `move.hide_current_round` is true (collapse mode, scoping s2 step 4), the harness leaves other agents'
-current-round turns out of that agent's transcript tail. For D the memory query is the move's task.
+current-round turns out of that agent's transcript tail AND calls `context_for(agent, query, hide_round=round)`, so
+memory recall cannot carry them either (`WMTMMemory` queues others' turns and writes round-r turns to an agent's store
+only after that agent's own round-r turn is observed; tests `TestCollapseHold`, `test_collapse_mode_memory_recall_*`). For D the memory query is the move's task.
 Reference wiring: `omega_collapse/memgoal/smoke.py` (`build_prompt`, `run`).
 
 ## 4. Embeddings and LLM (injectable, mockable)
