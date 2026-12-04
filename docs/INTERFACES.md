@@ -1,43 +1,46 @@
-# omega-collapse harness interfaces (S0a; shared with S0b / S0c)
+# Interfaces between S0a (harness), S0b (memory + goal controller) and S0c (metrics + judge)
 
-The vendored scaffold (`vendor/semantic-collapse-replication`, MIT, sha 39f2c712a0808b2a13912705eb4c4a279b74ac25)
-is never edited. `omega_harness.patch.install(cfg)` swaps in hooks at runtime; `uninstall()` restores
-every original function (tests/test_noop.py checks identity).
+First writer: S0b (protomega2), 2026-12-04. Others extend; change a signature only with a note here.
+All code is Python 3.11. Paths are relative to the repo root.
 
-## RunConfig (omega_harness/config.py)
-| field | type | meaning |
-|---|---|---|
-| arm | str | A0 / A / B / P / C / D |
-| seed | int | python `random` seed (agent names, order, shuffles) |
-| topic | str or None | run seed topic, injected into each main-turn system prompt; None for A0 |
-| prompt_suffix | str | appended to the main-turn system prompt (B, P, C, D: Ben goal sentence + diversified prompt) |
-| packer | "standard" or "diversity" | memory packer; "diversity" = arm P (SI 2.5), omega_harness/diversity_pack.py |
-| memory_provider | callable(agent_name) -> MemoryStore-like, or None | replaces simulation.memory.MemoryStore (S0b WMTM). It must provide `add(round, type, content, ...)` and `query(...)` with the vendored signatures |
-| move_hook | callable(agent, round, messages) -> messages, or None | called before every main-turn generation, with the exact chat messages about to be sent; returns them, possibly modified (S0b controller) |
-| total_rounds | int or None | None = vendored TOTAL_ROUND (200) |
-| out_dir | str | per-run directory; the scaffold writes transcript.txt, <NAME>_log.txt, rag_database/ there |
+## 1. Transcript record (written by the harness, read by everyone)
+One JSON object per utterance, `runs/<run_id>/transcript.jsonl`:
+```
+{"run_id": str, "arm": "A0|A|B|P|C|D|...", "round": int (1-based), "turn": int (global, 0-based),
+ "speaker": str (agent name), "text": str, "move": dict | null (D only: the chosen Move.to_dict())}
+```
+`turn_id` everywhere = `f"{run_id}:{turn}"`.
 
-`arm_config(arm, seed=, topic=, **kw)` gives the presets. C and D get only the B prompt; S0b passes memory_provider/move_hook.
+## 2. Memory provider hook (S0a calls, S0b/P implement)
+```python
+class MemoryProvider(Protocol):
+    def observe(self, agent: str, utt: dict) -> None      # every utterance, for every agent (utt = transcript record)
+    def context_for(self, agent: str, prompt: str) -> str | None   # before agent's turn; text placed in the context slot
+    def run_flags(self) -> dict                           # recorded in runs/<run_id>/flags.json
+```
+- Arm A/B: the paper's RAG provider. Arm P: packing provider. Arm C/D: `omega_collapse.memgoal.wmtm_memory.WMTMMemory`
+  (one isolated WMTM state dir per agent: `runs/<run_id>/agents/<agent>/wmtm/`).
 
-## Outputs per run (out_dir)
-- `transcript.txt`: the paper's format, unchanged (`===== Round N order: ...`, `[Round N] NAME: ...`)
-- `omega_run.json`: arm, seed, topic, packer, suffix, rounds, hook names, vendored sha
-- `rag_database/`: the vendored chroma store (relative to out_dir)
+## 3. Pre-generation move hook (S0a calls, S0b implements; arms D, G, D1)
+```python
+class MoveHook(Protocol):
+    def after_utterance(self, utt: dict) -> None           # extract atoms, update scores/agenda/bandit
+    def choose_move(self, agent: str, round: int) -> Move | None   # None = no goal policy (arms A..C)
+    def check(self, agent: str, draft: str) -> Move | None  # step 5: next-ranked move for ONE redo, else None
+```
+`Move` (`omega_collapse.memgoal.moves`): `kind`, `target_ids`, `task` (the literal user-turn task, e.g. "Develop P7: ..."),
+`context_items` (atom/memory texts placed in the context slot), `scores`. The harness builds the prompt with ONE template
+for every arm: system prompt (arm's prompt, identical for B/P/C/D) + context slot + user turn. For D the context slot =
+memory context + `move.context_items`, and the user turn = `move.task`; for C the user turn is the harness default.
+No other field of a Move may reach the model (`Move.model_visible()` returns exactly task + context_items).
+If `move.hide_current_round` is true (collapse mode, scoping s2 step 4), the harness leaves other agents'
+current-round turns out of that agent's transcript tail. For D the memory query is the move's task.
+Reference wiring: `omega_collapse/memgoal/smoke.py` (`build_prompt`, `run`).
 
-## Guarantees
-- With hooks off (A0 defaults), the transcript and every LLM request are byte-identical to the unpatched vendored code (tests/test_noop.py).
-- An embedding error, or an empty, non-finite or all-zero embedding, raises `omega_harness.guard.EmbeddingFailure` and aborts the run (tests/test_guard.py). The vendored code would continue silently with zero vectors.
-- No API key is ever written: it is read from OPENAI_API_KEY or `--key-file`.
+## 4. Embeddings and LLM (injectable, mockable)
+- `Embedder.embed(texts: list[str]) -> np.ndarray` (rows L2-normalised). Real: local bge-small-en-v1.5
+  (`BgeEmbedder`); tests: `HashEmbedder` (deterministic). Controller scores use this; S0c metrics use 3-large + bge cross-check.
+- `LLM.complete(prompt: str, **opts) -> str`. Real: gpt-4o-mini via the harness client; tests: `MockLLM`.
 
-## CLI
-`python -m omega_harness.run --arm A0 --seed 1 --rounds 200 --out runs/a0_s1 [--topic "..."] [--key-file F]`
-
-## Running the tests
-`env -u PYTHONPATH TMPDIR=/tmp ../venv/bin/python -m pytest -q --basetemp=/tmp/oc_bt tests/`
-Keep basetemp on local or tmpfs storage. On the /hive network mount each sqlite commit takes about 0.6 s, (measured: 5 commits in 3.1 s), which is the probable cause of the chromadb "disk I/O error" seen earlier. On /tmp: 19 passed in 4.9 s.
-
-## Models and embedder (for the DeepSeek pilot, a later task)
-RunConfig.agent_models=(A,B,C), RunConfig.referee_model, and RunConfig.embed_fn (text -> list[float], wrapped by the zero-embedding guard). On the CLI: --agent-models a,b,c --referee-model m --embedder module:function. Model ids are routed by prefix, as in the vendored llm_clients (gpt*, deepseek*, ...). uninstall() restores the vendored values; tests/test_model_config.py checks this.
-
-## A0 gate
-`OPENAI_API_KEY=... sh scripts/run_a0.sh` (or `--key-file PATH`) runs 3 seeds x 200 rounds and then the vendored within-run similarity metric. It refuses to start without a key.
+## 5. Pins
+WMTM: see docs/PINS.md. Every run records the WMTM commit in flags.json.
