@@ -73,25 +73,39 @@ def judge_all(runs_dir: Path, llm: Callable[[str], str], ref_arm: str = "B", n_w
     return out
 
 
+PILOT_JUDGE_MODEL = "deepseek/deepseek-v4-flash-0731"   # cos decision (S0d): non-OpenAI family, $0 on the hive
+                                                        # endpoint, repeatability measured in S0c (exact 0.94, wkappa 0.985)
+
+
 def openai_compatible_llm(base_url: str, model: str, key_env: str, log: Path,
-                          max_tokens: int = 6000) -> Callable[[str], str]:
+                          max_tokens: int = 8000) -> Callable[[str], str]:
     """Stdlib client for any OpenAI-compatible /chat/completions endpoint
-    (no `openai` package needed). temperature 0; usage logged per call."""
+    (no `openai` package needed). temperature 0; usage and finish_reason logged per call.
+    A reply cut off at max_tokens (finish_reason "length"; reasoning models think first) is retried ONCE with
+    twice the budget; a second truncation raises RuntimeError instead of passing a cut-off reply on."""
     url = (base_url or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
     key = os.environ[key_env]
 
-    def call(prompt: str) -> str:
-        body = json.dumps({"model": model, "temperature": 0, "max_tokens": max_tokens,
+    def once(prompt: str, budget: int):
+        body = json.dumps({"model": model, "temperature": 0, "max_tokens": budget,
                            "messages": [{"role": "user", "content": prompt}]}).encode()
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
                                                               "Authorization": "Bearer " + key})
         with urllib.request.urlopen(req, timeout=180) as r:
             d = json.load(r)
-        u = d.get("usage") or {}
+        u, ch = d.get("usage") or {}, d["choices"][0]
         with open(log, "a") as fh:
-            fh.write(json.dumps({"model": model, "in": u.get("prompt_tokens"),
-                                 "out": u.get("completion_tokens")}) + "\n")
-        return d["choices"][0]["message"].get("content") or ""
+            fh.write(json.dumps({"model": model, "in": u.get("prompt_tokens"), "out": u.get("completion_tokens"),
+                                 "max_tokens": budget, "finish": ch.get("finish_reason")}) + "\n")
+        return ch.get("finish_reason"), ch["message"].get("content") or ""
+
+    def call(prompt: str) -> str:
+        fin, text = once(prompt, max_tokens)
+        if fin == "length":
+            fin, text = once(prompt, 2 * max_tokens)
+            if fin == "length":
+                raise RuntimeError(f"judge reply truncated twice (max_tokens {max_tokens}, then {2 * max_tokens})")
+        return text
     return call
 
 
@@ -111,7 +125,8 @@ def repeat_check(runs_dir: Path, llm: Callable[[str], str], n_pairs: int = 4, re
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs-dir", type=Path, required=True)
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model", default=PILOT_JUDGE_MODEL)
+    ap.add_argument("--max-tokens", type=int, default=8000)
     ap.add_argument("--base-url", default="")
     ap.add_argument("--key-env", default="JUDGE_API_KEY")
     ap.add_argument("--ref-arm", default="B")
@@ -123,7 +138,8 @@ def main(argv=None) -> int:
     if same_family_as_agents(a.model):
         raise SystemExit(f"judge {a.model!r} is OpenAI family, like the agents (gpt-4o-mini); "
                          "the design requires a different family")
-    llm = openai_compatible_llm(a.base_url, a.model, a.key_env, a.runs_dir / "judge_log.jsonl")
+    llm = openai_compatible_llm(a.base_url, a.model, a.key_env, a.runs_dir / "judge_log.jsonl",
+                                a.max_tokens)
     if a.repeat_check:
         r = repeat_check(a.runs_dir, llm, a.repeat_check, a.repeats, a.ref_arm)
         print(json.dumps({k: v for k, v in r.items() if k != "items"}, indent=1))

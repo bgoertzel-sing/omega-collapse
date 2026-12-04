@@ -54,5 +54,54 @@ class RepeatCheck(unittest.TestCase):
                 self.assertIn("OpenAI family", str(cm.exception))
 
 
+BEN = ("say something new and semantically or conceptually interesting, related to what has been said previously "
+       "in the dialogue, and ideally with potential to stimulate others in the coversation so say their own new and "
+       "interesting things.")
+
+
+class PilotJudgeSettings(unittest.TestCase):          # S0d Do 2
+    def test_ben_sentence_verbatim_in_criterion_and_prompt(self):
+        from omega_collapse.eval import judge
+        self.assertEqual(judge.INTERESTING_CRITERION, BEN)
+        x = judge.Excerpt("r", "A", 1, "Speaker 1: hi")
+        self.assertIn(BEN, judge.build_prompt(x, x))
+
+    def test_pilot_judge_defaults(self):
+        import inspect
+        from omega_collapse.eval import judge_runs as jr
+        self.assertEqual(jr.PILOT_JUDGE_MODEL, "deepseek/deepseek-v4-flash-0731")
+        self.assertEqual(inspect.signature(jr.openai_compatible_llm).parameters["max_tokens"].default, 8000)
+        self.assertFalse(jr.same_family_as_agents(jr.PILOT_JUDGE_MODEL))
+
+    def _fake(self, finishes, seen):
+        import io
+        replies = iter(finishes)
+
+        def urlopen(req, timeout=None):
+            seen.append(json.loads(req.data)["max_tokens"])
+            fin = next(replies)
+            body = {"choices": [{"finish_reason": fin, "message": {"content": "{}" if fin == "stop" else "{\"X\""}}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 2}}
+            return io.BytesIO(json.dumps(body).encode())
+        return urlopen
+
+    def test_one_retry_on_truncation(self):
+        import os
+        from unittest import mock
+        from omega_collapse.eval import judge_runs as jr
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"K": "x"}):
+            log = Path(d) / "log.jsonl"
+            seen = []
+            with mock.patch.object(jr.urllib.request, "urlopen", self._fake(["length", "stop"], seen)):
+                self.assertEqual(jr.openai_compatible_llm("http://h", "m", "K", log)("p"), "{}")
+            self.assertEqual(len(seen), 2)
+            self.assertEqual(json.loads(log.read_text().splitlines()[0])["finish"], "length")
+            seen = []
+            with mock.patch.object(jr.urllib.request, "urlopen", self._fake(["length", "length"], seen)):
+                with self.assertRaises(RuntimeError):
+                    jr.openai_compatible_llm("http://h", "m", "K", log)("p")
+            self.assertEqual(len(seen), 2)                # exactly one retry, then refuse
+
+
 if __name__ == "__main__":
     unittest.main()

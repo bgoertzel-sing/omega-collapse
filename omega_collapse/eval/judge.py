@@ -26,14 +26,12 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from ..metrics.utterances import Utterance
 
-# Ben's goal, as the "interesting" criterion. PIN the verbatim sentence here
-# before the pilot (design: "interesting" (Ben's sentence)); the paraphrase
-# below follows its three parts as encoded in S0b (New, Related, Stimulate).
+# Ben's goal, as the "interesting" criterion: his exact words (protobots msg 1717), verbatim, typos included
+# ("coversation", "so say"). Do not edit: the pilot is pre-registered against this sentence (docs/PREREG.md).
 INTERESTING_CRITERION = (
-    "Interesting means the conversation keeps bringing up ideas that are new "
-    "(not restating what was already said), related (they build on or respond "
-    "to what came before, not random jumps), and stimulating (they open "
-    "questions others can pick up)."
+    "say something new and semantically or conceptually interesting, related to what has been said previously "
+    "in the dialogue, and ideally with potential to stimulate others in the coversation so say their own new and "
+    "interesting things."
 )
 IDEA_CRITERION = (
     "An idea counts if it is distinct (not a rewording of another idea in the "
@@ -45,7 +43,10 @@ IDEA_CRITERION = (
 PROMPT_TEMPLATE = """You are rating two excerpts of multi-agent conversations on the same topic.
 The excerpts are anonymous; judge only what is written.
 
-{interesting}
+Definition of "interesting": the goal each speaker was given, quoted verbatim:
+"{interesting}"
+Rate how well each excerpt's turns meet that goal.
+
 {ideas}
 
 For EACH excerpt give:
