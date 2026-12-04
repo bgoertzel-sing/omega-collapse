@@ -1,0 +1,208 @@
+{
+ "pairs": 4,
+ "repeats": 3,
+ "score_items": 32,
+ "calls": 13,
+ "exact_agreement": 0.9375,
+ "within1_agreement": 1.0,
+ "weighted_kappa": 0.9854014598540146,
+ "mean_abs_delta_quality": 0.0625,
+ "max_abs_delta_quality": 0.5,
+ "preference_agreement": 1.0,
+ "items": [
+  {
+   "a": [
+    "lively_0",
+    11
+   ],
+   "b": [
+    "collapsed_0",
+    11
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 1
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 4,
+      "interesting": 1
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 1
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  },
+  {
+   "a": [
+    "collapsed_1",
+    11
+   ],
+   "b": [
+    "lively_1",
+    11
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 2
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 5
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 1
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 5
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 2
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 5
+     }
+    }
+   ],
+   "more_interesting": [
+    "Y",
+    "Y",
+    "Y"
+   ]
+  },
+  {
+   "a": [
+    "lively_2",
+    11
+   ],
+   "b": [
+    "collapsed_2",
+    11
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 1
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 1
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 1
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  },
+  {
+   "a": [
+    "lively_0",
+    11
+   ],
+   "b": [
+    "lively_1",
+    11
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 4
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 4
+     }
+    },
+    {
+     "X": {
+      "coherence": 5,
+      "interesting": 5
+     },
+     "Y": {
+      "coherence": 5,
+      "interesting": 4
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  }
+ ],
+ "judge": "deepseek/deepseek-v4-flash-0731",
+ "sanity_lively_beats_collapsed": [
+  1.0,
+  1.0,
+  1.0
+ ]
+}

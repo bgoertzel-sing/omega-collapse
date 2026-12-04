@@ -65,7 +65,7 @@ def _bge_ranker(state_dir, wpath):
     from wmtm import embed_index
     if not embed_index.available():
         return None
-    return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz").rank
+    return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz")
 
 
 class WMTMMemory:
@@ -81,6 +81,12 @@ class WMTMMemory:
         self.capacity, self.reasoner, self.semantic, self.min_sim = capacity, reasoner, semantic, min_sim
         self.embedder_name = getattr(embedder, "name", "bge-small-en-v1.5" if embedder is None else type(embedder).__name__)
         self._last_heard = {a: "" for a in self.agents}
+        # S0d Do 1a: others' turns are queued per agent and written to its WMTM lazily, so that in collapse mode
+        # (context_for(..., hide_round=r)) no round-r turn of another agent can be recalled before the agent's own
+        # round-r turn is observed (it has committed). Without hide_round the queue is flushed before every read,
+        # so recall is the same as writing immediately.
+        self._pending = {a: [] for a in self.agents}
+        self._hold = {a: None for a in self.agents}
 
         class _AgentWMTM(WMTM):
             ranker = None
@@ -90,7 +96,7 @@ class WMTMMemory:
                 if self._recall_bridge is not None and self.ranker is not None:
                     self._recall_bridge._semantic_ranker = self.ranker
 
-        self.mem, self.state_dirs = {}, {}
+        self.mem, self.state_dirs, self._indices = {}, {}, {}
         for a in self.agents:
             sd = self.run_dir / "agents" / a / "wmtm"
             sd.mkdir(parents=True, exist_ok=True)
@@ -99,7 +105,10 @@ class WMTMMemory:
             cfg = WMTMConfig(state_dir=sd, journal=PettaJournal(sd / "_journal"), capacity=capacity,
                              reasoner=reasoner, journal_refresh_interval=0.0)
             m = _AgentWMTM(cfg)
-            m.ranker = (_embedder_ranker(embedder) if embedder is not None else _bge_ranker(sd, self.path)) \
+            idx = _bge_ranker(sd, self.path) if semantic and embedder is None else None
+            if idx is not None:
+                self._indices[a] = idx                # per-agent vector cache, saved to <state_dir> in close()
+            m.ranker = (_embedder_ranker(embedder) if embedder is not None else (idx.rank if idx else None)) \
                 if semantic else None
             if semantic and m.ranker is None and not allow_keyword_only:
                 # WMTM itself would silently fall back to keyword-only recall; arm C requires embedding recall on
@@ -113,7 +122,25 @@ class WMTMMemory:
         return f"[round {utt['round']}] {utt['speaker']}: {utt['text']}"
 
     def observe(self, agent, utt):
-        """Agent `agent` hears utterance `utt` (its own or another's). Only that agent's store is touched."""
+        """Agent `agent` hears utterance `utt` (its own or another's). Only that agent's store is touched.
+        Another agent's turn is queued; the agent's own turn ends any hold and flushes the queue first."""
+        if utt["speaker"] != agent:
+            self._pending[agent].append(utt)
+            return
+        self._hold[agent] = None
+        self._flush(agent)
+        self._write(agent, utt)
+
+    def _flush(self, agent):
+        keep = []
+        for u in self._pending[agent]:
+            if self._hold[agent] is not None and u["round"] == self._hold[agent]:
+                keep.append(u)
+            else:
+                self._write(agent, u)
+        self._pending[agent] = keep
+
+    def _write(self, agent, utt):
         m = self.mem[agent]
         line = self._line(utt)
         m.journal.append(line, about=["self" if utt["speaker"] == agent else "heard"])
@@ -127,11 +154,18 @@ class WMTMMemory:
         for a in self.agents:
             self.observe(a, utt)
 
-    def context_for(self, agent, prompt):
+    def context_for(self, agent, prompt, hide_round=None):
+        """hide_round=r (collapse mode, move.hide_current_round): others' round-r turns stay out of the agent's
+        WMTM, hence out of recall and items(), until the agent's own round-r turn is observed."""
+        self._hold[agent] = hide_round
+        self._flush(agent)
         return self.mem[agent].context_for(prompt)
 
     def items(self, agent):
         """The agent's WMTM working-memory items as [(text, utility)] (used by new(t) and the far-recall move)."""
+        # no flush here: the controller reads items() in choose_move, before the harness calls context_for with
+        # hide_round, so a flush here would write others' current-round turns before a collapse hold is set.
+        # Queued turns are written at the agent's next context_for or its own turn.
         orch = self.mem[agent].orchestrator
         if orch is None:
             return []
@@ -145,8 +179,13 @@ class WMTMMemory:
                 "wmtm_env_overrides": {k: v for k, v in os.environ.items() if k.startswith("WMTM_") or k == "JOURNAL_DIR"}}
 
     def close(self):
+        for a in self.agents:
+            self._hold[a] = None
+            self._flush(a)
         for m in self.mem.values():
             try:
                 m.save(); m.close()
             except Exception:
                 pass
+        for idx in self._indices.values():           # EmbedIndex.rank only fills memory; persist it per agent
+            idx.save()

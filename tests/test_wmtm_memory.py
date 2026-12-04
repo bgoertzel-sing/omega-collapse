@@ -98,5 +98,30 @@ class TestRefusesSilentKeywordOnly(unittest.TestCase):
         m.close()
 
 
+class TestCollapseHold(unittest.TestCase):
+    """S0d Do 1a: in collapse mode no current-round turn of another agent reaches the agent through WMTM recall."""
+
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=HashEmbedder())
+
+    def tearDown(self):
+        self.m.close()
+
+    def test_hidden_round_not_recalled_until_agent_commits(self):
+        self.m.observe_all(_utt(1, "a", "kestrel migration tracks the magnetic anomaly"))
+        self.m.observe_all(_utt(2, "b", CANARY))              # b speaks first in round 2
+        q = "what is the codeword for the kestrel note?"
+        self.assertNotIn("zebra-quartz-41", self.m.context_for("a", q, hide_round=2) or "")
+        self.assertNotIn("zebra", " ".join(t for t, _ in self.m.items("a")))
+        self.m.observe_all(_utt(2, "a", "my prediction: the anomaly drifts east by round 5"))  # a commits
+        self.assertIn("zebra-quartz-41", self.m.context_for("a", q) or "")
+
+    def test_without_hide_recall_is_unchanged(self):
+        self.m.observe_all(_utt(2, "b", CANARY))
+        self.assertIn("zebra-quartz-41", self.m.context_for("a", "what is the codeword for the kestrel note?") or "")
+        self.assertIn("zebra-quartz-41", self.m.context_for("c", "codeword kestrel note", hide_round=3) or "")
+
+
 if __name__ == "__main__":
     unittest.main()

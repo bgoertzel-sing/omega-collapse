@@ -1,0 +1,5 @@
+# S0d Do 4: local bge-small embedder for arm C/D real runs (WMTM recall_semantic + controller scores).
+# CPU-only torch comes first from the PyTorch CPU index (scripts/setup_bge_venv.sh); the rest from PyPI.
+# sentence-transformers pinned as in WMTM's [embed] extra (deps/wmtm/pyproject.toml, M-09).
+numpy
+sentence-transformers==6.3.0
