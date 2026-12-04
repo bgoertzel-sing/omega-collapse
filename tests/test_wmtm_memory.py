@@ -84,5 +84,19 @@ class TestIsolation(unittest.TestCase):
         self.assertEqual(len(fl["wmtm_commit"]), 40)
 
 
+class TestRefusesSilentKeywordOnly(unittest.TestCase):
+    def test_no_bge_means_refusal_not_fallback(self):
+        try:
+            import sentence_transformers  # noqa: F401
+            self.skipTest("sentence-transformers present on this host")
+        except ImportError:
+            pass
+        with self.assertRaises(RuntimeError):
+            WMTMMemory(tempfile.mkdtemp(), ["a"], embedder=None)
+        m = WMTMMemory(tempfile.mkdtemp(), ["a"], embedder=None, allow_keyword_only=True)
+        self.assertIsNone(m.mem["a"].ranker)
+        m.close()
+
+
 if __name__ == "__main__":
     unittest.main()

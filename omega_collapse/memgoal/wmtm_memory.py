@@ -72,7 +72,7 @@ class WMTMMemory:
     """MemoryProvider for arms C and D. embedder=None means the real local bge model (WMTM's pinned one)."""
 
     def __init__(self, run_dir, agents, embedder=None, capacity=60, reasoner="off", semantic=True,
-                 min_sim=0.6, path=None, check_pin=True):
+                 min_sim=0.6, path=None, check_pin=True, allow_keyword_only=False):
         self.path = Path(path or wmtm_path())
         self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
         WMTM, WMTMConfig, PettaJournal = _import_wmtm(self.path)
@@ -101,6 +101,11 @@ class WMTMMemory:
             m = _AgentWMTM(cfg)
             m.ranker = (_embedder_ranker(embedder) if embedder is not None else _bge_ranker(sd, self.path)) \
                 if semantic else None
+            if semantic and m.ranker is None and not allow_keyword_only:
+                # WMTM itself would silently fall back to keyword-only recall; arm C requires embedding recall on
+                raise RuntimeError("recall_semantic is on but bge-small is not available locally (install "
+                                   "sentence-transformers and run deps/wmtm/scripts/cache_embed_model.py), "
+                                   "or pass allow_keyword_only=True and record it")
             self.mem[a], self.state_dirs[a] = m, sd
 
     @staticmethod
