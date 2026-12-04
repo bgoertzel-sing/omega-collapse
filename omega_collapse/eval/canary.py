@@ -75,6 +75,30 @@ SCENARIOS = {
     "judge_worse": ({"A0": 0.2, "A": 0.2, "B": 0.2, "P": 0.2, "D": 0.5}, 2.9, None, "NO_GO"),
     "gate_missing": ({"A0": 0.2, "A": 0.2, "B": 0.2, "P": 0.2, "D": 0.5}, 3.4, "D_s1", "STOP_HARNESS"),
 }
+# Review 1: a dropped turn leaves a 29-utterance window (< Vendi m = 30).
+# (run, rounds that lose their first turn) -> expected outcome on the "go" layout.
+SHORT_SCENARIOS = {
+    "one_short_window": ("D_s0", [150], "GO"),                     # window 15 skipped, listed, run still scored
+    "three_short_windows": ("B_s1", [125, 145, 165], "STOP_HARNESS"),  # > 2 short windows: run unscorable
+}
+
+
+def drop_turns(run_dir: Path, rounds) -> None:
+    """Remove the first utterance of each given round (as a harness that lost a turn)."""
+    lines = (run_dir / "transcript.jsonl").read_text().splitlines()
+    out, gone = [], set()
+    for ln in lines:
+        r = json.loads(ln)["round"]
+        if r in rounds and r not in gone:
+            gone.add(r)
+            continue
+        out.append(ln)
+    (run_dir / "transcript.jsonl").write_text("\n".join(out) + "\n")
+    g = run_dir / "gate.json"
+    if g.exists():
+        d = json.loads(g.read_text())
+        d["records_written"] = d["records_indexed"] = len(out)
+        g.write_text(json.dumps(d))
 
 
 def build_pilot(root: Path, novelty: dict, d_quality: float, drop_gate: str | None = None) -> Path:
@@ -97,12 +121,17 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default=None)
     a = ap.parse_args(argv)
     ok = True
-    for name, (nov, dq, drop, want) in SCENARIOS.items():
+    plan = [(n, nov, dq, drop, None, want) for n, (nov, dq, drop, want) in SCENARIOS.items()]
+    go_nov, go_dq = SCENARIOS["go"][0], SCENARIOS["go"][1]
+    plan += [(n, go_nov, go_dq, None, (rid, rs), want) for n, (rid, rs, want) in SHORT_SCENARIOS.items()]
+    for name, nov, dq, drop, short, want in plan:
         if a.only and name != a.only:
             continue
         root = a.work / name
         shutil.rmtree(root, ignore_errors=True)
         build_pilot(root / "runs", nov, dq, drop)
+        if short:
+            drop_turns(root / "runs" / short[0], set(short[1]))
         out = root / "metrics.json"
         pipeline_main(["--runs-dir", str(root / "runs"), "--cache-dir", str(a.work / "cache"),
                        "--out", str(out), "--fake-embed"])

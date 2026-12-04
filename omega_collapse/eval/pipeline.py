@@ -82,6 +82,13 @@ def gate_ok(run_dir: Path) -> tuple:
     return True, "ok"
 
 
+MAX_SHORT_WINDOWS = 2  # of the 10 late windows; Vendi then rests on >= 8 windows
+
+
+class RunUnscorable(ValueError):
+    """A run that cannot be scored; reported per run, never crashes the command."""
+
+
 def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, object]:
     utts, rounds = read_transcript_jsonl(run_dir / "transcript.jsonl")
     if not utts:
@@ -102,7 +109,18 @@ def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, obj
     E = embed_utterances(embedder, [u.text for u in utts])
     wins = [(u.round_id - 1) // window_rounds + 1 for u in utts]
     late_w = list(range((LATE[0] - 1) // window_rounds + 1, LATE[1] // window_rounds + 1))
-    vrows = vendi.vendi_by_interval([(run_dir.name, wins, E)], windows=late_w)
+    # Review 1: with 3 speakers x 10 rounds a window holds exactly m = 30
+    # utterances, so one empty/dropped turn made vendi_by_interval raise and
+    # aborted the whole command. Refuse-never-pad is kept per window: a short
+    # window is left out of the Vendi mean and listed; the run fails (with a
+    # reason, not a crash) only if more than MAX_SHORT_WINDOWS are short.
+    short = [w_ for w_ in late_w if sum(1 for x in wins if x == w_) < vendi.RAREFACTION_M]
+    ok_w = [w_ for w_ in late_w if w_ not in short]
+    vrows = vendi.vendi_by_interval([(run_dir.name, wins, E)], windows=ok_w) if ok_w else []
+    if len(short) > MAX_SHORT_WINDOWS:
+        raise RunUnscorable(f"{run_dir.name}: late windows {short} have fewer than "
+                            f"{vendi.RAREFACTION_M} utterances "
+                            f"(> {MAX_SHORT_WINDOWS} short windows; Vendi refuses to pad)")
     tb = lexical.tokens_by_window([(u.round_id, u.text) for u in utts], window_rounds)
     _, cum = lexical.cumulative_types(tb)
     rep = lexical.ngram_repetition_rate(tb)
@@ -122,6 +140,7 @@ def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, obj
         "divergence_late": semantic.late_window(rows, div, *LATE),
         "late_slope_per100": _late_slope_per100(rows, first, *LATE),
         "vendi_late": float(np.mean([r["mean_norm_vendi"] for r in vrows])),
+        "vendi_short_windows": short,
         "vendi_qc_ok": all(r["h_range_ok"] and r["s_eff_range_ok"] and r["norm_vendi_range_ok"] for r in vrows),
         "lexical": lexical.lexical_plateau(cum),
         "ngram4_repetition_late": float(np.nanmean([rep[k] for k in late_w if k in rep])),
@@ -182,14 +201,25 @@ def main(argv=None) -> int:
     if not runs:
         print(f"no runs under {a.runs_dir}", file=sys.stderr)
         return 2
-    scored = [score_run(r, emb) for r in runs]
+    scored, failed = [], []
+    for r in runs:
+        try:
+            scored.append(score_run(r, emb))
+        except ValueError as e:  # structural problems (incl. RunUnscorable): per-run failure with reason
+            failed.append({"run_id": r.name, "error": str(e)})
     cross = cross_by_arm(scored, emb)
     res: Dict[str, object] = {"runs": [{k: v for k, v in s.items() if k != "_log"} for s in scored],
+                              "failed_runs": failed,
                               "cross_run": cross, "thresholds": Thresholds().__dict__,
                               "embedding": {"api_calls": emb.api_calls, "api_texts": emb.api_texts,
                                             "cache_hits": emb.hits, "est_cost_usd": emb.est_cost_usd(),
                                             "fake": bool(a.fake_embed), "served_model": emb.served_model}}
-    if not a.no_decide:
+    if not a.no_decide and failed:
+        # The pilot has 2 seeds per arm; a decision without a run would be a
+        # different design. Stop and name the runs instead.
+        res["decision"] = {"outcome": "STOP_HARNESS", "checks": {"all_runs_scorable": False},
+                           "reasons": [f"unscorable run {f['run_id']}: {f['error']}" for f in failed]}
+    elif not a.no_decide:
         d = decide(to_summaries(scored), cross)
         res["decision"] = {"outcome": d.outcome, "checks": d.checks, "reasons": d.reasons}
     a.out.write_text(json.dumps(res, indent=1, default=float))
