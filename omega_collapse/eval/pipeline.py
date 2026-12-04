@@ -1,0 +1,195 @@
+"""Score pilot runs and apply the GO rule.
+
+Input layout (docs/INTERFACES.md s1): <runs_dir>/<run_id>/transcript.jsonl,
+plus <run_id>/gate.json written by the harness (S0 sanity gate):
+    {"seed": int, "zero_embeddings": int, "records_written": int, "records_indexed": int}
+and, after judging, <run_id>/judge.json: {"quality": float, "ideas": float}.
+A run without gate.json counts as a FAILED gate (never assumed OK).
+
+Per run (metrics.json):
+- within-run (paper code, semantic.py) on the transcript rendered to the
+  paper's log format; late window = rounds 101-200 (windows 11-20):
+  within_late_first (1 - sim to interval 1), within_late_reanchored
+  (1 - sim to interval 2), divergence_late, late_slope_per100;
+- Vendi (vendi.py) per window on utterance embeddings, late mean;
+- lexical (lexical.py): plateau flag, late 4-gram repetition rate.
+Per arm: cross-run diversity = 1 - mean over late windows of the paper's
+weighted mean pairwise cosine between the arm's replicate runs.
+Vendi RNG: one default_rng(seed) per run (not one stream across a cohort
+as in the paper) so a run's score does not depend on which other runs
+are scored; numbers per draw are otherwise identical.
+
+CLI:  python3 -m omega_collapse.eval.pipeline --runs-dir runs --cache-dir cache/emb --out metrics.json
+      [--fake-embed]  (offline deterministic embeddings; canary/tests only)
+Real embeddings need OPENAI_API_KEY (text-embedding-3-large).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Dict, List, Sequence
+
+import numpy as np
+
+from ..metrics import lexical, semantic, vendi
+from ..metrics.embed import CachedEmbeddings, embed_utterances
+from ..metrics.utterances import Utterance, read_transcript_jsonl
+from .go_rule import RunSummary, Thresholds, decide
+
+LATE = (101, 200)
+
+
+def render_paper_log(utts: Sequence[Utterance], rounds: Sequence[int]) -> str:
+    """jsonl utterances -> the paper simulator's print format, which both
+    semantic parsers read: '===== Round r order: [...] =====' then
+    "[Round r] (MAIN) Name said: 'text'" per utterance."""
+    by: Dict[int, List[Utterance]] = {}
+    for u in utts:
+        by.setdefault(u.round_id, []).append(u)
+    lines = []
+    for r in rounds:
+        us = by.get(r, [])
+        order = list(dict.fromkeys(u.speaker for u in us))
+        lines.append(f"===== Round {r} order: {order!r} =====")
+        for u in us:
+            lines.append(f"[Round {r}] (MAIN) {u.speaker} said: '{u.text}'")
+    return "\n".join(lines) + "\n"
+
+
+def _late_slope_per100(rows: List[dict], values: Sequence[float], lo: int, hi: int) -> float:
+    xs, ys = [], []
+    for r, v in zip(rows, values):
+        if r["round_start"] >= lo and r["round_end"] <= hi and not math.isnan(v):
+            xs.append((r["round_start"] + r["round_end"]) / 2.0)
+            ys.append(float(v))
+    if len(xs) < 3:
+        return float("nan")
+    return float(np.polyfit(xs, ys, 1)[0] * 100.0)
+
+
+def gate_ok(run_dir: Path) -> tuple:
+    p = run_dir / "gate.json"
+    if not p.exists():
+        return False, "no gate.json"
+    g = json.loads(p.read_text())
+    if int(g.get("zero_embeddings", 1)) != 0:
+        return False, f"zero_embeddings={g.get('zero_embeddings')}"
+    if int(g.get("records_indexed", -1)) < int(g.get("records_written", 0)):
+        return False, f"indexed {g.get('records_indexed')} < written {g.get('records_written')}"
+    return True, "ok"
+
+
+def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, object]:
+    utts, rounds = read_transcript_jsonl(run_dir / "transcript.jsonl")
+    if not utts:
+        raise ValueError(f"{run_dir}: empty transcript")
+    if rounds != list(range(1, rounds[-1] + 1)):
+        raise ValueError(f"{run_dir}: rounds not contiguous from 1")
+    if rounds[-1] < LATE[1]:
+        raise ValueError(f"{run_dir}: {rounds[-1]} rounds < {LATE[1]} (late window incomplete)")
+    arms = {u.tag for u in utts}
+    if len(arms) != 1:
+        raise ValueError(f"{run_dir}: mixed arms {arms}")
+    log = render_paper_log(utts, rounds)
+    w = semantic.within_run(log, embedder, run_dir.name)
+    rows = w["rows"]
+    first = [1.0 - r["sim_vs_first"] for r in rows]
+    re2 = semantic.reanchored(w["vectors"], 2).tolist()
+    div = semantic.divergence(rows)
+    E = embed_utterances(embedder, [u.text for u in utts])
+    wins = [(u.round_id - 1) // window_rounds + 1 for u in utts]
+    late_w = list(range((LATE[0] - 1) // window_rounds + 1, LATE[1] // window_rounds + 1))
+    vrows = vendi.vendi_by_interval([(run_dir.name, wins, E)], windows=late_w)
+    tb = lexical.tokens_by_window([(u.round_id, u.text) for u in utts], window_rounds)
+    _, cum = lexical.cumulative_types(tb)
+    rep = lexical.ngram_repetition_rate(tb)
+    ok, why = gate_ok(run_dir)
+    seed = json.loads((run_dir / "gate.json").read_text()).get("seed") if (run_dir / "gate.json").exists() else None
+    if seed is None:  # gate.json missing: the run fails the gate, but keep it identifiable
+        import re
+        m = re.search(r"_s(\d+)$", run_dir.name)
+        seed = int(m.group(1)) if m else None
+    jq = None
+    if (run_dir / "judge.json").exists():
+        jq = float(json.loads((run_dir / "judge.json").read_text())["quality"])
+    return {
+        "run_id": run_dir.name, "arm": arms.pop(), "seed": seed, "n_utterances": len(utts), "n_rounds": rounds[-1],
+        "within_late_first": semantic.late_window(rows, first, *LATE),
+        "within_late_reanchored": semantic.late_window(rows, re2, *LATE),
+        "divergence_late": semantic.late_window(rows, div, *LATE),
+        "late_slope_per100": _late_slope_per100(rows, first, *LATE),
+        "vendi_late": float(np.mean([r["mean_norm_vendi"] for r in vrows])),
+        "vendi_qc_ok": all(r["h_range_ok"] and r["s_eff_range_ok"] and r["norm_vendi_range_ok"] for r in vrows),
+        "lexical": lexical.lexical_plateau(cum),
+        "ngram4_repetition_late": float(np.nanmean([rep[k] for k in late_w if k in rep])),
+        "gate_ok": ok, "gate_reason": why, "judge_quality": jq,
+        "_log": log,
+    }
+
+
+def cross_by_arm(scored: Sequence[Dict[str, object]], embedder) -> Dict[str, float]:
+    out: Dict[str, float] = {}
+    for arm in sorted({str(s["arm"]) for s in scored}):
+        logs = {f"{s['run_id']}.txt": str(s["_log"]) for s in scored if s["arm"] == arm}
+        if len(logs) < 2:
+            continue
+        x = semantic.cross_run(logs, embedder)
+        span = {int(wid): (s0, e0) for (wid, s0, e0) in x["windows"]}
+        late = [1.0 - r["weighted_mean"] for r in x["weighted_mean"]
+                if span[int(r["window_id"])][0] >= LATE[0] and span[int(r["window_id"])][1] <= LATE[1]
+                and not math.isnan(r["weighted_mean"])]
+        out[arm] = float(np.mean(late)) if late else float("nan")
+    return out
+
+
+def to_summaries(scored: Sequence[Dict[str, object]]) -> List[RunSummary]:
+    out = []
+    for s in scored:
+        if s["seed"] is None:
+            raise ValueError(f"{s['run_id']}: seed unknown (gate.json)")
+        out.append(RunSummary(str(s["arm"]), int(s["seed"]), float(s["within_late_reanchored"]),
+                              float(s["within_late_first"]), float(s["late_slope_per100"]), float(s["vendi_late"]),
+                              bool(s["lexical"]["plateau"]), s["judge_quality"],
+                              bool(s["gate_ok"]) and bool(s["vendi_qc_ok"])))
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--runs-dir", type=Path, required=True)
+    ap.add_argument("--cache-dir", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--fake-embed", action="store_true")
+    ap.add_argument("--no-decide", action="store_true", help="score only (e.g. smoke runs)")
+    a = ap.parse_args(argv)
+    if a.fake_embed:
+        from ..metrics.fake_embed import FakeEmbeddingsClient
+        client = FakeEmbeddingsClient()
+    else:
+        from openai import OpenAI
+        client = OpenAI().embeddings
+    emb = CachedEmbeddings(client, a.cache_dir)
+    runs = sorted(p.parent for p in a.runs_dir.glob("*/transcript.jsonl"))
+    if not runs:
+        print(f"no runs under {a.runs_dir}", file=sys.stderr)
+        return 2
+    scored = [score_run(r, emb) for r in runs]
+    cross = cross_by_arm(scored, emb)
+    res: Dict[str, object] = {"runs": [{k: v for k, v in s.items() if k != "_log"} for s in scored],
+                              "cross_run": cross, "thresholds": Thresholds().__dict__,
+                              "embedding": {"api_calls": emb.api_calls, "api_texts": emb.api_texts,
+                                            "cache_hits": emb.hits, "est_cost_usd": emb.est_cost_usd(),
+                                            "fake": bool(a.fake_embed)}}
+    if not a.no_decide:
+        d = decide(to_summaries(scored), cross)
+        res["decision"] = {"outcome": d.outcome, "checks": d.checks, "reasons": d.reasons}
+    a.out.write_text(json.dumps(res, indent=1, default=float))
+    print(json.dumps(res.get("decision", {"scored": len(scored)})))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
