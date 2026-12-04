@@ -92,5 +92,23 @@ class TestSmoke(unittest.TestCase):
         self.assertGreater(n, 0)
 
 
+    def test_redo_events_logged_per_run(self):
+        # S0d Do 1c: each run writes redo_log.jsonl (every trigger, with the discarded draft and its max cos), the
+        # counts are in flags.json, and a redone turn carries redo_of in the transcript
+        for arm, r in (("D", self.D), ("Dc", self.Dc)):
+            log = [json.loads(x) for x in (self.d / arm / "redo_log.jsonl").read_text().splitlines()]
+            self.assertGreater(len(log), 0)
+            flags = json.loads((self.d / arm / "flags.json").read_text())
+            self.assertEqual(flags["redo"], {"triggered": len(log), "redone": sum(x["redone"] for x in log)})
+            for x in log:
+                self.assertGreater(x["max_cos"], x["floor"])
+                self.assertTrue(x["draft"])
+            marked = [u for u in r["transcript"] if u["redo_of"]]
+            self.assertEqual(len(marked), flags["redo"]["redone"])
+            for u in marked:
+                self.assertNotEqual(u["redo_of"]["draft"], u["text"])
+        self.assertTrue(all(u["redo_of"] is None for u in self.C["transcript"]))
+
+
 if __name__ == "__main__":
     unittest.main()

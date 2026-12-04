@@ -90,15 +90,17 @@ def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), ve
             ctx = "\n".join(x for x in [mctx or ""] + vis["context_items"] if x)
             llm.calls.append((a, rnd, system, list(vis["context_items"]), mctx, list(tail), vis["task"], mv))
             text = llm.complete(build_prompt(system, ctx, tail, vis["task"]), a, turn)
+            redo_of = None
             if hook:
                 redo = hook.check(a, text)
                 if redo is not None:
+                    redo_of = {"draft": text, "move": mv.to_dict() if mv else None}
                     mv, vis = redo, redo.model_visible()
                     ctx = "\n".join(x for x in [mctx or ""] + vis["context_items"] if x)
                     llm.calls.append((a, rnd, system, list(vis["context_items"]), mctx, list(tail), vis["task"], mv))
                     text = llm.complete(build_prompt(system, ctx, tail, vis["task"]), a, turn)
             utt = {"run_id": out.name, "arm": arm, "round": rnd, "turn": turn, "speaker": a, "text": text,
-                   "move": mv.to_dict() if mv else None}
+                   "move": mv.to_dict() if mv else None, "redo_of": redo_of}
             transcript.append(utt)
             tf.write(json.dumps(utt) + "\n")
             mem.observe_all(utt)
@@ -110,6 +112,9 @@ def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), ve
     if hook:
         flags["priors_final"] = hook.strength
         (out / "controller_log.jsonl").write_text("\n".join(json.dumps(x, default=str) for x in hook.log) + "\n")
+        redos = [x for x in hook.log if x["event"] == "redo"]           # S0d Do 1c: redo events per run
+        (out / "redo_log.jsonl").write_text("".join(json.dumps(x, default=str) + "\n" for x in redos))
+        flags["redo"] = {"triggered": len(redos), "redone": sum(x["redone"] for x in redos)}
     (out / "flags.json").write_text(json.dumps(flags, indent=1, default=str))
     mem.close()
     return {"transcript": transcript, "prompts": llm.prompts, "calls": llm.calls, "hook": hook, "mem": mem, "flags": flags}

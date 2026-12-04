@@ -162,13 +162,18 @@ class ThinD:
         pool = [self.scorer.texts[i] for i, s in enumerate(self.scorer.speakers) if s == agent]
         if self.memory is not None:
             pool += [t for t, _ in self.memory.items(agent)]
-        if not pool or float(np.max(self.emb.embed(pool) @ v)) <= self.redo_floor:
+        mx = float(np.max(self.emb.embed(pool) @ v)) if pool else 0.0
+        if not pool or mx <= self.redo_floor:
             return None
         self.redo_used.add(agent)
         ranked = self.last_ranked.get(agent) or []
         nxt = ranked[1] if len(ranked) > 1 else None
+        first = self.pending_move.get(agent)
         if nxt is not None:
             self.pending_move[agent] = nxt
-        self.log.append({"event": "redo", "round": self.cur_round, "agent": agent,
-                         "move": nxt.to_dict() if nxt else None})
+        # S0d Do 1c: every redo trigger is logged with the discarded draft, its max cos, the replaced move and
+        # whether a next-ranked move existed (redone=False: the draft is kept); the harness writes redo_log.jsonl
+        self.log.append({"event": "redo", "round": self.cur_round, "agent": agent, "max_cos": round(mx, 4),
+                         "floor": self.redo_floor, "draft": draft, "from_move": first.to_dict() if first else None,
+                         "move": nxt.to_dict() if nxt else None, "redone": nxt is not None})
         return nxt
