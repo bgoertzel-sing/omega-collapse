@@ -4,7 +4,7 @@ Setup: google/gemma-4-31b-it wrote 6 three-speaker 30-turn dialogues (3 topics x
 tools/live_check/data/dialogues.json. Each became a blinded excerpt (judge.blind_excerpt). 4 pairs (3 lively-vs-collapsed,
 1 lively-vs-lively), each identical prompt sent 3x at temperature 0 (judge.repeatability), plus a both-orders sanity
 judgment of each lively-vs-collapsed pair. Cost $0 (hive endpoint). First attempt failed: deepseek-v4-flash is a reasoning
-model and used all 1500 max_tokens before the JSON -> max_tokens raised to 8000 for the check (6000 default in judge_runs).
+model and used all 1500 max_tokens before the JSON -> max_tokens raised to 8000 for the check (8000 is the default in judge_runs, with one retry at 2x if a reply is cut off).
 ## Results
 | judge | pairs x repeats | score items | calls | exact agree | within-1 | weighted kappa | mean / max abs delta quality | preference agree | lively beats collapsed (both orders) |
 |---|---|---|---|---|---|---|---|---|---|
