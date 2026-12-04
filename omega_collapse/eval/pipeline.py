@@ -176,7 +176,7 @@ def main(argv=None) -> int:
     else:
         import os
         from openai import OpenAI
-        client = OpenAI(base_url=a.base_url or None, api_key=os.environ[a.key_env]).embeddings
+        client = OpenAI(base_url=a.base_url or None, max_retries=8, api_key=os.environ[a.key_env]).embeddings
     emb = CachedEmbeddings(client, a.cache_dir, dim=a.dim, served_model=a.cross_check_model or None)
     runs = sorted(p.parent for p in a.runs_dir.glob("*/transcript.jsonl"))
     if not runs:
