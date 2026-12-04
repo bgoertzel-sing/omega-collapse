@@ -1,11 +1,13 @@
 # Real-embedding canary: same layout as omega_collapse.eval.canary, but fresh words are REAL English
 # words (from the preprint text, in first-seen order), so novelty is semantic, not just lexical.
 import json, random, re, sys
+# usage (repo root): python3 tools/live_check/uae_crosscheck/semantic_canary.py RUNS_ROOT PREPRINT_TXT
+# PREPRINT_TXT = plain text of the Kong et al. preprint (public; not committed).
 from pathlib import Path
-sys.path.insert(0, '/hive/protomega2/work/omega-collapse')
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root
 words = []
 seen = set()
-for w in re.findall(r"[a-z]{4,14}", open('/hive/protomega2/work/tmp/collapse/preprint.txt').read().lower()):
+for w in re.findall(r"[a-z]{4,14}", open(sys.argv[2]).read().lower()):
     if w not in seen:
         seen.add(w); words.append(w)
 POOL = "forest river walk tree light stone path bird water wind quiet morning shade grass hill cloud".split()
