@@ -43,6 +43,12 @@ def _cwd(path):
 
 def run(cfg: RunConfig) -> str:
     out = os.path.abspath(cfg.out_dir)
+    # S1 fix 2a: never restart into a used out dir (stale chroma store, appended transcript.jsonl).
+    if os.path.lexists(out) and (not os.path.isdir(out) or os.listdir(out)):
+        if not cfg.overwrite:
+            raise FileExistsError(f"out dir {out} exists and is not empty; pick a new one or pass overwrite=True / --overwrite")
+        import shutil
+        shutil.rmtree(out) if os.path.isdir(out) else os.remove(out)
     with _cwd(out):
         random.seed(cfg.seed)
         patch.install(cfg)
@@ -81,6 +87,7 @@ def main(argv=None):
     ap.add_argument("--topic", default=None)
     ap.add_argument("--rounds", type=int, default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--overwrite", action="store_true", help="delete an existing --out dir first (default: refuse)")
     ap.add_argument("--key-file", default=None)
     ap.add_argument("--agent-models", default=None, help="A,B,C model ids (default: vendored gpt-4o-mini x3)")
     ap.add_argument("--referee-model", default=None)
@@ -89,7 +96,7 @@ def main(argv=None):
     if a.key_file and not os.environ.get("OPENAI_API_KEY"):
         with open(a.key_file) as f:
             os.environ["OPENAI_API_KEY"] = f.read().strip()
-    cfg = arm_config(a.arm, seed=a.seed, topic=a.topic, total_rounds=a.rounds, out_dir=a.out)
+    cfg = arm_config(a.arm, seed=a.seed, topic=a.topic, total_rounds=a.rounds, out_dir=a.out, overwrite=a.overwrite)
     if a.agent_models:
         cfg.agent_models = tuple(m.strip() for m in a.agent_models.split(","))
     if a.referee_model:
