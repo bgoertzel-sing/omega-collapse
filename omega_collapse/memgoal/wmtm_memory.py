@@ -1,0 +1,152 @@
+"""Arm C: one isolated WMTM per agent, as a MemoryProvider (docs/INTERFACES.md s2). Order Do 1.
+
+Isolation (no shared files, no shared in-process state):
+- state_dir = <run_dir>/agents/<agent>/wmtm; the journal is passed explicitly (PettaJournal(<state_dir>/_journal)),
+  so the JOURNAL_DIR env var cannot redirect two agents to one journal;
+- flags (recall_semantic on) are written to each agent's own <state_dir>/_wmtm_flags.json;
+- the embedding ranker is injected per agent. WMTM's default ranker is a module-global EmbedIndex whose cache is
+  <wmtm>/memory/_wmtm_embed_cache.npz, shared by every instance in the process, so it is never used here: with
+  bge each agent gets its own EmbedIndex(cache_path=<state_dir>/_embed_cache.npz); with a test embedder, a ranker
+  over that embedder.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+PINNED_WMTM = "007ca489991dc2ef4f18c72dd803383178a177cb"
+DEFAULT_WMTM_PATH = Path(__file__).resolve().parents[3] / "deps" / "wmtm"
+
+
+def wmtm_path() -> Path:
+    return Path(os.environ.get("WMTM_PATH", str(DEFAULT_WMTM_PATH)))
+
+
+def wmtm_commit(path=None) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(path or wmtm_path()), "rev-parse", "HEAD"], capture_output=True,
+                              text=True, timeout=10).stdout.strip()
+    except Exception:
+        return ""
+
+
+def pin_check(path=None) -> str:
+    c = wmtm_commit(path)
+    if c != PINNED_WMTM and os.environ.get("OMEGA_ALLOW_WMTM_DRIFT") != "1":
+        raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+    return c
+
+
+def _import_wmtm(path):
+    p = str(path)
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    from wmtm.api import WMTM, WMTMConfig
+    from wmtm.journal import PettaJournal
+    return WMTM, WMTMConfig, PettaJournal
+
+
+def _embedder_ranker(embedder):
+    def rank(query, clusters, k=50):
+        if not clusters:
+            return []
+        mat = embedder.embed([c.event_note or c.text for c in clusters])
+        sims = mat @ embedder.embed([query])[0]
+        order = sorted(range(len(clusters)), key=lambda i: (-sims[i], clusters[i].id))[:k]
+        return [(clusters[i].id, float(sims[i])) for i in order]
+    return rank
+
+
+def _bge_ranker(state_dir, wpath):
+    _import_wmtm(wpath)
+    from wmtm import embed_index
+    if not embed_index.available():
+        return None
+    return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz").rank
+
+
+class WMTMMemory:
+    """MemoryProvider for arms C and D. embedder=None means the real local bge model (WMTM's pinned one)."""
+
+    def __init__(self, run_dir, agents, embedder=None, capacity=60, reasoner="off", semantic=True,
+                 min_sim=0.6, path=None, check_pin=True, allow_keyword_only=False):
+        self.path = Path(path or wmtm_path())
+        self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+        WMTM, WMTMConfig, PettaJournal = _import_wmtm(self.path)
+        self.run_dir = Path(run_dir)
+        self.agents = list(agents)
+        self.capacity, self.reasoner, self.semantic, self.min_sim = capacity, reasoner, semantic, min_sim
+        self.embedder_name = getattr(embedder, "name", "bge-small-en-v1.5" if embedder is None else type(embedder).__name__)
+        self._last_heard = {a: "" for a in self.agents}
+
+        class _AgentWMTM(WMTM):
+            ranker = None
+
+            def _ensure_journal_ready(self):          # inject the per-agent ranker into every rebuilt recall bridge
+                super()._ensure_journal_ready()
+                if self._recall_bridge is not None and self.ranker is not None:
+                    self._recall_bridge._semantic_ranker = self.ranker
+
+        self.mem, self.state_dirs = {}, {}
+        for a in self.agents:
+            sd = self.run_dir / "agents" / a / "wmtm"
+            sd.mkdir(parents=True, exist_ok=True)
+            (sd / "_wmtm_flags.json").write_text(json.dumps(
+                {"recall_semantic": bool(semantic), "recall_semantic_min_sim": float(min_sim)}))
+            cfg = WMTMConfig(state_dir=sd, journal=PettaJournal(sd / "_journal"), capacity=capacity,
+                             reasoner=reasoner, journal_refresh_interval=0.0)
+            m = _AgentWMTM(cfg)
+            m.ranker = (_embedder_ranker(embedder) if embedder is not None else _bge_ranker(sd, self.path)) \
+                if semantic else None
+            if semantic and m.ranker is None and not allow_keyword_only:
+                # WMTM itself would silently fall back to keyword-only recall; arm C requires embedding recall on
+                raise RuntimeError("recall_semantic is on but bge-small is not available locally (install "
+                                   "sentence-transformers and run deps/wmtm/scripts/cache_embed_model.py), "
+                                   "or pass allow_keyword_only=True and record it")
+            self.mem[a], self.state_dirs[a] = m, sd
+
+    @staticmethod
+    def _line(utt):
+        return f"[round {utt['round']}] {utt['speaker']}: {utt['text']}"
+
+    def observe(self, agent, utt):
+        """Agent `agent` hears utterance `utt` (its own or another's). Only that agent's store is touched."""
+        m = self.mem[agent]
+        line = self._line(utt)
+        m.journal.append(line, about=["self" if utt["speaker"] == agent else "heard"])
+        if utt["speaker"] == agent:
+            m.observe({"user": self._last_heard[agent] or line, "assistant": utt["text"]})
+        else:
+            self._last_heard[agent] = line
+            m.observe({"user": line})
+
+    def observe_all(self, utt):
+        for a in self.agents:
+            self.observe(a, utt)
+
+    def context_for(self, agent, prompt):
+        return self.mem[agent].context_for(prompt)
+
+    def items(self, agent):
+        """The agent's WMTM working-memory items as [(text, utility)] (used by new(t) and the far-recall move)."""
+        orch = self.mem[agent].orchestrator
+        if orch is None:
+            return []
+        return [(it.content, float(it.utility)) for it in orch.store.get_active_set()]
+
+    def run_flags(self):
+        return {"memory": "wmtm-per-agent", "wmtm_commit": self.commit, "capacity": self.capacity,
+                "reasoner": self.reasoner, "recall_semantic": self.semantic, "recall_semantic_min_sim": self.min_sim,
+                "embedder": self.embedder_name,
+                "state_dirs": {a: str(p) for a, p in self.state_dirs.items()},
+                "wmtm_env_overrides": {k: v for k, v in os.environ.items() if k.startswith("WMTM_") or k == "JOURNAL_DIR"}}
+
+    def close(self):
+        for m in self.mem.values():
+            try:
+                m.save(); m.close()
+            except Exception:
+                pass
