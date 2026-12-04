@@ -164,14 +164,20 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--fake-embed", action="store_true")
     ap.add_argument("--no-decide", action="store_true", help="score only (e.g. smoke runs)")
+    ap.add_argument("--cross-check-model", default="", help="serve embeddings from this model instead of "
+                    "text-embedding-3-large (e.g. bge cross-check); needs --dim, uses --base-url/--key-env")
+    ap.add_argument("--dim", type=int, default=3072)
+    ap.add_argument("--base-url", default="")
+    ap.add_argument("--key-env", default="OPENAI_API_KEY")
     a = ap.parse_args(argv)
     if a.fake_embed:
         from ..metrics.fake_embed import FakeEmbeddingsClient
         client = FakeEmbeddingsClient()
     else:
+        import os
         from openai import OpenAI
-        client = OpenAI().embeddings
-    emb = CachedEmbeddings(client, a.cache_dir)
+        client = OpenAI(base_url=a.base_url or None, api_key=os.environ[a.key_env]).embeddings
+    emb = CachedEmbeddings(client, a.cache_dir, dim=a.dim, served_model=a.cross_check_model or None)
     runs = sorted(p.parent for p in a.runs_dir.glob("*/transcript.jsonl"))
     if not runs:
         print(f"no runs under {a.runs_dir}", file=sys.stderr)
@@ -182,7 +188,7 @@ def main(argv=None) -> int:
                               "cross_run": cross, "thresholds": Thresholds().__dict__,
                               "embedding": {"api_calls": emb.api_calls, "api_texts": emb.api_texts,
                                             "cache_hits": emb.hits, "est_cost_usd": emb.est_cost_usd(),
-                                            "fake": bool(a.fake_embed)}}
+                                            "fake": bool(a.fake_embed), "served_model": emb.served_model}}
     if not a.no_decide:
         d = decide(to_summaries(scored), cross)
         res["decision"] = {"outcome": d.outcome, "checks": d.checks, "reasons": d.reasons}

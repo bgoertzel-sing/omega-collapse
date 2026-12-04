@@ -45,11 +45,15 @@ class _Resp:
 
 
 class CachedEmbeddings:
-    def __init__(self, client, cache_dir: os.PathLike | str, dim: int = DIM, model: str = MODEL):
+    def __init__(self, client, cache_dir: os.PathLike | str, dim: int = DIM, model: str = MODEL,
+                 served_model: Optional[str] = None):
+        """served_model: answer requests for `model` with another embedding model
+        (cross-check, e.g. a local bge or the hive endpoint); cache keys use it."""
         self.client = client
         self.cache_dir = Path(cache_dir)
         self.dim = dim
         self.model = model
+        self.served_model = served_model or model
         self.api_calls = 0
         self.api_texts = 0
         self.api_chars = 0
@@ -69,6 +73,7 @@ class CachedEmbeddings:
         if model != self.model:
             raise ValueError(f"model {model!r} != {self.model!r}")
         texts = list(input)
+        model = self.served_model
         out: List[Optional[np.ndarray]] = [None] * len(texts)
         miss = []
         for i, t in enumerate(texts):
