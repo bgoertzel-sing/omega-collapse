@@ -1,0 +1,1 @@
+PLACEHOLDER_BEN_GOAL_SENTENCE: replace with the goal owner's sentence verbatim (scoping-design-v2.md section 2, arm B); runs refuse to start while this marker is present.
