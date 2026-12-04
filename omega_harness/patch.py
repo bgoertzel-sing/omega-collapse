@@ -76,6 +76,7 @@ def install(cfg):
         "emb_mem": memory._get_embedding,
         "emb_ret": retrieval._get_embedding,
         "TOTAL_ROUND": runner.TOTAL_ROUND,
+        "models": (runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL),
     })
     extra = system_extra(cfg)
     orig_main, orig_react = _ORIG["main"], _ORIG["react"]
@@ -101,12 +102,18 @@ def install(cfg):
     elif cfg.packer != "standard":
         raise ValueError(f"unknown packer {cfg.packer}")
     from .guard import strict_embedding
-    strict = strict_embedding(_ORIG["emb_llm"])
+    strict = strict_embedding(cfg.embed_fn if cfg.embed_fn is not None else _ORIG["emb_llm"])
     llm_clients._get_embedding = strict
     memory._get_embedding = strict
     retrieval._get_embedding = strict
     if cfg.total_rounds is not None:
         runner.TOTAL_ROUND = int(cfg.total_rounds)
+    if cfg.agent_models is not None:
+        if len(cfg.agent_models) != 3:
+            raise ValueError("agent_models needs exactly 3 model ids")
+        runner.MODEL_A, runner.MODEL_B, runner.MODEL_C = cfg.agent_models
+    if cfg.referee_model is not None:
+        runner.REFEREE_MODEL = cfg.referee_model
 
 
 def uninstall():
@@ -122,5 +129,6 @@ def uninstall():
     memory._get_embedding = _ORIG["emb_mem"]
     retrieval._get_embedding = _ORIG["emb_ret"]
     runner.TOTAL_ROUND = _ORIG["TOTAL_ROUND"]
+    runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL = _ORIG["models"]
     _ORIG.clear()
     _clear_chroma_cache()

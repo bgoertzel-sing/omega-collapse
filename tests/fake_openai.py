@@ -28,6 +28,7 @@ class FakeChat:
     def create(self, model, messages, **kw):
         text = "\n".join(_content(m) for m in messages)
         self.calls.append(text)
+        self.models = getattr(self, "models", []) + [model]
         if text.startswith("You are Referee"):
             out = json.dumps({"action_name": "Talk", "is_interaction": True, "valence": "positive",
                               "description": "talks", "group_invitation": False,

@@ -1,1 +1,1 @@
-PLACEHOLDER_BEN_GOAL_SENTENCE: replace with the goal owner's sentence verbatim (scoping-design-v2.md section 2, arm B); runs refuse to start while this marker is present.
+say something new and semantically or conceptually interesting, related to what has been said previously in the dialogue, and ideally with potential to stimulate others in the coversation so say their own new and interesting things.

@@ -35,3 +35,9 @@ every original function (tests/test_noop.py checks identity).
 ## Running the tests
 `env -u PYTHONPATH TMPDIR=/tmp ../venv/bin/python -m pytest -q --basetemp=/tmp/oc_bt tests/`
 Keep basetemp on local or tmpfs storage. On the /hive network mount each sqlite commit takes about 0.6 s, (measured: 5 commits in 3.1 s), which is the probable cause of the chromadb "disk I/O error" seen earlier. On /tmp: 19 passed in 4.9 s.
+
+## Models and embedder (for the DeepSeek pilot, a later task)
+RunConfig.agent_models=(A,B,C), RunConfig.referee_model, and RunConfig.embed_fn (text -> list[float], wrapped by the zero-embedding guard). On the CLI: --agent-models a,b,c --referee-model m --embedder module:function. Model ids are routed by prefix, as in the vendored llm_clients (gpt*, deepseek*, ...). uninstall() restores the vendored values; tests/test_model_config.py checks this.
+
+## A0 gate
+`OPENAI_API_KEY=... sh scripts/run_a0.sh` (or `--key-file PATH`) runs 3 seeds x 200 rounds and then the vendored within-run similarity metric. It refuses to start without a key.

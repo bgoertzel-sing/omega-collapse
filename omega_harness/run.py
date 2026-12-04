@@ -57,6 +57,8 @@ def run(cfg: RunConfig) -> str:
                            "total_rounds": cfg.total_rounds,
                            "memory_provider": getattr(cfg.memory_provider, "__name__", None),
                            "move_hook": getattr(cfg.move_hook, "__name__", None),
+                           "agent_models": cfg.agent_models, "referee_model": cfg.referee_model,
+                           "embedder": getattr(cfg.embed_fn, "__name__", None),
                            "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25"}, f, indent=1)
             runner.main()
         finally:
@@ -72,11 +74,22 @@ def main(argv=None):
     ap.add_argument("--rounds", type=int, default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--key-file", default=None)
+    ap.add_argument("--agent-models", default=None, help="A,B,C model ids (default: vendored gpt-4o-mini x3)")
+    ap.add_argument("--referee-model", default=None)
+    ap.add_argument("--embedder", default=None, help="module:function, text -> list[float] (default: vendored OpenAI embedder)")
     a = ap.parse_args(argv)
     if a.key_file and not os.environ.get("OPENAI_API_KEY"):
         with open(a.key_file) as f:
             os.environ["OPENAI_API_KEY"] = f.read().strip()
     cfg = arm_config(a.arm, seed=a.seed, topic=a.topic, total_rounds=a.rounds, out_dir=a.out)
+    if a.agent_models:
+        cfg.agent_models = tuple(m.strip() for m in a.agent_models.split(","))
+    if a.referee_model:
+        cfg.referee_model = a.referee_model
+    if a.embedder:
+        import importlib
+        mod, fn = a.embedder.split(":")
+        cfg.embed_fn = getattr(importlib.import_module(mod), fn)
     print(run(cfg))
 
 
