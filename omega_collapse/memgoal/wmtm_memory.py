@@ -125,6 +125,13 @@ class WMTMMemory:
     def context_for(self, agent, prompt):
         return self.mem[agent].context_for(prompt)
 
+    def items(self, agent):
+        """The agent's WMTM working-memory items as [(text, utility)] (used by new(t) and the far-recall move)."""
+        orch = self.mem[agent].orchestrator
+        if orch is None:
+            return []
+        return [(it.content, float(it.utility)) for it in orch.store.get_active_set()]
+
     def run_flags(self):
         return {"memory": "wmtm-per-agent", "wmtm_commit": self.commit, "capacity": self.capacity,
                 "reasoner": self.reasoner, "recall_semantic": self.semantic, "recall_semantic_min_sim": self.min_sim,
