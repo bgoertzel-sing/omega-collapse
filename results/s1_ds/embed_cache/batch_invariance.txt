@@ -1,0 +1,2 @@
+BATCHINV text0 across batch sizes 1..10 bit_equal: 1 /10 max_diff=9.825e-08
+BATCHINV single-text encode repeat bit_equal: 10 /10

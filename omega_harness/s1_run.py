@@ -59,6 +59,14 @@ def main(argv=None):
     zero = 0
     t0 = time.time()
     from . import run as hrun
+    import signal
+
+    class Terminated(Exception):
+        pass
+
+    def _on_term(signum, frame):                # clean stop: still write gate.json + flags.json (chat_stats)
+        raise Terminated(f"signal {signum}")
+    signal.signal(signal.SIGTERM, _on_term)
     status, err = "ok", None
     try:
         hrun.run(cfg)
