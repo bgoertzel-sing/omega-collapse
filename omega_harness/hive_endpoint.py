@@ -18,6 +18,17 @@ DS_MODEL = "deepseek/deepseek-v4-flash-0731"
 STATS = {"calls": 0, "retries": 0, "empty": 0, "length_cut": 0, "reasoning_tokens": 0,
          "prompt_tokens": 0, "completion_tokens": 0}
 EMPTY_RETRIES = 3
+STATS_PATH = None   # if set (s1_run), STATS is dumped here after every call so killed runs keep usage counts
+
+
+def _dump_stats():
+    if not STATS_PATH:
+        return
+    import json
+    tmp = STATS_PATH + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(dict(STATS, t=round(time.time(), 1)), f)
+    os.replace(tmp, STATS_PATH)
 NO_REASONING = {"reasoning_effort": "none"}
 
 
@@ -56,6 +67,7 @@ class _RetryCompletions:
                     STATS["length_cut"] += 1
                 if not (r.choices[0].message.content or "").strip():
                     STATS["empty"] += 1
+                _dump_stats()
                 return r
             except (openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError,
                     openai.InternalServerError) as e:

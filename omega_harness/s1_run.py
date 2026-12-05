@@ -46,6 +46,7 @@ def main(argv=None):
     if os.path.lexists(out) and os.listdir(out):
         raise SystemExit(f"refusing: {out} exists and is not empty")
     os.makedirs(out, exist_ok=True)
+    he.STATS_PATH = os.path.join(out, "chat_stats.json")
     url = he.install_chat()
     kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out, agent_models=(a.model,) * 3,
               referee_model=a.model, embed_fn=he.bge_embed_fn)
