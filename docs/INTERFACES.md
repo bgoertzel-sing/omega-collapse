@@ -100,7 +100,8 @@ Call order per utterance (wrapping vendored FreeAgent.decide_next / decide_react
   After the draft, `move_hook.check(agent, draft)` runs; if it returns a Move, ONE redo with that move, and only the final text is logged.
 - reaction turns: vendored prompt + topic/suffix. No move, no context_for.
 - after every utterance (main and reaction): the s1 record is appended to transcript.jsonl (`move` = the final Move's to_dict() or null), then `observe(a, record)` for every agent a, then `after_utterance(record)`.
-- hide_current_round: satisfied by construction. Vendored main-turn prompts read only rounds <= round-1 (agents.py short window and prev_dialog, RAG cutoff), so others' current-round turns never reach a main turn.
+- hide_current_round: the transcript tail is satisfied by construction. Vendored main-turn prompts read only rounds <= round-1 (agents.py short window and prev_dialog, RAG cutoff), so others' current-round turns never reach a main turn.
+  For memory recall the harness calls `context_for(agent, query, hide_round=round)` when the move sets `hide_current_round` (s3; merge with S0d), and the two-argument form otherwise.
 - Topic/suffix go to BOTH main and reaction system prompts.
 
 Vendored MemoryStore surface (only for memory_store_factory, simulation/memory.py): `add(record: dict)` with keys round/type/content;

@@ -92,3 +92,38 @@ def test_jsonl_only_leaves_prompts_unchanged(tmp_path):
     assert not (tmp_path / "a0_False" / "transcript.jsonl").exists()
     assert (tmp_path / "a0_True" / "transcript.jsonl").read_text().count("\n") > 4
     assert (tmp_path / "a0_False" / "transcript.txt").read_bytes() == (tmp_path / "a0_True" / "transcript.txt").read_bytes()
+
+
+class HoldProvider(DocProvider):        # main's s2 surface (S0d Do 1a): context_for(agent, prompt, hide_round=None)
+    def __init__(self):
+        super().__init__()
+        self.holds = []
+
+    def context_for(self, agent, prompt, hide_round=None):
+        self.holds.append((agent, prompt, hide_round))
+        return f"CTX-MARK for {agent}"
+
+
+class CollapseHook(DocHook):            # every even-round move is in collapse mode (move.hide_current_round)
+    def choose_move(self, agent, round):
+        if round % 2:
+            return None
+        m = make("Predict", ["a1"], ["MOVE-TASK-MARK birds use magnetism"])
+        m.hide_current_round = True
+        return m
+
+    def check(self, agent, draft):
+        return None
+
+
+def test_collapse_mode_passes_hide_round(tmp_path):
+    """Merge of main (S0d Do 1a, INTERFACES s3): a collapse-mode move makes the harness call
+    context_for(..., hide_round=round); other turns keep the two-argument s2 call (hide_round None here)."""
+    mp, hook = HoldProvider(), CollapseHook()
+    _, recs, _ = _run(tmp_path, memory_provider=mp, move_hook=hook)
+    held = [h for h in mp.holds if h[2] is not None]
+    assert held and all(r % 2 == 0 for _, _, r in held)
+    assert all("MOVE-TASK-MARK" in q for _, q, _ in held)
+    assert all(h[2] is None for h in mp.holds if "MOVE-TASK-MARK" not in h[1])
+    assert len(held) == 3 * (ROUNDS // 2)          # every agent's main turn in every even round
+    assert sum(r["move"] is not None for r in recs) == len(held)

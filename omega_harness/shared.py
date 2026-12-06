@@ -14,7 +14,9 @@ Call order per utterance (vendored FreeAgent.decide_next / decide_reaction):
   after each: record = {run_id, arm, round, turn, speaker, text, move} appended to transcript.jsonl,
               memory_provider.observe(a, record) for every agent a, move_hook.after_utterance(record)
 hide_current_round: vendored main-turn prompts only ever contain rounds <= round-1 (agents.py
-_build_short_term_window_messages / prev_dialog), so others' current-round turns never reach the model; nothing to do.
+_build_short_term_window_messages / prev_dialog), so others' current-round turns never reach the transcript tail;
+for memory recall the harness passes hide_round=round to context_for when the move sets hide_current_round
+(INTERFACES.md s3, main's S0d collapse hold; _context_for below).
 """
 from __future__ import annotations
 
@@ -26,6 +28,17 @@ _STATE: dict = {}
 
 def _vendored_user_turn():
     return "Describe what you do next."
+
+
+def _context_for(mp, agent, query, move, current_round):
+    """INTERFACES.md s2/s3 (main, S0d Do 1a): in collapse mode (move.hide_current_round) the harness calls
+    context_for(agent, query, hide_round=round), so memory recall cannot carry others' current-round turns either.
+    Otherwise the call is the plain two-argument s2 form, so providers written to the older signature still work."""
+    if mp is None:
+        return None
+    if move is not None and getattr(move, "hide_current_round", False):
+        return mp.context_for(agent, query, hide_round=current_round)
+    return mp.context_for(agent, query)
 
 
 def install(cfg, agents, environment, run_id: str, jsonl_path: str):
@@ -81,7 +94,7 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
             redo = hook.check(p["agent"].name, out)
             if redo is not None:
                 p["redone"], p["move"] = True, redo
-                ctx = mp.context_for(p["agent"].name, redo.task) if mp is not None else None
+                ctx = _context_for(mp, p["agent"].name, redo.task, redo, p["round"])
                 base = _STATE["orig_main"](p["agent"], p["round"], p["ctx_info"])
                 out = _STATE["orig_llm"](model, apply(base, redo, ctx), *a, **kw)
         return out
@@ -89,7 +102,7 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
     def decide_next(self, current_round, context_info):
         mv = hook.choose_move(self.name, current_round) if hook is not None else None
         query = mv.task if mv is not None else (_STATE.get("last_text") or cfg.topic or _vendored_user_turn())
-        ctx = mp.context_for(self.name, query) if mp is not None else None
+        ctx = _context_for(mp, self.name, query, mv, current_round)
         _STATE["pending"] = {"agent": self, "move": mv, "ctx": ctx, "round": current_round, "ctx_info": context_info}
         try:
             text = _STATE["orig_next"](self, current_round, context_info)
