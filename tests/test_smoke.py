@@ -76,5 +76,39 @@ class TestSmoke(unittest.TestCase):
         self.assertGreater(len(flagged), 0)
 
 
+    def test_collapse_mode_memory_recall_has_no_current_round_turns(self):
+        # S0d Do 1a: with collapse forced, nothing another agent said this round reaches the agent through WMTM
+        # recall (mem context) before its own turn; checked on every hidden call, including redos
+        tr, n = self.Dc["transcript"], 0
+        for a, rnd, _s, items, mctx, _tail, task, mv in self.Dc["calls"]:
+            if mv is None or not mv.hide_current_round:
+                continue
+            mine = next(u["turn"] for u in tr if u["round"] == rnd and u["speaker"] == a)
+            seen = "\n".join([mctx or ""] + list(items) + [task])
+            for u in tr:
+                if u["round"] == rnd and u["speaker"] != a and u["turn"] < mine:
+                    n += 1
+                    self.assertNotIn(u["text"], seen, (a, rnd))
+        self.assertGreater(n, 0)
+
+
+    def test_redo_events_logged_per_run(self):
+        # S0d Do 1c: each run writes redo_log.jsonl (every trigger, with the discarded draft and its max cos), the
+        # counts are in flags.json, and a redone turn carries redo_of in the transcript
+        for arm, r in (("D", self.D), ("Dc", self.Dc)):
+            log = [json.loads(x) for x in (self.d / arm / "redo_log.jsonl").read_text().splitlines()]
+            self.assertGreater(len(log), 0)
+            flags = json.loads((self.d / arm / "flags.json").read_text())
+            self.assertEqual(flags["redo"], {"triggered": len(log), "redone": sum(x["redone"] for x in log)})
+            for x in log:
+                self.assertGreater(x["max_cos"], x["floor"])
+                self.assertTrue(x["draft"])
+            marked = [u for u in r["transcript"] if u["redo_of"]]
+            self.assertEqual(len(marked), flags["redo"]["redone"])
+            for u in marked:
+                self.assertNotEqual(u["redo_of"]["draft"], u["text"])
+        self.assertTrue(all(u["redo_of"] is None for u in self.C["transcript"]))
+
+
 if __name__ == "__main__":
     unittest.main()

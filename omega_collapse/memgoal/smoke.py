@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .agenda import Agenda
 from .controller import ThinD
-from .embed import HashEmbedder
+from .embed import BgeEmbedder, HashEmbedder
 from .extractor import AgendaExtractor, MockLLM
 from .scores import Scorer
 from .wmtm_memory import WMTMMemory
@@ -67,11 +67,14 @@ class MockAgentLLM:
         return f"I propose that birds rely on {w1} and {w2}."
 
 
-def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), vendi_threshold=None, div_threshold=None):
+def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), vendi_threshold=None, div_threshold=None,
+        bge=False):
+    """bge=True: the real local bge-small model (WMTM's own per-agent EmbedIndex for recall, BgeEmbedder for the
+    controller); needs the project venv (scripts/setup_bge_venv.sh) and fails if the model is not cached."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    emb = HashEmbedder()
-    mem = WMTMMemory(out, agents, embedder=emb)
+    emb = BgeEmbedder() if bge else HashEmbedder()
+    mem = WMTMMemory(out, agents, embedder=None if bge else emb)
     hook = ThinD(agents, emb, AgendaExtractor(MockLLM(), Agenda(), embedder=emb), memory=mem,
                  scorer=Scorer(emb, vendi_threshold=vendi_threshold, div_threshold=div_threshold)) if arm == "D" else None
     llm, rng, transcript, turn = MockAgentLLM(), random.Random(seed), [], 0
@@ -84,20 +87,23 @@ def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), ve
             system = SYSTEM_B.format(name=a, topic=TOPIC)
             mv = hook.choose_move(a, rnd) if hook else None
             vis = mv.model_visible() if mv else {"task": DEFAULT_USER, "context_items": []}
-            mctx = mem.context_for(a, vis["task"] if mv else (transcript[-1]["text"] if transcript else TOPIC))
+            mctx = mem.context_for(a, vis["task"] if mv else (transcript[-1]["text"] if transcript else TOPIC),
+                                 hide_round=rnd if mv and mv.hide_current_round else None)
             tail = [u for u in transcript[-6:] if not (mv and mv.hide_current_round and u["round"] == rnd)]
             ctx = "\n".join(x for x in [mctx or ""] + vis["context_items"] if x)
             llm.calls.append((a, rnd, system, list(vis["context_items"]), mctx, list(tail), vis["task"], mv))
             text = llm.complete(build_prompt(system, ctx, tail, vis["task"]), a, turn)
+            redo_of = None
             if hook:
                 redo = hook.check(a, text)
                 if redo is not None:
+                    redo_of = {"draft": text, "move": mv.to_dict() if mv else None}
                     mv, vis = redo, redo.model_visible()
                     ctx = "\n".join(x for x in [mctx or ""] + vis["context_items"] if x)
                     llm.calls.append((a, rnd, system, list(vis["context_items"]), mctx, list(tail), vis["task"], mv))
                     text = llm.complete(build_prompt(system, ctx, tail, vis["task"]), a, turn)
             utt = {"run_id": out.name, "arm": arm, "round": rnd, "turn": turn, "speaker": a, "text": text,
-                   "move": mv.to_dict() if mv else None}
+                   "move": mv.to_dict() if mv else None, "redo_of": redo_of}
             transcript.append(utt)
             tf.write(json.dumps(utt) + "\n")
             mem.observe_all(utt)
@@ -109,6 +115,9 @@ def run(arm, rounds=10, out="runs/smoke", seed=0, agents=("ada", "bo", "cy"), ve
     if hook:
         flags["priors_final"] = hook.strength
         (out / "controller_log.jsonl").write_text("\n".join(json.dumps(x, default=str) for x in hook.log) + "\n")
+        redos = [x for x in hook.log if x["event"] == "redo"]           # S0d Do 1c: redo events per run
+        (out / "redo_log.jsonl").write_text("".join(json.dumps(x, default=str) + "\n" for x in redos))
+        flags["redo"] = {"triggered": len(redos), "redone": sum(x["redone"] for x in redos)}
     (out / "flags.json").write_text(json.dumps(flags, indent=1, default=str))
     mem.close()
     return {"transcript": transcript, "prompts": llm.prompts, "calls": llm.calls, "hook": hook, "mem": mem, "flags": flags}
@@ -120,7 +129,8 @@ if __name__ == "__main__":
     ap.add_argument("--rounds", type=int, default=10)
     ap.add_argument("--out", default=None)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--bge", action="store_true", help="real local bge-small (project venv) instead of HashEmbedder")
     a = ap.parse_args()
-    r = run(a.arm, a.rounds, a.out or f"runs/smoke-{a.arm}", a.seed)
+    r = run(a.arm, a.rounds, a.out or f"runs/smoke-{a.arm}", a.seed, bge=a.bge)
     kinds = [u["move"]["kind"] for u in r["transcript"] if u["move"]]
     print(json.dumps({"arm": a.arm, "turns": len(r["transcript"]), "moves": {k: kinds.count(k) for k in set(kinds)}}))

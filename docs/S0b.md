@@ -13,7 +13,8 @@ Order t-2026-12-04-omega-collapse-s0-memgoal; design: scoping-design-v2.md secti
 | thin D ranker, collapse mode, one redo | `omega_collapse/memgoal/controller.py` | s2 steps 3-5, goal atoms |
 | mocked smoke (C, D) | `omega_collapse/memgoal/smoke.py` | order Acceptance 1 |
 
-Run: `python3 -m unittest discover -s tests -t .` (25 tests, stdlib only, no network);
+Run: `python3 -m unittest discover -s tests -t .` (stdlib only, no network; 25 tests on the S0b branch, 91 after the
+S0c merge and S0d fixes 1a-1c);
 `python3 -m omega_collapse.memgoal.smoke --arm D --rounds 10 --out runs/smoke-D`.
 WMTM: `deps/wmtm` at the commit in docs/PINS.md, or `WMTM_PATH`.
 
@@ -29,3 +30,14 @@ Choices the scoping note leaves open (made here, all configurable):
 - Collapse thresholds default to None (detector off) until the arm-A pilot medians exist.
 - Agent memory: every utterance an agent hears is appended to ITS journal and observed by ITS WMTM; D queries memory
   with the move's task, C with the last utterance.
+- (S0d 1a) Others' turns are queued per agent and written to its WMTM at its next `context_for` or its own turn; in
+  collapse mode (`hide_round`) others' current-round turns stay queued until the agent's own turn, so recall cannot
+  leak them. `items()` does not flush the queue.
+- (S0d 1d) "a's WMTM items" in new(t) means the agent's WMTM active working set (`store.get_active_set()`, at most
+  `capacity` items, ranked by utility), not its whole journal; turns that left the working set count only through
+  "all earlier turns".
+- (S0d 1d) Agenda atoms carry `turn_id = "T{turn}"` (run-local; the extractor prompt shows this form). Outside one run,
+  e.g. in metrics or joins across runs, the id is `f"{run_id}:{turn}"` (docs/INTERFACES.md s1); map with
+  `f"{run_id}:{int(atom.turn_id[1:])}"`.
+- (S0d 1c) Each D run writes `redo_log.jsonl` (every redo trigger: draft, max cos, floor, replaced and next move,
+  `redone`), `flags.json` `redo` counts, and `redo_of` on a redone transcript record.

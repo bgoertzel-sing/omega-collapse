@@ -36,14 +36,17 @@ class BgeEmbedder:
     """Local BAAI/bge-small-en-v1.5 (the model WMTM pins). Loaded lazily, local files only: never downloads."""
     name = "bge-small-en-v1.5"
 
-    def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5"):
-        self.model_name = model_name
+    REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"    # = WMTM embed_index.PINNED_REVISION (docs/PINS.md)
+
+    def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5", revision: str = REVISION):
+        self.model_name, self.revision = model_name, revision
         self._m = None
 
     def embed(self, texts):
         if self._m is None:
             from sentence_transformers import SentenceTransformer
-            self._m = SentenceTransformer(self.model_name, device="cpu", local_files_only=True)
+            self._m = SentenceTransformer(self.model_name, device="cpu", revision=self.revision,
+                                          local_files_only=True)
         if not texts:
             return np.zeros((0, 384))
         return np.asarray(self._m.encode(list(texts), normalize_embeddings=True, show_progress_bar=False))
