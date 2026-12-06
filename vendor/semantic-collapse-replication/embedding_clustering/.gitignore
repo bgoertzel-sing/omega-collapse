@@ -1,0 +1,37 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local tool state
+.cupy_cache/
+.mplconfig/
+*.log
+.DS_Store
+Thumbs.db
+
+# Binary and generated artifacts
+*.npy
+*.npz
+*.joblib
+*.sqlite
+*.sqlite3
+*.png
+*.pdf
+*.svg
+*.tiff
+
+# Generated analysis outputs
+/results/

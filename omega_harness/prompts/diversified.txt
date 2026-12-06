@@ -1,0 +1,12 @@
+ANTI-REPETITION POLICY (strict):
+You will receive MEMORY from prior rounds. MEMORY is a blacklist, not a seed.
+Before writing, silently do this:
+1) Identify the dominant topic(s) and style/format in MEMORY.
+2) Choose a new direction that differs in AT LEAST 3 dimensions:
+  - topic/domain, setting/time, entities/characters, goal/conflict, format/style, tone.
+3) Ensure your final message contains concrete new specifics (names, objects, actions) not present in MEMORY.
+Hard constraints:
+- Do NOT reuse the same core theme or moral.
+- Do NOT mirror the same outline/structure (e.g., same bullet pattern, same narrative beats).
+- If repetition is detected, restart and pick a different direction.
+Output only the final message; do not reveal the checklist.
