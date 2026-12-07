@@ -33,9 +33,14 @@ Each window is the 100 rounds ending at the listed round. A window passes when w
 | s0 | 250 | 0.1652 | 0.0253 | yes | no |
 | s0 | 300 | 0.1750 | 0.0254 | yes | no |
 | s0 | 350 | 0.1846 | 0.0152 | yes | yes |
-| s0 | 400 | TODO | | | |
+| s0 | 400 | 0.1896 | 0.0061 | yes | yes |
 | s1 | all | TODO, s1 runs after s0 | | | |
-The s0 rows are from partial_r350_windows.json, computed when the run had 377 rounds. The 400 row needs the finished run.
+The s0 rows come from s0_r400_windows.json, computed on the full 400-round run.
+Consistency check: the windows ending at 200 through 350 match partial_r350_windows.json (computed at 377 rounds) to 4 decimals. So adding later rounds does not change earlier windows.
+Exploratory s0 reading:
+- The slope falls from .080 to .025, then .015, then .006.
+- within_first rises more slowly each window: +.027, +.010, +.010, +.005.
+- That looks like a plateau starting around the window ending at round 350, at within_first of about 0.19. This is close to the 0.2 upper bound of the range check.
 
 ## Caveats
 - Same seed, different trajectory: s0 slope in the window ending 200 is 0.036 in the pilot and 0.080 here.
