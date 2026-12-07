@@ -1,0 +1,170 @@
+{
+ "A_s0": {
+  "quality": 2.5,
+  "ideas": 7.7,
+  "coherence": 3.0,
+  "interesting": 2.0,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s0": {
+  "quality": 3.25,
+  "ideas": 8.966666666666667,
+  "coherence": 3.3666666666666667,
+  "interesting": 3.1333333333333333,
+  "n_judgments": 15,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "P_s0": {
+  "quality": 3.5,
+  "ideas": 11.6,
+  "coherence": 3.5,
+  "interesting": 3.5,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "A_s2": {
+  "quality": 2.9,
+  "ideas": 8.8,
+  "coherence": 2.7,
+  "interesting": 3.1,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s2": {
+  "quality": 2.816666666666667,
+  "ideas": 9.3,
+  "coherence": 3.0,
+  "interesting": 2.6333333333333333,
+  "n_judgments": 15,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "P_s1": {
+  "quality": 3.65,
+  "ideas": 15.2,
+  "coherence": 3.7,
+  "interesting": 3.6,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s1": {
+  "quality": 2.8833333333333333,
+  "ideas": 8.7,
+  "coherence": 3.1,
+  "interesting": 2.6666666666666665,
+  "n_judgments": 15,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "D_s1": {
+  "quality": 3.8,
+  "ideas": 12.7,
+  "coherence": 3.6,
+  "interesting": 4.0,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "A_s1": {
+  "quality": 2.35,
+  "ideas": 6.9,
+  "coherence": 2.7,
+  "interesting": 2.0,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "P_s2": {
+  "quality": 3.6,
+  "ideas": 14.8,
+  "coherence": 3.6,
+  "interesting": 3.6,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "D_s2": {
+  "quality": 3.75,
+  "ideas": 14.2,
+  "coherence": 3.6,
+  "interesting": 3.9,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "D_s0": {
+  "quality": 4.05,
+  "ideas": 20.6,
+  "coherence": 3.9,
+  "interesting": 4.2,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ }
+}

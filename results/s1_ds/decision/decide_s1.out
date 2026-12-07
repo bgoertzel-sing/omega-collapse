@@ -1,0 +1,5 @@
+runs: ['A0_s0', 'A0_s1', 'A_s0', 'A_s1', 'A_s2', 'B_s0', 'B_s1', 'B_s2', 'D_s0', 'D_s1', 'D_s2', 'P_s0', 'P_s1', 'P_s2']
+cross_run: {'A': 0.14886784950892132, 'A0': 0.09219141006469726, 'B': 0.10518790880839028, 'D': 0.22423890034357705, 'P': 0.11049080093701683}
+FROZEN STOP_HARNESS {"zero_embedding_ok": true, "a0_plateau": false, "a0_in_paper_range": true} ['A0 late slope not ~0: [0.0364, 0.0372]']
+A0_RANGE_SKIPPED STOP_HARNESS {"zero_embedding_ok": true, "a0_plateau": false, "a0_in_paper_range": true} ['A0 late slope not ~0: [0.0364, 0.0372]']
+INFO_A0_RANGE+SLOPE_SKIPPED NO_GO {"zero_embedding_ok": true, "a0_plateau": true, "a0_in_paper_range": true, "transfer": true, "p_near_b": true, "seeds_agree": true, "margin_all_seeds": false, "cross_run_d_ge_b": true, "vendi_d_ge_max_bp": false, "no_lexical_plateau": true, "judge_noninferior": true} ['D - max(B,P) by seed: s0=+0.0895, s1=+0.0071, s2=+0.0831', 'failed: margin_all_seeds, vendi_d_ge_max_bp']
