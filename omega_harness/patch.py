@@ -11,6 +11,7 @@ Hooks (all no-ops at their defaults, see tests/test_noop.py):
   * message_hook(agent, round, messages) -> messages: low level, main-turn messages just before generation
   * packer: "standard" = the vendored pack_context; "diversity" = arm P (diversity_pack.py)
 Zero-embedding guard (always on, Do 3): see guard.py.
+gate.json counters (always on): see gate.py; run.py writes the file at the end of every run.
 """
 from __future__ import annotations
 
@@ -106,6 +107,8 @@ def install(cfg):
     llm_clients._get_embedding = strict
     memory._get_embedding = strict
     retrieval._get_embedding = strict
+    from . import gate
+    gate.install(cfg, agents, llm_clients, memory, retrieval)   # gate.json counters (INTERFACES.md s6)
     if cfg.total_rounds is not None:
         runner.TOTAL_ROUND = int(cfg.total_rounds)
     if cfg.agent_models is not None:

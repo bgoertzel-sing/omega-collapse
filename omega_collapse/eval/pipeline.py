@@ -74,11 +74,16 @@ def gate_ok(run_dir: Path) -> tuple:
     p = run_dir / "gate.json"
     if not p.exists():
         return False, "no gate.json"
-    g = json.loads(p.read_text())
-    if int(g.get("zero_embeddings", 1)) != 0:
-        return False, f"zero_embeddings={g.get('zero_embeddings')}"
-    if int(g.get("records_indexed", -1)) < int(g.get("records_written", 0)):
-        return False, f"indexed {g.get('records_indexed')} < written {g.get('records_written')}"
+    from omega_collapse.gate import GateRefused, check_fields
+    try:
+        g = check_fields(json.loads(p.read_text()))
+    except (OSError, UnicodeDecodeError, ValueError, AttributeError, GateRefused) as e:
+        # unreadable file or a missing/non-integer field: a failed gate, never a passing default
+        return False, f"gate.json unreadable: {e}"
+    if g["zero_embeddings"] != 0:
+        return False, f"zero_embeddings={g['zero_embeddings']}"
+    if g["records_indexed"] < g["records_written"]:
+        return False, f"indexed {g['records_indexed']} < written {g['records_written']}"
     return True, "ok"
 
 
@@ -125,7 +130,10 @@ def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, obj
     _, cum = lexical.cumulative_types(tb)
     rep = lexical.ngram_repetition_rate(tb)
     ok, why = gate_ok(run_dir)
-    seed = json.loads((run_dir / "gate.json").read_text()).get("seed") if (run_dir / "gate.json").exists() else None
+    try:
+        seed = json.loads((run_dir / "gate.json").read_text()).get("seed")
+    except (OSError, ValueError, AttributeError):
+        seed = None
     if seed is None:  # gate.json missing: the run fails the gate, but keep it identifiable
         import re
         m = re.search(r"_s(\d+)$", run_dir.name)
