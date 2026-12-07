@@ -112,6 +112,33 @@ def read_log(path: Path) -> list:
     return recs
 
 
+def check_transcript_complete(run_dir: Path, total_rounds) -> None:
+    """zero_embeddings also counts retrieval-query vectors, which leave nothing on disk. The guard aborts a run on
+    the first zero vector, so a run that stopped before its last turn may have hit one; refuse it (never guess).
+    Complete = the transcript reaches round total_rounds and that round has as many turns as the fullest round."""
+    if isinstance(total_rounds, bool) or not isinstance(total_rounds, int) or total_rounds < 1:
+        raise GateRefused(f"zero_embeddings: omega_run.json has total_rounds={total_rounds!r}, so the transcript "
+                          "cannot be checked for an early stop")
+    path = run_dir / "transcript.jsonl"
+    if not path.exists():
+        raise GateRefused("zero_embeddings: transcript.jsonl is missing, so an early stop (possibly on a zero "
+                          "retrieval-query vector) cannot be ruled out")
+    turns, i = Counter(), 0
+    try:
+        with path.open(encoding="utf-8") as fh:
+            for i, line in enumerate(fh, 1):
+                if line.strip():
+                    turns[int(json.loads(line)["round"])] += 1
+    except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError) as e:
+        raise GateRefused(f"zero_embeddings: transcript.jsonl unreadable at line {i} ({e})") from None
+    last = max(turns) if turns else 0
+    if last < total_rounds or turns[total_rounds] < max(turns.values()):
+        raise GateRefused(f"zero_embeddings: the transcript stops early (round {last} of {total_rounds}, "
+                          f"{turns[last] if turns else 0} turns in its last round), and the disk does not record "
+                          "whether the run stopped on an all-zero retrieval-query vector (such a run fails the "
+                          "gate)")
+
+
 def backfill(run_dir) -> dict:
     """Derive gate fields from disk. Raises GateRefused with the reason if any field is not derivable."""
     import shutil
@@ -123,11 +150,13 @@ def backfill(run_dir) -> dict:
     if not meta.exists():
         raise GateRefused("seed: omega_run.json is missing")
     try:
-        seed = json.loads(meta.read_text(encoding="utf-8")).get("seed")
-    except (json.JSONDecodeError, OSError) as e:
+        meta_d = json.loads(meta.read_text(encoding="utf-8"))
+        seed = meta_d.get("seed")
+    except (json.JSONDecodeError, OSError, AttributeError) as e:
         raise GateRefused(f"seed: omega_run.json unreadable ({e})") from None
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise GateRefused(f"seed: omega_run.json has seed={seed!r}")
+    check_transcript_complete(run_dir, meta_d.get("total_rounds"))
     logs = sorted(run_dir.glob("*_log.txt"))
     if not logs:
         raise GateRefused("records_written: no <NAME>_log.txt memory logs in the run directory")

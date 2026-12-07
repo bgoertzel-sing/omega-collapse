@@ -58,7 +58,8 @@ Written by S0c (protomega2). Read by `omega_collapse.eval.pipeline` and `omega_c
 ```
 - `zero_embeddings`: memory/RAG vectors the run stored that were all zeros (design s4 sanity gate). Counted
   (2026-12-07, omega_harness/gate.py) under the zero-embedding guard, on every embedding path: memory writes AND
-  retrieval queries. The guard aborts the run on such a vector, so it is never actually stored; counting only stored
+  retrieval queries (a query vector is counted although no memory add is in progress; tests/test_gate.py
+  test_zeroed_query_vector_fails). The guard aborts the run on such a vector, so it is never actually stored; counting only stored
   vectors would always give 0. All-zero vectors found in the index at the end are added.
 - `records_written` / `records_indexed`: utterances written to memory vs found in the index. records_written = the
   vendored `MemoryStore.add` calls that went on to embed the record (its type/prefix filter passed), counted even
@@ -68,8 +69,13 @@ Written by S0c (protomega2). Read by `omega_collapse.eval.pipeline` and `omega_c
   the counters cannot be read, no file is written and the reason goes to stderr (a missing file fails the gate).
 - Backfill for a finished run without gate.json: `python3 -m omega_collapse.gate --backfill runs/<run_id>`
   (seed from omega_run.json, records from `<NAME>_log.txt`, index from `rag_database/`, opened on a copy). If a
-  field cannot be derived truthfully (e.g. a written record is missing from the index, so whether its vector was
-  zero is unknown) it writes no file and prints why (exit 2).
+  field cannot be derived truthfully it writes no file and prints why (exit 2). It refuses when a written record
+  is missing from the index (whether its vector was zero is unknown), and when transcript.jsonl stops before the
+  last turn of round total_rounds (a zero retrieval-query vector leaves nothing on disk, so an early stop may have
+  been one). Such a run reaches the pipeline as "no gate.json" (STOP_HARNESS), not with an "indexed < written"
+  reason.
+- Arms C/D: only the vendored RAG store that every arm writes is counted; the WMTM provider's own store is not
+  (to be added here before arm C runs count toward a decision).
 - `omega_collapse.eval.pipeline.gate_ok` fails a gate.json that is unreadable or lacks any of the four fields as
   a non-negative int; no field gets a default.
 - No gate.json, `zero_embeddings > 0` or `records_indexed < records_written` => the run fails the gate and the

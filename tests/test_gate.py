@@ -19,12 +19,12 @@ def stub_embed(text):
     return (v / np.linalg.norm(v)).tolist()
 
 
-def _run(tmp_path, name="A_s4", embed_fn=stub_embed, **kw):
+def _run(tmp_path, name="A_s4", embed_fn=stub_embed, rounds=ROUNDS, **kw):
     from simulation import llm_clients
     from omega_harness.config import arm_config
     from omega_harness.run import run
     fake_openai.install(llm_clients)
-    cfg = arm_config("A", seed=4, topic="How do birds navigate?", total_rounds=ROUNDS,
+    cfg = arm_config("A", seed=4, topic="How do birds navigate?", total_rounds=rounds,
                      out_dir=str(tmp_path / name), embed_fn=embed_fn, **kw)
     run(cfg)
     return tmp_path / name
@@ -81,6 +81,33 @@ def test_zeroed_vector_fails(tmp_path):
     assert g["zero_embeddings"] == 1
     ok, why = gate_ok(d)
     assert not ok and why.startswith("zero_embeddings=1")
+
+
+def test_zeroed_query_vector_fails(tmp_path):
+    """A zero vector on the retrieval path (no memory add in progress) is counted too, and the backfill
+    refuses such a run because its transcript stops before total_rounds (review 1, finding 1)."""
+    from omega_harness import gate as HG
+    from omega_harness.guard import EmbeddingFailure
+    seen = {"query": 0}
+
+    def zero_first_query(text):
+        if HG._COUNTER is not None and HG._COUNTER._in_add is None:
+            seen["query"] += 1
+            if seen["query"] == 1:
+                return [0.0] * 64
+        return stub_embed(text)
+    with pytest.raises(EmbeddingFailure):
+        _run(tmp_path, name="A_s4q", embed_fn=zero_first_query, rounds=12)
+    assert seen["query"] >= 1
+    d = tmp_path / "A_s4q"
+    g = _gate(d)
+    assert g["zero_embeddings"] == 1 and g["records_indexed"] == g["records_written"]
+    ok, why = gate_ok(d)
+    assert not ok and why.startswith("zero_embeddings=1")
+    (d / "gate.json").unlink()
+    with pytest.raises(G.GateRefused, match="transcript"):
+        G.backfill(d)
+    assert not (d / "gate.json").exists()
 
 
 class _DropOne:

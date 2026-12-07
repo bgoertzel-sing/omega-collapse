@@ -51,7 +51,8 @@ class GateCounter:
             if flag is not None:
                 flag["embedded"] = True
             emb = base(text, *a, **kw)
-            if flag is not None and G.is_zero(emb):
+            # counted on every path: memory writes AND retrieval queries (no add in progress)
+            if G.is_zero(emb):
                 self.zero_embeddings += 1
             return emb
         counted.__wrapped__ = base
