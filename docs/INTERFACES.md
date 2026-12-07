@@ -56,8 +56,22 @@ Written by S0c (protomega2). Read by `omega_collapse.eval.pipeline` and `omega_c
 ```
 {"seed": int, "zero_embeddings": int, "records_written": int, "records_indexed": int}
 ```
-- `zero_embeddings`: memory/RAG vectors the run stored that were all zeros (design s4 sanity gate).
-- `records_written` / `records_indexed`: utterances written to memory vs found in the index.
+- `zero_embeddings`: memory/RAG vectors the run stored that were all zeros (design s4 sanity gate). Counted
+  (2026-12-07, omega_harness/gate.py) under the zero-embedding guard, on every embedding path: memory writes AND
+  retrieval queries. The guard aborts the run on such a vector, so it is never actually stored; counting only stored
+  vectors would always give 0. All-zero vectors found in the index at the end are added.
+- `records_written` / `records_indexed`: utterances written to memory vs found in the index. records_written = the
+  vendored `MemoryStore.add` calls that went on to embed the record (its type/prefix filter passed), counted even
+  if the add then failed; records_indexed = those records found again by querying each agent's chromadb
+  collection, matched on (round, type, content). It is never copied from records_written.
+- The harness writes gate.json in a `finally`, so a run that stops early (e.g. EmbeddingFailure) has one too. If
+  the counters cannot be read, no file is written and the reason goes to stderr (a missing file fails the gate).
+- Backfill for a finished run without gate.json: `python3 -m omega_collapse.gate --backfill runs/<run_id>`
+  (seed from omega_run.json, records from `<NAME>_log.txt`, index from `rag_database/`, opened on a copy). If a
+  field cannot be derived truthfully (e.g. a written record is missing from the index, so whether its vector was
+  zero is unknown) it writes no file and prints why (exit 2).
+- `omega_collapse.eval.pipeline.gate_ok` fails a gate.json that is unreadable or lacks any of the four fields as
+  a non-negative int; no field gets a default.
 - No gate.json, `zero_embeddings > 0` or `records_indexed < records_written` => the run fails the gate and the
   pilot decision is STOP_HARNESS. A missing file is never assumed OK.
 - `run_id` ends in `_s<seed>` (e.g. `D_s1`), one directory per run, transcript as in section 1.
@@ -110,7 +124,7 @@ Vendored MemoryStore surface (only for memory_store_factory, simulation/memory.p
 Arm P's embedding lookup also reads the store's `_col` (chromadb collection). A WMTM provider should use memory_provider, not this.
 
 Outputs per run: transcript.txt (paper format, unchanged; read by the vendored metric), transcript.jsonl (s1),
-<NAME>_log.txt, rag_database/, omega_run.json (arm, seed, topic, packer, suffix, models, provider/hook class names, run_flags(), vendored sha).
+<NAME>_log.txt, rag_database/, omega_run.json (arm, seed, topic, packer, suffix, models, provider/hook class names, run_flags(), vendored sha), gate.json (s6).
 
 Guarantees: with A0 defaults, transcript.txt and every LLM request are byte-identical to the unpatched scaffold (tests/test_noop.py; transcript.jsonl writing does not change them, tests/test_shared_contract.py).
 An embedding error or an empty/non-finite/all-zero vector raises omega_harness.guard.EmbeddingFailure and aborts the run (tests/test_guard.py).
