@@ -67,6 +67,8 @@ def run(cfg: RunConfig) -> str:
                            "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25"}, f, indent=1)
             runner.main()
         finally:
+            from . import gate as _gate
+            _gate.finish(cfg, out)          # runs/<run_id>/gate.json, also when the run stopped early
             from simulation import agents as _ag, environment as _env
             from . import shared as _sh
             _sh.uninstall(_ag, _env)
