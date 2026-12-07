@@ -1,0 +1,12 @@
+{
+ "pairs": 4,
+ "repeats": 3,
+ "score_items": 32,
+ "calls": 12,
+ "exact_agreement": 0.71875,
+ "within1_agreement": 1.0,
+ "weighted_kappa": 0.7583892617449665,
+ "mean_abs_delta_quality": 0.28125,
+ "max_abs_delta_quality": 1.0,
+ "preference_agreement": 1.0
+}

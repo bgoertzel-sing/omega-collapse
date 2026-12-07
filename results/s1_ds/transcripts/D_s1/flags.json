@@ -1,0 +1,50 @@
+{
+ "arm": "D",
+ "arm_label": "D-thin",
+ "seed": 1,
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731"
+ ],
+ "referee_model": "deepseek/deepseek-v4-flash-0731",
+ "endpoint": "https://llm.a.singularitycompute.com/v1",
+ "recall_embedder": "BAAI/bge-small-en-v1.5 (local, pinned)",
+ "metric_embedder": "WhereIsAI/UAE-Large-V1",
+ "commit": "77bc651ea8c6e7fc288e4cbe6a7b343251036a65",
+ "rounds": 200,
+ "elapsed_s": 19367.2,
+ "chat_stats": {
+  "calls": 2369,
+  "retries": 0,
+  "empty": 0,
+  "length_cut": 1381,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 11729877,
+  "completion_tokens": 362890
+ },
+ "status": "ok",
+ "error": null,
+ "provider_flags": {
+  "memory": "wmtm-per-agent",
+  "wmtm_commit": "007ca489991dc2ef4f18c72dd803383178a177cb",
+  "capacity": 60,
+  "reasoner": "off",
+  "recall_semantic": true,
+  "recall_semantic_min_sim": 0.6,
+  "embedder": "bge-small-en-v1.5",
+  "state_dirs": {
+   "OUBDT": "/hive/protomega/work/omega-collapse/pilot/D_s1/dthin/agents/OUBDT/wmtm",
+   "MJFMX": "/hive/protomega/work/omega-collapse/pilot/D_s1/dthin/agents/MJFMX/wmtm",
+   "KPTSG": "/hive/protomega/work/omega-collapse/pilot/D_s1/dthin/agents/KPTSG/wmtm"
+  },
+  "wmtm_env_overrides": {},
+  "extractor_model": "deepseek/deepseek-v4-flash-0731",
+  "extractor_calls": 904,
+  "extractor_usage": {
+   "prompt_tokens": 921055,
+   "completion_tokens": 137364
+  }
+ }
+}

@@ -87,6 +87,11 @@ class WMTMMemory:
         # so recall is the same as writing immediately.
         self._pending = {a: [] for a in self.agents}
         self._hold = {a: None for a in self.agents}
+        # S1 fix 2d: the provider enforces hide_current_round itself. _latest_round = newest round heard by
+        # anyone; _spoke = each agent's newest own round. Until an agent has spoken in the latest round, others'
+        # turns of that round stay queued, also when the caller passes no hide_round (agent without a move).
+        self._latest_round = None
+        self._spoke = {a: None for a in self.agents}
 
         class _AgentWMTM(WMTM):
             ranker = None
@@ -124,10 +129,13 @@ class WMTMMemory:
     def observe(self, agent, utt):
         """Agent `agent` hears utterance `utt` (its own or another's). Only that agent's store is touched.
         Another agent's turn is queued; the agent's own turn ends any hold and flushes the queue first."""
+        if self._latest_round is None or utt["round"] > self._latest_round:
+            self._latest_round = utt["round"]
         if utt["speaker"] != agent:
             self._pending[agent].append(utt)
             return
         self._hold[agent] = None
+        self._spoke[agent] = utt["round"]
         self._flush(agent)
         self._write(agent, utt)
 
@@ -157,6 +165,8 @@ class WMTMMemory:
     def context_for(self, agent, prompt, hide_round=None):
         """hide_round=r (collapse mode, move.hide_current_round): others' round-r turns stay out of the agent's
         WMTM, hence out of recall and items(), until the agent's own round-r turn is observed."""
+        if hide_round is None and self._latest_round is not None and self._spoke[agent] != self._latest_round:
+            hide_round = self._latest_round      # S1 fix 2d: agent has not committed in the current round yet
         self._hold[agent] = hide_round
         self._flush(agent)
         return self.mem[agent].context_for(prompt)

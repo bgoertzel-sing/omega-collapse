@@ -33,6 +33,7 @@ class RunConfig:
     write_jsonl: bool = True                     # INTERFACES.md s1 transcript.jsonl next to transcript.txt
     total_rounds: Optional[int] = None           # None = vendored config TOTAL_ROUND (200)
     out_dir: str = "runs/tmp"
+    overwrite: bool = False      # S1 fix 2a: True = delete an existing out_dir first; False = refuse
     agent_models: Optional[tuple] = None         # (A, B, C) model ids; None = vendored gpt-4o-mini x3
     referee_model: Optional[str] = None          # None = vendored gpt-4o-mini
     embed_fn: Optional[Callable] = None          # text -> list[float]; None = vendored text-embedding-3-large

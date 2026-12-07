@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 43715.84it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6338.84it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16612.59it/s]
+Fresh mode: randomly created 3 Agents, running 3 rounds...
+{"out": "/hive/protomega/work/omega-collapse/pilot/FLAT3/D_s0_r3", "status": "ok", "records": 19, "rounds_done": 3, "err": null}

@@ -41,8 +41,21 @@ class BgeEmbedder:
     def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5", revision: str = REVISION):
         self.model_name, self.revision = model_name, revision
         self._m = None
+        self._cache = {}    # text -> vector; same model/CPU/text => same vector, only avoids re-encoding (cos answer-2)
 
     def embed(self, texts):
+        texts = list(texts)
+        if not texts:
+            return np.zeros((0, 384))
+        new = list(dict.fromkeys(t for t in texts if t not in self._cache))
+        if new:
+            # encode one text per call: BGE output depends on batch composition at ~1e-7
+            # (canary 02:55 FAIL), so batch-1 makes each vector a pure function of its text.
+            for t in new:
+                self._cache[t] = self._encode([t])[0]
+        return np.stack([self._cache[t] for t in texts])
+
+    def _encode(self, texts):
         if self._m is None:
             from sentence_transformers import SentenceTransformer
             self._m = SentenceTransformer(self.model_name, device="cpu", revision=self.revision,
