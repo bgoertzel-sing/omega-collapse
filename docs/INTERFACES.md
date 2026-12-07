@@ -70,9 +70,12 @@ Written by S0c (protomega2). Read by `omega_collapse.eval.pipeline` and `omega_c
 - Backfill for a finished run without gate.json: `python3 -m omega_collapse.gate --backfill runs/<run_id>`
   (seed from omega_run.json, records from `<NAME>_log.txt`, index from `rag_database/`, opened on a copy). If a
   field cannot be derived truthfully it writes no file and prints why (exit 2). It refuses when a written record
-  is missing from the index (whether its vector was zero is unknown), and when transcript.jsonl stops before the
-  last turn of round total_rounds (a zero retrieval-query vector leaves nothing on disk, so an early stop may have
-  been one). Such a run reaches the pipeline as "no gate.json" (STOP_HARNESS), not with an "indexed < written"
+  is missing from the index (whether its vector was zero is unknown), and when the run did not complete (a zero
+  retrieval-query vector leaves nothing on disk, so an early stop may have been one). Completion is read from
+  transcript.txt: the vendored runner prints a round's `[Round N] (...)` log lines only after the round finished,
+  so the run is complete when rounds 1..total_rounds all have them. Turn counts per round are not used (they vary:
+  no reactions after a non-interaction). total_rounds=None in omega_run.json (run started without --rounds) means
+  the vendored default, 200 at the recorded vendored_sha; an unknown sha is refused. Such a run reaches the pipeline as "no gate.json" (STOP_HARNESS), not with an "indexed < written"
   reason.
 - Arms C/D: only the vendored RAG store that every arm writes is counted; the WMTM provider's own store is not
   (to be added here before arm C runs count toward a decision).

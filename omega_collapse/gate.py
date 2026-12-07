@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -112,31 +113,51 @@ def read_log(path: Path) -> list:
     return recs
 
 
-def check_transcript_complete(run_dir: Path, total_rounds) -> None:
+# Vendored config.TOTAL_ROUND at the sha the harness records in omega_run.json; a run started without --rounds
+# stores total_rounds=None and ran this many rounds (tests/test_gate.py checks it against simulation.config).
+VENDORED_TOTAL_ROUND = {"39f2c712a0808b2a13912705eb4c4a279b74ac25": 200}
+_ROUND_DONE = re.compile(r"^\[Round (\d+)\] \(")
+
+
+def resolve_total_rounds(meta: dict) -> int:
+    tr = meta.get("total_rounds")
+    if tr is None:
+        sha = meta.get("vendored_sha")
+        if sha not in VENDORED_TOTAL_ROUND:
+            raise GateRefused(f"zero_embeddings: omega_run.json has total_rounds=None and vendored_sha={sha!r}, "
+                              "whose default round count is not known, so an early stop cannot be ruled out")
+        return VENDORED_TOTAL_ROUND[sha]
+    if isinstance(tr, bool) or not isinstance(tr, int) or tr < 1:
+        raise GateRefused(f"zero_embeddings: omega_run.json has total_rounds={tr!r}, so an early stop cannot be "
+                          "ruled out")
+    return tr
+
+
+def check_transcript_complete(run_dir: Path, total_rounds: int) -> None:
     """zero_embeddings also counts retrieval-query vectors, which leave nothing on disk. The guard aborts a run on
-    the first zero vector, so a run that stopped before its last turn may have hit one; refuse it (never guess).
-    Complete = the transcript reaches round total_rounds and that round has as many turns as the fullest round."""
-    if isinstance(total_rounds, bool) or not isinstance(total_rounds, int) or total_rounds < 1:
-        raise GateRefused(f"zero_embeddings: omega_run.json has total_rounds={total_rounds!r}, so the transcript "
-                          "cannot be checked for an early stop")
-    path = run_dir / "transcript.jsonl"
+    the first zero vector, so a run that stopped early may have hit one; refuse it (never guess).
+    Completion marker: the vendored runner (runner.py:171) calls env.print_log() only after a round completes, so
+    transcript.txt has "[Round N] (" lines exactly for completed rounds. Complete = rounds 1..total_rounds all there.
+    (Turn counts per round vary in real runs, e.g. no reactions after a non-interaction, so they are not used.)"""
+    path = run_dir / "transcript.txt"
     if not path.exists():
-        raise GateRefused("zero_embeddings: transcript.jsonl is missing, so an early stop (possibly on a zero "
+        raise GateRefused("zero_embeddings: transcript.txt is missing, so an early stop (possibly on a zero "
                           "retrieval-query vector) cannot be ruled out")
-    turns, i = Counter(), 0
+    done = set()
     try:
         with path.open(encoding="utf-8") as fh:
-            for i, line in enumerate(fh, 1):
-                if line.strip():
-                    turns[int(json.loads(line)["round"])] += 1
-    except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError) as e:
-        raise GateRefused(f"zero_embeddings: transcript.jsonl unreadable at line {i} ({e})") from None
-    last = max(turns) if turns else 0
-    if last < total_rounds or turns[total_rounds] < max(turns.values()):
-        raise GateRefused(f"zero_embeddings: the transcript stops early (round {last} of {total_rounds}, "
-                          f"{turns[last] if turns else 0} turns in its last round), and the disk does not record "
-                          "whether the run stopped on an all-zero retrieval-query vector (such a run fails the "
-                          "gate)")
+            for line in fh:
+                m = _ROUND_DONE.match(line)
+                if m:
+                    done.add(int(m.group(1)))
+    except (OSError, UnicodeDecodeError) as e:
+        raise GateRefused(f"zero_embeddings: transcript.txt unreadable ({e})") from None
+    missing = sorted(set(range(1, total_rounds + 1)) - done)
+    if missing:
+        raise GateRefused(f"zero_embeddings: the run did not complete ({total_rounds - len(missing)} of "
+                          f"{total_rounds} rounds have their end-of-round log in transcript.txt; first missing "
+                          f"round {missing[0]}), and the disk does not record whether it stopped on an all-zero "
+                          "retrieval-query vector (such a run fails the gate)")
 
 
 def backfill(run_dir) -> dict:
@@ -156,7 +177,7 @@ def backfill(run_dir) -> dict:
         raise GateRefused(f"seed: omega_run.json unreadable ({e})") from None
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise GateRefused(f"seed: omega_run.json has seed={seed!r}")
-    check_transcript_complete(run_dir, meta_d.get("total_rounds"))
+    check_transcript_complete(run_dir, resolve_total_rounds(meta_d))
     logs = sorted(run_dir.glob("*_log.txt"))
     if not logs:
         raise GateRefused("records_written: no <NAME>_log.txt memory logs in the run directory")

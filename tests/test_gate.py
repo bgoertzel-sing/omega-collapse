@@ -110,6 +110,42 @@ def test_zeroed_query_vector_fails(tmp_path):
     assert not (d / "gate.json").exists()
 
 
+def test_backfill_completion_marker(tmp_path):
+    """Review 2: completion is read from transcript.txt end-of-round logs, not from turn counts. A complete run whose
+    last round is short (no reactions) is backfilled; a run whose last end-of-round log is missing is refused;
+    total_rounds=None resolves to the vendored default (200), so this 3-round run then counts as incomplete."""
+    d = _run(tmp_path, name="A_s4c")
+    live = _gate(d)
+    (d / "gate.json").unlink()
+    txt = d / "transcript.txt"
+    full = txt.read_text(encoding="utf-8").splitlines(keepends=True)
+    assert any(l.startswith(f"[Round {ROUNDS}] (REACTION)") for l in full)
+    txt.write_text("".join(l for l in full if not l.startswith(f"[Round {ROUNDS}] (REACTION)")), encoding="utf-8")
+    assert G.backfill(d) == live                          # short final round, run complete: not refused
+    txt.write_text("".join(l for l in full if not l.startswith(f"[Round {ROUNDS}] (")), encoding="utf-8")
+    with pytest.raises(G.GateRefused, match=f"first missing round {ROUNDS}"):
+        G.backfill(d)
+    txt.write_text("".join(full), encoding="utf-8")
+    meta_p = d / "omega_run.json"
+    meta = json.loads(meta_p.read_text())
+    meta_p.write_text(json.dumps(dict(meta, total_rounds=None)))
+    with pytest.raises(G.GateRefused, match=f"{ROUNDS} of 200 rounds"):
+        G.backfill(d)
+    meta_p.write_text(json.dumps(dict(meta, total_rounds=None, vendored_sha="unknown")))
+    with pytest.raises(G.GateRefused, match="default round count is not known"):
+        G.backfill(d)
+    assert not (d / "gate.json").exists()
+
+
+def test_vendored_default_rounds_match_vendor():
+    import inspect
+    from simulation import config as vcfg
+    from omega_harness import run as hrun
+    src = inspect.getsource(hrun)
+    for sha, n in G.VENDORED_TOTAL_ROUND.items():
+        assert sha in src and n == vcfg.TOTAL_ROUND
+
+
 class _DropOne:
     """Index proxy that silently loses the 3rd add (the store still returns an id)."""
     def __init__(self, col):
