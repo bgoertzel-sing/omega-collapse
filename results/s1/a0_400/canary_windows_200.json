@@ -1,0 +1,42 @@
+{
+ "label": "EXPLORATORY",
+ "thresholds": {
+  "range": [
+   0.09,
+   0.2
+  ],
+  "max_abs_slope": 0.02
+ },
+ "runs": {
+  "A0_s0": {
+   "n_rounds": 200,
+   "windows": {
+    "200": {
+     "window": [
+      101,
+      200
+     ],
+     "within_first": 0.11598687767982482,
+     "slope_per100": 0.03643743558363479,
+     "range_ok": true,
+     "slope_ok": false
+    }
+   }
+  },
+  "A0_s1": {
+   "n_rounds": 200,
+   "windows": {
+    "200": {
+     "window": [
+      101,
+      200
+     ],
+     "within_first": 0.13289607763290406,
+     "slope_per100": 0.037220073468757366,
+     "range_ok": true,
+     "slope_ok": false
+    }
+   }
+  }
+ }
+}
