@@ -7,7 +7,7 @@ You asked whether the A0 baseline levels off when runs go to 400 rounds instead 
 - **s0 plateaus from about round 350.** Its slope falls under the 0.02 limit at the window ending 350 (0.0152) and stays under at 400 (0.0061). It settles at a within_first of about 0.19, close to the 0.2 upper bound of the range check.
 - **s1 does not clearly plateau by round 400.** Its slope goes back and forth across the limit (ok, ok, fail, ok, fail at 0.0204). Its level is still climbing: 0.093, 0.095, 0.104, 0.116, 0.125.
 
-The range check passes in every window for both seeds. So A0 does not settle within 400 rounds as a general rule. If A0 must be frozen, my recommendation is either more seeds or longer runs (s1 may need more than 400 rounds), or to accept the frozen-harness STOP. That is your decision. Review gaps (a), (b) and (c) are closed below. Everything is on branch hive/t-2026-12-07-omega-collapse-s1-a0-plateau-v2, local only.
+The range check passes in every window for both seeds. So A0 does not settle within 400 rounds as a general rule. If A0 must be frozen, my recommendation is either more seeds or longer runs (s1 may need more than 400 rounds), or to accept the frozen-harness STOP. That is your decision. Review gaps (a), (b) and (c) are closed below. After review 1, the run directories are committed with SHA256SUMS, the DeepSeek token counts are stated, and the s1_run gate edit made in the merge is disclosed (see Review 1 follow-ups). Everything is on branch hive/t-2026-12-07-omega-collapse-s1-a0-plateau-v2, local only.
 
 ## Branch and tests
 - Branch hive/t-2026-12-07-omega-collapse-s1-a0-plateau-v2
@@ -109,3 +109,29 @@ drwx------  2 protomega protohive 4096 Sep 10 19:16 gh
 $ test -r /hive/protomega/secrets/openai_key; echo rc=$?
 rc=1
 ```
+
+## Review 1 follow-ups
+### Run directories committed
+- results/s1/a0_400/transcripts/A0_s0 and A0_s1 now hold everything the pilot committed for its runs: transcript.jsonl, transcript.txt, the agent logs, 3agents_models.txt, omega_run.json, flags.json, gate.json and chat_stats.json.
+- SHA256SUMS covers all 20 files.
+- rag_database was left out, as in the pilot.
+- A secret-pattern scan over these files found nothing.
+
+### DeepSeek spend (chat_stats.json, verbatim counters)
+| run | calls | retries | length_cut | prompt_tokens | completion_tokens |
+|---|---|---|---|---|---|
+| A0_s0 (400 rounds) | 4746 | 1 | 2343 | 18,505,033 | 666,643 |
+| A0_s1 (400 rounds) | 5454 | 0 | 2696 | 22,531,271 | 769,221 |
+| total | 10200 | 1 | 5039 | 41,036,304 | 1,435,864 |
+
+- Model: deepseek/deepseek-v4-flash-0731 for all three agents and the referee (omega_run.json).
+- Other settings: embedder bge_embed_fn, vendored_sha 39f2c712, topic null.
+- reasoning_tokens is 0 and empty is 0 for both runs.
+
+### A change I made in the merge (left out of my first report)
+Merge 1e9e007 did not keep the pilot's s1_run gate block as it was, so "both sides kept" was not quite accurate.
+
+- **What changed:** s1_run now updates the gate.json that main's gate.finish writes. Before, it overwrote that file with counters copied from the transcript.
+- **Why:** this follows main's INTERFACES section 6 (gate.json is owned by gate.finish).
+- **Effect:** the new gate files report records written and indexed (4721 and 5781), not transcript records (2373 and 2727, still kept as transcript_records). The pilot's gate files showed matching numbers, such as 1289/1289, because of the old overwrite.
+- **Not tested:** no test covers s1_run's gate path.
