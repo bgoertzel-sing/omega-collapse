@@ -1,0 +1,11 @@
+........................................................................ [ 48%]
+.......................................................................s [ 97%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_guard.py: 63 warnings
+  /hive/protomega/work/omega-collapse/repo/vendor/semantic-collapse-replication/simulation/memory.py:71: UserWarning: [MemoryStore] skip indexing due to zero embedding.
+    warnings.warn("[MemoryStore] skip indexing due to zero embedding.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+146 passed, 1 skipped, 63 warnings in 405.81s (0:06:45)
+rc=0
