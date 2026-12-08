@@ -1,0 +1,7 @@
+Gap (a) discarded D_s0 run - evidence collected 11:19
+- dir: pilot/DISCARDED/D_s0_r41_quadratic_embed ; DISCARDED.txt verbatim:
+  "Discarded 2026-12-05 02:44 UTC: SIGTERM at round 41/200 (cos answer-2). Reason: quadratic uncached BGE re-embedding in D-thin (controller.check, Scorer.score, wmtm recall) -> per-round time grew 3.2->8.6+ min. Not counted in any analysis."
+- reviewer said "36-round"; on-disk transcript.jsonl: 131 records, rounds 1..41 (last round partial?). Started 23:15:26 (pilot_queue.log l15), killed 02:44:05-02:44:23 rc=143. Wall ~3h29m.
+- usage: no chat_stats.json in discarded dir (STATS_PATH dump added later) -> exact tokens not recorded. Estimate from D_s1 (200 rds): 11.73M prompt + 0.36M completion tok, 2369 calls. 41/200 linear => ~2.4M prompt + ~74k compl tok (upper-ish, prompt grows w/ rounds -> likely less).
+- separate: parked/D_s0_aborted_parallel_2155 = accidental parallel start 12-04 21:55, 0 transcript records, aborted 21:58, ~0 spend.
+- fix: commit 928c5aa (embed cache).

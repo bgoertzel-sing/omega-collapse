@@ -124,3 +124,37 @@ def test_missing_embeddings_without_lookup_raises():
     p = dp.DiversityPacker()
     with pytest.raises(RuntimeError):
         p.pack_context("A", 5, [{"id": "x", "round": 1, "rel": 1, "tokens_est": 5}], CFG, None)
+
+
+def test_cooldown_streak_counts_rounds_with_same_round_reaction_call():
+    # [SI 2.5 para 5] "selected in two successive rounds": a round's picks are the union of its main
+    # and reaction calls (S1 fix 2c). Round 20 main picks m1, a round-20 reaction call picks only m2,
+    # round 21 picks m1 again -> m1 was selected in rounds 20 and 21 -> ineligible in 22 and 23.
+    p = dp.DiversityPacker()
+    mk = lambda: [cand(1, 2, basis(0), rel=0.9), cand(2, 3, basis(1), rel=0.1)]
+    assert "m1" in p.pack_context("A", 20, mk(), CFG, None)["selected_ids"]
+    assert p.pack_context("A", 20, [cand(2, 3, basis(1), rel=0.1)], CFG, None)["selected_ids"] == ["m2"]
+    assert "m1" in p.pack_context("A", 21, mk(), CFG, None)["selected_ids"]
+    assert "m1" not in p.pack_context("A", 22, mk(), CFG, None)["selected_ids"]
+    assert "m1" not in p.pack_context("A", 23, mk(), CFG, None)["selected_ids"]
+    assert "m1" in p.pack_context("A", 24, mk(), CFG, None)["selected_ids"]
+
+
+def test_same_round_repeat_is_not_a_streak():
+    # Two calls in ONE round are one selection round, not two successive rounds.
+    p = dp.DiversityPacker()
+    mk = lambda: [cand(1, 2, basis(0), rel=0.9), cand(2, 3, basis(1), rel=0.1)]
+    for _ in range(3):
+        assert "m1" in p.pack_context("A", 30, mk(), CFG, None)["selected_ids"]
+    assert "m1" in p.pack_context("A", 31, mk(), CFG, None)["selected_ids"]  # 2nd round of streak
+    assert "m1" not in p.pack_context("A", 32, mk(), CFG, None)["selected_ids"]
+
+
+def test_cooldown_starts_next_round_not_rest_of_current():
+    # "ineligible for the next two rounds": a reaction call later in the round that completes the streak
+    # may still use the item.
+    p = dp.DiversityPacker()
+    mk = lambda: [cand(1, 2, basis(0), rel=0.9), cand(2, 3, basis(1), rel=0.1)]
+    p.pack_context("A", 40, mk(), CFG, None)
+    p.pack_context("A", 41, mk(), CFG, None)
+    assert "m1" in p.pack_context("A", 41, mk(), CFG, None)["selected_ids"]

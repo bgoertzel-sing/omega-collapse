@@ -1,0 +1,78 @@
+2026-12-07 18:41 UTC
+- Canary passed: scripts/a0_windows.py run on pilot/A0_s0 with A0W_CACHE=score_ds/cache gives within 0.11599 and slope 0.03644 for the window ending at round 200. These equal the pilot report's figures (.116 and .0364).
+- The "range" figure is late-window within_first (rounds 101-200), not first-window diversity.
+- The new A0_s0 is a FRESH run, not a resume. Its transcript.jsonl differs from the pilot's at char 90. So the windows differ from the pilot because it is a different trajectory.
+- Partial results for the new A0_s0, EXPLORATORY, at 265 rounds:
+  - window ending 200: within .138, slope .080
+  - window ending 250: within .165, slope .025
+  - range passes in both windows; slope fails in both (limit .02)
+- Cache for the new runs: a0_400/a0w_cache.
+- Env needed: PYTHONPATH=repo and A0W_CACHE, plus EMBEDDING_* from the environment.
+2026-12-07 18:51 UTC
+- Length-cap check, rounds <=200:
+  - pilot A0_s0: 1289 utterances, mean 858 chars, 89.7% not ending in . ! ? (heuristic)
+  - new A0_s0: 1376 utterances, mean 862 chars, 90.3%
+  - So the 200-token cap clips about the same share in both runs. It is not a confound between them, but it is a property of the harness and should be noted in the report.
+- Utterance count differs, 1289 vs 1376 for the same rounds. Check why before reporting (retries? speaker order?).
+2026-12-07 18:52 UTC
+- Utterance count explained: the number of utterances per round varies from 3 to 9 in both runs. Agents choose whether to speak each round, so the count is part of the trajectory itself, not a harness difference. Speakers are balanced in both runs.
+- 1289 vs 1376 utterances therefore reflects trajectory variance. Resolved.
+2026-12-07 20:06 UTC
+- oom_kill went from 64 to 65 between 18:54 and 20:02. A0_s0 (pid 194744) survived; the victim is unknown because there is no dmesg access.
+- The cgroup is shared and near its limit: memory.current 8.33 GB of 8.59 GB (anon 7.13 GB).
+- RSS by process:
+  - openclaw-gateway x3: about 4.26 GB
+  - protomega2 cetta (pid 296967): 1.48 GB
+  - A0_s0 harness: 0.74 GB
+  - iter x2: about 0.2 GB
+- Risk: A0_s0 or A0_s1 could be OOM-killed by other bots' load. Those processes are not mine and I won't touch them. Watch oom_kill and the transcript mtime.
+- 20:36 partial s0 (n_rounds 377), EXPLORATORY: end200 .138/.080; end250 .165/.025; end300 .175/.025; end350 .185/.015 (first slope_ok). within_first rising toward 0.2 upper bound. File partial_r350_windows.json
+- 21:17 s0 FINAL windows (400 rounds): end400 .1896/.0061 ok/ok; earlier windows identical to partial.
+2026-12-08 03:47 UTC
+- Interim s1 check, EXPLORATORY. Read-only snapshot snap_s1_r200 (n_rounds 210; last line dropped in case it was partial).
+  - Window ending 200 (rounds 101-200): within .0926, slope .0165. Range ok, but only just above the lower bound .09. Slope ok.
+  - Pilot A0_s1 at 200 had slope .037. The fresh s1 is a different trajectory (same as for s0), so it is not comparable round-for-round.
+  - New s0 at 200 had .138/.080, so the two seeds differ widely at 200.
+- Production A0_s1 run untouched. Output: interim_s1_windows.json.
+- Correction 03:49: an earlier line here said tools/formalize_metta.py timed out. That was not observed and has been removed.
+2026-12-08 05:16 UTC
+- Interim s1 check 2, EXPLORATORY. Snapshot snap_s1_r250 (n_rounds 272; last line dropped).
+  - Window ending 200: .0926 / .0165, identical to the 03:47 run (consistency check passed).
+  - Window ending 250 (rounds 151-250): within .0954, slope .0001. Range ok, slope ok.
+- s1 is flat but sits low in the range (~.09-.10). s0 ended high (.1896) at 400. The two seeds plateau at different levels.
+- Output: interim250_s1_windows.json. Production run untouched.
+2026-12-08 06:02 UTC
+- Interim s1 check 3, EXPLORATORY. Snapshot snap_s1_r300 (n_rounds 309; last line dropped).
+- The shell tool timed out at 5s. The script still finished: the JSON is complete and parses, n_rounds 309, err empty.
+  - Window 200: .0926 / .0165, same as before.
+  - Window 250: .0954 / .0001, same as before.
+  - Window 300 (rounds 201-300): within .1036, slope .0353 per 100. Range ok, SLOPE FAILS (> .02).
+- s1 went flat around 250, then drifted up again. Not a plateau at 300. The 350 and 400 windows decide it.
+- Output: interim300_s1_windows.json. Production run untouched.
+2026-12-08 07:30 UTC
+- Interim s1 check 4, EXPLORATORY. Snapshot snap_s1_r350 (n_rounds 373; last line dropped).
+- My first read at 07:29:42 came too early: the background script had not written the JSON yet, so the parse failed. Re-read at 07:30:27: 964 bytes, err empty.
+  - Windows 200/250/300: reproduce exactly.
+  - Window 350 (rounds 251-350): within .1161, slope .0165 per 100. Range ok, slope ok.
+- Within-range level keeps rising: .0926 -> .0954 -> .1036 -> .1161.
+- Output: interim350_s1_windows.json. Production run untouched.
+2026-12-08 08:17 UTC
+- FINAL, EXPLORATORY. s1 finished 08:03:49: rc=0, rounds_done 400, gate.json status ok, zero_embeddings 0, oom_kill still 65.
+- Ran final_windows.json on full A0_s0 + A0_s1. err empty.
+- s0 (within / slope per 100):
+  - 200: .1384 / .0803 (slope F)
+  - 250: .1652 / .0253 (slope F)
+  - 300: .175 / .0254 (slope F)
+  - 350: .1846 / .0152 (ok)
+  - 400: .1896 / .0061 (ok)
+- s1 (within / slope per 100):
+  - 200: .0926 / .0165 (ok)
+  - 250: .0954 / .0001 (ok)
+  - 300: .1036 / .0353 (slope F)
+  - 350: .1161 / .0165 (ok)
+  - 400: .1254 / .0204 (slope F, marginal)
+- Range ok in every window.
+- Reading:
+  - s0 plateaus from about 350 by the frozen slope check.
+  - s1 does NOT clearly plateau by 400: level still rising, slope at the .02 limit.
+- s1 interim snapshot windows 200-350 equal the final values exactly.

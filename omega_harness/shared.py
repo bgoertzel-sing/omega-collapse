@@ -54,7 +54,7 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
     _STATE.update(orig_next=FA.decide_next, orig_react=FA.decide_reaction, orig_main=FA._build_chat_messages_for_main,
                   orig_llm=agents.call_llm, turn=0, pending=None, names=[])
     mp, hook = cfg.memory_provider, cfg.move_hook
-    jf = open(jsonl_path, "a", encoding="utf-8")
+    jf = open(jsonl_path, "w", encoding="utf-8")
     _STATE["jf"] = jf
 
     def record(agent, rnd, text, move):

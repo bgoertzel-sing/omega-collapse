@@ -1,0 +1,65 @@
+{
+ "runs": [
+  {
+   "run_id": "A_s1",
+   "arm": "A",
+   "seed": 1,
+   "n_utterances": 1140,
+   "n_rounds": 200,
+   "within_late_first": 0.12301618456840516,
+   "within_late_reanchored": 0.09633932709693908,
+   "divergence_late": 0.06039845943450928,
+   "late_slope_per100": 0.011081106734998274,
+   "vendi_late": 0.08416195514592836,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 269.55555555555554,
+    "late_new_per_window": 125.5,
+    "late_early_ratio": 0.46558120362737015,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "A_s1",
+    "lexical_tokens": 106299,
+    "vocabulary_size": 5223,
+    "trajectory_observed_rate_per_100": 4.913498715886321,
+    "trajectory_unigram_rate_per_100": 3.9547353755473504,
+    "trajectory_observed_minus_unigram": 0.9587633403389701,
+    "early_1_5_observed_rate_per_100": 10.248980829486877,
+    "early_1_5_unigram_rate_per_100": 8.931789104333467,
+    "early_1_5_observed_minus_unigram": 1.3171917251534104,
+    "late_11_20_observed_rate_per_100": 2.352257605008153,
+    "late_11_20_unigram_rate_per_100": 1.6099770310312573,
+    "late_11_20_observed_minus_unigram": 0.7422805739768958
+   },
+   "ngram4_repetition_late": 0.19336462741728733,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  }
+ ],
+ "failed_runs": [],
+ "cross_run": {},
+ "thresholds": {
+  "go_margin": 0.03,
+  "judge_noninferiority": 0.3,
+  "p_vs_b_band": 0.03,
+  "d_equals_p_band": 0.03,
+  "a0_max_abs_late_slope": 0.02,
+  "a0_within_range": [
+   0.09,
+   0.2
+  ],
+  "transfer_b_minus_a": 0.06,
+  "seed_disagreement": 0.03
+ },
+ "embedding": {
+  "api_calls": 38,
+  "api_texts": 1186,
+  "cache_hits": 1,
+  "est_cost_usd": 0.0614936725,
+  "fake": false,
+  "served_model": "WhereIsAI/UAE-Large-V1"
+ }
+}

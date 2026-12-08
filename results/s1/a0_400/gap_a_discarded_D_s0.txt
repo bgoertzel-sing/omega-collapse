@@ -1,0 +1,32 @@
+## Gap (a): the discarded D_s0 run (written 2026-12-07 20:13 UTC from files on disk)
+
+Where it is: pilot/DISCARDED/D_s0_r41_quadratic_embed/ (the full run directory, kept, not deleted)
+
+What DISCARDED.txt says, verbatim:
+"Discarded 2026-12-05 02:44 UTC: SIGTERM at round 41/200 (cos answer-2). Reason: quadratic uncached BGE re-embedding in D-thin (controller.check, Scorer.score, wmtm recall) -> per-round time grew 3.2->8.6+ min. Not counted in any analysis."
+
+Timeline from pilot_queue.log:
+- Started 2026-12-04 23:15:26.
+- 01:42: slowdown diagnosed. Utterance length was flat, there were no 429s or retries, and the suspected cause was per-round overhead growing in RAG / D-thin.
+- 02:44:05: HOLD3 set on cos answer-2.
+- 02:44:23: "done DS D s0 rc=143", i.e. SIGTERM. oom_kill was 57 and the run was not OOM-killed.
+
+Size:
+- 131 utterances, max round 41, 116,037 characters of transcript text.
+- The rounds are 1-based, so the order's "36 rounds" does not match the files. The highest round in the transcript is 41. Round 36 shows up in d_s0_timing.log at 04:39, but that is the replacement run, not this one.
+
+Cost:
+- Wall time: about 3 h 29 min of serial queue time.
+- API: 131 DeepSeek chat completions for the utterances, plus D-thin calls. The exact count wasn't logged; the run predates the STATS counters.
+- No scoring cost, because the run was never scored.
+
+Why it was discarded and not kept:
+- The fix (a BGE embedding cache in embed.py) changes the D-arm code path's timing and not its outputs.
+- The rerun started from round 1 with the same seed on the fixed code, so that every D_s0 round comes from one code version.
+- None of the 41 rounds were used in any reported number.
+
+The only other aborted D_s0 is parked/D_s0_aborted_parallel_2155/:
+- It is an accidental parallel start, aborted at 21:58 on 2026-12-04. pgrep is missing in the container, so the wait loop fell through and started a second run (pilot_queue.log line 10).
+- Its transcript.jsonl is 0 bytes, so no rounds were generated.
+- Cost: under 3 minutes and no completed utterances.
+- So there is no run on disk that stopped at round 36. The "36-round" run in the order is most likely D_s0_r41 above. I'll ask the reviewer to confirm.

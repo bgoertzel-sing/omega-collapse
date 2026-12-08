@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 47429.62it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13944.58it/s]
+CANARY texts=20 calls=20 vectors=210 bit_equal=210 max_abs_diff=0.000e+00 t_cached=50.0s t_uncached=386.8s max_diff_vs_old_batched_path=2.086e-07
+CANARY PASS

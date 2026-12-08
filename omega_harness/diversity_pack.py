@@ -36,7 +36,7 @@ DEDUP_COS = 0.93
 MAXSIM_COS = 0.80
 # [SI 2.5 para 5] "if an item was selected in two successive rounds, it became temporarily
 # ineligible for the next two rounds"
-STREAK_LEN, COOLDOWN_ROUNDS = 2, 2
+STREAK_LEN, COOLDOWN_ROUNDS = 2, 2   # STREAK_LEN=2 is "two successive rounds" (round_sel & prev_round_sel)
 # [SI 2.5 para 6] "farthest-first seed initialization, and two rounds of Lloyd-style
 # assignment and centroid update"
 LLOYD_ITERS = 2
@@ -108,9 +108,9 @@ class DiversityPacker:
 
     def __init__(self, emb_lookup: Optional[Callable[[str, List[str]], Dict[str, list]]] = None):
         self.emb_lookup = emb_lookup
-        self.last_selected: Dict[str, set] = {}      # agent -> ids picked in previous call
-        self.streak: Dict[str, Dict[str, int]] = {}  # agent -> id -> consecutive selections
-        self.cool_until: Dict[str, Dict[str, int]] = {}  # agent -> id -> first eligible round
+        self.round_sel: Dict[str, set] = {}       # agent -> ids picked in its latest round (all calls)
+        self.prev_round_sel: Dict[str, set] = {}  # agent -> ids picked in the round before that, if r-1
+        self.cool_until: Dict[str, Dict[str, tuple]] = {}  # agent -> id -> (first, last) ineligible round
         self.last_round: Dict[str, int] = {}
 
     # -- candidate embeddings: the vendored search_top_m does not return them --
@@ -126,20 +126,20 @@ class DiversityPacker:
         return cands
 
     def _cooldown_update(self, agent: str, cur_round: int, picked: List[str]):
-        """[SI 2.5 para 5] track consecutive-round selection streaks per item."""
-        st = self.streak.setdefault(agent, {})
-        cu = self.cool_until.setdefault(agent, {})
+        """[SI 2.5 para 5] "if an item was selected in two successive rounds, it became temporarily
+        ineligible for the next two rounds". S1 fix 2c: a round's selection is the UNION of all pack
+        calls in that round (main turn and reaction turns), so a same-round reaction call neither breaks
+        nor extends a streak; several calls in one round count as one round."""
         prev_round = self.last_round.get(agent)
-        prev = self.last_selected.get(agent, set()) if prev_round == cur_round - 1 else set()
-        new_st = {}
-        for i in picked:
-            new_st[i] = st.get(i, 0) + 1 if i in prev else 1
-            if new_st[i] >= STREAK_LEN:
-                cu[i] = cur_round + COOLDOWN_ROUNDS + 1   # ineligible for the next 2 rounds
-                new_st[i] = 0
-        self.streak[agent] = new_st
-        self.last_selected[agent] = set(picked)
-        self.last_round[agent] = cur_round
+        if prev_round == cur_round:
+            self.round_sel[agent] |= set(picked)
+        else:
+            self.prev_round_sel[agent] = self.round_sel.get(agent, set()) if prev_round == cur_round - 1 else set()
+            self.round_sel[agent] = set(picked)
+            self.last_round[agent] = cur_round
+        cu = self.cool_until.setdefault(agent, {})
+        for i in self.round_sel[agent] & self.prev_round_sel[agent]:     # selected in rounds r-1 and r
+            cu[i] = (cur_round + 1, cur_round + COOLDOWN_ROUNDS)         # ineligible in rounds r+1..r+2 only
 
     def pack_context(self, agent: str, cur_round: int, cands: List[Dict], cfg, q_emb) -> Dict:
         from simulation.retrieval import _token_budget_for_round
@@ -149,7 +149,10 @@ class DiversityPacker:
         used = {"near": 0, "mid": 0, "far": 0}
 
         cu = self.cool_until.get(agent, {})
-        pool = [dict(c) for c in cands if cu.get(c.get("id"), 0) <= cur_round]   # [SI 2.5 para 5]
+        def cooling(i):   # [SI 2.5 para 5] "ineligible for the next two rounds" (not the rest of round r)
+            lo, hi = cu.get(i, (1, 0))
+            return lo <= cur_round <= hi
+        pool = [dict(c) for c in cands if not cooling(c.get("id"))]              # [SI 2.5 para 5]
         pool = [c for c in pool if _tokens(c) > 0]
         pool = self._attach_embeddings(agent, pool)
         pool = dedup(pool, cur_round)                                            # [SI 2.5 para 4]

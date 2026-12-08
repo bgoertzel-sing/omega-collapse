@@ -1,0 +1,202 @@
+{
+ "pairs": 4,
+ "repeats": 3,
+ "score_items": 32,
+ "calls": 12,
+ "exact_agreement": 0.71875,
+ "within1_agreement": 1.0,
+ "weighted_kappa": 0.7583892617449665,
+ "mean_abs_delta_quality": 0.28125,
+ "max_abs_delta_quality": 1.0,
+ "preference_agreement": 1.0,
+ "items": [
+  {
+   "a": [
+    "D_s0",
+    17
+   ],
+   "b": [
+    "B_s2",
+    17
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    },
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    },
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  },
+  {
+   "a": [
+    "D_s1",
+    20
+   ],
+   "b": [
+    "B_s0",
+    20
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 3
+     }
+    },
+    {
+     "X": {
+      "coherence": 3,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    },
+    {
+     "X": {
+      "coherence": 3,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  },
+  {
+   "a": [
+    "P_s0",
+    17
+   ],
+   "b": [
+    "B_s2",
+    17
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 3
+     }
+    },
+    {
+     "X": {
+      "coherence": 3,
+      "interesting": 3
+     },
+     "Y": {
+      "coherence": 2,
+      "interesting": 2
+     }
+    },
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 3
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  },
+  {
+   "a": [
+    "D_s1",
+    17
+   ],
+   "b": [
+    "B_s0",
+    17
+   ],
+   "scores": [
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    },
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 4,
+      "interesting": 2
+     }
+    },
+    {
+     "X": {
+      "coherence": 4,
+      "interesting": 4
+     },
+     "Y": {
+      "coherence": 3,
+      "interesting": 2
+     }
+    }
+   ],
+   "more_interesting": [
+    "X",
+    "X",
+    "X"
+   ]
+  }
+ ]
+}

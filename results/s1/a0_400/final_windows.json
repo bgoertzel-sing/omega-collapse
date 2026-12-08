@@ -1,0 +1,122 @@
+{
+ "label": "EXPLORATORY",
+ "thresholds": {
+  "range": [
+   0.09,
+   0.2
+  ],
+  "max_abs_slope": 0.02
+ },
+ "runs": {
+  "A0_s0": {
+   "n_rounds": 400,
+   "windows": {
+    "200": {
+     "window": [
+      101,
+      200
+     ],
+     "within_first": 0.13837700486183166,
+     "slope_per100": 0.08025916778680045,
+     "range_ok": true,
+     "slope_ok": false
+    },
+    "250": {
+     "window": [
+      151,
+      250
+     ],
+     "within_first": 0.16521846652030944,
+     "slope_per100": 0.025273247198625004,
+     "range_ok": true,
+     "slope_ok": false
+    },
+    "300": {
+     "window": [
+      201,
+      300
+     ],
+     "within_first": 0.17499836683273315,
+     "slope_per100": 0.025443842916777662,
+     "range_ok": true,
+     "slope_ok": false
+    },
+    "350": {
+     "window": [
+      251,
+      350
+     ],
+     "within_first": 0.18460842370986938,
+     "slope_per100": 0.015221530740911336,
+     "range_ok": true,
+     "slope_ok": true
+    },
+    "400": {
+     "window": [
+      301,
+      400
+     ],
+     "within_first": 0.18959128260612487,
+     "slope_per100": 0.006060719490051276,
+     "range_ok": true,
+     "slope_ok": true
+    }
+   }
+  },
+  "A0_s1": {
+   "n_rounds": 400,
+   "windows": {
+    "200": {
+     "window": [
+      101,
+      200
+     ],
+     "within_first": 0.09263918399810792,
+     "slope_per100": 0.016463424220229655,
+     "range_ok": true,
+     "slope_ok": true
+    },
+    "250": {
+     "window": [
+      151,
+      250
+     ],
+     "within_first": 0.09536659717559814,
+     "slope_per100": 0.0001166878324566712,
+     "range_ok": true,
+     "slope_ok": true
+    },
+    "300": {
+     "window": [
+      201,
+      300
+     ],
+     "within_first": 0.10358716249465942,
+     "slope_per100": 0.035254023291847944,
+     "range_ok": true,
+     "slope_ok": false
+    },
+    "350": {
+     "window": [
+      251,
+      350
+     ],
+     "within_first": 0.11609061360359192,
+     "slope_per100": 0.016489487705808673,
+     "range_ok": true,
+     "slope_ok": true
+    },
+    "400": {
+     "window": [
+      301,
+      400
+     ],
+     "within_first": 0.1254278302192688,
+     "slope_per100": 0.020422422524654486,
+     "range_ok": true,
+     "slope_ok": false
+    }
+   }
+  }
+ }
+}

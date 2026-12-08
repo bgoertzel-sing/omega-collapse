@@ -1,10 +1,14 @@
 #!/bin/sh
 # A0 gate: unchanged scaffold, 3 seeds x 200 rounds, gpt-4o-mini. Compare with SI 2.7 / ED1.
 # usage: OPENAI_API_KEY=... sh scripts/run_a0.sh     or     sh scripts/run_a0.sh --key-file PATH
+#        PY=/path/to/python sh scripts/run_a0.sh ...  (default .venv/bin/python, the repo venv)
 # Extra args (e.g. --agent-models, --referee-model, --embedder) are passed to each run.
 set -eu
 cd "$(dirname "$0")/.."
-PY=${PY:-../venv/bin/python}
+# Interpreter: the documented repo venv .venv (sh scripts/setup_bge_venv.sh, then
+# .venv/bin/pip install -r requirements.txt), or any other via PY=/path/to/python.
+PY=${PY:-.venv/bin/python}
+[ -x "$PY" ] || { echo "run_a0: no interpreter at $PY; run sh scripts/setup_bge_venv.sh (+ pip install -r requirements.txt) or set PY=/path/to/python" >&2; exit 2; }
 export TMPDIR=${TMPDIR:-/tmp}
 # --key-file PATH is consumed here and exported, so the vendored metric step (which only reads
 # the environment) gets the key too. The key is never echoed or written anywhere.

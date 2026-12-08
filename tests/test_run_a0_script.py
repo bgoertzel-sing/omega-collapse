@@ -54,3 +54,29 @@ def test_refuses_without_key(tmp_path):
     r = subprocess.run(["sh", "scripts/run_a0.sh"], cwd=tmp_path, env=env,
                        capture_output=True, text=True, timeout=30)
     assert r.returncode == 2 and not (tmp_path / "log").exists()
+
+
+def test_default_interpreter_is_repo_venv(tmp_path):
+    """S1 fix 2b: without PY=, run_a0.sh uses the documented repo venv (.venv/bin/python, made by
+    scripts/setup_bge_venv.sh), not ../venv outside the repo."""
+    root = tempfile.mkdtemp(prefix=".fakepy_", dir=REPO)   # exec-capable throwaway repo copy
+    _setup.dirs.append(root)
+    os.makedirs(os.path.join(root, "scripts")); os.makedirs(os.path.join(root, ".venv", "bin"))
+    shutil.copy(os.path.join(REPO, "scripts", "run_a0.sh"), os.path.join(root, "scripts"))
+    py = os.path.join(root, ".venv", "bin", "python"); open(py, "w").write(FAKE); os.chmod(py, 0o755)
+    env = {k: v for k, v in os.environ.items() if k not in ("OPENAI_API_KEY", "PY")}
+    env.update(LOG=str(tmp_path / "log"), OPENAI_API_KEY="sk-test-default-py")
+    r = subprocess.run(["sh", os.path.join(root, "scripts", "run_a0.sh")], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert len(open(tmp_path / "log").read().splitlines()) == 6
+
+
+def test_missing_default_venv_refuses_with_hint(tmp_path):
+    root = tempfile.mkdtemp(prefix=".fakepy_", dir=REPO)
+    _setup.dirs.append(root)
+    os.makedirs(os.path.join(root, "scripts"))
+    shutil.copy(os.path.join(REPO, "scripts", "run_a0.sh"), os.path.join(root, "scripts"))
+    env = {k: v for k, v in os.environ.items() if k != "PY"}
+    env.update(OPENAI_API_KEY="sk-test")
+    r = subprocess.run(["sh", os.path.join(root, "scripts", "run_a0.sh")], env=env, capture_output=True, text=True)
+    assert r.returncode == 2 and "setup_bge_venv.sh" in r.stderr and "PY=" in r.stderr

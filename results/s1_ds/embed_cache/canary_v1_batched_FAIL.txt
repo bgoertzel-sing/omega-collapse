@@ -1,0 +1,2 @@
+CANARY texts=40 calls=40 vectors=820 bit_equal=68 max_abs_diff=2.086e-07 t_cached=113.6s t_uncached=220.7s
+CANARY FAIL

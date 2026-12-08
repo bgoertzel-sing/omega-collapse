@@ -1,0 +1,1 @@
+{"outcome": "STOP_HARNESS", "checks": {"zero_embedding_ok": true, "a0_plateau": false, "a0_in_paper_range": true}, "reasons": ["A0 late slope not ~0: [0.0364, 0.0372]"]}
