@@ -68,6 +68,7 @@ def main(argv=None):
         raise Terminated(f"signal {signum}")
     signal.signal(signal.SIGTERM, _on_term)
     status, err = "ok", None
+    _stdout = sys.stdout   # vendored runner swaps sys.stdout and does not restore it on an exception
     try:
         hrun.run(cfg)
     except Exception as e:                      # includes guard.EmbeddingFailure (zero embedding)
@@ -75,6 +76,7 @@ def main(argv=None):
         if "EmbeddingFailure" in type(e).__name__:
             zero = 1
     finally:
+        sys.stdout = _stdout
         if lazy is not None:
             lazy.close()
     recs, rounds_done = runmeta.transcript_stats(out)

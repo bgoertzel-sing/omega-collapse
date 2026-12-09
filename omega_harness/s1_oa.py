@@ -120,6 +120,7 @@ def main(argv=None):
     cfg = arm_config(arm, **kw)
     start_commit = _commit()          # the code this run starts with (before any round)
     t0, status, err, zero = time.time(), "ok", None, 0
+    _stdout = sys.stdout   # vendored runner swaps sys.stdout and does not restore it on an exception
     try:
         hrun.run(cfg)
     except Exception as e:
@@ -128,6 +129,8 @@ def main(argv=None):
             status = "spend_cap"
         if "EmbeddingFailure" in type(e).__name__:
             zero = 1
+    finally:
+        sys.stdout = _stdout
     total = meter.commit(os.path.basename(out))
     recs, rounds_done = runmeta.transcript_stats(out)
     # gate.json was written by the harness (omega_harness/gate.finish, run.py finally block) from the real

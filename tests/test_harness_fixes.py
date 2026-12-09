@@ -117,3 +117,24 @@ def test_start_commit_is_pre_run_and_dirty_flag(tmp_path):
     assert end != start                                                         # start_commit keeps c1
     (r / "code.py").write_text("b")
     assert runmeta.code_commit(str(r)).endswith("+dirty")
+
+
+def test_s1_oa_driver_restores_stdout_after_embedding_failure(tmp_path, capsys):
+    """Review 1 finding 2: the vendored runner swaps sys.stdout and leaves it on a closed file when a
+    round raises; the driver must restore it so its final print works and gate/flags are written."""
+    import sys
+    from simulation import llm_clients
+    from omega_harness import s1_oa
+    fake_openai.install(llm_clients, zero=True)
+    key = tmp_path / "k"; key.write_text("sk-fake")
+    out = tmp_path / "z"
+    before = sys.stdout
+    rc = s1_oa.main(["--arm", "A0", "--seed", "1", "--rounds", "2", "--out", str(out),
+                     "--key-file", str(key), "--ledger", str(tmp_path / "ledger.json")])
+    assert sys.stdout is before
+    assert rc == 1
+    last = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last["status"] == "failed"
+    flags = json.load(open(out / "flags.json"))
+    assert flags["status"] == "failed" and flags["start_commit"]
+    assert gate_ok(out)[0] is False
