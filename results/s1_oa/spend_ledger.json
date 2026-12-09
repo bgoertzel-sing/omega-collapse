@@ -75,7 +75,92 @@
     ]
    },
    "utc": "2026-12-09 03:38:53"
+  },
+  {
+   "run": "canary_resume_r4",
+   "usd": 0.013093,
+   "calls": {
+    "gpt-4o-mini": 32,
+    "text-embedding-3-large": 42
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     63657,
+     4153
+    ],
+    "text-embedding-3-large": [
+     8096,
+     0
+    ]
+   },
+   "utc": "2026-12-09 05:54:50"
+  },
+  {
+   "run": "windows_canary200",
+   "usd": 0.0,
+   "calls": {},
+   "tokens": {},
+   "utc": "2026-12-09 06:15:34"
+  },
+  {
+   "run": "windows_canary200",
+   "usd": 0.0,
+   "calls": {},
+   "tokens": {},
+   "utc": "2026-12-09 06:16:13"
+  },
+  {
+   "run": "A0_s0",
+   "usd": 2.923083,
+   "calls": {
+    "text-embedding-3-large": 5752,
+    "gpt-4o-mini": 3476
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     1069592,
+     0
+    ],
+    "gpt-4o-mini": [
+     16721458,
+     459695
+    ]
+   },
+   "utc": "2026-12-09 09:56:45"
+  },
+  {
+   "run": "A0_s1",
+   "usd": 3.076091,
+   "calls": {
+    "text-embedding-3-large": 6002,
+    "gpt-4o-mini": 3600
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     1123552,
+     0
+    ],
+    "gpt-4o-mini": [
+     17624398,
+     477283
+    ]
+   },
+   "utc": "2026-12-09 14:32:28"
+  },
+  {
+   "run": "windows_400",
+   "usd": 0.092739,
+   "calls": {
+    "text-embedding-3-large": 40
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     713378,
+     0
+    ]
+   },
+   "utc": "2026-12-09 14:35:56"
   }
  ],
- "total_usd": 5.739556
+ "total_usd": 11.844562
 }

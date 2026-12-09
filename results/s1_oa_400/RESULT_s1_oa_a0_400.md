@@ -6,15 +6,18 @@ RESULT: A0_s1 plateaus. From window end 250 to 400 it stays in range at 0.155-0.
 
 Setup audit: all 7 audited items match the paper/SI or are consistent with it (agent prompt verbatim, referee, 3 agents, sampling, memory, embedding input, within-run formula). Most likely reasons for A0_s0 = 0.356 are not a setup error: (1) the A0 range 0.09-0.20 is anchored on Llama-3-8B (0.144), while the paper's GPT-4-mini standard condition implies about 0.12-0.28; (2) seed variance: A0_s1 with the identical config gives 0.146; (3) content drift in s0 from an abstract opening to concrete project planning, which inflates 1-cos vs the first interval. Exploratory only; PREREG unchanged.
 
-Spend: ledger before this task USD 5.7395. This task: resume canary 0.0131 + A0_s0 2.9231 + A0_s1 3.0761 (generation) + windows scoring 0.0927 = USD 6.1050. Ledger total now USD 11.8446 of the 40 cap (cap USD 40 enforced in code).
+Spend: metered ledger before this task USD 5.7395. This task: resume canary 0.0131 + A0_s0 2.9231 + A0_s1 3.0761 (generation) + windows scoring 0.0927 = USD 6.1050 metered. Metered ledger total USD 11.8446 (committed copy: results/s1_oa/spend_ledger.json). Two costs were not metered: (1) the pilot's gate scoring through score.sh, estimated at USD 0.15-0.26; (2) the 12-08 crashed canary, at most about USD 0.008. Pilot including scoring: about USD 5.89-6.01, consistent with the order's ~6.01. Cumulative including these: about USD 12.00-12.11 of the USD 40 cap, which Meter enforces in code. The OpenAI usage dashboard is the authoritative figure.
 Open / for decision: (a) Whether to treat A0's [0.09, 0.20] range as a Llama-3-8B anchor and re-derive it for gpt-4o-mini, or keep STOP_HARNESS. (b) Optionally run a third seed (~USD 3 for 200 rounds) to separate seed variance from a systematic offset. Not run: outside this order.
 
 ## 1. 400-round runs
 Serial queue (s1_oa_400/queue.sh), one run at a time; the resume path was checked first with canary_resume_r4 (rc=0, 05:54).
 | Run | Start | Rounds | Status | gate.json | Elapsed | Run USD | Ledger total USD | Commit |
 |---|---|---|---|---|---|---|---|---|
-| A0_s0 | resumed from round 200 (CONTINUE_MODE) | 400/400 | ok | 3409/3409 records, 0 zero embeddings | 14509 s | 2.923083 | 8.675732 | 4f4e09b |
-| A0_s1 | resumed from round 200 (CONTINUE_MODE) | 400/400 | ok | 3591/3591 records, 0 zero embeddings | 16527 s | 3.0761 | 11.751823 | 4f4e09b (+dirty: untracked results files in the worktree; code unchanged since A0_s0) |
+| A0_s0 | resumed from round 200 (CONTINUE_MODE; RNG reseeded, see note) | 400/400 | ok | 3409/3409 records, 0 zero embeddings | 14509 s | 2.923083 | 8.675732 | 4f4e09b |
+| A0_s1 | resumed from round 200 (CONTINUE_MODE; RNG reseeded, see note) | 400/400 | ok | 3591/3591 records, 0 zero embeddings | 16527 s | 3.0761 | 11.751823 | 4f4e09b+dirty (see note below the table) |
+
+Dirty flag (corrected in rev 2): _commit() runs `git status --porcelain --untracked-files=no`, so untracked files cannot set +dirty. My rev-1 explanation was wrong. A tracked file had uncommitted edits when A0_s1 wrote flags.json at the end of its run (14:32). The only candidates are tracked results files (the report draft or audit notes) that I was editing while the run was going. I cannot now prove which one. `git diff --stat 4f4e09b bb7ade7 -- . ':!results'` is empty, so no code changed between the A0_s0 commit and this report. Both flags.json files are now committed (runs/A0_s*/flags.json).
+Resume disclosure: at resume the runner calls random.seed(seed) again. Rounds 201-400 are therefore not bit-identical to what an uninterrupted 400-round run would produce, because agent order and topic draws restart from the seed. LLM sampling is nondeterministic anyway, but treat rounds 201-400 as a continuation run, not as an exact extension.
 
 ## 2. Frozen A0 windows (EXPLORATORY)
 Script scripts/s1_oa_windows.py (2a1915a). Canary: end=200 on the 200-round runs reproduces gate_score.json bit-equal (s0 0.35610424876213076 / slope 0.025689049200578188; s1 0.14572744369506835 / 0.03857426209883255), $0.
@@ -60,3 +63,11 @@ Spend detail: see the Summary. Ledger s1_oa/spend_ledger.json total_usd 11.84456
 
 Crashed canary note: s1_oa/logs/canary_A0_crash1.log (2026-12-08 19:18, worktree wt-s1-openai). The first A0 canary crashed with TypeError at s1_oa.py:125 while building flags.json, because cfg.agent_models was None ("'NoneType' object is not iterable"). It crashed in main() before the meter wrote a ledger entry, so the ledger has no entry for it. Its log shows only the "Fresh mode: randomly created 3 Agents, running 2 rounds..." banner and no generated rounds. Any spend from it is therefore at most a few setup calls and is not in the ledger. We could not prove it was zero; the upper bound is on the order of one canary, about USD 0.008. The fixed reruns canary_A0 (USD 0.0079) and canary_A0b (USD 0.0073) are in the ledger and are included in the USD 5.7395 pre-task total.
 Ledger entries (s1_oa/spend_ledger.json): canary_A0 0.0079, canary_A0b 0.0073, A0_s0@200 2.7127, A0_s1@200 3.0116, canary_resume_r4 0.0131, windows_canary200 0.0000 (x2, cache hits), A0_s0 200->400 2.9231, A0_s1 200->400 3.0761, windows_400 0.0927. Total 11.8446.
+
+## Revision 2 (after review 1)
+1. Run dirs are now committed. results/s1_oa_400/runs/{A0_s0,A0_s1,canary_resume_r4} were force-added (runs/ is gitignored), as in the pilot. rag_database was not copied. SHA256SUMS regenerated over all files; `sha256sum -c` passes for all of them.
+2. Updated metered ledger (total 11.844562) copied to results/s1_oa/spend_ledger.json.
+3. A cumulative spend figure that includes the unmetered pilot scoring and the crashed-canary bound is now in the Summary.
+4. Dirty-flag explanation corrected (see the note under the §1 table).
+5. RNG reseed at resume is disclosed in §1.
+No code or science changes.
