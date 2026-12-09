@@ -20,16 +20,14 @@ os.environ.setdefault("DEEPSEEK_API_KEY", "s1-ds-unused")
 from . import patch as _patch  # noqa: F401  (puts the vendored scaffold on sys.path)
 from .config import arm_config
 from . import hive_endpoint as he
+from . import runmeta
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _commit():
-    try:
-        return subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True,
-                              timeout=10).stdout.strip() or None
-    except Exception:
-        return None
+    """HEAD (+dirty for tracked code changes outside results/); see runmeta.code_commit."""
+    return runmeta.code_commit(REPO)
 
 
 def main(argv=None):
@@ -58,6 +56,7 @@ def main(argv=None):
     else:
         cfg = arm_config(arm, topic=None if arm == "A0" else a.topic, **kw)
     zero = 0
+    start_commit = _commit()          # the code this run starts with (before any round)
     t0 = time.time()
     from . import run as hrun
     import signal
@@ -78,30 +77,16 @@ def main(argv=None):
     finally:
         if lazy is not None:
             lazy.close()
-    recs = 0
-    jp = os.path.join(out, "transcript.jsonl")
-    if os.path.exists(jp):
-        recs = sum(1 for _ in open(jp))
-    rounds_done = 0
-    if recs:
-        rounds_done = max(json.loads(l)["round"] for l in open(jp))
-    # main's harness (omega_harness/gate.py, INTERFACES s6) already wrote gate.json from live counters in
-    # run.py's finally block; records_indexed there is queried from the index, never copied. We only add
-    # run status fields and force a failed/short run to fail the gate. Missing gate.json stays missing.
-    gp = os.path.join(out, "gate.json")
-    if os.path.exists(gp):
-        gate = json.load(open(gp))
-        gate.update({"status": status, "rounds_done": rounds_done, "rounds_target": a.rounds,
-                     "transcript_records": recs})
-        if zero:
-            gate["zero_embeddings"] = max(int(gate.get("zero_embeddings", 0)), zero)
-        if status != "ok" or rounds_done < a.rounds:
-            gate["records_indexed"] = 0      # a failed/short run must fail the pipeline gate (indexed < written)
-        json.dump(gate, open(gp, "w"), indent=1)
+    recs, rounds_done = runmeta.transcript_stats(out)
+    # gate.json was written by the harness (omega_harness/gate.py, INTERFACES s6) from the real index counts.
+    # Only run-status keys are added; the harness fields are never overwritten. A failed/short run fails
+    # pipeline.gate_ok through status/rounds_done. Missing gate.json stays missing.
+    runmeta.annotate_gate(out, status=status, rounds_done=rounds_done, rounds_target=a.rounds,
+                          transcript_records=recs, driver_embedding_failure=bool(zero))
     flags = {"arm": arm, "arm_label": "D-thin" if arm == "D" else arm, "seed": a.seed, "topic": cfg.topic,
              "agent_models": [a.model] * 3, "referee_model": a.model, "endpoint": url,
              "recall_embedder": "BAAI/bge-small-en-v1.5 (local, pinned)", "metric_embedder": "WhereIsAI/UAE-Large-V1",
-             "commit": _commit(), "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1),
+             "start_commit": start_commit, "end_commit": _commit(), "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1),
              "chat_stats": dict(he.STATS), "status": status, "error": err,
              "provider_flags": lazy.run_flags() if lazy is not None else None}
     json.dump(flags, open(os.path.join(out, "flags.json"), "w"), indent=1, default=str)

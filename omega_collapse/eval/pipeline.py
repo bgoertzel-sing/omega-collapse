@@ -84,6 +84,16 @@ def gate_ok(run_dir: Path) -> tuple:
         return False, f"zero_embeddings={g['zero_embeddings']}"
     if g["records_indexed"] < g["records_written"]:
         return False, f"indexed {g['records_indexed']} < written {g['records_written']}"
+    # optional run-status keys added by the S1 drivers (omega_harness/runmeta.annotate_gate); the harness
+    # counts above are never rewritten, so a failed or short run is refused here instead.
+    raw = json.loads(p.read_text())
+    if "status" in raw and raw["status"] != "ok":
+        return False, f"run status={raw['status']}"
+    if raw.get("driver_embedding_failure"):
+        return False, "driver saw an embedding failure"
+    rd, rt = raw.get("rounds_done"), raw.get("rounds_target")
+    if rt is not None and (not isinstance(rd, int) or not isinstance(rt, int) or rd < rt):
+        return False, f"short run: rounds_done {rd} < rounds_target {rt}"
     return True, "ok"
 
 
