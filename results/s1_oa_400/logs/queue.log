@@ -1,0 +1,12 @@
+05:47:22 queue start
+05:47:22 canary_resume_r4 rc=1 refusing: /hive/protomega/work/omega-collapse/s1_oa_400/runs/canary_resume_r4 exists and is not empty
+05:47:22 CANARY FAILED - stop
+05:53:10 relaunch after resume-guard fix 536c90a (first attempt refused existing dir; canary copy parked in /tmp)
+05:53:10 queue start
+05:54:51 canary_resume_r4 rc=0 {"out": "/hive/protomega/work/omega-collapse/s1_oa_400/runs/canary_resume_r4", "status": "ok", "rounds_done": 4, "run_usd": 0.0131, "total_usd": 5.752649, "err": null}
+09:56:46 A0_s0 rc=0 {"out": "/hive/protomega/work/omega-collapse/s1_oa_400/runs/A0_s0", "status": "ok", "rounds_done": 400, "run_usd": 2.9231, "total_usd": 8.675732, "err": null}
+14:32:29 A0_s1 rc=0 {"out": "/hive/protomega/work/omega-collapse/s1_oa_400/runs/A0_s1", "status": "ok", "rounds_done": 400, "run_usd": 3.0761, "total_usd": 11.751823, "err": null}
+14:32:29 queue done
+14:32:56 windows_400.json rc=1
+14:35:56 windows_400 rc=0
+14:35:57 plot /hive/protomega/work/omega-collapse/s1_oa_400/plot_400 rc=0

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-s1-oa-a0-400/scripts/s1_oa_windows.py", line 9, in <module>
+    from omega_harness.s1_oa import Meter
+ModuleNotFoundError: No module named 'omega_harness'

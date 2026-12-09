@@ -2,18 +2,39 @@
 ## Summary
 Asked (t-2026-12-09-omega-collapse-s1-oa-a0-400): extend both A0 runs (gpt-4o-mini, text-embedding-3-large) from 200 to 400 rounds; run the frozen A0 checks at window ends 200/250/300/350/400 (exploratory); audit our setup against the paper/SI to explain A0_s0 = 0.356; make decide() gate-first with a test; account all spend.
 
-RESULT: __PENDING_400__
+RESULT: A0_s1 plateaus. From window end 250 to 400 it stays in range at 0.155-0.157 with |slope| <= 0.0094 (passes in-range and slope at 250/300/350/400). A0_s0 does not plateau by 400. It rises 0.356 -> 0.395, is never in [0.09, 0.20], and its slope is above 0.02 at 350 (0.0248) and 400 (0.0228). Running longer fixes the s1 slope problem but not the s0 level problem. The frozen A0 gate therefore still fails on s0 at every window end (exploratory; the PREREG gate is unchanged).
 
 Setup audit: all 7 audited items match the paper/SI or are consistent with it (agent prompt verbatim, referee, 3 agents, sampling, memory, embedding input, within-run formula). Most likely reasons for A0_s0 = 0.356 are not a setup error: (1) the A0 range 0.09-0.20 is anchored on Llama-3-8B (0.144), while the paper's GPT-4-mini standard condition implies about 0.12-0.28; (2) seed variance: A0_s1 with the identical config gives 0.146; (3) content drift in s0 from an abstract opening to concrete project planning, which inflates 1-cos vs the first interval. Exploratory only; PREREG unchanged.
 
-Spend: __PENDING_SPEND__ (cap USD 40 enforced in code).
-Open / for decision: __PENDING_OPEN__
+Spend: ledger before this task USD 5.7395. This task: resume canary 0.0131 + A0_s0 2.9231 + A0_s1 3.0761 (generation) + windows scoring 0.0927 = USD 6.1050. Ledger total now USD 11.8446 of the 40 cap (cap USD 40 enforced in code).
+Open / for decision: (a) Whether to treat A0's [0.09, 0.20] range as a Llama-3-8B anchor and re-derive it for gpt-4o-mini, or keep STOP_HARNESS. (b) Optionally run a third seed (~USD 3 for 200 rounds) to separate seed variance from a systematic offset. Not run: outside this order.
 
 ## 1. 400-round runs
-__PENDING__
+Serial queue (s1_oa_400/queue.sh), one run at a time; the resume path was checked first with canary_resume_r4 (rc=0, 05:54).
+| Run | Start | Rounds | Status | gate.json | Elapsed | Run USD | Ledger total USD | Commit |
+|---|---|---|---|---|---|---|---|---|
+| A0_s0 | resumed from round 200 (CONTINUE_MODE) | 400/400 | ok | 3409/3409 records, 0 zero embeddings | 14509 s | 2.923083 | 8.675732 | 4f4e09b |
+| A0_s1 | resumed from round 200 (CONTINUE_MODE) | 400/400 | ok | 3591/3591 records, 0 zero embeddings | 16527 s | 3.0761 | 11.751823 | 4f4e09b (+dirty: untracked results files in the worktree; code unchanged since A0_s0) |
+
 ## 2. Frozen A0 windows (EXPLORATORY)
 Script scripts/s1_oa_windows.py (2a1915a). Canary: end=200 on the 200-round runs reproduces gate_score.json bit-equal (s0 0.35610424876213076 / slope 0.025689049200578188; s1 0.14572744369506835 / 0.03857426209883255), $0.
-__PENDING_TABLE__
+| run | window end | within (late mean) | slope /100r | in range | slope ok | all-interval mean 1..end (SI-3.7 style) |
+|---|---|---|---|---|---|---|
+| A0_s0 | 200 (101-200) | 0.3561 | 0.0257 | False | False | 0.2412 |
+| A0_s0 | 250 (151-250) | 0.3671 | 0.0278 | False | False | 0.2679 |
+| A0_s0 | 300 (201-300) | 0.3737 | -0.0097 | False | True | 0.2854 |
+| A0_s0 | 350 (251-350) | 0.3812 | 0.0248 | False | False | 0.3003 |
+| A0_s0 | 400 (301-400) | 0.3954 | 0.0228 | False | False | 0.3129 |
+| A0_s1 | 200 (101-200) | 0.1457 | 0.0386 | True | False | 0.1043 |
+| A0_s1 | 250 (151-250) | 0.1553 | 0.0067 | True | True | 0.1147 |
+| A0_s1 | 300 (201-300) | 0.1573 | 0.0086 | True | True | 0.1220 |
+| A0_s1 | 350 (251-350) | 0.1553 | -0.0046 | True | True | 0.1263 |
+| A0_s1 | 400 (301-400) | 0.1565 | 0.0094 | True | True | 0.1306 |
+
+Curve: plot_400.png. Canary holds: the end=200 rows match the stored 200-round gate values (s0 0.3561 / slope 0.0257; s1 slope 0.0386).
+Reading (exploratory, not a gate): A0_s1 settles. From window end 250 onward it is in range and has |slope| <= 0.02 (0.155-0.157), so it looks like a plateau after round ~200. A0_s0 keeps climbing (0.356 -> 0.395) and is never in range. Its slope passes only at 300 (-0.0097) and goes back above 0.02 at 350 and 400. Seed 0 therefore does not plateau by 400 rounds, and its level is about 2x the [0.09, 0.20] band. That points to a level offset specific to s0, not to too few rounds. See §3.
+Windows scoring cost USD 0.0927 (shared cache, metered). Ledger total after windows: USD 11.8446.
+First windows launch failed (rc=1, ModuleNotFoundError omega_harness: PYTHONPATH was unset). Fixed by setting PYTHONPATH to the worktree. The failed output is kept in s1_oa_400/failed/. No spend.
 ## 3. Setup audit vs paper/SI
 | Item | Ours (source) | Paper (source) | Verdict |
 |---|---|---|---|
@@ -33,3 +54,6 @@ Most likely explanation of A0_s0 = 0.356 (ranked):
 No setup error was found.
 ## 4. decide() gate-first, spend, code commit
 decide() gate-first + test_gate_first_a0_only in cf9e251; flags.json records code commit (cf9e251); --resume (536c90a).
+Re-run 2026-12-09 14:18 in this worktree: `pytest -q -k gate_first` -> `1 passed, 166 deselected in 98.49s`.
+
+Spend detail: see the Summary. Ledger s1_oa/spend_ledger.json total_usd 11.844562. The cap is enforced in Meter (omega_harness/s1_oa.py) with a USD 2 reserve.
