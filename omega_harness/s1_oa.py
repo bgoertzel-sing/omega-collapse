@@ -9,17 +9,14 @@ ledger_total + this_run >= cap - reserve and stops with SpendCapReached (status 
 """
 import argparse, json, os, subprocess, sys, time
 
+from . import runmeta
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _commit():
-    """HEAD of the worktree the driver runs from (+ dirty flag), recorded in flags.json."""
-    try:
-        h = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip()
-        d = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True, timeout=10).stdout.strip()
-        return (h + ("+dirty" if d else "")) or None
-    except Exception:
-        return None
+    """HEAD (+dirty for tracked code changes outside results/); see runmeta.code_commit."""
+    return runmeta.code_commit(REPO)
 
 PRICES = {"gpt-4o-mini": (0.15, 0.60), "text-embedding-3-large": (0.13, 0.0)}
 
@@ -121,7 +118,9 @@ def main(argv=None):
         lazy = LazyD(out, "gpt-4o-mini", llm_factory=metered_llm)
         kw.update(memory_provider=lazy, move_hook=lazy)
     cfg = arm_config(arm, **kw)
+    start_commit = _commit()          # the code this run starts with (before any round)
     t0, status, err, zero = time.time(), "ok", None, 0
+    _stdout = sys.stdout   # vendored runner swaps sys.stdout and does not restore it on an exception
     try:
         hrun.run(cfg)
     except Exception as e:
@@ -130,15 +129,16 @@ def main(argv=None):
             status = "spend_cap"
         if "EmbeddingFailure" in type(e).__name__:
             zero = 1
+    finally:
+        sys.stdout = _stdout
     total = meter.commit(os.path.basename(out))
-    jp = os.path.join(out, "transcript.jsonl")
-    recs = sum(1 for _ in open(jp)) if os.path.exists(jp) else 0
-    rounds_done = max((json.loads(l)["round"] for l in open(jp)), default=0) if recs else 0
-    gate = {"seed": a.seed, "zero_embeddings": zero, "records_written": recs,
-            "records_indexed": recs if status == "ok" and rounds_done >= a.rounds else 0,
-            "status": status, "rounds_done": rounds_done, "rounds_target": a.rounds}
-    json.dump(gate, open(os.path.join(out, "gate.json"), "w"), indent=1)
-    flags = {"arm": arm, "seed": a.seed, "commit": _commit(), "topic": cfg.topic, "agent_models": list(cfg.agent_models) if cfg.agent_models else ["gpt-4o-mini (vendored default)"] * 3,
+    recs, rounds_done = runmeta.transcript_stats(out)
+    # gate.json was written by the harness (omega_harness/gate.finish, run.py finally block) from the real
+    # vector-store counts. Only run-status keys are added; the harness fields are never overwritten.
+    # A failed/short run fails pipeline.gate_ok through status/rounds_done.
+    runmeta.annotate_gate(out, status=status, rounds_done=rounds_done, rounds_target=a.rounds,
+                          transcript_records=recs, driver_embedding_failure=bool(zero))
+    flags = {"arm": arm, "seed": a.seed, "start_commit": start_commit, "end_commit": _commit(), "topic": cfg.topic, "agent_models": list(cfg.agent_models) if cfg.agent_models else ["gpt-4o-mini (vendored default)"] * 3,
              "referee_model": cfg.referee_model or "gpt-4o-mini (vendored default)", "embedder": "text-embedding-3-large (vendored)",
              "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1), "status": status, "error": err,
              "spend_run_usd": round(meter.usd, 6), "spend_total_usd": total, "calls": meter.calls,

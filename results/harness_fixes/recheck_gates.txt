@@ -1,0 +1,8 @@
+$ env -u PYTHONPATH ../venv/bin/python results/harness_fixes/recheck_gates.py
+run | gate written | gate indexed | zero | jsonl lines | indexable log records | rag_database
+s1_oa/runs/A0_s0 | 1671 | 1671 | 0 | 1671 | 3815 | False
+s1_oa/runs/A0_s1 | 1791 | 1791 | 0 | 1791 | 4187 | False
+s1_oa/runs/canary_A0b | 18 | 18 | 0 | 18 | 42 | False
+s1_oa_400/runs/A0_s0 | 3409 | 3409 | 0 | 3409 | 7829 | False
+s1_oa_400/runs/A0_s1 | 3591 | 3591 | 0 | 3591 | 8389 | False
+s1_oa_400/runs/canary_resume_r4 | 34 | 34 | 0 | 34 | 78 | False
