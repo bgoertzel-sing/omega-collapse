@@ -122,8 +122,8 @@ def main(argv=None):
             "records_indexed": recs if status == "ok" and rounds_done >= a.rounds else 0,
             "status": status, "rounds_done": rounds_done, "rounds_target": a.rounds}
     json.dump(gate, open(os.path.join(out, "gate.json"), "w"), indent=1)
-    flags = {"arm": arm, "seed": a.seed, "topic": cfg.topic, "agent_models": list(cfg.agent_models),
-             "referee_model": cfg.referee_model, "embedder": "text-embedding-3-large (vendored)",
+    flags = {"arm": arm, "seed": a.seed, "topic": cfg.topic, "agent_models": list(cfg.agent_models) if cfg.agent_models else ["gpt-4o-mini (vendored default)"] * 3,
+             "referee_model": cfg.referee_model or "gpt-4o-mini (vendored default)", "embedder": "text-embedding-3-large (vendored)",
              "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1), "status": status, "error": err,
              "spend_run_usd": round(meter.usd, 6), "spend_total_usd": total, "calls": meter.calls,
              "tokens": meter.tok, "cap": a.cap, "reserve": a.reserve}

@@ -1,0 +1,9 @@
+19:18:54 canary_A0 rc=1 Fresh mode: randomly created 3 Agents, running 2 rounds...
+19:23:13 canary_A0b rc=0 {"out": "/hive/protomega/work/omega-collapse/s1_oa/runs/canary_A0b", "status": "ok", "rounds_done": 2, "run_usd": 0.0073, "total_usd": 0.015227, "err": null}
+19:24:31 A0 gate queue start
+19:34:20 score /hive/protomega/work/omega-collapse/s1_oa/score_canary/canary_score.json rc=0
+23:33:49 A0_s0 rc=0 {"out": "/hive/protomega/work/omega-collapse/s1_oa/runs/A0_s0", "status": "ok", "rounds_done": 200, "run_usd": 2.7127, "total_usd": 2.72795, "err": null}
+03:38:56 A0_s1 rc=0 {"out": "/hive/protomega/work/omega-collapse/s1_oa/runs/A0_s1", "status": "ok", "rounds_done": 200, "run_usd": 3.0116, "total_usd": 5.739556, "err": null}
+03:38:56 A0 gate queue done
+04:04:00 score /hive/protomega/work/omega-collapse/s1_oa/score_gate/gate_score.json rc=1
+04:06:43 score /hive/protomega/work/omega-collapse/s1_oa/score_gate/gate_score.json rc=0
