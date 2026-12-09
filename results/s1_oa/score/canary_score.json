@@ -1,0 +1,31 @@
+{
+ "runs": [],
+ "failed_runs": [
+  {
+   "run_id": "canary_A0b",
+   "error": "/hive/protomega/work/omega-collapse/s1_oa/score_canary/runs/canary_A0b: 2 rounds < 200 (late window incomplete)"
+  }
+ ],
+ "cross_run": {},
+ "thresholds": {
+  "go_margin": 0.03,
+  "judge_noninferiority": 0.3,
+  "p_vs_b_band": 0.03,
+  "d_equals_p_band": 0.03,
+  "a0_max_abs_late_slope": 0.02,
+  "a0_within_range": [
+   0.09,
+   0.2
+  ],
+  "transfer_b_minus_a": 0.06,
+  "seed_disagreement": 0.03
+ },
+ "embedding": {
+  "api_calls": 0,
+  "api_texts": 0,
+  "cache_hits": 0,
+  "est_cost_usd": 0.0,
+  "fake": false,
+  "served_model": "text-embedding-3-large"
+ }
+}

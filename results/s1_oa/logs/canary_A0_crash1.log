@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/hive/protomega/work/omega-collapse/wt-s1-openai/omega_harness/s1_oa.py", line 137, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-s1-openai/omega_harness/s1_oa.py", line 125, in main
+    flags = {"arm": arm, "seed": a.seed, "topic": cfg.topic, "agent_models": list(cfg.agent_models),
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+Fresh mode: randomly created 3 Agents, running 2 rounds...

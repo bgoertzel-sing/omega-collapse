@@ -1,0 +1,81 @@
+{
+ "runs": [
+  {
+   "run": "canary_A0",
+   "usd": 0.007903,
+   "calls": {
+    "gpt-4o-mini": 36,
+    "text-embedding-3-large": 46
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     26557,
+     4579
+    ],
+    "text-embedding-3-large": [
+     9018,
+     0
+    ]
+   },
+   "utc": "2026-12-08 19:18:54"
+  },
+  {
+   "run": "canary_A0b",
+   "usd": 0.007324,
+   "calls": {
+    "gpt-4o-mini": 36,
+    "text-embedding-3-large": 42
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     23698,
+     4536
+    ],
+    "text-embedding-3-large": [
+     8063,
+     0
+    ]
+   },
+   "utc": "2026-12-08 19:23:13"
+  },
+  {
+   "run": "A0_s0",
+   "usd": 2.712723,
+   "calls": {
+    "gpt-4o-mini": 3342,
+    "text-embedding-3-large": 5456
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     15428467,
+     443265
+    ],
+    "text-embedding-3-large": [
+     1019185,
+     0
+    ]
+   },
+   "utc": "2026-12-08 23:33:49"
+  },
+  {
+   "run": "A0_s1",
+   "usd": 3.011606,
+   "calls": {
+    "gpt-4o-mini": 3582,
+    "text-embedding-3-large": 5948
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     17214003,
+     474218
+    ],
+    "text-embedding-3-large": [
+     1115193,
+     0
+    ]
+   },
+   "utc": "2026-12-09 03:38:53"
+  }
+ ],
+ "total_usd": 5.739556
+}
