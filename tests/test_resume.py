@@ -52,3 +52,15 @@ def test_no_resume_still_refuses_used_dir(tmp_path):
     _go(_cfg(out, 2))
     with pytest.raises(FileExistsError):
         _go(_cfg(out, 3))
+
+
+def test_cli_resume_guard(tmp_path):
+    import pytest
+    from omega_harness import s1_oa
+    base = ["--arm", "A0", "--seed", "0", "--key-file", str(tmp_path / "nokey"), "--ledger", str(tmp_path / "l.json")]
+    empty = tmp_path / "empty"; empty.mkdir()
+    with pytest.raises(SystemExit, match="no transcript.txt"):
+        s1_oa.main(base + ["--out", str(empty), "--resume"])
+    used = tmp_path / "used"; used.mkdir(); (used / "transcript.txt").write_text("x")
+    with pytest.raises(SystemExit, match="exists and is not empty"):
+        s1_oa.main(base + ["--out", str(used)])

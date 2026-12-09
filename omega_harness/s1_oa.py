@@ -83,7 +83,10 @@ def main(argv=None):
     ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
     a = ap.parse_args(argv)
     arm, out = a.arm.upper(), os.path.abspath(a.out)
-    if os.path.lexists(out) and os.listdir(out):
+    if a.resume:
+        if not (os.path.isdir(out) and os.path.exists(os.path.join(out, "transcript.txt"))):
+            raise SystemExit(f"refusing --resume: {out} has no transcript.txt to continue")
+    elif os.path.lexists(out) and os.listdir(out):
         raise SystemExit(f"refusing: {out} exists and is not empty")
     with open(a.key_file) as f:
         os.environ["OPENAI_API_KEY"] = f.read().strip()
