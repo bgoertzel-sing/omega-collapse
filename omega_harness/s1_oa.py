@@ -7,7 +7,19 @@ The key is read from --key-file into the environment only; it is never printed o
 Spend = usage tokens x list prices below (USD per 1M tokens). Before every API call the driver checks
 ledger_total + this_run >= cap - reserve and stops with SpendCapReached (status 'spend_cap').
 """
-import argparse, json, os, sys, time
+import argparse, json, os, subprocess, sys, time
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _commit():
+    """HEAD of the worktree the driver runs from (+ dirty flag), recorded in flags.json."""
+    try:
+        h = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip()
+        d = subprocess.run(["git", "-C", REPO, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True, timeout=10).stdout.strip()
+        return (h + ("+dirty" if d else "")) or None
+    except Exception:
+        return None
 
 PRICES = {"gpt-4o-mini": (0.15, 0.60), "text-embedding-3-large": (0.13, 0.0)}
 
@@ -68,9 +80,13 @@ def main(argv=None):
     ap.add_argument("--topic", default=None); ap.add_argument("--key-file", required=True)
     ap.add_argument("--ledger", required=True); ap.add_argument("--cap", type=float, default=40.0)
     ap.add_argument("--reserve", type=float, default=2.0)
+    ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
     a = ap.parse_args(argv)
     arm, out = a.arm.upper(), os.path.abspath(a.out)
-    if os.path.lexists(out) and os.listdir(out):
+    if a.resume:
+        if not (os.path.isdir(out) and os.path.exists(os.path.join(out, "transcript.txt"))):
+            raise SystemExit(f"refusing --resume: {out} has no transcript.txt to continue")
+    elif os.path.lexists(out) and os.listdir(out):
         raise SystemExit(f"refusing: {out} exists and is not empty")
     with open(a.key_file) as f:
         os.environ["OPENAI_API_KEY"] = f.read().strip()
@@ -84,7 +100,7 @@ def main(argv=None):
     from .config import arm_config
     from . import run as hrun
     kw = dict(seed=a.seed, topic=None if arm == "A0" else a.topic, total_rounds=a.rounds,
-              out_dir=out, write_jsonl=True)
+              out_dir=out, write_jsonl=True, resume=a.resume)
     if arm == "D":   # D-thin: extractor = the agent model (gpt-4o-mini) on api.openai.com, metered
         from .dthin import LazyD, HiveChatLLM
 
@@ -122,7 +138,7 @@ def main(argv=None):
             "records_indexed": recs if status == "ok" and rounds_done >= a.rounds else 0,
             "status": status, "rounds_done": rounds_done, "rounds_target": a.rounds}
     json.dump(gate, open(os.path.join(out, "gate.json"), "w"), indent=1)
-    flags = {"arm": arm, "seed": a.seed, "topic": cfg.topic, "agent_models": list(cfg.agent_models) if cfg.agent_models else ["gpt-4o-mini (vendored default)"] * 3,
+    flags = {"arm": arm, "seed": a.seed, "commit": _commit(), "topic": cfg.topic, "agent_models": list(cfg.agent_models) if cfg.agent_models else ["gpt-4o-mini (vendored default)"] * 3,
              "referee_model": cfg.referee_model or "gpt-4o-mini (vendored default)", "embedder": "text-embedding-3-large (vendored)",
              "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1), "status": status, "error": err,
              "spend_run_usd": round(meter.usd, 6), "spend_total_usd": total, "calls": meter.calls,

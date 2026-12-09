@@ -1,0 +1,35 @@
+{
+ "arm": "A0",
+ "seed": 99,
+ "commit": "536c90af44104ff74c7efe0e9b7710a98917c510",
+ "topic": null,
+ "agent_models": [
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)"
+ ],
+ "referee_model": "gpt-4o-mini (vendored default)",
+ "embedder": "text-embedding-3-large (vendored)",
+ "rounds": 4,
+ "elapsed_s": 99.3,
+ "status": "ok",
+ "error": null,
+ "spend_run_usd": 0.013093,
+ "spend_total_usd": 5.752649,
+ "calls": {
+  "gpt-4o-mini": 32,
+  "text-embedding-3-large": 42
+ },
+ "tokens": {
+  "gpt-4o-mini": [
+   63657,
+   4153
+  ],
+  "text-embedding-3-large": [
+   8096,
+   0
+  ]
+ },
+ "cap": 40.0,
+ "reserve": 2.0
+}

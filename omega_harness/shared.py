@@ -54,7 +54,12 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
     _STATE.update(orig_next=FA.decide_next, orig_react=FA.decide_reaction, orig_main=FA._build_chat_messages_for_main,
                   orig_llm=agents.call_llm, turn=0, pending=None, names=[])
     mp, hook = cfg.memory_provider, cfg.move_hook
-    jf = open(jsonl_path, "w", encoding="utf-8")
+    resume = bool(getattr(cfg, "resume", False)) and os.path.exists(jsonl_path)
+    if resume:   # continue turn numbering from the existing transcript.jsonl
+        with open(jsonl_path, encoding="utf-8") as fp:
+            _STATE["turn"] = sum(1 for _ in fp)
+    mode = "a" if resume else "w"   # append ONLY under cfg.resume (S1-OA-400); fresh runs still truncate
+    jf = open(jsonl_path, mode, encoding="utf-8")
     _STATE["jf"] = jf
 
     def record(agent, rnd, text, move):

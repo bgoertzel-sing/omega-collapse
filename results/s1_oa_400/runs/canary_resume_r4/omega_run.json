@@ -1,0 +1,15 @@
+{
+ "arm": "A0",
+ "seed": 99,
+ "topic": null,
+ "packer": "standard",
+ "prompt_suffix": "",
+ "total_rounds": 4,
+ "memory_provider": null,
+ "move_hook": null,
+ "memory_flags": null,
+ "agent_models": null,
+ "referee_model": null,
+ "embedder": null,
+ "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25"
+}

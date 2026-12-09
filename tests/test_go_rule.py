@@ -78,6 +78,16 @@ class GoRule(unittest.TestCase):
             r.judge_quality = None
         self.assertEqual(decide(runs, CROSS).outcome, "NO_GO")
 
+    def test_gate_first_a0_only(self):   # gate-only run: A0 alone can stop the pipeline
+        a0 = [r for r in pilot(a0_slope=0.05) if r.arm == "A0"]
+        d = decide(a0, {})
+        self.assertEqual(d.outcome, "STOP_HARNESS")
+        self.assertFalse(d.checks["a0_plateau"])
+        with self.assertRaises(ValueError):   # gate passes -> the other arms are still required
+            decide([r for r in pilot() if r.arm == "A0"], {})
+        with self.assertRaises(ValueError):
+            decide([r for r in pilot() if r.arm != "A0"], CROSS)
+
     def test_missing_arm_refused(self):
         with self.assertRaises(ValueError):
             decide([r for r in pilot() if r.arm != "P"], CROSS)
