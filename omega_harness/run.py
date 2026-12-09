@@ -44,7 +44,7 @@ def _cwd(path):
 def run(cfg: RunConfig) -> str:
     out = os.path.abspath(cfg.out_dir)
     # S1 fix 2a: never restart into a used out dir (stale chroma store, appended transcript.jsonl).
-    if os.path.lexists(out) and (not os.path.isdir(out) or os.listdir(out)):
+    if not cfg.resume and os.path.lexists(out) and (not os.path.isdir(out) or os.listdir(out)):
         if not cfg.overwrite:
             raise FileExistsError(f"out dir {out} exists and is not empty; pick a new one or pass overwrite=True / --overwrite")
         import shutil

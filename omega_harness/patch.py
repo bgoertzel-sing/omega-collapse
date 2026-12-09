@@ -62,6 +62,20 @@ def _clear_chroma_cache():
     SharedSystemClient.clear_system_cache()
 
 
+def last_round(path) -> int:
+    """Last '===== Round N order:' in a vendored transcript.txt (same regex as runner._parse_last_round)."""
+    import re
+    if not os.path.exists(path):
+        return 0
+    last = 0
+    with open(path, encoding="utf-8") as fp:
+        for line in fp:
+            m = re.search(r"===== Round (\d+) order:", line)
+            if m:
+                last = int(m.group(1))
+    return last
+
+
 def install(cfg):
     agents, llm_clients, memory, retrieval, runner = _mods()
     if _ORIG:
@@ -77,6 +91,7 @@ def install(cfg):
         "emb_mem": memory._get_embedding,
         "emb_ret": retrieval._get_embedding,
         "TOTAL_ROUND": runner.TOTAL_ROUND,
+        "CONTINUE": (runner.CONTINUE_MODE, runner.EXTRA_ROUNDS),
         "models": (runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL),
     })
     extra = system_extra(cfg)
@@ -111,6 +126,12 @@ def install(cfg):
     gate.install(cfg, agents, llm_clients, memory, retrieval)   # gate.json counters (INTERFACES.md s6)
     if cfg.total_rounds is not None:
         runner.TOTAL_ROUND = int(cfg.total_rounds)
+    if getattr(cfg, "resume", False):
+        last = last_round(runner.OUTPUT_LOG)
+        if last <= 0 or cfg.total_rounds is None or int(cfg.total_rounds) <= last:
+            raise ValueError(f"resume needs an existing transcript with rounds < total_rounds (last={last})")
+        runner.CONTINUE_MODE = True
+        runner.EXTRA_ROUNDS = int(cfg.total_rounds) - last
     if cfg.agent_models is not None:
         if len(cfg.agent_models) != 3:
             raise ValueError("agent_models needs exactly 3 model ids")
@@ -132,6 +153,7 @@ def uninstall():
     memory._get_embedding = _ORIG["emb_mem"]
     retrieval._get_embedding = _ORIG["emb_ret"]
     runner.TOTAL_ROUND = _ORIG["TOTAL_ROUND"]
+    runner.CONTINUE_MODE, runner.EXTRA_ROUNDS = _ORIG["CONTINUE"]
     runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL = _ORIG["models"]
     _ORIG.clear()
     _clear_chroma_cache()

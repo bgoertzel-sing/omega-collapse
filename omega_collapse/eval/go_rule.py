@@ -63,9 +63,11 @@ def decide(runs: Sequence[RunSummary], cross_run: Dict[str, float],
     by: Dict[str, List[RunSummary]] = {}
     for r in runs:
         by.setdefault(r.arm, []).append(r)
-    for need in ("A0", "A", "B", "P", "D"):
-        if need not in by:
-            raise ValueError(f"missing arm {need}")
+    # Gate first: the A0/zero-embedding gate needs only A0, so a gate-only run (A0 alone) can
+    # return STOP_HARNESS. Thresholds and order of checks are unchanged; the other arms are
+    # required only once the gate has passed.
+    if "A0" not in by:
+        raise ValueError("missing arm A0")
     dec = Decision(outcome="NO_GO")
     R = dec.reasons
 
@@ -87,6 +89,9 @@ def decide(runs: Sequence[RunSummary], cross_run: Dict[str, float],
             R.append(f"A0 within-run distance outside {th.a0_within_range}: "
                      f"{[round(r.within_late_first, 4) for r in a0]}")
         return dec
+    for need in ("A", "B", "P", "D"):
+        if need not in by:
+            raise ValueError(f"missing arm {need}")
 
     a = _mean(r.within_late_reanchored for r in by["A"])
     b = _mean(r.within_late_reanchored for r in by["B"])
