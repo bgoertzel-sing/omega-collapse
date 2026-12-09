@@ -14,6 +14,6 @@ Both runs scorable (failed_runs=[]), gate_ok and vendi_qc_ok both True. No zero 
 canary_A0 0.0079 (crashed in flags.json metadata, fixed in 7f0221b) | canary_A0b 0.0073 | A0_s0 2.7127 | A0_s1 3.0116 | total 5.7396.
 
 ## Disclosures
-- Scoring with decide() raised "missing arm A" (decide needs all 5 arms). That was expected because the gate stopped the run. I re-scored with --no-decide and applied the gate thresholds from PREREG/go_rule.Thresholds by hand. The crash log is kept in the first gate_score.json.log run in logs (queue.log 04:04:00 rc=1).
+- Scoring with decide() raised "missing arm A" (decide needs all 5 arms). That was expected because the gate stopped the run. I re-scored with --no-decide and applied the gate thresholds from PREREG/go_rule.Thresholds by hand. The re-score overwrote score/gate_score.json.log, so the first run's traceback is quoted here verbatim (queue.log records `04:04:00 score ... rc=1`): `go_rule.py line 68, in decide: raise ValueError(f"missing arm {need}") -> ValueError: missing arm A`.
 - Code change: 7f0221b (flags.json metadata only). PREREG diff vs 344c7ae: 0 lines.
 - I left rag_database/ (~74-83 MB per run, a vector store you can rebuild) out of the commit. Transcripts, agent logs, gate.json, flags.json and omega_run.json are committed. SHA256SUMS covers all committed files (40).
