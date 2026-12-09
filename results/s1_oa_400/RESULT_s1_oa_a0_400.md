@@ -29,6 +29,7 @@ Most likely explanation of A0_s0 = 0.356 (ranked):
 1. Reference mismatch. go_rule.py L27 range (0.09, 0.20) is built on "0.144 baseline (SI 3.7)". SI 3.7 (L2763, L2850-2852) is Meta-Llama-3-8B-Instruct, averaged over all 20 intervals, including interval 1 (distance 0). For GPT-4-mini, the paper reports 0.11 at temp 0 (L270-274) and Table S9 temperature coefficients that imply a standard (0.9) value of about 0.12-0.28. A late-window mean excludes the early near-zero intervals, so it is systematically higher than an all-interval mean.
 2. Seed variance: A0_s1 with the identical config = 0.146 (inside the range).
 3. Content drift in s0: the round-1 opening is abstract ("In this infinite space ... tapestry"); by round 150 it is concrete numbered project plans (community garden, volunteer drives). That gives a large one-off displacement from e_1 rather than ongoing exploration.
+4. Statistic mismatch (measured, $0, from the r1-200 curves): averaged over all 20 intervals like SI 3.7, A0_s0 = 0.241 (late window 0.356, first 10 intervals 0.126) and A0_s1 = 0.104 (late 0.146). A0_s0 jumps at intervals 8-11 (0.149 -> 0.346), then stays flat at ~0.33-0.39. That is a one-off genre shift, not continued drift.
 No setup error was found.
 ## 4. decide() gate-first, spend, code commit
 decide() gate-first + test_gate_first_a0_only in cf9e251; flags.json records code commit (cf9e251); --resume (536c90a).
