@@ -72,7 +72,19 @@ class WMTMMemory:
     """MemoryProvider for arms C and D. embedder=None means the real local bge model (WMTM's pinned one)."""
 
     def __init__(self, run_dir, agents, embedder=None, capacity=60, reasoner="off", semantic=True,
-                 min_sim=0.6, path=None, check_pin=True, allow_keyword_only=False):
+                 min_sim=0.6, path=None, check_pin=True, allow_keyword_only=False, bounded_stimulus=True):
+        # Order 2026-12-14 Do 2: a memory run without WMTM bounded_stimulus is refused. Without it the relevance
+        # stimulus feeds STI back into itself (STI ~1e39 by round 400) and eviction drops new items (pilot finding).
+        # composite_eviction stays off (pre-M-05 eviction rules, as in every earlier run).
+        if bounded_stimulus is not True:
+            raise RuntimeError("WMTM memory run refused: bounded_stimulus must be true (order 2026-12-14 Do 2)")
+        env_bs = os.environ.get("WMTM_BOUNDED_STIMULUS", "").strip().lower()
+        env_ce = os.environ.get("WMTM_COMPOSITE_EVICTION", "").strip().lower()
+        if env_bs in ("0", "false", "no", "off") or env_ce in ("1", "true", "yes", "on"):
+            # WMTM env variables win over _wmtm_flags.json (runtime_config.py source order), so they could undo the flags
+            raise RuntimeError(f"WMTM memory run refused: env WMTM_BOUNDED_STIMULUS={env_bs!r} / "
+                               f"WMTM_COMPOSITE_EVICTION={env_ce!r} would override bounded_stimulus=true/composite_eviction=false")
+        self.bounded_stimulus, self.composite_eviction = True, False
         self.path = Path(path or wmtm_path())
         self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
         WMTM, WMTMConfig, PettaJournal = _import_wmtm(self.path)
@@ -106,7 +118,8 @@ class WMTMMemory:
             sd = self.run_dir / "agents" / a / "wmtm"
             sd.mkdir(parents=True, exist_ok=True)
             (sd / "_wmtm_flags.json").write_text(json.dumps(
-                {"recall_semantic": bool(semantic), "recall_semantic_min_sim": float(min_sim)}))
+                {"recall_semantic": bool(semantic), "recall_semantic_min_sim": float(min_sim),
+                 "bounded_stimulus": True, "composite_eviction": False}))
             cfg = WMTMConfig(state_dir=sd, journal=PettaJournal(sd / "_journal"), capacity=capacity,
                              reasoner=reasoner, journal_refresh_interval=0.0)
             m = _AgentWMTM(cfg)
@@ -121,6 +134,15 @@ class WMTMMemory:
                                    "sentence-transformers and run deps/wmtm/scripts/cache_embed_model.py), "
                                    "or pass allow_keyword_only=True and record it")
             self.mem[a], self.state_dirs[a] = m, sd
+        # Do 2: check what WMTM itself resolves (defaults < flags file < env), not just what we wrote
+        from wmtm import runtime_config as _rc
+        self.wmtm_effective = {}
+        for a, sd in self.state_dirs.items():
+            eff = _rc.resolve(str(sd))
+            self.wmtm_effective[a] = {"bounded_stimulus": bool(eff["bounded_stimulus"]),
+                                      "composite_eviction": bool(eff["composite_eviction"])}
+            if self.wmtm_effective[a] != {"bounded_stimulus": True, "composite_eviction": False}:
+                raise RuntimeError(f"WMTM memory run refused: agent {a} resolves {self.wmtm_effective[a]}")
 
     @staticmethod
     def _line(utt):
@@ -185,6 +207,8 @@ class WMTMMemory:
         return {"memory": "wmtm-per-agent", "wmtm_commit": self.commit, "capacity": self.capacity,
                 "reasoner": self.reasoner, "recall_semantic": self.semantic, "recall_semantic_min_sim": self.min_sim,
                 "embedder": self.embedder_name,
+                "bounded_stimulus": self.bounded_stimulus, "composite_eviction": self.composite_eviction,
+                "wmtm_effective": self.wmtm_effective,
                 "state_dirs": {a: str(p) for a, p in self.state_dirs.items()},
                 "wmtm_env_overrides": {k: v for k, v in os.environ.items() if k.startswith("WMTM_") or k == "JOURNAL_DIR"}}
 

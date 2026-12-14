@@ -147,3 +147,47 @@ class TestCollapseHold(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBoundedStimulusMandatory(unittest.TestCase):
+    """Order 2026-12-14 Do 2: WMTM bounded_stimulus=true is written and in effect; memory runs without it are refused."""
+
+    def test_flag_written_resolved_and_recorded(self):
+        d = Path(tempfile.mkdtemp())
+        m = WMTMMemory(d, ["a", "b"], embedder=HashEmbedder())
+        try:
+            fl = m.run_flags()
+            self.assertIs(fl["bounded_stimulus"], True)
+            self.assertIs(fl["composite_eviction"], False)
+            self.assertEqual(fl["wmtm_effective"], {"a": {"bounded_stimulus": True, "composite_eviction": False},
+                                                    "b": {"bounded_stimulus": True, "composite_eviction": False}})
+            sys.path.insert(0, str(wmtm_path()))
+            from wmtm import runtime_config
+            for a in ("a", "b"):
+                sd = Path(fl["state_dirs"][a])
+                ff, _ = runtime_config.read_flags_file(sd)
+                self.assertIs(ff["bounded_stimulus"], True)
+                self.assertIs(ff["composite_eviction"], False)
+                env = {k: v for k, v in os.environ.items() if not k.startswith("WMTM_")}
+                eff = runtime_config.resolve(sd, environ=env)       # what WMTM itself will use
+                self.assertTrue(eff["bounded_stimulus"])
+                self.assertFalse(eff["composite_eviction"])
+        finally:
+            m.close()
+
+    def test_refuses_without_bounded_stimulus(self):
+        with self.assertRaises(RuntimeError):
+            WMTMMemory(tempfile.mkdtemp(), ["a"], embedder=HashEmbedder(), bounded_stimulus=False)
+
+    def test_refuses_env_override(self):
+        for k, v in (("WMTM_BOUNDED_STIMULUS", "0"), ("WMTM_COMPOSITE_EVICTION", "1")):
+            old = os.environ.get(k)
+            os.environ[k] = v
+            try:
+                with self.assertRaises(RuntimeError):
+                    WMTMMemory(tempfile.mkdtemp(), ["a"], embedder=HashEmbedder())
+            finally:
+                if old is None:
+                    os.environ.pop(k)
+                else:
+                    os.environ[k] = old
