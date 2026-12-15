@@ -37,7 +37,7 @@ import numpy as np
 from ..metrics import lexical, semantic, vendi, unigram
 from ..metrics.embed import CachedEmbeddings, embed_utterances
 from ..metrics.utterances import Utterance, read_transcript_jsonl
-from .go_rule import RunSummary, Thresholds, decide
+from .go_rule import A0Curve, RunSummary, Thresholds, decide
 
 LATE = (101, 200)
 
@@ -165,6 +165,8 @@ def score_run(run_dir: Path, embedder, window_rounds: int = 10) -> Dict[str, obj
         "ngram4_repetition_late": float(np.nanmean([rep[k] for k in late_w if k in rep])),
         "gate_ok": ok, "gate_reason": why, "judge_quality": jq,
         "_log": log,
+        # Amendment 2026-12-14: per-interval curve (incl. interval 1) for the revised A0 gate
+        "_a0_rows": [(int(r["round_start"]), int(r["round_end"]), float(v)) for r, v in zip(rows, first)],
     }
 
 
@@ -180,6 +182,19 @@ def cross_by_arm(scored: Sequence[Dict[str, object]], embedder) -> Dict[str, flo
                 if span[int(r["window_id"])][0] >= LATE[0] and span[int(r["window_id"])][1] <= LATE[1]
                 and not math.isnan(r["weighted_mean"])]
         out[arm] = float(np.mean(late)) if late else float("nan")
+    return out
+
+
+def a0_curves(scored: Sequence[Dict[str, object]]) -> List[A0Curve]:
+    """Amendment 2026-12-14 (docs/PREREG.md): A0 curves for the revised A0 gate, so the standard
+    evaluation applies it and reports both gates. Raises if an A0 run lacks a seed or curve."""
+    out = []
+    for s in scored:
+        if str(s["arm"]) != "A0":
+            continue
+        if s["seed"] is None or not s.get("_a0_rows"):
+            raise ValueError(f"{s['run_id']}: A0 run without seed or curve; revised A0 gate cannot be computed")
+        out.append(A0Curve(int(s["seed"]), list(s["_a0_rows"])))
     return out
 
 
@@ -227,7 +242,7 @@ def main(argv=None) -> int:
         except ValueError as e:  # structural problems (incl. RunUnscorable): per-run failure with reason
             failed.append({"run_id": r.name, "error": str(e)})
     cross = cross_by_arm(scored, emb)
-    res: Dict[str, object] = {"runs": [{k: v for k, v in s.items() if k != "_log"} for s in scored],
+    res: Dict[str, object] = {"runs": [{k: v for k, v in s.items() if not k.startswith("_")} for s in scored],
                               "failed_runs": failed,
                               "cross_run": cross, "thresholds": Thresholds().__dict__,
                               "embedding": {"api_calls": emb.api_calls, "api_texts": emb.api_texts,
@@ -239,8 +254,8 @@ def main(argv=None) -> int:
         res["decision"] = {"outcome": "STOP_HARNESS", "checks": {"all_runs_scorable": False},
                            "reasons": [f"unscorable run {f['run_id']}: {f['error']}" for f in failed]}
     elif not a.no_decide:
-        d = decide(to_summaries(scored), cross)
-        res["decision"] = {"outcome": d.outcome, "checks": d.checks, "reasons": d.reasons}
+        d = decide(to_summaries(scored), cross, a0_curves=a0_curves(scored) or None)
+        res["decision"] = {"outcome": d.outcome, "checks": d.checks, "reasons": d.reasons, "gates": d.gates}
     a.out.write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps(res.get("decision", {"scored": len(scored)})))
     return 0
