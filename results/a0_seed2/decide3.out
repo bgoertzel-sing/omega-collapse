@@ -1,0 +1,13 @@
+canary s0/s1 curves identical to windows_400.json: OK
+spend: {'label': 'EXPLORATORY', 'embedder': 'text-embedding-3-large', 'thresholds': {'range': [0.09, 0.2], 'max_abs_slope': 0.02}, 'score_usd': 0.093045, 'total_usd': 17.949751}
+A0_s0 win101-200 within_first=0.3561 slope/100=0.0257
+A0_s1 win101-200 within_first=0.1457 slope/100=0.0386
+A0_s2 win101-200 within_first=0.2099 slope/100=0.0671
+per-seed revised:
+ s0 {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.017950768309428322, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233}, "b3_all_interval_in_range": true, "passed": true}
+ s1 {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.0016473343497828458, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"1": 0.13062836229801178}, "b3_all_interval_in_range": true, "passed": true}
+ s2 {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.033111644866771255, "a2_pooled_late_slope_ok": false, "all_interval_by_seed": {"2": 0.22683133482933043}, "b3_all_interval_in_range": true, "passed": false}
+pooled revised s0-s2: {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.01756991584199408, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233, "1": 0.13062836229801178, "2": 0.22683133482933043}, "b3_all_interval_in_range": true, "passed": true}
+pooled revised s0-s1: {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.009799051329605532, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233, "1": 0.13062836229801178}, "b3_all_interval_in_range": true, "passed": true}
+FROZEN: STOP_HARNESS {"outcome": "STOP_HARNESS", "a0_plateau": false, "a0_in_paper_range": false, "zero_embedding_ok": true}
+REVISED decide: passes A0 -> ValueError (other arms required): missing arm A

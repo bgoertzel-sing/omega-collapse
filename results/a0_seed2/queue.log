@@ -1,0 +1,7 @@
+16:50:50 queue start ledger="total_usd": 11.844562
+16:54:17 canary_A0_r2 rc=0 {"out": "/hive/protomega/work/omega-collapse/a0_seed2/runs/canary_A0_r2", "status": "ok", "rounds_done": 2, "run_usd": 0.0075, "total_usd": 11.852046, "err": null}
+16:54:17 CANARY gate/rounds/commit not ok - stop
+16:56:15 canary recheck ok (queue2)
+03:26:15 A0_s2 rc=0 {"out": "/hive/protomega/work/omega-collapse/a0_seed2/runs/A0_s2", "status": "ok", "rounds_done": 400, "run_usd": 6.0047, "total_usd": 17.856706, "err": null}
+03:26:15 queue done
+03:41:40 windows_3seeds rc=0
