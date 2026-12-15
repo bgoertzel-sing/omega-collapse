@@ -30,6 +30,52 @@ class Thresholds:
     seed_disagreement: float = 0.03      # two seeds whose GO metric differs by >= this -> run a third seed first
 
 
+# Amendment 2026-12-14 (docs/PREREG.md, "Amendment 2026-12-14: revised A0 gate"): andy for Ben. Added after
+# A0 data was seen, before any gpt-4o-mini A/B/P/D data existed. The frozen gate above is unchanged and is
+# still computed and reported; when A0 curves are passed to decide(), the revised gate governs.
+@dataclass(frozen=True)
+class RevisedA0Thresholds:
+    name: str = "revised_a0_gate_2026_12_14"
+    late_half: tuple = (201, 400)              # a2: pooled late-half slope over rounds 201-400 (SI 2.7 style)
+    max_abs_pooled_late_slope: float = 0.02    # a2: |slope| <= 0.02 per 100 rounds
+    all_interval_range: tuple = (0.05, 0.35)   # b3: paper's all-interval statistic (SI 3.7 style), every A0 run
+
+
+@dataclass
+class A0Curve:
+    """One A0 run's within-run curve: (round_start, round_end, 1 - cos(win_k, win_1)) per interval, interval 1 included."""
+    seed: int
+    rows: List[tuple]
+
+
+def revised_a0_gate(curves: Sequence[A0Curve], rt: RevisedA0Thresholds = RevisedA0Thresholds()) -> Dict[str, object]:
+    """a2 + b3. Pooled OLS slope over all A0 runs' intervals inside rounds 201-400; all-interval mean per run."""
+    import numpy as np
+    if not curves:
+        raise ValueError("revised A0 gate needs at least one A0 curve")
+    lo, hi = rt.late_half
+    xs: List[float] = []
+    ys: List[float] = []
+    per_run = {}
+    for c in curves:
+        if not c.rows or max(r[1] for r in c.rows) < hi:
+            raise ValueError(f"A0 seed {c.seed}: curve does not reach round {hi}")
+        vals = [float(r[2]) for r in c.rows]
+        late = [((r[0] + r[1]) / 2.0, float(r[2])) for r in c.rows if r[0] >= lo and r[1] <= hi]
+        if len(late) < 3:
+            raise ValueError(f"A0 seed {c.seed}: fewer than 3 intervals in rounds {lo}-{hi}")
+        xs += [x for x, _ in late]
+        ys += [y for _, y in late]
+        per_run[c.seed] = sum(vals) / len(vals)
+    slope = float(np.polyfit(xs, ys, 1)[0] * 100.0)
+    a, b = rt.all_interval_range
+    slope_ok = abs(slope) <= rt.max_abs_pooled_late_slope
+    range_ok = all(a <= v <= b for v in per_run.values())
+    return {"name": rt.name, "pooled_late_slope_per100": slope, "a2_pooled_late_slope_ok": slope_ok,
+            "all_interval_by_seed": per_run, "b3_all_interval_in_range": range_ok,
+            "passed": bool(slope_ok and range_ok)}
+
+
 @dataclass
 class RunSummary:
     arm: str                     # A0, A, B, P, D
@@ -48,6 +94,7 @@ class Decision:
     outcome: str                   # STOP_HARNESS / RESCOPE_TRANSFER / RESCOPE_P / RUN_THIRD_SEED / GO / NO_GO_D_EQUALS_P / NO_GO
     checks: Dict[str, bool] = field(default_factory=dict)
     reasons: List[str] = field(default_factory=list)
+    gates: Dict[str, Dict[str, object]] = field(default_factory=dict)  # Amendment 2026-12-14: every gate reported
 
 
 def _mean(xs: Sequence[float]) -> float:
@@ -58,8 +105,13 @@ def _mean(xs: Sequence[float]) -> float:
 
 
 def decide(runs: Sequence[RunSummary], cross_run: Dict[str, float],
-           th: Thresholds = Thresholds()) -> Decision:
-    """cross_run: arm -> mean cross-run diversity (1 - cos) over late windows."""
+           th: Thresholds = Thresholds(), a0_curves: Optional[Sequence[A0Curve]] = None,
+           rt: RevisedA0Thresholds = RevisedA0Thresholds()) -> Decision:
+    """cross_run: arm -> mean cross-run diversity (1 - cos) over late windows.
+
+    a0_curves None: the frozen gate governs (pre-amendment behaviour, unchanged).
+    a0_curves given (Amendment 2026-12-14): both gates are computed and reported in dec.gates; the revised
+    gate decides whether to go on. The zero-embedding check is part of both."""
     by: Dict[str, List[RunSummary]] = {}
     for r in runs:
         by.setdefault(r.arm, []).append(r)
@@ -78,7 +130,30 @@ def decide(runs: Sequence[RunSummary], cross_run: Dict[str, float],
     lo, hi = th.a0_within_range
     range_ok = all(lo <= r.within_late_first <= hi for r in a0)
     dec.checks.update(zero_embedding_ok=zero_ok, a0_plateau=slope_ok, a0_in_paper_range=range_ok)
-    if not (zero_ok and slope_ok and range_ok):
+    frozen_pass = zero_ok and slope_ok and range_ok
+    dec.gates["frozen_a0_gate_344c7ae"] = {"outcome": "pass" if frozen_pass else "STOP_HARNESS",
+                                           "a0_plateau": slope_ok, "a0_in_paper_range": range_ok,
+                                           "zero_embedding_ok": zero_ok}
+    if a0_curves is not None:
+        rv = revised_a0_gate(a0_curves, rt)
+        rv_pass = zero_ok and rv["passed"]
+        dec.gates[rt.name] = dict(rv, zero_embedding_ok=zero_ok, outcome="pass" if rv_pass else "STOP_HARNESS")
+        dec.checks.update(revised_a2_pooled_late_slope=rv["a2_pooled_late_slope_ok"],
+                          revised_b3_all_interval_range=rv["b3_all_interval_in_range"])
+        R.append(f"frozen A0 gate (344c7ae): {dec.gates['frozen_a0_gate_344c7ae']['outcome']} (reported, not governing)")
+        if not rv_pass:
+            dec.outcome = "STOP_HARNESS"
+            if not zero_ok:
+                R.append("zero-embedding/indexing check failed")
+            if not rv["a2_pooled_late_slope_ok"]:
+                R.append(f"revised a2: pooled late slope {rv['pooled_late_slope_per100']:.4f} /100r exceeds "
+                         f"{rt.max_abs_pooled_late_slope}")
+            if not rv["b3_all_interval_in_range"]:
+                R.append(f"revised b3: all-interval statistic outside {rt.all_interval_range}: "
+                         f"{ {k: round(v, 4) for k, v in rv['all_interval_by_seed'].items()} }")
+            return dec
+        R.append(f"revised A0 gate ({rt.name}): pass")
+    elif not frozen_pass:
         dec.outcome = "STOP_HARNESS"
         if not zero_ok:
             R.append("zero-embedding/indexing check failed in: " + ", ".join(

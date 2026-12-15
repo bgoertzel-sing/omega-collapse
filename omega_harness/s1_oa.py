@@ -98,6 +98,7 @@ def main(argv=None):
     from . import run as hrun
     kw = dict(seed=a.seed, topic=None if arm == "A0" else a.topic, total_rounds=a.rounds,
               out_dir=out, write_jsonl=True, resume=a.resume)
+    lazy = None
     if arm == "D":   # D-thin: extractor = the agent model (gpt-4o-mini) on api.openai.com, metered
         from .dthin import LazyD, HiveChatLLM
 
@@ -143,10 +144,22 @@ def main(argv=None):
              "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1), "status": status, "error": err,
              "spend_run_usd": round(meter.usd, 6), "spend_total_usd": total, "calls": meter.calls,
              "tokens": meter.tok, "cap": a.cap, "reserve": a.reserve}
+    flags.update(memory_flags_for(lazy))   # order 2026-12-14 Do 2: bounded_stimulus recorded in the run's flags.json
     json.dump(flags, open(os.path.join(out, "flags.json"), "w"), indent=1, default=str)
     print(json.dumps({"out": out, "status": status, "rounds_done": rounds_done, "run_usd": round(meter.usd, 4),
                       "total_usd": total, "err": err}))
     return 0 if status == "ok" else 1
+
+
+def memory_flags_for(lazy):
+    """flags.json fields for the memory provider, read AFTER the run (LazyD builds WMTM on first use).
+    Arms without memory: provider_flags None, bounded_stimulus None. Arm D: the WMTM run_flags (incl.
+    bounded_stimulus, composite_eviction, wmtm_effective), lifted to the top level for the gate check."""
+    if lazy is None:
+        return {"provider_flags": None, "bounded_stimulus": None, "composite_eviction": None}
+    pf = lazy.run_flags() or {}
+    return {"provider_flags": pf, "bounded_stimulus": pf.get("bounded_stimulus"),
+            "composite_eviction": pf.get("composite_eviction")}
 
 
 if __name__ == "__main__":

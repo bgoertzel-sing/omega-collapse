@@ -1,0 +1,29 @@
+test_a2_slope_fails (tests.test_go_rule_amendment.RevisedGate.test_a2_slope_fails) ... ok
+test_both_gates_reported (tests.test_go_rule_amendment.RevisedGate.test_both_gates_reported) ... ok
+test_frozen_stop_revised_pass_on_a0_s0_s1 (tests.test_go_rule_amendment.RevisedGate.test_frozen_stop_revised_pass_on_a0_s0_s1) ... ok
+test_refuses_short_curve (tests.test_go_rule_amendment.RevisedGate.test_refuses_short_curve) ... ok
+test_thresholds_as_ordered (tests.test_go_rule_amendment.RevisedGate.test_thresholds_as_ordered) ... ok
+test_flag_written_resolved_and_recorded (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_flag_written_resolved_and_recorded) ... ok
+test_refuses_env_override (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_refuses_env_override) ... ok
+test_refuses_without_bounded_stimulus (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_refuses_without_bounded_stimulus) ... ok
+test_current_round_hidden_for_agent_without_move (tests.test_wmtm_memory.TestCollapseHold.test_current_round_hidden_for_agent_without_move) ... [wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+ok
+test_hidden_round_not_recalled_until_agent_commits (tests.test_wmtm_memory.TestCollapseHold.test_hidden_round_not_recalled_until_agent_commits) ... [wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+ok
+test_without_hide_recall_of_past_rounds_is_unchanged (tests.test_wmtm_memory.TestCollapseHold.test_without_hide_recall_of_past_rounds_is_unchanged) ... [wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+ok
+test_private_observation_stays_private (tests.test_wmtm_memory.TestIsolation.test_private_observation_stays_private) ... ok
+test_semantic_recall_is_on_and_per_agent (tests.test_wmtm_memory.TestIsolation.test_semantic_recall_is_on_and_per_agent) ... [wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+ok
+test_state_dirs_disjoint_and_no_shared_files (tests.test_wmtm_memory.TestIsolation.test_state_dirs_disjoint_and_no_shared_files) ... ok
+test_no_bge_means_refusal_not_fallback (tests.test_wmtm_memory.TestRefusesSilentKeywordOnly.test_no_bge_means_refusal_not_fallback) ... skipped 'sentence-transformers present on this host'
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.113s
+
+OK (skipped=1)
+
+revised gate on A0_s0/s1: {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.009799051329605532, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233, "1": 0.13062836229801178}, "b3_all_interval_in_range": true, "passed": true}
+rc=0

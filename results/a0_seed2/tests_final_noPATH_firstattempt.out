@@ -1,0 +1,120 @@
+test_a2_slope_fails (tests.test_go_rule_amendment.RevisedGate.test_a2_slope_fails) ... ok
+test_both_gates_reported (tests.test_go_rule_amendment.RevisedGate.test_both_gates_reported) ... ok
+test_frozen_stop_revised_pass_on_a0_s0_s1 (tests.test_go_rule_amendment.RevisedGate.test_frozen_stop_revised_pass_on_a0_s0_s1) ... ok
+test_refuses_short_curve (tests.test_go_rule_amendment.RevisedGate.test_refuses_short_curve) ... ok
+test_thresholds_as_ordered (tests.test_go_rule_amendment.RevisedGate.test_thresholds_as_ordered) ... ok
+test_flag_written_resolved_and_recorded (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_flag_written_resolved_and_recorded) ... ERROR
+test_refuses_env_override (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_refuses_env_override) ... ok
+test_refuses_without_bounded_stimulus (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_refuses_without_bounded_stimulus) ... ok
+test_current_round_hidden_for_agent_without_move (tests.test_wmtm_memory.TestCollapseHold.test_current_round_hidden_for_agent_without_move) ... ERROR
+test_hidden_round_not_recalled_until_agent_commits (tests.test_wmtm_memory.TestCollapseHold.test_hidden_round_not_recalled_until_agent_commits) ... ERROR
+test_without_hide_recall_of_past_rounds_is_unchanged (tests.test_wmtm_memory.TestCollapseHold.test_without_hide_recall_of_past_rounds_is_unchanged) ... ERROR
+test_private_observation_stays_private (tests.test_wmtm_memory.TestIsolation.test_private_observation_stays_private) ... ERROR
+test_semantic_recall_is_on_and_per_agent (tests.test_wmtm_memory.TestIsolation.test_semantic_recall_is_on_and_per_agent) ... ERROR
+test_state_dirs_disjoint_and_no_shared_files (tests.test_wmtm_memory.TestIsolation.test_state_dirs_disjoint_and_no_shared_files) ... ERROR
+test_no_bge_means_refusal_not_fallback (tests.test_wmtm_memory.TestRefusesSilentKeywordOnly.test_no_bge_means_refusal_not_fallback) ... skipped 'sentence-transformers present on this host'
+
+======================================================================
+ERROR: test_flag_written_resolved_and_recorded (tests.test_wmtm_memory.TestBoundedStimulusMandatory.test_flag_written_resolved_and_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 157, in test_flag_written_resolved_and_recorded
+    m = WMTMMemory(d, ["a", "b"], embedder=HashEmbedder())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+======================================================================
+ERROR: test_current_round_hidden_for_agent_without_move (tests.test_wmtm_memory.TestCollapseHold.test_current_round_hidden_for_agent_without_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 108, in setUp
+    self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=HashEmbedder())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+======================================================================
+ERROR: test_hidden_round_not_recalled_until_agent_commits (tests.test_wmtm_memory.TestCollapseHold.test_hidden_round_not_recalled_until_agent_commits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 108, in setUp
+    self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=HashEmbedder())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+======================================================================
+ERROR: test_without_hide_recall_of_past_rounds_is_unchanged (tests.test_wmtm_memory.TestCollapseHold.test_without_hide_recall_of_past_rounds_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 108, in setUp
+    self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=HashEmbedder())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+======================================================================
+ERROR: test_private_observation_stays_private (tests.test_wmtm_memory.TestIsolation.test_private_observation_stays_private)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 33, in setUp
+    self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=self.emb)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+======================================================================
+ERROR: test_semantic_recall_is_on_and_per_agent (tests.test_wmtm_memory.TestIsolation.test_semantic_recall_is_on_and_per_agent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 33, in setUp
+    self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=self.emb)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+======================================================================
+ERROR: test_state_dirs_disjoint_and_no_shared_files (tests.test_wmtm_memory.TestIsolation.test_state_dirs_disjoint_and_no_shared_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/tests/test_wmtm_memory.py", line 33, in setUp
+    self.m = WMTMMemory(self.d, ["a", "b", "c"], embedder=self.emb)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 89, in __init__
+    self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/hive/protomega/work/omega-collapse/wt-gate-seed3/omega_collapse/memgoal/wmtm_memory.py", line 39, in pin_check
+    raise RuntimeError(f"WMTM at {path or wmtm_path()} is {c or 'unknown'}, pinned {PINNED_WMTM} (docs/PINS.md)")
+RuntimeError: WMTM at /hive/protomega/work/omega-collapse/deps/wmtm is unknown, pinned 007ca489991dc2ef4f18c72dd803383178a177cb (docs/PINS.md)
+
+----------------------------------------------------------------------
+Ran 15 tests in 132.832s
+
+FAILED (errors=7, skipped=1)
+
+revised gate on A0_s0/s1: {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.009799051329605532, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233, "1": 0.13062836229801178}, "b3_all_interval_in_range": true, "passed": true}

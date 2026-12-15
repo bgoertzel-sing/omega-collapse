@@ -45,3 +45,27 @@ three. The rule is checked after the gate, transfer and P steps, which do not us
 - The "interesting" criterion is Ben's sentence (protobots msg 1717), verbatim with its typos, in
   `omega_collapse/eval/judge.py:INTERESTING_CRITERION`:
   > say something new and semantically or conceptually interesting, related to what has been said previously in the dialogue, and ideally with potential to stimulate others in the coversation so say their own new and interesting things.
+
+## Amendment 2026-12-14: revised A0 gate
+Added 2026-12-14 (t-2026-12-14-omega-collapse-gate-amend-flag-seed3). Everything above this heading is the frozen text,
+unchanged.
+
+**Why.** The frozen gate's numbers were built on the wrong reference. Its range came from a Meta-Llama-3-8B
+all-interval baseline (SI 3.7), but it was applied to a late-window mean on gpt-4o-mini. Its slope was measured on
+rounds 101-200 of single runs, whereas the paper (SI 2.7) measures the slope on the late half of longer runs, pooled
+(results/s1_oa_400/RESULT_s1_oa_a0_400.md §3).
+
+**Revised gate** (code: `omega_collapse/eval/go_rule.py`, `RevisedA0Thresholds`, `revised_a0_gate`, named
+`revised_a0_gate_2026_12_14`):
+- **(a2)** Pooled late-half slope over rounds 201-400 of the 400-round A0 runs: |slope| <= 0.02 per 100 rounds. One
+  OLS fit over every A0 run's 10-round intervals inside rounds 201-400 of `1 - cos(win_k, win_1)`.
+- **(b3)** Sanity range 0.05-0.35 on the paper's all-interval statistic: the mean of `1 - cos(win_k, win_1)` over all
+  intervals of the run, interval 1 included (SI 3.7 style). This must hold for every A0 run.
+- The zero-embedding check is unchanged and is part of the revised gate.
+- `decide()` computes and reports both gates in `Decision.gates`. The frozen gate (`frozen_a0_gate_344c7ae`) is still
+  computed exactly as above. When A0 curves are supplied, the revised gate decides whether the pilot goes on.
+
+The pre-registered A0 gate (frozen at 344c7ae) failed on both backbones. After seeing A0 data, and before any data from arms A, B, P or D existed on gpt-4o-mini, we revised the gate to follow the paper's own definitions (SI 2.7 slope on the late half of longer runs, pooled; SI 3.7-style range on the paper's statistic for gpt-4o-mini). This weakens a frozen gate. The frozen gate's outcome (STOP_HARNESS) is reported alongside.
+
+The DeepSeek arms had already run in S1-DS; this revision was fixed on 2026-12-14, by andy for Ben, before any
+gpt-4o-mini arm data existed.
