@@ -1,0 +1,15 @@
+.s................................................................................................[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+.[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+.[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+..[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+[wmtm_context] WARN: saving snapshot with 0 store items (cycle=0)
+..s
+----------------------------------------------------------------------
+Ran 105 tests in 3.402s
+
+OK (skipped=2)
+
+revised gate on A0_s0/s1: {"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.009799051329605532, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233, "1": 0.13062836229801178}, "b3_all_interval_in_range": true, "passed": true}
+rc=0
+Tue Dec 15 03:59:05 UTC 2026
