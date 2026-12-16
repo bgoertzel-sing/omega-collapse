@@ -2,23 +2,33 @@ Fresh mode: randomly created 3 Agents, running 30 rounds...
 {
  "rounds": 30,
  "seed": 3,
+ "core": "v2_native",
  "decisions": 90,
  "moves": 89,
  "kind_counts": {
-  "Objection": 11,
-  "FarRecall": 21,
-  "Predict": 14,
-  "ConnectClusters": 11,
-  "DevelopNeglected": 22,
-  "ReviveStale": 10
+  "objection": 18,
+  "predict": 20,
+  "far_recall": 19,
+  "develop_neglected": 12,
+  "connect_clusters": 8,
+  "revive_stale": 12
  },
+ "chosen_by": {
+  "uniform": 89
+ },
+ "core_dispositions_logged_not_used": {
+  "blocked": 1,
+  "propose": 50,
+  "escalate": 39
+ },
+ "kind_equals_core_proposal_share": 0.10112359550561797,
  "kind_admissible_in_n_decisions": {
-  "DevelopNeglected": 89,
-  "ConnectClusters": 89,
-  "Predict": 89,
-  "Objection": 89,
-  "ReviveStale": 78,
-  "FarRecall": 87
+  "develop_neglected": 89,
+  "connect_clusters": 89,
+  "predict": 89,
+  "objection": 89,
+  "revive_stale": 78,
+  "far_recall": 87
  },
  "mean_n_admissible_kinds": 5.788888888888889,
  "norm_checks": {
@@ -29,7 +39,196 @@ Fresh mode: randomly created 3 Agents, running 30 rounds...
  "controller_turns": {
   "turns": 90,
   "failed": 0,
-  "holds": 1
+  "holds": 1,
+  "upstream_failures": 0
+ },
+ "drive_status": {
+  "PDXMP": {
+   "agent": "PDXMP",
+   "core": "v2_native",
+   "explore_rate": 0.0,
+   "counts": {
+    "propose": 19,
+    "hold": 0,
+    "escalate": 11,
+    "blocked": 0,
+    "v2": 0,
+    "tie": 0,
+    "explore": 0,
+    "attempts": 30,
+    "uniform": 30
+   },
+   "attempts_by_kind": {
+    "develop_neglected": 4,
+    "connect_clusters": 4,
+    "predict": 8,
+    "objection": 7,
+    "revive_stale": 3,
+    "far_recall": 4
+   },
+   "samples": {
+    "develop_neglected": {
+     "novelty": 4,
+     "coherence": 4,
+     "uptake": 4,
+     "closure": 4
+    },
+    "connect_clusters": {
+     "novelty": 4,
+     "coherence": 4,
+     "uptake": 4,
+     "closure": 4
+    },
+    "predict": {
+     "novelty": 7,
+     "coherence": 7,
+     "uptake": 7,
+     "closure": 7
+    },
+    "objection": {
+     "novelty": 7,
+     "coherence": 7,
+     "uptake": 7,
+     "closure": 7
+    },
+    "revive_stale": {
+     "novelty": 3,
+     "coherence": 3,
+     "uptake": 3,
+     "closure": 3
+    },
+    "far_recall": {
+     "novelty": 4,
+     "coherence": 4,
+     "uptake": 4,
+     "closure": 4
+    }
+   }
+  },
+  "PXMOE": {
+   "agent": "PXMOE",
+   "core": "v2_native",
+   "explore_rate": 0.0,
+   "counts": {
+    "propose": 12,
+    "hold": 0,
+    "escalate": 17,
+    "blocked": 1,
+    "v2": 0,
+    "tie": 0,
+    "explore": 0,
+    "attempts": 29,
+    "uniform": 29
+   },
+   "attempts_by_kind": {
+    "develop_neglected": 5,
+    "connect_clusters": 2,
+    "predict": 8,
+    "objection": 6,
+    "revive_stale": 3,
+    "far_recall": 5
+   },
+   "samples": {
+    "develop_neglected": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    },
+    "connect_clusters": {
+     "novelty": 2,
+     "coherence": 2,
+     "uptake": 2,
+     "closure": 2
+    },
+    "predict": {
+     "novelty": 8,
+     "coherence": 8,
+     "uptake": 8,
+     "closure": 8
+    },
+    "objection": {
+     "novelty": 6,
+     "coherence": 6,
+     "uptake": 6,
+     "closure": 6
+    },
+    "revive_stale": {
+     "novelty": 2,
+     "coherence": 2,
+     "uptake": 2,
+     "closure": 2
+    },
+    "far_recall": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    }
+   }
+  },
+  "SOOKW": {
+   "agent": "SOOKW",
+   "core": "v2_native",
+   "explore_rate": 0.0,
+   "counts": {
+    "propose": 19,
+    "hold": 0,
+    "escalate": 11,
+    "blocked": 0,
+    "v2": 0,
+    "tie": 0,
+    "explore": 0,
+    "attempts": 30,
+    "uniform": 30
+   },
+   "attempts_by_kind": {
+    "develop_neglected": 3,
+    "connect_clusters": 2,
+    "predict": 4,
+    "objection": 5,
+    "revive_stale": 6,
+    "far_recall": 10
+   },
+   "samples": {
+    "develop_neglected": {
+     "novelty": 3,
+     "coherence": 3,
+     "uptake": 3,
+     "closure": 3
+    },
+    "connect_clusters": {
+     "novelty": 2,
+     "coherence": 2,
+     "uptake": 2,
+     "closure": 2
+    },
+    "predict": {
+     "novelty": 4,
+     "coherence": 4,
+     "uptake": 4,
+     "closure": 4
+    },
+    "objection": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    },
+    "revive_stale": {
+     "novelty": 6,
+     "coherence": 6,
+     "uptake": 6,
+     "closure": 6
+    },
+    "far_recall": {
+     "novelty": 9,
+     "coherence": 9,
+     "uptake": 9,
+     "closure": 9
+    }
+   }
+  }
  },
  "transcript_arm_labels": [
   "R"
