@@ -1,7 +1,7 @@
 """S1-DS run driver: one arm x seed on the hive endpoint, writes gate.json + flags.json.
 
 usage: python -m omega_harness.s1_run --arm D --seed 0 --rounds 200 --out runs/s1/D_s0 --topic "..."
-Arms: A0, A, B, P, D (D = D-thin: WMTM + ThinD). Agents and referee: deepseek-v4-flash on the hive endpoint.
+Arms: A0, A, B, P, D (D = D-thin: WMTM + ThinD), D2 (WMTM + DriveD2, GoalChainer v2 move kinds). Agents and referee: deepseek-v4-flash on the hive endpoint.
 Vendored RAG recall: local bge-small. Refuses a used out dir (fix 2a).
 """
 import argparse
@@ -53,6 +53,10 @@ def main(argv=None):
         from .dthin import LazyD
         lazy = LazyD(out, a.model)
         cfg = arm_config("D", topic=a.topic, memory_provider=lazy, move_hook=lazy, **kw)
+    elif arm == "D2":
+        from omega_collapse.memgoal.drive_controller import LazyD2
+        lazy = LazyD2(out, a.model, seed=a.seed)
+        cfg = arm_config("D2", topic=a.topic, memory_provider=lazy, move_hook=lazy, **kw)
     else:
         cfg = arm_config(arm, topic=None if arm == "A0" else a.topic, **kw)
     zero = 0
@@ -85,7 +89,7 @@ def main(argv=None):
     # pipeline.gate_ok through status/rounds_done. Missing gate.json stays missing.
     runmeta.annotate_gate(out, status=status, rounds_done=rounds_done, rounds_target=a.rounds,
                           transcript_records=recs, driver_embedding_failure=bool(zero))
-    flags = {"arm": arm, "arm_label": "D-thin" if arm == "D" else arm, "seed": a.seed, "topic": cfg.topic,
+    flags = {"arm": arm, "arm_label": {"D": "D-thin", "D2": "D2 (GoalChainer v2)"}.get(arm, arm), "seed": a.seed, "topic": cfg.topic,
              "agent_models": [a.model] * 3, "referee_model": a.model, "endpoint": url,
              "recall_embedder": "BAAI/bge-small-en-v1.5 (local, pinned)", "metric_embedder": "WhereIsAI/UAE-Large-V1",
              "start_commit": start_commit, "end_commit": _commit(), "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1),

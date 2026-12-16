@@ -55,6 +55,6 @@ def arm_config(arm: str, *, seed: int = 0, topic: Optional[str] = None, **kw) ->
         return RunConfig(arm="B", seed=seed, topic=topic, prompt_suffix=b_suffix, **kw)
     if arm == "P":
         return RunConfig(arm="P", seed=seed, topic=topic, prompt_suffix=b_suffix, packer="diversity", **kw)
-    if arm in ("C", "D"):
+    if arm in ("C", "D", "D2"):   # D2 = drive-led arm (GoalChainer v2 picks the move kind; memgoal/drive_controller)
         return RunConfig(arm=arm, seed=seed, topic=topic, prompt_suffix=b_suffix, **kw)
     raise ValueError(f"unknown arm {arm}")
