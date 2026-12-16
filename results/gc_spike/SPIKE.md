@@ -38,7 +38,7 @@ Revision 3 applies cos's answer of 2026-12-16 (projects/general/questions/2026-1
 
 **8b** (runner restarted every 50 decisions) stays a diagnostic, not a §3 test or a mitigation. It is not needed under the amended line.
 
-**Test suite.** `python3 -m pytest -q tests` on this branch: 136 passed, 1 skipped, 35 failed. All 35 failures are `ModuleNotFoundError: No module named 'azure'` (the azure SDK is not installed on pop-os). That is the environment, not this change. The spike code (tools/gc_spike, omega_harness/gc_runner.py) has no tests in that suite.
+**Test suite.** `python3 -m pytest -q tests tools/gc_spike` on this branch (pop-os system Python): 142 passed, 1 skipped, 35 failed. All 35 failures are `ModuleNotFoundError: No module named 'azure'` (the azure SDK is not installed on pop-os). That is the environment, not this change. The spike's own tests (`pytest -q tools/gc_spike`): 6 passed.
 
 ## Table (all 9 tests)
 
