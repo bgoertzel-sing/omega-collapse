@@ -270,33 +270,102 @@ class RunnerClient:
 
 
 class V2NativeCore:
+    """One warm GoalChainer v2 process per agent stream (gc_runner.GCRunner, protocol gc-runner-v1).
+
+    Each stream gets its own runner, started on open() and killed on close(), so a run never shares
+    v2 state across agents or across runs. The host side translates the adapter's operations into
+    v2 public requests: observe/attempt/status -> run_motivation_request, review -> run_request.
+    v2 refusals (ok=False) raise RuntimeError: a run must never continue on a silently failed call."""
+
     name = "v2_native"
 
-    def __init__(self, domain=DOMAIN_PATH, store_dir=None, runner_cmd=None, v2_python=None, **_):
+    def __init__(self, domain=DOMAIN_PATH, store_dir=None, v2_python=None, mem_mb=1536,
+                 inferences=20_000_000, timeout_seconds=120.0, stderr_dir=None, **_):
         self.domain = os.path.abspath(domain)
         self.store_dir = store_dir or tempfile.mkdtemp(prefix="d2-v2-")
-        self.rc = RunnerClient(runner_cmd, v2_python)
+        self.python = v2_python or os.environ.get("GC_V2_PYTHON", DEFAULT_V2_PYTHON)
+        self.runner_kw = {"inferences": inferences, "timeout_seconds": timeout_seconds, "mem_mb": mem_mb}
+        self.stderr_dir = stderr_dir
+        self.streams: dict = {}   # stream -> [runner, selector, seen_observation]
+        self.timing: dict = {}    # stream -> list of round-trip seconds
+
+    def _runner(self, stream):
+        from omega_harness.gc_runner import GCRunner  # stdlib-only; lazy so --serve never needs it
+        err = os.path.join(self.stderr_dir, f"{stream}.stderr") if self.stderr_dir else None
+        return GCRunner(self.python, stderr_path=err, **self.runner_kw)
+
+    def _call(self, stream, request):
+        rn = self.streams[stream][0]
+        res, secs = rn.call(request)
+        self.timing.setdefault(stream, []).append(secs)
+        if not res.get("ok"):
+            raise RuntimeError(f"v2 {request.get('operation')} failed for {stream}: {res.get('error')}")
+        return res["result"]
 
     def open(self, stream):
-        self.rc.call("open", stream=stream, domain=self.domain,
-                     store=os.path.join(self.store_dir, f"{stream}.sqlite3"))
+        if stream in self.streams:
+            raise ValueError(f"stream {stream!r} already open")
+        sel = {"store": os.path.join(self.store_dir, f"{stream}.sqlite3"), "stream": stream}
+        self.streams[stream] = [self._runner(stream), sel, False]
 
     def observe(self, stream, observations):
-        self.rc.call("observe", stream=stream, observations=observations)
+        _, sel, _ = self.streams[stream]
+        self._call(stream, {"domain": {"path": self.domain}, "operation": "observe", "motivation": sel,
+                            "observations": _v2obs(observations)})
+        self.streams[stream][2] = True
 
     def attempt(self, stream, attempt_id, kind, applied_at, fingerprint):
-        self.rc.call("attempt", stream=stream, attempt=attempt_id, kind=kind, applied_at=applied_at,
-                     review_fingerprint=fingerprint)
+        _, sel, _ = self.streams[stream]
+        a = {"attempt": attempt_id, "action": kind, "applied_at": applied_at}
+        if fingerprint:
+            a["review_fingerprint"] = fingerprint
+        self._call(stream, {"domain": {"path": self.domain}, "operation": "attempt", "motivation": sel,
+                            "attempts": [a]})
 
     def review(self, stream, review_id, as_of, signals):
-        return self.rc.call("review", stream=stream, review_id=review_id, as_of=as_of, signals=signals)["review"]
+        _, sel, seen = self.streams[stream]
+        r = self._call(stream, _review_request(self.domain, sel if seen else None, review_id, as_of, signals))
+        if not isinstance(r, dict) or "review" not in r:
+            raise RuntimeError(f"v2 review gave no review: {json.dumps(r)[:600]}")
+        return _summarize(r["review"])
 
     def status(self, stream, as_of):
-        r = self.rc.call("status", stream=stream, as_of=as_of)
-        return {"samples": r["samples"], "raw": r.get("raw")}
+        _, sel, seen = self.streams[stream]
+        if not seen:
+            return {"samples": {}, "raw": None}
+        r = self._call(stream, {"domain": {"path": self.domain}, "operation": "status", "motivation": sel,
+                                "as_of": as_of})
+        return {"samples": _sample_counts(r), "raw": r}
+
+    def rss_mb(self) -> dict:
+        return {s: v[0].rss_mb() for s, v in self.streams.items()}
 
     def close(self):
-        self.rc.close()
+        for v in self.streams.values():
+            v[0].close()
+        self.streams = {}
+
+
+def _readings(sigs, at):
+    return [{"signal": s, "state": "detected", "estimator": "deterministic", "source": "host:omega-d2",
+             "observed_at": at} for s in sigs]
+
+
+def _v2obs(observations):
+    res = []
+    for o in observations:
+        x = {"need": o["need"], "level": o["level"], "scale": [0, 1], "estimator": "measured",
+             "source": "host:omega-d2-sensors", "observed_at": o["observed_at"]}
+        if o.get("produced_by"):
+            x["produced_by"] = o["produced_by"]
+        res.append(x)
+    return res
+
+
+def _review_request(domain, sel, rid, at, sigs):
+    return {"domain": {"path": domain}, "operation": "review", **({"motivation": sel} if sel else {}),
+            "context": {"review_id": rid, "subject": rid.split("-r")[0], "trigger": "host-check-in",
+                        "as_of": at, "authority": "advisory", "readings": _readings(sigs, at)}}
 
 
 class V2StatelessCore:
