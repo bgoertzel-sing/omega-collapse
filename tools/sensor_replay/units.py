@@ -2,7 +2,8 @@
 
 The s1_ds A/B transcripts carry no agenda atoms (move=None: arms A/B ran no extractor) and the
 order forbids LLM calls, so the replay uses a declared lexical/bge proxy:
-- a turn is one atom-bearing unit (its bge vector is the atom vector);
+- a turn's agenda atoms are its sentences with >= 4 words (each embedded with bge); the whole turn
+  is also embedded for Coherence/Novelty-region use;
 - question atoms: sentences ending in '?' with >= 4 words;
 - objection atoms: sentences that open with a contrast marker (But/However/Yet/Still/No/Wait/Hold on)
   or carry an explicit disagreement phrase (OBJECTION_RE).
@@ -34,6 +35,10 @@ def _open(path: str):
 
 def sentences(text: str) -> list[str]:
     return [s.strip().strip('"\u201c\u201d').strip() for s in _SPLIT.split(text) if s.strip()]
+
+
+def atoms(text: str) -> list[str]:
+    return [s for s in sentences(text) if len(s.split()) >= 4]
 
 
 def questions(text: str) -> list[str]:

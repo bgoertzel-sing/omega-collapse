@@ -33,6 +33,25 @@ def fire_rates(levels: dict, thr: np.ndarray) -> dict:
     return {run: (lv >= thr).mean(axis=0).tolist() for run, lv in levels.items()}
 
 
+def max_pegged_rounds(run: dict, levels: np.ndarray, hi: float = 0.9, lo: float = 0.1) -> dict:
+    """PROPOSAL s4.3 health test: longest stretch, in rounds, that one speaker's need level stays > hi (or < lo)
+    over consecutive own moves. Span = last_round - first_round + 1 of the stretch. Limit: never > 30 rounds."""
+    out = {"hi": [0, 0, 0, 0], "lo": [0, 0, 0, 0]}
+    spk, rnd = run["speaker"], run["round"]
+    for s in set(spk):
+        idx = [i for i, x in enumerate(spk) if x == s]
+        for k in range(4):
+            for key, test in (("hi", lambda v: v > hi), ("lo", lambda v: v < lo)):
+                start = None
+                for i in idx:
+                    if test(levels[i, k]):
+                        start = rnd[i] if start is None else start
+                        out[key][k] = max(out[key][k], rnd[i] - start + 1)
+                    else:
+                        start = None
+    return out
+
+
 def main(argv):
     cache, out = argv
     os.makedirs(out, exist_ok=True)
@@ -62,7 +81,10 @@ def main(argv):
         loro[run] = {"threshold": t.tolist(), "fire": (levels[run] >= t).mean(axis=0).tolist()}
     health = {}
     for run, lv in levels.items():
+        mp = max_pegged_rounds(next(r for r in s2 if r["run"] == run), lv)
         health[run] = {"pegged_hi": (lv > 0.9).mean(axis=0).tolist(), "pegged_lo": (lv < 0.1).mean(axis=0).tolist(),
+                       "max_pegged_rounds_hi": mp["hi"], "max_pegged_rounds_lo": mp["lo"],
+                       "peg_test_pass_30": [max(a, b) <= 30 for a, b in zip(mp["hi"], mp["lo"])],
                        "corr_nov_coh_level": float(np.corrcoef(lv[:, 0], lv[:, 1])[0, 1]),
                        "corr_nov_coh_sat": float(np.corrcoef(sats[run][:, 0], sats[run][:, 1])[0, 1])}
     pl = pooled
@@ -91,6 +113,7 @@ def main(argv):
               "| LORO", " ".join(f"{100*x:5.1f}" for x in loro[run]["fire"]),
               "| peg>.9", " ".join(f"{100*x:4.1f}" for x in health[run]["pegged_hi"]),
               "| peg<.1", " ".join(f"{100*x:4.1f}" for x in health[run]["pegged_lo"]),
+              "| maxpeg hi", health[run]["max_pegged_rounds_hi"], "lo", health[run]["max_pegged_rounds_lo"],
               f"| r(N,C)={health[run]['corr_nov_coh_level']:+.2f}")
     print("thresholds", th["threshold"], "pooled", pool)
 

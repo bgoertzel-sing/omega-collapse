@@ -7,4 +7,4 @@ CACHE=${1:?cache dir}
 export PYTHONPATH="$PWD" HF_HOME="${HF_HOME:-$PWD/.venv/hf}"
 .venv/bin/python -m tools.sensor_replay.embed_cache "$CACHE"
 .venv/bin/python -m tools.sensor_replay.calibrate "$CACHE" results/sensor_calib
-(cd results/sensor_calib && sha256sum thresholds.json > SHA256SUMS && cat SHA256SUMS)
+(cd results/sensor_calib && sha256sum thresholds.json report.json > SHA256SUMS && cat SHA256SUMS)

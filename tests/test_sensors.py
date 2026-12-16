@@ -60,8 +60,10 @@ def test_closure_open_question_ages_and_answer_closes_it():
     s1 = b.observe_turn("b", _u(0, 1))["sat"][3]
     s2 = b.observe_turn("c", _u(0, 0, 0, 1))["sat"][3]
     assert s2 < s1                               # older open question weighs more
-    s3 = b.observe_turn("b", q)["sat"][3]        # another speaker answers it
-    assert s3 == 1.0 and not b.s.open_atoms
+    b.observe_turn("b", q)                       # another speaker answers it (applied after its own reading)
+    assert not b.s.open_atoms
+    s3 = b.observe_turn("c", _u(0, 0, 0, 1))["sat"][3]
+    assert s3 == 1.0                             # credited at the next reading
     b.observe_turn("a", _u(1), [q])
     for _ in range(p.max_age + 1):
         b.observe_turn("a", _u(1, 1))            # unanswered: ages out
@@ -89,3 +91,53 @@ def test_novelty_and_coherence_never_summed():
     for p in [ROOT / "omega_collapse/memgoal/sensors.py", *(ROOT / "tools/sensor_replay").glob("*.py")]:
         code = re.sub(r'""".*?"""|#.*', "", p.read_text(), flags=re.S)
         assert not re.search(r"_novelty\([^)]*\)\s*\+\s*self\._coherence|nov\w*\s*\+\s*coh\w*|coh\w*\s*\+\s*nov\w*", code), p
+
+
+def test_uptake_repeating_an_existing_atom_earns_nothing():
+    """Review 1 finding 1: a move that only restates an existing atom has no new atoms, so no uptake."""
+    b = NeedSensors(_u(1))
+    x = _u(0, 1)
+    b.observe_turn("b", x)                       # x already exists
+    b.observe_turn("a", x)                       # a merely repeats it
+    b.observe_turn("b", x)                       # b "builds" on it
+    assert b.observe_turn("a", _u(0, 0, 0, 1))["sat"][2] == 0.0
+
+
+def test_uptake_counts_only_new_atoms_of_the_move():
+    b = NeedSensors(_u(1))
+    old, new = _u(0, 1), _u(0, 0, 1)
+    b.observe_turn("b", old)
+    b.observe_turn("a", _u(0, 1, 1), atom_vecs=[old, new])
+    on_old = b.observe_turn("b", old)
+    assert on_old["n_new_atoms"] == 0
+    s_old = b.observe_turn("a", _u(0, 0, 0, 1))["sat"][2]
+    c = NeedSensors(_u(1))
+    c.observe_turn("b", old)
+    c.observe_turn("a", _u(0, 1, 1), atom_vecs=[old, new])
+    c.observe_turn("b", new)
+    s_new = c.observe_turn("a", _u(0, 0, 0, 1))["sat"][2]
+    assert s_new > s_old
+
+
+def test_closure_window_excludes_the_current_move():
+    """Review 1 finding 2: the move being read cannot close an atom in its own outcome window."""
+    p = SensorParams(age_scale=2.0, clo_lo=0.0, clo_hi=1.0)
+    b = NeedSensors(_u(1), p)
+    q = _u(0, 0, 1)
+    b.observe_turn("b", _u(1), [q])
+    b.observe_turn("c", _u(0, 0, 0, 1))          # no intervening closure
+    r = b.observe_turn("a", q)                   # a's move answers q
+    assert r["sat"][3] < 1.0                     # not credited to this reading
+    assert not b.s.open_atoms                    # but q is closed afterwards
+
+
+def test_max_pegged_rounds_known_answer():
+    """PROPOSAL s4.3: longest stretch (rounds) one speaker's need stays > 0.9 or < 0.1 over consecutive own moves."""
+    from tools.sensor_replay.calibrate import max_pegged_rounds
+    run = {"speaker": ["a", "b", "a", "b", "a", "b"], "round": [1, 1, 2, 2, 3, 3]}
+    lv = np.full((6, 4), 0.5)
+    lv[[0, 2, 4], 0] = 0.95            # a: Novelty > 0.9 on rounds 1-3 -> span 3
+    lv[[1], 1] = 0.05                  # b: Coherence < 0.1 on round 1 only -> span 1
+    lv[[0, 4], 2] = 0.95               # a: broken by round 2 -> span 1
+    mp = max_pegged_rounds(run, lv)
+    assert mp["hi"] == [3, 0, 1, 0] and mp["lo"] == [0, 1, 0, 0]

@@ -21,6 +21,7 @@ def unit_texts(d: dict) -> list[str]:
     texts = [d["topic"]]
     for t in d["turns"]:
         texts.append(t["text"])
+        texts.extend(u.atoms(t["text"]))
         texts.extend(u.questions(t["text"]))
         texts.extend(u.objections(t["text"]))
     return list(dict.fromkeys(texts))

@@ -63,6 +63,7 @@ class DialogueState:
     atoms: list = field(default_factory=list)       # (turn_idx, speaker, vec)
     regions: list = field(default_factory=list)     # region centre vectors
     open_atoms: list = field(default_factory=list)  # OpenAtom
+    atom_pool: list = field(default_factory=list)   # every agenda-atom vector so far (Uptake: what is new)
     t: int = 0
 
 
@@ -79,8 +80,8 @@ class NeedSensors:
         self.s = DialogueState(topic=np.asarray(topic_vec, dtype=np.float32))
         self.levels: dict = {}        # speaker -> np.array(4)
         self.novel_hist: dict = {}    # speaker -> list[bool] of own turns adding an un-unified atom
-        self.last_own: dict = {}      # speaker -> (turn_idx, vec) of their previous move
-        self.turns: list = []         # (speaker, vec)
+        self.last_own: dict = {}      # speaker -> (turn_idx, new atom vecs) of their previous move
+        self.turns: list = []         # (speaker, vec, atom vecs)
 
     # --- raw readings, each in [0, 1] after the fixed affine map ---
     def _novelty(self, speaker: str, v: np.ndarray) -> float:
@@ -102,46 +103,64 @@ class NeedSensors:
         return _unit(raw, self.p.coh_lo, self.p.coh_hi)
 
     def _uptake(self, speaker: str, idx: int) -> float:
-        """Window = others' turns between this speaker's previous move and now (ACCELERATED-GC s2.3)."""
+        """ACCELERATED-GC s2.3: how much OTHERS' turns between this speaker's previous move and now build on the
+        NEW atoms that previous move added (atoms that unified with no earlier atom). Recorded just before the
+        speaker's next move. A move that added no new atom earns 0 (restating an existing atom is not uptake)."""
         prev = self.last_own.get(speaker)
         if prev is None:
             return 0.0
-        pidx, pvec = prev
-        others = [vec for (spk, vec) in self.turns[pidx + 1:idx] if spk != speaker]
+        pidx, new_atoms = prev
+        if not new_atoms:
+            return 0.0
+        others = [atoms for (spk, _v, atoms) in self.turns[pidx + 1:idx] if spk != speaker]
         if not others:
             return 0.0
-        build = np.stack(others) @ pvec
-        raw = float(np.mean(build))
+        new = np.stack(new_atoms)
+        build = [float(np.max(np.stack(a) @ new.T)) for a in others if a]
+        raw = float(np.mean(build)) if build else 0.0
         return _unit(raw, self.p.upt_lo, self.p.upt_hi)
 
-    def _closure(self, speaker: str, v: np.ndarray, idx: int) -> float:
-        # this turn answers open atoms raised by others
+    def _closure(self, idx: int) -> float:
+        """ACCELERATED-GC s2.3: the Closure outcome is read from the agenda as it stands just before this move,
+        so only turns up to idx-1 (the window since the speaker's previous move) can have closed atoms; this
+        move's own answers are applied afterwards by _resolve() and count for the NEXT reading."""
+        live = [o for o in self.s.open_atoms if idx - o.born <= self.p.max_age]
+        mass = sum(min(1.0, (idx - o.born) / self.p.age_scale) for o in live)
+        return 1.0 - _unit(mass, self.p.clo_lo, self.p.clo_hi)
+
+    def _resolve(self, speaker: str, v: np.ndarray, idx: int) -> None:
+        """After reading: this move answers open atoms raised by others; atoms past max_age leave the agenda."""
         keep = []
         for o in self.s.open_atoms:
             if o.speaker != speaker and float(o.vec @ v) >= self.p.answer_cos:
-                continue                      # answered by someone else
+                continue
             if idx - o.born > self.p.max_age:
-                continue                      # aged out of the agenda
+                continue
             keep.append(o)
         self.s.open_atoms = keep
-        mass = sum(min(1.0, (idx - o.born) / self.p.age_scale) for o in self.s.open_atoms)
-        return 1.0 - _unit(mass, self.p.clo_lo, self.p.clo_hi)
 
-    def observe_turn(self, speaker: str, vec: np.ndarray, open_vecs: list = ()) -> dict:
+    def observe_turn(self, speaker: str, vec: np.ndarray, open_vecs: list = (), atom_vecs: list = None) -> dict:
+        """atom_vecs: this move's agenda atoms (default: the whole turn is one atom)."""
         idx = len(self.turns)
         v = np.asarray(vec, dtype=np.float32)
+        atoms = [np.asarray(a, dtype=np.float32) for a in (atom_vecs if atom_vecs is not None else [v])]
         lv = self.levels.setdefault(speaker, np.full(4, 0.5))
         before = lv.copy()
         sat = np.array([self._novelty(speaker, v), self._coherence(v),
-                        self._uptake(speaker, idx), self._closure(speaker, v, idx)])
+                        self._uptake(speaker, idx), self._closure(idx)])
         for k in range(4):
             lv[k] = drift_step(lv[k], sat[k], self.p.rate[k], self.p.gain[k])
         # update shared state after reading
+        pool = np.stack(self.s.atom_pool) if self.s.atom_pool else None
+        new_atoms = [a for a in atoms if pool is None or float(np.max(pool @ a)) < self.p.unify_cos]
+        self.s.atom_pool.extend(atoms)
+        self._resolve(speaker, v, idx)
         self.s.atoms.append((idx, speaker, v))
         if not self.s.regions or _maxcos(v, self.s.regions) < self.p.region_cos:
             self.s.regions.append(v)
         for q in open_vecs:
             self.s.open_atoms.append(OpenAtom(np.asarray(q, dtype=np.float32), speaker, idx))
-        self.turns.append((speaker, v))
-        self.last_own[speaker] = (idx, v)
-        return {"speaker": speaker, "sat": sat, "level_before": before, "level_after": lv.copy()}
+        self.turns.append((speaker, v, atoms))
+        self.last_own[speaker] = (idx, new_atoms)
+        return {"speaker": speaker, "sat": sat, "level_before": before, "level_after": lv.copy(),
+                "n_new_atoms": len(new_atoms)}
