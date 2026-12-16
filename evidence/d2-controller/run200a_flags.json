@@ -8,7 +8,7 @@
   "cy"
  ],
  "core": "v2_native",
- "elapsed_s": 1112.2,
+ "elapsed_s": 541.9,
  "d2_core": "v2_native",
  "d2_sensors": "stub",
  "d2_decisions": 600,
@@ -18,6 +18,56 @@
   "explore": 0.09833333333333333,
   "hold": 0.0,
   "blocked": 0.0016666666666666668
+ },
+ "d2_dispositions": {
+  "proposed": 0.7333333333333333,
+  "escalated": 0.265,
+  "held": 0.0,
+  "blocked": 0.0016666666666666668,
+  "explored": 0.09833333333333333
+ },
+ "d2_v2_calls": 2398,
+ "d2_v2_failures": 0,
+ "d2_v2_failure_share": 0.0,
+ "d2_runner_peak_rss_mb": {
+  "cy": 357.4,
+  "ada": 354.4,
+  "bo": 354.1
+ },
+ "d2_runners": {
+  "ada": {
+   "pid": 2053227,
+   "protocol": "gc-runner-v1",
+   "versions": {
+    "python": "3.13.7",
+    "protocol": "gc-runner-v1",
+    "pymetta": "0.9.4+goalchainer.native.2",
+    "omegaclaw-goalchainer": "0.1.0"
+   },
+   "start_s": 0.164
+  },
+  "bo": {
+   "pid": 2053233,
+   "protocol": "gc-runner-v1",
+   "versions": {
+    "python": "3.13.7",
+    "protocol": "gc-runner-v1",
+    "pymetta": "0.9.4+goalchainer.native.2",
+    "omegaclaw-goalchainer": "0.1.0"
+   },
+   "start_s": 0.146
+  },
+  "cy": {
+   "pid": 2053275,
+   "protocol": "gc-runner-v1",
+   "versions": {
+    "python": "3.13.7",
+    "protocol": "gc-runner-v1",
+    "pymetta": "0.9.4+goalchainer.native.2",
+    "omegaclaw-goalchainer": "0.1.0"
+   },
+   "start_s": 0.221
+  }
  },
  "d2_status": {
   "ada": {
@@ -187,27 +237,27 @@
   }
  },
  "d2_decide_s": {
-  "mean": 1.6504653333333332,
-  "max": 15.4489
+  "mean": 0.8082668333333334,
+  "max": 12.8269
  },
  "v2_call_s": {
   "cy": {
    "n": 798,
-   "mean": 0.4111352100820143,
-   "max": 12.277848852332681,
-   "last50_mean": 0.46794729728251694
+   "mean": 0.20187127195826188,
+   "max": 9.900758118834347,
+   "last50_mean": 0.20504916300065815
   },
   "ada": {
    "n": 800,
-   "mean": 0.4172182941029314,
-   "max": 11.051227923948318,
-   "last50_mean": 0.4966349029634148
+   "mean": 0.20081527872825972,
+   "max": 8.686783860903233,
+   "last50_mean": 0.19355165483430029
   },
   "bo": {
    "n": 800,
-   "mean": 0.41380049804691227,
-   "max": 11.331362217664719,
-   "last50_mean": 0.5001242560893298
+   "mean": 0.2047021812107414,
+   "max": 10.1703234128654,
+   "last50_mean": 0.19253652406856417
   }
  }
 }

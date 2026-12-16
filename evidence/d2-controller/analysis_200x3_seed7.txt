@@ -4,36 +4,51 @@
   "turns": 600,
   "moves": 600,
   "transcript_sha": "cc47a7acb8ba25ccb498dc0a3c405c161338062617c0d6c68159355dafb0045a",
-  "share": {
+  "d2_share": {
    "v2": 0.6616666666666666,
    "tie": 0.23833333333333334,
    "explore": 0.09833333333333333,
    "hold": 0.0,
    "blocked": 0.0016666666666666668
   },
-  "elapsed_s": 1112.2,
-  "decide_s": {
-   "mean": 1.6504653333333332,
-   "max": 15.4489
+  "d2_dispositions": {
+   "proposed": 0.7333333333333333,
+   "escalated": 0.265,
+   "held": 0.0,
+   "blocked": 0.0016666666666666668,
+   "explored": 0.09833333333333333
   },
+  "d2_v2_calls": 2398,
+  "d2_v2_failures": 0,
+  "d2_v2_failure_share": 0.0,
+  "d2_runner_peak_rss_mb": {
+   "cy": 357.4,
+   "ada": 354.4,
+   "bo": 354.1
+  },
+  "d2_decide_s": {
+   "mean": 0.8082668333333334,
+   "max": 12.8269
+  },
+  "elapsed_s": 541.9,
   "v2_call_s": {
    "cy": {
     "n": 798,
-    "mean": 0.4111352100820143,
-    "max": 12.277848852332681,
-    "last50_mean": 0.46794729728251694
+    "mean": 0.20187127195826188,
+    "max": 9.900758118834347,
+    "last50_mean": 0.20504916300065815
    },
    "ada": {
     "n": 800,
-    "mean": 0.4172182941029314,
-    "max": 11.051227923948318,
-    "last50_mean": 0.4966349029634148
+    "mean": 0.20081527872825972,
+    "max": 8.686783860903233,
+    "last50_mean": 0.19355165483430029
    },
    "bo": {
     "n": 800,
-    "mean": 0.41380049804691227,
-    "max": 11.331362217664719,
-    "last50_mean": 0.5001242560893298
+    "mean": 0.2047021812107414,
+    "max": 10.1703234128654,
+    "last50_mean": 0.19253652406856417
    }
   },
   "samples": {
@@ -134,53 +149,31 @@
     }
    }
   },
-  "attempts_by_kind": {
-   "ada": {
-    "develop_neglected": 98,
-    "connect_clusters": 46,
-    "predict": 14,
-    "objection": 35,
-    "revive_stale": 0,
-    "far_recall": 7
-   },
-   "bo": {
-    "develop_neglected": 6,
-    "connect_clusters": 135,
-    "predict": 36,
-    "objection": 8,
-    "revive_stale": 0,
-    "far_recall": 15
-   },
-   "cy": {
-    "develop_neglected": 139,
-    "connect_clusters": 7,
-    "predict": 40,
-    "objection": 8,
-    "revive_stale": 0,
-    "far_recall": 5
-   }
-  },
   "progress": [
-   "round 10/200 turns 30 elapsed 73.1s rss {'ada': 154.6, 'bo': 154.4, 'cy': 154.2}",
-   "round 20/200 turns 60 elapsed 109.3s rss {'ada': 159.0, 'bo': 159.2, 'cy': 159.0}",
-   "round 30/200 turns 90 elapsed 144.0s rss {'ada': 162.6, 'bo': 162.3, 'cy': 162.5}",
-   "round 40/200 turns 120 elapsed 187.1s rss {'ada': 184.0, 'bo': 185.7, 'cy': 184.9}",
-   "round 50/200 turns 150 elapsed 234.5s rss {'ada': 169.3, 'bo': 171.5, 'cy': 166.1}",
-   "round 60/200 turns 180 elapsed 279.9s rss {'ada': 170.5, 'bo': 172.7, 'cy': 167.8}",
-   "round 70/200 turns 210 elapsed 330.6s rss {'ada': 184.7, 'bo': 187.1, 'cy': 176.6}",
-   "round 80/200 turns 240 elapsed 381.1s rss {'ada': 218.0, 'bo': 218.7, 'cy': 209.9}",
-   "round 90/200 turns 270 elapsed 435.6s rss {'ada': 207.6, 'bo': 204.5, 'cy': 207.8}",
-   "round 100/200 turns 300 elapsed 487.4s rss {'ada': 222.1, 'bo': 222.1, 'cy': 221.9}",
-   "round 110/200 turns 330 elapsed 543.5s rss {'ada': 226.8, 'bo': 226.4, 'cy': 226.5}",
-   "round 120/200 turns 360 elapsed 598.4s rss {'ada': 231.4, 'bo': 230.4, 'cy': 230.9}",
-   "round 130/200 turns 390 elapsed 655.0s rss {'ada': 239.4, 'bo': 238.2, 'cy': 239.1}",
-   "round 140/200 turns 420 elapsed 718.9s rss {'ada': 243.8, 'bo': 243.0, 'cy': 243.0}",
-   "round 150/200 turns 450 elapsed 782.2s rss {'ada': 261.5, 'bo': 265.6, 'cy': 261.0}",
-   "round 160/200 turns 480 elapsed 844.1s rss {'ada': 309.5, 'bo': 313.6, 'cy': 308.6}",
-   "round 170/200 turns 510 elapsed 909.6s rss {'ada': 317.6, 'bo': 316.3, 'cy': 315.7}",
-   "round 180/200 turns 540 elapsed 974.4s rss {'ada': 327.9, 'bo': 326.5, 'cy': 327.2}",
-   "round 190/200 turns 570 elapsed 1044.9s rss {'ada': 320.2, 'bo': 323.8, 'cy': 319.9}",
-   "round 200/200 turns 600 elapsed 1112.2s rss {'ada': 329.4, 'bo': 328.7, 'cy': 329.7}"
+   "core v2_native",
+   "gc_runner.GCRunner started stream=ada pid=2053227 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.164",
+   "gc_runner.GCRunner started stream=bo pid=2053233 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.146",
+   "gc_runner.GCRunner started stream=cy pid=2053275 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.221",
+   "round 10/200 turns 30 elapsed 58.5s rss {'ada': 113.9, 'bo': 112.9, 'cy': 130.0}",
+   "round 20/200 turns 60 elapsed 78.2s rss {'ada': 136.4, 'bo': 135.7, 'cy': 145.4}",
+   "round 30/200 turns 90 elapsed 97.2s rss {'ada': 140.2, 'bo': 140.3, 'cy': 149.3}",
+   "round 40/200 turns 120 elapsed 115.8s rss {'ada': 163.1, 'bo': 163.9, 'cy': 172.8}",
+   "round 50/200 turns 150 elapsed 134.8s rss {'ada': 170.4, 'bo': 170.1, 'cy': 179.4}",
+   "round 60/200 turns 180 elapsed 154.2s rss {'ada': 174.0, 'bo': 173.9, 'cy': 183.6}",
+   "round 70/200 turns 210 elapsed 177.2s rss {'ada': 168.2, 'bo': 171.7, 'cy': 179.8}",
+   "round 80/200 turns 240 elapsed 199.4s rss {'ada': 219.1, 'bo': 219.5, 'cy': 220.8}",
+   "round 90/200 turns 270 elapsed 220.7s rss {'ada': 223.6, 'bo': 223.7, 'cy': 232.5}",
+   "round 100/200 turns 300 elapsed 247.2s rss {'ada': 227.2, 'bo': 227.3, 'cy': 235.9}",
+   "round 110/200 turns 330 elapsed 274.4s rss {'ada': 231.5, 'bo': 231.6, 'cy': 240.3}",
+   "round 120/200 turns 360 elapsed 305.4s rss {'ada': 235.4, 'bo': 235.6, 'cy': 244.0}",
+   "round 130/200 turns 390 elapsed 339.0s rss {'ada': 240.4, 'bo': 240.7, 'cy': 245.2}",
+   "round 140/200 turns 420 elapsed 374.9s rss {'ada': 245.5, 'bo': 245.7, 'cy': 249.2}",
+   "round 150/200 turns 450 elapsed 402.9s rss {'ada': 263.2, 'bo': 268.2, 'cy': 267.1}",
+   "round 160/200 turns 480 elapsed 428.5s rss {'ada': 311.4, 'bo': 316.4, 'cy': 314.4}",
+   "round 170/200 turns 510 elapsed 457.1s rss {'ada': 333.2, 'bo': 332.3, 'cy': 334.8}",
+   "round 180/200 turns 540 elapsed 485.6s rss {'ada': 343.9, 'bo': 342.7, 'cy': 346.7}",
+   "round 190/200 turns 570 elapsed 514.2s rss {'ada': 350.0, 'bo': 350.2, 'cy': 353.7}",
+   "round 200/200 turns 600 elapsed 541.9s rss {'ada': 354.3, 'bo': 354.0, 'cy': 357.2}"
   ]
  },
  "b": {
@@ -188,36 +181,51 @@
   "turns": 600,
   "moves": 600,
   "transcript_sha": "cc47a7acb8ba25ccb498dc0a3c405c161338062617c0d6c68159355dafb0045a",
-  "share": {
+  "d2_share": {
    "v2": 0.6616666666666666,
    "tie": 0.23833333333333334,
    "explore": 0.09833333333333333,
    "hold": 0.0,
    "blocked": 0.0016666666666666668
   },
-  "elapsed_s": 1113.7,
-  "decide_s": {
-   "mean": 1.6491508333333333,
-   "max": 15.5039
+  "d2_dispositions": {
+   "proposed": 0.7333333333333333,
+   "escalated": 0.265,
+   "held": 0.0,
+   "blocked": 0.0016666666666666668,
+   "explored": 0.09833333333333333
   },
+  "d2_v2_calls": 2398,
+  "d2_v2_failures": 0,
+  "d2_v2_failure_share": 0.0,
+  "d2_runner_peak_rss_mb": {
+   "cy": 357.3,
+   "ada": 354.4,
+   "bo": 356.5
+  },
+  "d2_decide_s": {
+   "mean": 0.8022211666666667,
+   "max": 12.1373
+  },
+  "elapsed_s": 538.1,
   "v2_call_s": {
    "cy": {
     "n": 798,
-    "mean": 0.40848805200901434,
-    "max": 11.935147463809699,
-    "last50_mean": 0.4827792266756296
+    "mean": 0.19834809277771523,
+    "max": 10.259330085013062,
+    "last50_mean": 0.2031609635706991
    },
    "ada": {
     "n": 800,
-    "mean": 0.41597684809414204,
-    "max": 11.548702117055655,
-    "last50_mean": 0.48589037561789156
+    "mean": 0.2005874955118634,
+    "max": 8.535561121068895,
+    "last50_mean": 0.20113901236094534
    },
    "bo": {
     "n": 800,
-    "mean": 0.416157744032098,
-    "max": 12.102210206910968,
-    "last50_mean": 0.4426768358796835
+    "mean": 0.20396649296744726,
+    "max": 9.184009906835854,
+    "last50_mean": 0.19415610954165458
    }
   },
   "samples": {
@@ -318,54 +326,33 @@
     }
    }
   },
-  "attempts_by_kind": {
-   "ada": {
-    "develop_neglected": 98,
-    "connect_clusters": 46,
-    "predict": 14,
-    "objection": 35,
-    "revive_stale": 0,
-    "far_recall": 7
-   },
-   "bo": {
-    "develop_neglected": 6,
-    "connect_clusters": 135,
-    "predict": 36,
-    "objection": 8,
-    "revive_stale": 0,
-    "far_recall": 15
-   },
-   "cy": {
-    "develop_neglected": 139,
-    "connect_clusters": 7,
-    "predict": 40,
-    "objection": 8,
-    "revive_stale": 0,
-    "far_recall": 5
-   }
-  },
   "progress": [
-   "round 10/200 turns 30 elapsed 73.9s rss {'ada': 155.1, 'bo': 154.3, 'cy': 154.0}",
-   "round 20/200 turns 60 elapsed 109.2s rss {'ada': 159.4, 'bo': 159.0, 'cy': 158.8}",
-   "round 30/200 turns 90 elapsed 142.5s rss {'ada': 162.6, 'bo': 162.3, 'cy': 162.9}",
-   "round 40/200 turns 120 elapsed 184.1s rss {'ada': 183.9, 'bo': 185.4, 'cy': 185.1}",
-   "round 50/200 turns 150 elapsed 228.7s rss {'ada': 168.2, 'bo': 170.8, 'cy': 166.4}",
-   "round 60/200 turns 180 elapsed 272.7s rss {'ada': 169.8, 'bo': 172.0, 'cy': 167.9}",
-   "round 70/200 turns 210 elapsed 320.7s rss {'ada': 185.9, 'bo': 188.4, 'cy': 177.9}",
-   "round 80/200 turns 240 elapsed 375.5s rss {'ada': 217.6, 'bo': 217.7, 'cy': 210.1}",
-   "round 90/200 turns 270 elapsed 430.6s rss {'ada': 205.1, 'bo': 204.1, 'cy': 204.7}",
-   "round 100/200 turns 300 elapsed 481.7s rss {'ada': 221.5, 'bo': 221.7, 'cy': 222.1}",
-   "round 110/200 turns 330 elapsed 538.0s rss {'ada': 226.6, 'bo': 227.0, 'cy': 227.1}",
-   "round 120/200 turns 360 elapsed 593.3s rss {'ada': 230.4, 'bo': 230.9, 'cy': 231.4}",
-   "round 130/200 turns 390 elapsed 649.7s rss {'ada': 238.4, 'bo': 238.0, 'cy': 238.6}",
-   "round 140/200 turns 420 elapsed 714.1s rss {'ada': 242.9, 'bo': 243.9, 'cy': 242.8}",
-   "round 150/200 turns 450 elapsed 774.7s rss {'ada': 261.0, 'bo': 266.1, 'cy': 261.3}",
-   "round 160/200 turns 480 elapsed 839.8s rss {'ada': 309.6, 'bo': 313.8, 'cy': 308.8}",
-   "round 170/200 turns 510 elapsed 905.2s rss {'ada': 317.4, 'bo': 316.6, 'cy': 315.6}",
-   "round 180/200 turns 540 elapsed 976.1s rss {'ada': 328.0, 'bo': 326.8, 'cy': 326.7}",
-   "round 190/200 turns 570 elapsed 1048.1s rss {'ada': 320.5, 'bo': 320.1, 'cy': 319.2}",
-   "round 200/200 turns 600 elapsed 1113.7s rss {'ada': 329.9, 'bo': 329.6, 'cy': 328.1}"
+   "core v2_native",
+   "gc_runner.GCRunner started stream=ada pid=2053228 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.159",
+   "gc_runner.GCRunner started stream=bo pid=2053232 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.146",
+   "gc_runner.GCRunner started stream=cy pid=2053270 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.15",
+   "round 10/200 turns 30 elapsed 57.9s rss {'ada': 115.2, 'bo': 119.9, 'cy': 126.9}",
+   "round 20/200 turns 60 elapsed 76.9s rss {'ada': 137.8, 'bo': 142.9, 'cy': 144.1}",
+   "round 30/200 turns 90 elapsed 96.2s rss {'ada': 141.5, 'bo': 146.5, 'cy': 148.4}",
+   "round 40/200 turns 120 elapsed 114.5s rss {'ada': 164.5, 'bo': 170.6, 'cy': 171.9}",
+   "round 50/200 turns 150 elapsed 133.7s rss {'ada': 171.7, 'bo': 176.6, 'cy': 178.3}",
+   "round 60/200 turns 180 elapsed 152.6s rss {'ada': 175.6, 'bo': 180.9, 'cy': 182.0}",
+   "round 70/200 turns 210 elapsed 174.2s rss {'ada': 192.6, 'bo': 198.4, 'cy': 189.9}",
+   "round 80/200 turns 240 elapsed 195.8s rss {'ada': 219.6, 'bo': 225.2, 'cy': 220.2}",
+   "round 90/200 turns 270 elapsed 217.8s rss {'ada': 224.2, 'bo': 228.9, 'cy': 231.8}",
+   "round 100/200 turns 300 elapsed 243.6s rss {'ada': 227.8, 'bo': 232.5, 'cy': 235.4}",
+   "round 110/200 turns 330 elapsed 270.7s rss {'ada': 232.1, 'bo': 237.4, 'cy': 240.0}",
+   "round 120/200 turns 360 elapsed 300.3s rss {'ada': 236.1, 'bo': 241.1, 'cy': 244.1}",
+   "round 130/200 turns 390 elapsed 332.7s rss {'ada': 240.1, 'bo': 243.0, 'cy': 243.6}",
+   "round 140/200 turns 420 elapsed 368.6s rss {'ada': 246.2, 'bo': 248.8, 'cy': 248.9}",
+   "round 150/200 turns 450 elapsed 398.6s rss {'ada': 264.0, 'bo': 270.8, 'cy': 266.7}",
+   "round 160/200 turns 480 elapsed 423.8s rss {'ada': 312.0, 'bo': 318.5, 'cy': 314.4}",
+   "round 170/200 turns 510 elapsed 452.7s rss {'ada': 333.7, 'bo': 334.6, 'cy': 334.4}",
+   "round 180/200 turns 540 elapsed 480.6s rss {'ada': 344.0, 'bo': 345.3, 'cy': 346.1}",
+   "round 190/200 turns 570 elapsed 510.4s rss {'ada': 350.3, 'bo': 352.8, 'cy': 353.2}",
+   "round 200/200 turns 600 elapsed 538.1s rss {'ada': 354.4, 'bo': 356.5, 'cy': 357.2}"
   ]
- }
+ },
+ "same_digest": true,
+ "same_transcript": true
 }
-SAME_DIGEST True SAME_TRANSCRIPT True

@@ -1,20 +1,24 @@
-round 10/200 turns 30 elapsed 73.1s rss {'ada': 154.6, 'bo': 154.4, 'cy': 154.2}
-round 20/200 turns 60 elapsed 109.3s rss {'ada': 159.0, 'bo': 159.2, 'cy': 159.0}
-round 30/200 turns 90 elapsed 144.0s rss {'ada': 162.6, 'bo': 162.3, 'cy': 162.5}
-round 40/200 turns 120 elapsed 187.1s rss {'ada': 184.0, 'bo': 185.7, 'cy': 184.9}
-round 50/200 turns 150 elapsed 234.5s rss {'ada': 169.3, 'bo': 171.5, 'cy': 166.1}
-round 60/200 turns 180 elapsed 279.9s rss {'ada': 170.5, 'bo': 172.7, 'cy': 167.8}
-round 70/200 turns 210 elapsed 330.6s rss {'ada': 184.7, 'bo': 187.1, 'cy': 176.6}
-round 80/200 turns 240 elapsed 381.1s rss {'ada': 218.0, 'bo': 218.7, 'cy': 209.9}
-round 90/200 turns 270 elapsed 435.6s rss {'ada': 207.6, 'bo': 204.5, 'cy': 207.8}
-round 100/200 turns 300 elapsed 487.4s rss {'ada': 222.1, 'bo': 222.1, 'cy': 221.9}
-round 110/200 turns 330 elapsed 543.5s rss {'ada': 226.8, 'bo': 226.4, 'cy': 226.5}
-round 120/200 turns 360 elapsed 598.4s rss {'ada': 231.4, 'bo': 230.4, 'cy': 230.9}
-round 130/200 turns 390 elapsed 655.0s rss {'ada': 239.4, 'bo': 238.2, 'cy': 239.1}
-round 140/200 turns 420 elapsed 718.9s rss {'ada': 243.8, 'bo': 243.0, 'cy': 243.0}
-round 150/200 turns 450 elapsed 782.2s rss {'ada': 261.5, 'bo': 265.6, 'cy': 261.0}
-round 160/200 turns 480 elapsed 844.1s rss {'ada': 309.5, 'bo': 313.6, 'cy': 308.6}
-round 170/200 turns 510 elapsed 909.6s rss {'ada': 317.6, 'bo': 316.3, 'cy': 315.7}
-round 180/200 turns 540 elapsed 974.4s rss {'ada': 327.9, 'bo': 326.5, 'cy': 327.2}
-round 190/200 turns 570 elapsed 1044.9s rss {'ada': 320.2, 'bo': 323.8, 'cy': 319.9}
-round 200/200 turns 600 elapsed 1112.2s rss {'ada': 329.4, 'bo': 328.7, 'cy': 329.7}
+core v2_native
+gc_runner.GCRunner started stream=ada pid=2053227 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.164
+gc_runner.GCRunner started stream=bo pid=2053233 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.146
+gc_runner.GCRunner started stream=cy pid=2053275 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.7 start_s=0.221
+round 10/200 turns 30 elapsed 58.5s rss {'ada': 113.9, 'bo': 112.9, 'cy': 130.0}
+round 20/200 turns 60 elapsed 78.2s rss {'ada': 136.4, 'bo': 135.7, 'cy': 145.4}
+round 30/200 turns 90 elapsed 97.2s rss {'ada': 140.2, 'bo': 140.3, 'cy': 149.3}
+round 40/200 turns 120 elapsed 115.8s rss {'ada': 163.1, 'bo': 163.9, 'cy': 172.8}
+round 50/200 turns 150 elapsed 134.8s rss {'ada': 170.4, 'bo': 170.1, 'cy': 179.4}
+round 60/200 turns 180 elapsed 154.2s rss {'ada': 174.0, 'bo': 173.9, 'cy': 183.6}
+round 70/200 turns 210 elapsed 177.2s rss {'ada': 168.2, 'bo': 171.7, 'cy': 179.8}
+round 80/200 turns 240 elapsed 199.4s rss {'ada': 219.1, 'bo': 219.5, 'cy': 220.8}
+round 90/200 turns 270 elapsed 220.7s rss {'ada': 223.6, 'bo': 223.7, 'cy': 232.5}
+round 100/200 turns 300 elapsed 247.2s rss {'ada': 227.2, 'bo': 227.3, 'cy': 235.9}
+round 110/200 turns 330 elapsed 274.4s rss {'ada': 231.5, 'bo': 231.6, 'cy': 240.3}
+round 120/200 turns 360 elapsed 305.4s rss {'ada': 235.4, 'bo': 235.6, 'cy': 244.0}
+round 130/200 turns 390 elapsed 339.0s rss {'ada': 240.4, 'bo': 240.7, 'cy': 245.2}
+round 140/200 turns 420 elapsed 374.9s rss {'ada': 245.5, 'bo': 245.7, 'cy': 249.2}
+round 150/200 turns 450 elapsed 402.9s rss {'ada': 263.2, 'bo': 268.2, 'cy': 267.1}
+round 160/200 turns 480 elapsed 428.5s rss {'ada': 311.4, 'bo': 316.4, 'cy': 314.4}
+round 170/200 turns 510 elapsed 457.1s rss {'ada': 333.2, 'bo': 332.3, 'cy': 334.8}
+round 180/200 turns 540 elapsed 485.6s rss {'ada': 343.9, 'bo': 342.7, 'cy': 346.7}
+round 190/200 turns 570 elapsed 514.2s rss {'ada': 350.0, 'bo': 350.2, 'cy': 353.7}
+round 200/200 turns 600 elapsed 541.9s rss {'ada': 354.3, 'bo': 354.0, 'cy': 357.2}
