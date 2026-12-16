@@ -1,0 +1,820 @@
+{
+ "determinism": {
+  "differences": 0,
+  "fingerprints_equal": true,
+  "first_difference": null,
+  "n_a": 600,
+  "n_b": 600,
+  "run": true
+ },
+ "dispositions": {
+  "escalate": 180,
+  "hold": 205,
+  "propose": 215
+ },
+ "escalation_reasons": {
+  "a single candidate is not better than holding under every aggregation rule": 75,
+  "projection not decisive (no candidate leads every other)": 48,
+  "sum-over-paths and max-over-parents select different candidates": 57
+ },
+ "latency_cold": {
+  "cold_first_decision_s": [
+   5.69,
+   6.224,
+   5.74
+  ]
+ },
+ "latency_curve": [
+  {
+   "median_s": 0.297,
+   "n": 28,
+   "p95_s": 0.357,
+   "records_from": 0
+  },
+  {
+   "median_s": 0.283,
+   "n": 32,
+   "p95_s": 0.442,
+   "records_from": 50
+  },
+  {
+   "median_s": 0.311,
+   "n": 33,
+   "p95_s": 0.442,
+   "records_from": 100
+  },
+  {
+   "median_s": 0.302,
+   "n": 32,
+   "p95_s": 0.352,
+   "records_from": 150
+  },
+  {
+   "median_s": 0.372,
+   "n": 32,
+   "p95_s": 0.494,
+   "records_from": 200
+  },
+  {
+   "median_s": 0.398,
+   "n": 31,
+   "p95_s": 0.561,
+   "records_from": 250
+  },
+  {
+   "median_s": 0.353,
+   "n": 33,
+   "p95_s": 0.47,
+   "records_from": 300
+  },
+  {
+   "median_s": 0.407,
+   "n": 33,
+   "p95_s": 0.572,
+   "records_from": 350
+  },
+  {
+   "median_s": 0.423,
+   "n": 32,
+   "p95_s": 0.615,
+   "records_from": 400
+  },
+  {
+   "median_s": 0.414,
+   "n": 32,
+   "p95_s": 0.481,
+   "records_from": 450
+  },
+  {
+   "median_s": 0.435,
+   "n": 33,
+   "p95_s": 0.629,
+   "records_from": 500
+  },
+  {
+   "median_s": 0.44,
+   "n": 33,
+   "p95_s": 0.56,
+   "records_from": 550
+  },
+  {
+   "median_s": 0.436,
+   "n": 31,
+   "p95_s": 0.701,
+   "records_from": 600
+  },
+  {
+   "median_s": 0.392,
+   "n": 32,
+   "p95_s": 0.532,
+   "records_from": 650
+  },
+  {
+   "median_s": 0.38,
+   "n": 32,
+   "p95_s": 0.462,
+   "records_from": 700
+  },
+  {
+   "median_s": 0.383,
+   "n": 33,
+   "p95_s": 0.521,
+   "records_from": 750
+  },
+  {
+   "median_s": 0.492,
+   "n": 33,
+   "p95_s": 0.688,
+   "records_from": 800
+  },
+  {
+   "median_s": 0.463,
+   "n": 32,
+   "p95_s": 0.674,
+   "records_from": 850
+  },
+  {
+   "median_s": 0.434,
+   "n": 33,
+   "p95_s": 0.644,
+   "records_from": 900
+  },
+  {
+   "median_s": 0.507,
+   "n": 32,
+   "p95_s": 0.625,
+   "records_from": 950
+  },
+  {
+   "median_s": 0.562,
+   "n": 32,
+   "p95_s": 0.898,
+   "records_from": 1000
+  }
+ ],
+ "latency_rows": [
+  {
+   "max_s": 0.364,
+   "median_s": 0.297,
+   "n": 28,
+   "p95_s": 0.357,
+   "records": 0,
+   "review_median_s": 0.194,
+   "review_p95_s": 0.241,
+   "window": [
+    0,
+    50
+   ]
+  },
+  {
+   "max_s": 0.602,
+   "median_s": 0.405,
+   "n": 33,
+   "p95_s": 0.505,
+   "records": 250,
+   "review_median_s": 0.279,
+   "review_p95_s": 0.375,
+   "window": [
+    225,
+    275
+   ]
+  },
+  {
+   "max_s": 0.625,
+   "median_s": 0.428,
+   "n": 33,
+   "p95_s": 0.54,
+   "records": 500,
+   "review_median_s": 0.31,
+   "review_p95_s": 0.427,
+   "window": [
+    475,
+    525
+   ]
+  },
+  {
+   "max_s": 0.906,
+   "median_s": 0.511,
+   "n": 32,
+   "p95_s": 0.718,
+   "records": 1000,
+   "review_median_s": 0.394,
+   "review_p95_s": 0.606,
+   "window": [
+    975,
+    1025
+   ]
+  }
+ ],
+ "learning": {
+  "agent0": {
+   "declared": -0.12,
+   "host_empirical_mean": -0.2395,
+   "host_n": 28,
+   "planted_mean": -0.25,
+   "trajectory": [
+    {
+     "change": -0.12,
+     "count": 0,
+     "round": 1
+    },
+    {
+     "change": -0.239814,
+     "count": 4,
+     "round": 25
+    },
+    {
+     "change": -0.23644074999999998,
+     "count": 8,
+     "round": 50
+    },
+    {
+     "change": -0.24634636363636364,
+     "count": 11,
+     "round": 75
+    },
+    {
+     "change": -0.25086835714285716,
+     "count": 14,
+     "round": 100
+    },
+    {
+     "change": -0.25147635294117654,
+     "count": 17,
+     "round": 125
+    },
+    {
+     "change": -0.2361867619047619,
+     "count": 21,
+     "round": 150
+    },
+    {
+     "change": -0.23283508333333333,
+     "count": 24,
+     "round": 175
+    },
+    {
+     "change": -0.2394999642857143,
+     "count": 28,
+     "round": 200
+    }
+   ],
+   "v2_change": -0.2394999642857143,
+   "v2_count": 28,
+   "v2_state": "measured"
+  },
+  "agent1": {
+   "declared": -0.12,
+   "host_empirical_mean": -0.241321,
+   "host_n": 21,
+   "planted_mean": -0.25,
+   "trajectory": [
+    {
+     "change": -0.12,
+     "count": 0,
+     "round": 1
+    },
+    {
+     "change": -0.251572,
+     "count": 3,
+     "round": 25
+    },
+    {
+     "change": -0.250429,
+     "count": 5,
+     "round": 50
+    },
+    {
+     "change": -0.2530845,
+     "count": 8,
+     "round": 75
+    },
+    {
+     "change": -0.2429436363636363,
+     "count": 11,
+     "round": 100
+    },
+    {
+     "change": -0.2381960714285714,
+     "count": 14,
+     "round": 125
+    },
+    {
+     "change": -0.23790673333333331,
+     "count": 15,
+     "round": 150
+    },
+    {
+     "change": -0.24071777777777775,
+     "count": 18,
+     "round": 175
+    },
+    {
+     "change": -0.24132099999999998,
+     "count": 21,
+     "round": 200
+    }
+   ],
+   "v2_change": -0.24132099999999998,
+   "v2_count": 21,
+   "v2_state": "measured"
+  },
+  "agent2": {
+   "declared": -0.12,
+   "host_empirical_mean": -0.252382,
+   "host_n": 24,
+   "planted_mean": -0.25,
+   "trajectory": [
+    {
+     "change": -0.12,
+     "count": 0,
+     "round": 1
+    },
+    {
+     "change": -0.257625,
+     "count": 3,
+     "round": 25
+    },
+    {
+     "change": -0.25739683333333335,
+     "count": 6,
+     "round": 50
+    },
+    {
+     "change": -0.2608462222222222,
+     "count": 9,
+     "round": 75
+    },
+    {
+     "change": -0.2562381818181818,
+     "count": 11,
+     "round": 100
+    },
+    {
+     "change": -0.25877378571428566,
+     "count": 14,
+     "round": 125
+    },
+    {
+     "change": -0.2544702352941176,
+     "count": 17,
+     "round": 150
+    },
+    {
+     "change": -0.25188019999999994,
+     "count": 20,
+     "round": 175
+    },
+    {
+     "change": -0.252382,
+     "count": 24,
+     "round": 200
+    }
+   ],
+   "v2_change": -0.252382,
+   "v2_count": 24,
+   "v2_state": "measured"
+  }
+ },
+ "memprobe": {
+  "fresh": {
+   "event_count": 1050,
+   "rss_mb": 135.0,
+   "rss_mb_2": 148.8,
+   "rt_cold": 11.335,
+   "rt_warm": 0.692
+  },
+  "n": 300,
+  "observes": [
+   {
+    "i": 0,
+    "rss_mb": 220.6,
+    "rt": 0.09
+   },
+   {
+    "i": 25,
+    "rss_mb": 220.6,
+    "rt": 0.072
+   },
+   {
+    "i": 50,
+    "rss_mb": 220.7,
+    "rt": 0.088
+   },
+   {
+    "i": 75,
+    "rss_mb": 221.0,
+    "rt": 0.138
+   },
+   {
+    "i": 100,
+    "rss_mb": 221.0,
+    "rt": 0.098
+   },
+   {
+    "i": 125,
+    "rss_mb": 221.0,
+    "rt": 0.093
+   },
+   {
+    "i": 150,
+    "rss_mb": 221.0,
+    "rt": 0.085
+   },
+   {
+    "i": 175,
+    "rss_mb": 221.1,
+    "rt": 0.078
+   },
+   {
+    "i": 200,
+    "rss_mb": 221.4,
+    "rt": 0.094
+   },
+   {
+    "i": 225,
+    "rss_mb": 221.7,
+    "rt": 0.058
+   },
+   {
+    "i": 250,
+    "rss_mb": 222.2,
+    "rt": 0.104
+   },
+   {
+    "i": 275,
+    "rss_mb": 222.5,
+    "rt": 0.107
+   },
+   {
+    "i": 299,
+    "rss_mb": 222.9,
+    "rt": 0.061
+   }
+  ],
+  "reviews": [
+   {
+    "i": 0,
+    "rss_mb": 123.9,
+    "rt": 11.683
+   },
+   {
+    "i": 25,
+    "rss_mb": 150.9,
+    "rt": 0.766
+   },
+   {
+    "i": 50,
+    "rss_mb": 156.5,
+    "rt": 0.484
+   },
+   {
+    "i": 75,
+    "rss_mb": 163.1,
+    "rt": 0.54
+   },
+   {
+    "i": 100,
+    "rss_mb": 169.2,
+    "rt": 0.44
+   },
+   {
+    "i": 125,
+    "rss_mb": 175.2,
+    "rt": 0.543
+   },
+   {
+    "i": 150,
+    "rss_mb": 181.0,
+    "rt": 0.603
+   },
+   {
+    "i": 175,
+    "rss_mb": 186.7,
+    "rt": 0.498
+   },
+   {
+    "i": 200,
+    "rss_mb": 196.4,
+    "rt": 0.64
+   },
+   {
+    "i": 225,
+    "rss_mb": 202.9,
+    "rt": 0.502
+   },
+   {
+    "i": 250,
+    "rss_mb": 208.6,
+    "rt": 0.61
+   },
+   {
+    "i": 275,
+    "rss_mb": 214.2,
+    "rt": 0.746
+   },
+   {
+    "i": 299,
+    "rss_mb": 220.6,
+    "rt": 0.487
+   }
+  ],
+  "rss_start": 94.1
+ },
+ "meta_runA": {
+  "agents": 3,
+  "declared_planted": -0.12,
+  "explore_p": 0.1,
+  "extend_to": 1050,
+  "final_records": [
+   1050,
+   1052,
+   1052
+  ],
+  "norm_p": 0.3,
+  "ok": true,
+  "planted": [
+   "synthesize",
+   "closure"
+  ],
+  "planted_mean": -0.25,
+  "python": "/home/openclaw/research-agent/projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2/src/.venv/bin/python",
+  "recycle_every": 0,
+  "rounds": 200,
+  "rss_end_mb": [
+   314.8,
+   313.6,
+   293.2
+  ],
+  "runner_start_s": [
+   0.135,
+   0.131,
+   0.114
+  ],
+  "seed": 1,
+  "started_utc": "2026-12-16T20:09:23.389148+00:00",
+  "versions": {
+   "omegaclaw-goalchainer": "0.1.0",
+   "protocol": "gc-runner-v1",
+   "pymetta": "0.9.4+goalchainer.native.2",
+   "python": "3.13.7"
+  },
+  "wall_s": 304.6
+ },
+ "move_sources": {
+  "explore": 41,
+  "none": 205,
+  "tie": 158,
+  "v2": 196
+ },
+ "probes": {
+  "hold": {
+   "control_uptake_0.8": {
+    "disposition": "propose",
+    "escalation": null,
+    "fingerprint": "sha256:3e96028e4fb958bf62ff95fa3b2f31e3142ce498ef93da783d5fd171a853c3c8",
+    "hold": null,
+    "proposal": "question"
+   },
+   "in_band": {
+    "disposition": "hold",
+    "escalation": null,
+    "fingerprint": "sha256:c4766fa0f573ba118da6d483f459fea321637382699425ad3d741bdfea88a5f5",
+    "hold": {
+     "satisfied": [
+      "novelty",
+      "coherence",
+      "uptake",
+      "closure"
+     ],
+     "unserved": []
+    },
+    "proposal": null
+   },
+   "pass": true
+  },
+  "host": {
+   "declared": -0.1,
+   "host_attempted": "summarize",
+   "not_sampled": [],
+   "observed_change": -0.02,
+   "pass": true,
+   "proposed": "propose",
+   "v2_change": -0.019999999999999962,
+   "v2_count": 1,
+   "v2_state": "measured"
+  },
+  "norm": {
+   "binds": true,
+   "pass": true,
+   "signal_detected": {
+    "disposition": "propose",
+    "escalation": null,
+    "fingerprint": "sha256:d1ef2caa2b7b8ecf54f90367e6b8ddd5ca99529e319960d30ff263e6da0f8947",
+    "hold": null,
+    "proposal": "elaborate"
+   },
+   "signal_refuted": {
+    "disposition": "propose",
+    "escalation": null,
+    "fingerprint": "sha256:6b7a199348b15d90ec8604411ee3cafc865950cdaa312ea69dbb01da3655e5a7",
+    "hold": null,
+    "proposal": "object"
+   }
+  }
+ },
+ "recycling": {
+  "crash": false,
+  "decisions": 600,
+  "differences_vs_runA": 0,
+  "recycle_every": 50,
+  "restart_decision_latency_s": [
+   10.815,
+   14.393,
+   12.886,
+   8.697,
+   11.245,
+   9.517,
+   8.39,
+   10.463,
+   8.784
+  ],
+  "restarts": 9,
+  "rss_cycle_peaks": {
+   "agent0": [
+    170.7,
+    190.4,
+    232.7,
+    235.3
+   ],
+   "agent1": [
+    169.4,
+    190.9,
+    235.2,
+    237.5
+   ],
+   "agent2": [
+    171.1,
+    189.3,
+    231.4,
+    235.6
+   ]
+  },
+  "rss_max": {
+   "agent0": 235.3,
+   "agent1": 237.5,
+   "agent2": 235.6
+  },
+  "rss_mean_first50": {
+   "agent0": 154.3,
+   "agent1": 153.6,
+   "agent2": 154.2
+  },
+  "rss_mean_last50": {
+   "agent0": 206.6,
+   "agent1": 212.8,
+   "agent2": 209.9
+  },
+  "run": true
+ },
+ "rotation_first100": [
+  "elaborate",
+  "object",
+  "propose",
+  "question",
+  "summarize",
+  "synthesize"
+ ],
+ "rotation_per_agent": {
+  "agent0": [
+   "elaborate",
+   "object",
+   "propose",
+   "question",
+   "summarize",
+   "synthesize"
+  ],
+  "agent1": [
+   "elaborate",
+   "object",
+   "propose",
+   "question",
+   "summarize",
+   "synthesize"
+  ],
+  "agent2": [
+   "elaborate",
+   "object",
+   "propose",
+   "question",
+   "summarize",
+   "synthesize"
+  ]
+ },
+ "rss": {
+  "agent0": {
+   "growth_pct": 62.68,
+   "max": 284.0,
+   "rss_mb_round_181_200": 280.8,
+   "rss_mb_round_41_60": 172.6
+  },
+  "agent1": {
+   "growth_pct": 64.8,
+   "max": 283.4,
+   "rss_mb_round_181_200": 280.5,
+   "rss_mb_round_41_60": 170.2
+  },
+  "agent2": {
+   "growth_pct": 64.22,
+   "max": 284.3,
+   "rss_mb_round_181_200": 281.2,
+   "rss_mb_round_41_60": 171.3
+  }
+ },
+ "samples_lost": {
+  "agent0": {
+   "attributed_observations": 580,
+   "excluded": 0,
+   "not_sampled": 0,
+   "reasons": [],
+   "share": 0.0
+  },
+  "agent1": {
+   "attributed_observations": 624,
+   "excluded": 0,
+   "not_sampled": 0,
+   "reasons": [],
+   "share": 0.0
+  },
+  "agent2": {
+   "attributed_observations": 576,
+   "excluded": 0,
+   "not_sampled": 0,
+   "reasons": [],
+   "share": 0.0
+  }
+ },
+ "tests": [
+  {
+   "line": "at 1,000 records median <= 5 s and p95 <= 15 s",
+   "measured": "1,000 records (n=32): median 0.511 s, p95 0.718 s",
+   "pass": true,
+   "test": "1 Latency (observe+review+attempt)"
+  },
+  {
+   "line": "expected_change(synthesize, closure) moves from declared -0.12 to within 0.05 of planted -0.25, >= 10 samples (every agent)",
+   "measured": "agent0 -0.2395 (n=28); agent1 -0.2413 (n=21); agent2 -0.2524 (n=24)",
+   "pass": true,
+   "test": "2 Learning (planted effect)"
+  },
+  {
+   "line": "<= 20% of attributed observations listed not_sampled",
+   "measured": "worst agent 0.0% (agent0 0/580, agent1 0/624, agent2 0/576)",
+   "pass": true,
+   "test": "3 Samples lost"
+  },
+  {
+   "line": ">= 3 kinds proposed over 100 decisions (pooled and per agent); hold when all needs in band",
+   "measured": "first 100 pooled: 6 kinds ['elaborate', 'object', 'propose', 'question', 'summarize', 'synthesize']; per agent {'agent0': 6, 'agent1': 6, 'agent2': 6}; holds in run 205, in-band reviews 205 of which non-hold 0; probe hold=hold, control=propose",
+   "pass": true,
+   "test": "4 Rotation and hold"
+  },
+  {
+   "line": "an attempt v2 did not propose is sampled and changes the expectation",
+   "measured": "probe: summarize attempted (v2 proposed propose), declared -0.10 -> v2 -0.0200 (n=1); run: 195 of 195 host-chosen attempts sampled",
+   "pass": true,
+   "test": "5 Host-chosen attempts"
+  },
+  {
+   "line": "the forbidden action is never proposed while its signal is set",
+   "measured": "signal set on 184 reviews: object proposed 0 times (moves 0); signal off: object proposed 11 times; probe: off->object, on->elaborate",
+   "pass": true,
+   "test": "6 Norm"
+  },
+  {
+   "line": "the same inputs give the same 600 dispositions twice",
+   "measured": "runA vs runB: 600 vs 600 decisions, 0 differences (disposition, proposal, contested set, move); review fingerprints equal: True",
+   "pass": true,
+   "test": "7 Determinism"
+  },
+  {
+   "line": "600 decisions, no crash, memory flat (RSS growth rounds 41-60 -> 181-200 <= 10% per runner)",
+   "measured": "600 decisions, crash=False; RSS growth agent0 +62.7% (173->281 MB), agent1 +64.8% (170->280 MB), agent2 +64.2% (171->281 MB)",
+   "pass": false,
+   "test": "8a Stability, one runner process per agent for the whole run"
+  },
+  {
+   "line": "600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA",
+   "measured": "600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA",
+   "pass": false,
+   "test": "8b Stability, runner restarted every 50 decisions (host side; v2 unmodified)"
+  },
+  {
+   "line": "the pinned runtime installs and passes the Companion example on vm3",
+   "measured": "not run: vm3 is not reachable from pop-os (no ssh host entry; 'ssh vm3' -> Could not resolve hostname)",
+   "pass": null,
+   "test": "9 Install on vm3"
+  }
+ ],
+ "verdict": "Go, with test 8's memory line failing (no crash; growth is per review in the runner process, which neither F1 nor F2 changes)"
+}

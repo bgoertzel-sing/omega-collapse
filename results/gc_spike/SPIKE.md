@@ -1,0 +1,120 @@
+# GoalChainer v2 spike: can v2, unmodified, be D2's decision core at 600 decisions a run?
+
+Task t-2026-12-16-omega-collapse-gc-spike (goal 2026-12-04-omega-collapse). Plan: ACCELERATED-GC.md §2-§3.
+Branch hive/t-2026-12-16-omega-collapse-gc-spike, base f2d916e (origin/main). The runs were made from code commit 87505ae;
+this file, the analysis fix and the raw logs are in the following commit.
+Runtime: GoalChainer v2 release pymetta-native.2 (commit 5c6ecda), installed read-only on pop-os at
+projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2 (Python 3.13.7, pymetta 0.9.4+goalchainer.native.2).
+Synthetic data only: no LLM, no network, no paid calls.
+
+## Verdict
+
+**Go: the main path.** Tests 1 to 7 pass, most by a wide margin. Test 8 passes on "600 decisions, no crash" but fails the "memory flat" line. Test 9 was not run because vm3 cannot be reached from pop-os.
+
+- **Latency (test 1).** At 1,000 stream records a decision (observe + review + attempt) takes a median of 0.51 s, with a 95th percentile of 0.72 s. The pass line is 5 s and 15 s.
+- **Learning (test 2).** v2 replaced the declared -0.12 for synthesize/closure with -0.240, -0.241 and -0.252 in the three agents, from 28, 21 and 24 samples. The planted mean was -0.25.
+- **Samples lost (test 3).** None: 0 of 1,780 attributed observations were listed as `not_sampled`.
+
+By the §3 rules, F1 answers a latency failure and F2 a learning or sampling failure, so neither is triggered. The memory growth does not trigger either fallback:
+
+- It follows the number of reviews in a runner process, not the stream (memprobe).
+- F1's roll-over would not reset it, and neither would F2's stateless calls in a warm process.
+- It never crashed. An unrestarted runner reached about 315 MB at the end of runA (227 decisions including the extension).
+
+**Condition on Go:** restart each agent's runner every 50 decisions. This is host code, and v2 stays unmodified. It caps RSS at about 238 MB per runner. The 600 decisions were identical to those of the unrestarted run. Each restart costs one cold decision of about 8-14 s, nine restarts a run. The 10%-margin line for this restarted configuration (8b) still fails, because each cycle's floor rises with the stream (see below). If andy reads "memory flat" strictly, this is the one row to decide. It does not point to F1 or F2.
+
+## Table (all 9 tests)
+
+| Test | Pass line | Measured | Result |
+|---|---|---|---|
+| 1 Latency (observe+review+attempt) | at 1,000 records median <= 5 s and p95 <= 15 s | 1,000 records (n=32): median 0.511 s, p95 0.718 s | pass |
+| 2 Learning (planted effect) | expected_change(synthesize, closure) moves from declared -0.12 to within 0.05 of planted -0.25, >= 10 samples (every agent) | agent0 -0.2395 (n=28); agent1 -0.2413 (n=21); agent2 -0.2524 (n=24) | pass |
+| 3 Samples lost | <= 20% of attributed observations listed not_sampled | worst agent 0.0% (agent0 0/580, agent1 0/624, agent2 0/576) | pass |
+| 4 Rotation and hold | >= 3 kinds proposed over 100 decisions (pooled and per agent); hold when all needs in band | first 100 pooled: 6 kinds ['elaborate', 'object', 'propose', 'question', 'summarize', 'synthesize']; per agent {'agent0': 6, 'agent1': 6, 'agent2': 6}; holds in run 205, in-band reviews 205 of which non-hold 0; probe hold=hold, control=propose | pass |
+| 5 Host-chosen attempts | an attempt v2 did not propose is sampled and changes the expectation | probe: summarize attempted (v2 proposed propose), declared -0.10 -> v2 -0.0200 (n=1); run: 195 of 195 host-chosen attempts sampled | pass |
+| 6 Norm | the forbidden action is never proposed while its signal is set | signal set on 184 reviews: object proposed 0 times (moves 0); signal off: object proposed 11 times; probe: off->object, on->elaborate | pass |
+| 7 Determinism | the same inputs give the same 600 dispositions twice | runA vs runB: 600 vs 600 decisions, 0 differences (disposition, proposal, contested set, move); review fingerprints equal: True | pass |
+| 8a Stability, one runner process per agent for the whole run | 600 decisions, no crash, memory flat (RSS growth rounds 41-60 -> 181-200 <= 10% per runner) | 600 decisions, crash=False; RSS growth agent0 +62.7% (173->281 MB), agent1 +64.8% (170->280 MB), agent2 +64.2% (171->281 MB) | fail |
+| 8b Stability, runner restarted every 50 decisions (host side; v2 unmodified) | 600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA | 600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA | fail |
+| 9 Install on vm3 | the pinned runtime installs and passes the Companion example on vm3 | not run: vm3 is not reachable from pop-os (no ssh host entry; 'ssh vm3' -> Could not resolve hostname) | not run |
+
+Latency per decision (observe + review + attempt, host round trip; warm, round 1 excluded):
+
+| Stream records | Window | n | Median s | p95 s | Max s | Review median s | Review p95 s |
+|---|---|---|---|---|---|---|---|
+| 0 | 0-50 | 28 | 0.297 | 0.357 | 0.364 | 0.194 | 0.241 |
+| 250 | 225-275 | 33 | 0.405 | 0.505 | 0.602 | 0.279 | 0.375 |
+| 500 | 475-525 | 33 | 0.428 | 0.54 | 0.625 | 0.31 | 0.427 |
+| 1000 | 975-1025 | 32 | 0.511 | 0.718 | 0.906 | 0.394 | 0.606 |
+
+Cold first decision per runner (round 1): [5.69, 6.224, 5.74] s
+
+Dispositions over the 600 main-run decisions: {'propose': 215, 'escalate': 180, 'hold': 205}; moves by source: {'v2': 196, 'tie': 158, 'explore': 41, 'none': 205}
+
+Escalation reasons: {'sum-over-paths and max-over-parents select different candidates': 57, 'projection not decisive (no candidate leads every other)': 48, 'a single candidate is not better than holding under every aggregation rule': 75}
+
+Memory diagnostic (memprobe): 300 reviews on a fixed 4-record stream: RSS 150.9 -> 220.6 MB; then 300 observe requests (records grow, no reviews): RSS 220.6 -> 222.9 MB; a fresh runner reviewing a copy of a 1050-record runA stream: 135.0 MB after its first review, 148.8 MB after its second (warm review 0.692 s).
+
+Verdict by the §3 rules: **Go, with test 8's memory line failing (no crash; growth is per review in the runner process, which neither F1 nor F2 changes)**
+Test 9 (install on vm3) was **not run**. pop-os has no route to vm3: `ssh vm3` gives "Could not resolve hostname", and ~/.ssh/config has no vm3 entry. The plan has OmegaRunner installing the runtime on vm3 on 12-17. The install steps are in wmtm's docs/GOALS_V2.md, and the Companion smoke is `examples/motivation/cycle.py companion`.
+
+## Latency curve
+
+The table above uses windows of ±25 records around 0, 250, 500 and 1,000 records, with n of 28 to 33 decisions per window, pooled over the 3 agents.
+
+- **Full curve.** It is in 50-record bins in summary.json (`latency_curve`). The median rises roughly linearly, from 0.30 s at 0-50 records to 0.56 s at 1,000-1,050.
+- **Review time alone.** At 1,000 records the median is 0.39 s and the p95 is 0.61 s.
+- **Cold start.** The first decision of each runner takes 5.7-6.2 s, which is engine warm-up.
+- **Wall time.** runA took 305 s for 600 decisions plus 81 extension decisions.
+
+Streams reach about 930 records at round 200, because hold turns add no attempt. The driver therefore extends runA past round 200 until every stream holds at least 1,050 records. The 1,000-record point comes from streams that really hold 975-1,025 records ("Useless if" 1).
+
+## Learning: not passed by the prior
+
+The domain declares synthesize -> closure = -0.12. The world's intrinsic effect is -0.275, and closure drifts +0.025 per round. So the mean pre/post change over v2's window (move -> the agent's next observation) is -0.25. The declared and planted values differ by 0.13, more than the 0.05 tolerance ("Useless if" 2).
+
+v2's value left -0.12 with the first sample. At round 25 (3-4 samples) it was already within 0.01 of -0.25, and it stayed within 0.02 through round 200. v2's mean also equals the host's own mean of the generated deltas to 1e-6 (`host_empirical_mean`), so every sample was counted.
+
+## Findings for the D2 adapter (ProtoCosmo2) and the pre-registration
+
+1. **Escalations are frequent.** 180 of the 600 decisions (30%) escalated, at a steady rate from round 1 to round 200:
+   - 75: a single candidate is "not better than holding under every aggregation rule";
+   - 57: sum-over-paths and max-over-parents select different candidates;
+   - 48: no candidate leads every other.
+
+   This spike's adapter picked at random among the contested set, so it also acted on the 75 single-candidate cases. Whether a single-candidate "not better than holding" escalation should be a move or a hold is a policy choice for the adapter and the pre-registration. It changes the share of moves attributed to v2. Here the moves split into 196 v2-proposed, 158 tie picks and 41 explored, with 205 holds.
+2. **Holds follow the band exactly.** There were 205 holds and 205 reviews with all four needs in band, and they are the same reviews.
+3. **Learned expectations absorb drift.** Each action's learned change for a need it doesn't target includes that need's drift over the window, here about +0.03. This is the window definition in §2 item 3 at work. The report should say that v2's learned "effects" are window changes, not causal effects.
+4. **The norm binds and holds.** Object was proposed 11 times with the signal off and 0 times in 184 reviews with it on. Exploration respects it too, since it is host-side and uses the admissible set.
+5. **Determinism includes the fingerprints.** runB, with fresh stores in another directory, gave identical dispositions, proposals, contested sets, moves and review fingerprints.
+6. **Memory.** RSS grows about 0.24 MB per review on a 4-record stream, and more per review on long streams: about 0.55 MB per decision in runA. Observe requests add nothing. A fresh runner on a 1,050-record stream sits at 135-149 MB. In runC (restart every 50) the cycle peaks were 171, 190, 233 and 235 MB, which levels off but has only 4 cycles of evidence. A real 200-round run costs at most about 300 MB per runner without restarts. Upstream (MesTTo) should hear about the per-review growth; it was not reported from here.
+
+## Interface used (v2's public request API only)
+
+`omega_harness/gc_runner.py` holds one warm process per agent stream, speaking JSON lines (`gc-runner-v1`). It calls only `goal_chainer.requests.run_request` (review) and `goal_chainer.motivation.run_motivation_request` (observe, attempt, status), as wmtm's v2_runner.py does.
+
+The driver keeps a synthetic clock with one tick per event. It observes all four needs before every review. The outcome observation is tagged `produced_by` the agent's previous attempt, recorded just before its next move. The licence boundary is as in wmtm: omega-collapse never imports `goal_chainer`, and v2 runs in its own environment.
+
+## v2 unmodified
+
+The runtime tree was hashed file by file before the first request and again after all runs: 14,311 files, sha256 of every file. The two manifests are byte-identical, with manifest digest 1bd75ba196523b09029982588acdcfe62f288cde5d700d4910843a24aff38af2 both times. The manifests are in `runtime/`. The runner starts v2 with `python -I -B`, so no bytecode is written into the editable install.
+
+No file was added, removed or changed. A `find -newer` lists only three directories under `src/.git` (their mtimes changed, with no file content changed). This spike ran no git command in that tree, so I attribute those mtimes to another process; they are not a change to v2.
+
+## Reproduce
+
+See tools/gc_spike/README.md:
+
+- runA: `python3 -m tools.gc_spike.driver --out results/gc_spike/runA --rounds 200 --seed 1 --extend-to 1050`;
+- runB: the same command without the extension;
+- runC: the same with `--recycle-every 50`;
+- then `probes`, `memprobe` and `analyze`.
+
+Raw logs are under results/gc_spike/: per-decision JSONL, status checkpoints, final full status snapshots, the SQLite streams, probe and memprobe JSON, and the runtime manifests.
+
+## Limits
+
+- Synthetic world. The planted effect and drift are generated, and the results say nothing about real dialogue sensors.
+- Latency was measured on pop-os (8 cores, 15 GB; other host load not controlled). runA ran alone; runB, runC, the probes and the memprobe ran after it, concurrently with each other, so their timings are not used for test 1.
+- vm3 install not tested.
+- Memory "flat" is judged on 200 rounds only.

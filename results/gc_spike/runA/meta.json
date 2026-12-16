@@ -1,0 +1,40 @@
+{
+ "agents": 3,
+ "declared_planted": -0.12,
+ "explore_p": 0.1,
+ "extend_to": 1050,
+ "final_records": [
+  1050,
+  1052,
+  1052
+ ],
+ "norm_p": 0.3,
+ "ok": true,
+ "planted": [
+  "synthesize",
+  "closure"
+ ],
+ "planted_mean": -0.25,
+ "python": "/home/openclaw/research-agent/projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2/src/.venv/bin/python",
+ "recycle_every": 0,
+ "rounds": 200,
+ "rss_end_mb": [
+  314.8,
+  313.6,
+  293.2
+ ],
+ "runner_start_s": [
+  0.135,
+  0.131,
+  0.114
+ ],
+ "seed": 1,
+ "started_utc": "2026-12-16T20:09:23.389148+00:00",
+ "versions": {
+  "omegaclaw-goalchainer": "0.1.0",
+  "protocol": "gc-runner-v1",
+  "pymetta": "0.9.4+goalchainer.native.2",
+  "python": "3.13.7"
+ },
+ "wall_s": 304.6
+}
