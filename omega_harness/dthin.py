@@ -97,26 +97,33 @@ class LazyD:
             self.mem.close()
 
 
-# ───────────────────────── arm R (S2 random-choice control; t-2026-12-16-omega-collapse-arm-r-eval) ─────────────────────────
-class LazyR(LazyD):
-    """Arm R on the vendored scaffold: the same WMTM memory, bge embedder and agenda extractor as LazyD, with the
-    move hook ArmR (omega_collapse.memgoal.moves): admissible kinds by the shared norm filter, the kind drawn
-    uniformly with a seeded RNG, the target by the shared STI sampler. LazyD itself is unchanged.
+# ───────────────────────── arms D2 and R on D2's adapter (t-2026-12-16-omega-collapse-arm-r-eval, review 1) ─────────────────────────
+class LazyDrive(LazyD):
+    """Arm D2 or arm R on the vendored scaffold: the same WMTM memory, bge embedder and agenda extractor as LazyD,
+    with the move hook omega_harness.drive_hook.DriveHook. D2 and R differ only in the drive class (drive.Drive vs
+    drive_hook.RandomKindDrive, i.e. only in the kind choice); everything else, including drive_config (the core),
+    the sensors and the seed, is passed identically. LazyD itself is unchanged.
 
+    drive_config: drive.Drive.from_config keys (default drive_hook.D2_DRIVE_DEFAULTS: the v2_native core);
+    sensors: sensors(agent, utt, agenda) -> {need: level} (D2's sensors; None = no need levels observed);
     embedder_factory / memory_factory (tests, mock runs): () -> embedder and (run_dir, names) -> memory provider;
-    None = BgeEmbedder() and WMTMMemory(run_dir / "armr", names), as LazyD."""
+    None = BgeEmbedder() and WMTMMemory(run_dir / <arm>, names), as LazyD."""
 
-    def __init__(self, run_dir, model, llm_factory=None, seed=0, embedder_factory=None, memory_factory=None):
+    ARM = "D2"
+
+    def __init__(self, run_dir, model, llm_factory=None, seed=0, embedder_factory=None, memory_factory=None,
+                 drive_config=None, sensors=None):
         super().__init__(run_dir, model, llm_factory=llm_factory)
         self.seed, self.embedder_factory, self.memory_factory = seed, embedder_factory, memory_factory
+        self.drive_config, self.sensors = drive_config, sensors
 
     def _build(self):
         if self.mem is not None:
             return
         from . import shared
+        from .drive_hook import DriveHook
         from omega_collapse.memgoal.agenda import Agenda
         from omega_collapse.memgoal.extractor import AgendaExtractor
-        from omega_collapse.memgoal.moves import ArmR
         names = list(shared._STATE["names"])
         if len(names) < 2:
             raise RuntimeError(f"agent names unknown at first call: {names}")
@@ -130,38 +137,57 @@ class LazyR(LazyD):
             self.mem = self.memory_factory(self.run_dir, names)
         else:
             from omega_collapse.memgoal.wmtm_memory import WMTMMemory
-            self.mem = WMTMMemory(self.run_dir / "armr", names)
-        self.hook = ArmR(names, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem, seed=self.seed)
+            self.mem = WMTMMemory(self.run_dir / f"arm{self.ARM.lower()}", names)
+        self.hook = DriveHook(names, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem,
+                              arm=self.ARM, seed=self.seed, drive_config=self.drive_config, sensors=self.sensors)
 
     def run_flags(self):
         f = super().run_flags()
         if self.hook is not None:
             f["controller_turns"] = self.hook.controller_turns()
-            f["arm_r_seed"] = self.seed
+            f["drive_arm"], f["drive_seed"] = self.ARM, self.seed
+            f["drive_config"] = dict(self.hook.drive_config)
+            f["drive_status"] = self.hook.status()
         return f
 
     def close(self):
-        """Writes controller_log.jsonl (every decision with its admissible set; S2's engine-failure count reads it)."""
+        """Writes controller_log.jsonl (every decision and every extractor/sensor failure; S2's engine-failure count
+        reads it) and closes the drives' cores."""
         if self.hook is not None:
             self.run_dir.mkdir(parents=True, exist_ok=True)
             with open(self.run_dir / "controller_log.jsonl", "w", encoding="utf-8") as f:
                 for rec in self.hook.log:
                     f.write(json.dumps(rec, default=str) + "\n")
+            self.hook.close()
         super().close()
 
 
+class LazyD2(LazyDrive):
+    ARM = "D2"
+
+
+class LazyR(LazyDrive):
+    ARM = "R"
+
+
 # Arm registry for the S2 arms built in this module (config.arm_config covers A0/A/B/P/C/D and is frozen here).
-# R = B's prompt (Ben's goal sentence + Diversified), WMTM memory, and the ArmR move hook; arm label "R" in
-# transcript.jsonl and omega_run.json.
-def arm_r_config(*, seed=0, topic=None, model="gpt-4o-mini", llm_factory=None, lazy=None, **kw):
-    """RunConfig for arm R (same preset as arm D: B's prompt suffix, standard packer) plus its LazyR hook.
+# D2 and R = B's prompt (Ben's goal sentence + Diversified), WMTM memory, and the DriveHook move hook; arm labels
+# "D2" / "R" in transcript.jsonl and omega_run.json.
+def drive_arm_config(arm, *, seed=0, topic=None, model="gpt-4o-mini", llm_factory=None, lazy=None, drive_config=None,
+                     sensors=None, **kw):
+    """RunConfig for arm D2 or R (same preset as arm D: B's prompt suffix, standard packer) plus its lazy hook.
     Returns (cfg, lazy); the caller closes lazy after the run."""
     import dataclasses
     from .config import arm_config
     out = kw.get("out_dir", "runs/tmp")
-    lazy = lazy or LazyR(out, model, llm_factory=llm_factory, seed=seed)
+    lazy = lazy or {"D2": LazyD2, "R": LazyR}[arm](out, model, llm_factory=llm_factory, seed=seed,
+                                                    drive_config=drive_config, sensors=sensors)
     cfg = arm_config("D", seed=seed, topic=topic, memory_provider=lazy, move_hook=lazy, **kw)
-    return dataclasses.replace(cfg, arm="R"), lazy
+    return dataclasses.replace(cfg, arm=arm), lazy
 
 
-ARMS = {"D": LazyD, "R": LazyR}
+def arm_r_config(**kw):
+    return drive_arm_config("R", **kw)
+
+
+ARMS = {"D": LazyD, "D2": LazyD2, "R": LazyR}

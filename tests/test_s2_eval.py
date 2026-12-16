@@ -96,7 +96,7 @@ def test_equal_utterance_reported_next_to_every_metric(results):
     assert d2["n_utterances"] == 200 * 3                     # thinned to 30 per 10 rounds
     full_d2 = [x for x in r["full"]["runs"] if x["arm"] == "D2"][0]
     assert full_d2["n_utterances"] == 200 * 4
-    assert E["tier"] == "Full" and set(E["conditions"]) == set(r["full"]["conditions"])
+    assert set(E["conditions"]) == set(r["full"]["conditions"])
     txt = S.report(r)
     assert "equal-utterance sensitivity (k = 30 per interval)" in txt
     for a in ("B", "P", "R"):
@@ -105,6 +105,86 @@ def test_equal_utterance_reported_next_to_every_metric(results):
     for c in ("within_late_reanchored", "vendi_late", "cross_run", "on_topic_late"):
         for a in ("D2", "B", "P", "R"):
             assert r["full"]["arms"][a][c] is not None and E["arms"][a][c] is not None
+
+
+def test_equal_utterance_never_copies_judge_scores(results):
+    """Review 1 finding 3: without a judge for the thinned transcripts the equal-utterance judge cells are empty and
+    the judge conditions are not evaluated; the full runs' judge.json is never reused."""
+    r = results["Full"]
+    E = r["equal_utterance"]
+    assert "not computed" in E["judge_source"]
+    for a in ("D2", "B", "P", "R"):
+        assert r["full"]["arms"][a]["judge_quality"] is not None
+        assert E["arms"][a]["judge_quality"] is None and E["arms"][a]["ideas_late"] is None
+    for c in ("judge_within_0.3_of_B", "ideas_above_max_BP"):
+        assert not E["conditions"][c]["evaluated"]
+    assert E["tier"] == "NOT_DECIDABLE"
+    assert "equal-utterance judge quality and idea counts: not computed" in S.report(r)
+
+
+def _excerpt_judge():
+    """Fake judge whose scores depend on the excerpt text: ideas = one per line, coherence from the line count."""
+    import re as _re
+    calls = []
+
+    def llm(prompt):
+        calls.append(prompt)
+        x = prompt.split("=== Excerpt X ===", 1)[1].split("=== Excerpt Y ===", 1)[0].strip().splitlines()
+        y = prompt.split("=== Excerpt Y ===", 1)[1].strip().splitlines()
+
+        def side(lines):
+            return {"coherence": 1 + min(4, len(lines) // 10), "interesting": 3,
+                    "ideas": [f"idea {i} " + _re.sub(r"\W+", " ", l)[-12:] for i, l in enumerate(lines)]}
+        return json.dumps({"X": side(x), "Y": side(y), "more_interesting": "tie"})
+    llm.calls = calls
+    return llm
+
+
+def test_equal_utterance_judge_recomputed_on_thinned_transcripts(tmp_path, emb):
+    """Finding 3: with a judge, quality and idea counts are computed by the S1 judge code on the thinned runs, so
+    they are sensitive to the thinning (D2: 40 -> 30 utterances per window) and differ from the full runs' values."""
+    import shutil
+    from omega_collapse.eval.judge_runs import judge_all
+    root = SY.build(tmp_path / "j", "Full", topics=(0,), seeds=(0, 1))
+    full_copy = tmp_path / "full_copy"
+    shutil.copytree(root, full_copy)
+    judge_all(full_copy, _excerpt_judge(), "B", 5, 0)                # the S1 judge on the FULL transcripts
+    for d in full_copy.iterdir():
+        shutil.copy2(d / "judge.json", root / d.name / "judge.json")
+    llm = _excerpt_judge()
+    eq_dir = tmp_path / "eq"
+    r = S.evaluate(root, emb, m=0.05, judge_llm=llm, write_equalized_to=eq_dir)
+    F, E = r["full"], r["equal_utterance"]
+    assert llm.calls and "judge_runs.judge_all" in E["judge_source"]
+    assert F["arms"]["D2"]["ideas_late"] == pytest.approx(40.0)     # full: 4 utterances x 10 rounds per window
+    assert E["arms"]["D2"]["ideas_late"] == pytest.approx(30.0)     # thinned to k = 30
+    assert E["arms"]["B"]["ideas_late"] == pytest.approx(30.0)
+    assert E["arms"]["D2"]["judge_quality"] != F["arms"]["D2"]["judge_quality"]
+    ref = judge_all(eq_dir, _excerpt_judge(), "B", 5, 0)            # same numbers as judging the thinned folder
+    for run in E["runs"]:
+        assert run["ideas_late"] == pytest.approx(ref[run["run_id"]]["ideas"])
+        assert run["judge_quality"] == pytest.approx(ref[run["run_id"]]["quality"])
+    assert all(E["conditions"][c]["evaluated"] for c in E["conditions"])
+    assert not E["conditions"]["ideas_above_max_BP"]["pass"]       # 30 vs 30: the thinning removes D2's edge
+    assert F["conditions"]["ideas_above_max_BP"]["pass"]
+    r2 = S.evaluate(root, emb, m=0.05, judge_equal_dir=eq_dir)      # precomputed judge.json for the thinned runs
+    assert r2["equal_utterance"]["arms"]["D2"]["ideas_late"] == pytest.approx(30.0)
+
+
+def test_controller_log_counts_extractor_failures(tmp_path, emb):
+    """Finding 2: extractor/sensor failures in controller_log.jsonl make failed controller turns for the 2% rule."""
+    root = SY.build(tmp_path, "Full", topics=(0,))
+    p = root / "R_t0_s0" / "controller_log.jsonl"
+    ev = [json.loads(l) for l in p.read_text().splitlines()]
+    out = []
+    for i, e in enumerate(ev):
+        if i % 40 == 0:                                         # 15 extractor failures, each before its own decision
+            out.append({"event": "extract_failed", "round": e["round"], "error": "RuntimeError: x"})
+        out.append(e)
+    p.write_text("".join(json.dumps(x) + "\n" for x in out))
+    assert S.controller_turns(root / "R_t0_s0")["failed"] == 15 and S.controller_turns(root / "R_t0_s0")["turns"] == 600
+    r = S.evaluate(root, emb, m=0.05, equal_utterance=False)["full"]
+    assert [x["run_id"] for x in r["invalid_runs"]] == ["R_t0_s0"] and "15/600" in r["invalid_runs"][0]["reasons"][0]
 
 
 def test_equalize_round_robin():
@@ -153,30 +233,37 @@ def _comp(monkeypatch, rows, **kw):
     return S.comparisons(scored, S.S2Rule(**kw))["rows"]
 
 
-def test_margin_and_holm_point_rule(monkeypatch):
-    # raw p 0.010, 0.020, 0.030 -> Holm 0.030, 0.040, 0.040: all < 0.05; diffs straddle the 0.03 margin
-    r = _comp(monkeypatch, {"B": (0.031, 0.005, 0.010), "P": (0.0299, 0.005, 0.020), "R": (0.05, 0.005, 0.030)})
-    assert [round(r[a]["p_holm"], 6) for a in "BPR"] == [0.03, 0.04, 0.04]
-    assert (r["B"]["pass"], r["P"]["pass"], r["R"]["pass"]) == (True, False, True)    # P: 0.0299 < 0.03
-    # raw p 0.02 for every arm -> Holm 0.06: no pass although every raw p < 0.05 and every diff >= 0.03
-    r = _comp(monkeypatch, {"B": (0.04, 0.005, 0.02), "P": (0.04, 0.005, 0.02), "R": (0.04, 0.005, 0.02)})
-    assert all(r[a]["p_holm"] == pytest.approx(0.06) and not r[a]["pass"] for a in "BPR")
-    # exactly at the margin passes ("by at least 0.03")
-    r = _comp(monkeypatch, {"B": (0.03, 0.005, 0.001), "P": (0.03, 0.005, 0.001), "R": (0.03, 0.005, 0.001)})
-    assert all(r[a]["pass"] for a in "BPR")
-
-
-def test_margin_shifted_rule_known_numbers(monkeypatch):
+def test_margin_is_tested_by_default_with_holm(monkeypatch):
+    """Review 1 finding 4: the default rule tests H0: D2 - X <= 0.03 one-sided, Holm over the three comparisons."""
+    assert not hasattr(S.S2Rule(), "margin_test")             # one rule, no switch
     # D2 - B = 0.05, se 0.005, df 8: t = (0.05 - 0.03) / 0.005 = 4; two-sided p(t=4, df=8) = 0.003949
-    r = _comp(monkeypatch, {"B": (0.05, 0.005, 1e-6), "P": (0.031, 0.005, 1e-6), "R": (0.10, 0.005, 1e-9)},
-              margin_test="shifted")
+    r = _comp(monkeypatch, {"B": (0.05, 0.005, 1e-6), "P": (0.031, 0.005, 1e-6), "R": (0.10, 0.005, 1e-9)})
     assert stats.t_two_sided_p(4.0, 8) == pytest.approx(0.003949, abs=2e-6)
     assert r["B"]["p_shifted_raw"] == pytest.approx(0.003949 / 2, abs=2e-6)
-    # P: t = 0.2 -> one-sided p ~ 0.42: fails the shifted rule although it passes the point rule
-    assert r["P"]["pass_point"] and not r["P"]["pass_shifted"] and not r["P"]["pass"]
-    assert r["B"]["pass"] and r["R"]["pass"]
     hs = stats.holm_adjust([r[a]["p_shifted_raw"] for a in "BPR"])
     assert [r[a]["p_shifted_holm"] for a in "BPR"] == pytest.approx(hs)
+    assert r["B"]["p_shifted_holm"] == pytest.approx(0.003949, abs=4e-6)     # second smallest: x 2
+    # P: estimate 0.031 >= 0.03 and zero-null p tiny, but t = 0.2 -> margin p ~ 0.42: fails
+    assert r["P"]["p_holm"] < 0.05 and r["P"]["p_shifted_raw"] == pytest.approx(0.4231, abs=1e-3)
+    assert (r["B"]["pass"], r["P"]["pass"], r["R"]["pass"]) == (True, False, True)
+
+
+def test_estimate_exactly_at_margin_fails(monkeypatch):
+    r = _comp(monkeypatch, {"B": (0.03, 0.005, 0.001), "P": (0.03, 0.005, 0.001), "R": (0.03, 0.005, 0.001)})
+    for a in "BPR":
+        assert r[a]["p_holm"] < 0.05                         # the zero-null would pass ...
+        assert r[a]["p_shifted_raw"] == pytest.approx(0.5)   # ... but the margin null is not rejected
+        assert not r[a]["pass"]
+
+
+def test_holm_on_the_margin_p_values(monkeypatch):
+    """Raw one-sided margin p ~ 0.02 for each arm: each < 0.05 alone, Holm 0.06: no comparison passes."""
+    t = 2.449                                                # one-sided p(t, df 8) ~ 0.02
+    d = 0.03 + t * 0.005
+    r = _comp(monkeypatch, {a: (d, 0.005, 1e-6) for a in "BPR"})
+    for a in "BPR":
+        assert r[a]["p_shifted_raw"] == pytest.approx(0.02, abs=2e-4) and r[a]["p_shifted_raw"] < 0.05
+        assert r[a]["p_shifted_holm"] == pytest.approx(0.06, abs=6e-4) and not r[a]["pass"]
 
 
 def test_regression_balanced_design_diff_is_mean_difference():

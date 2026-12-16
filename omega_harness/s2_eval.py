@@ -16,9 +16,10 @@ run_factorwise_window_regressions.py: y ~ C(arm) + C(window), cluster-robust by 
 Rule (frozen text in ACCELERATED.md s4; choices this code makes where the text is silent are marked CHOICE):
 - Primary: D2 above each of B, P and R by >= 0.03 on within_late_reanchored in the arm-level regression, Holm-corrected
   over the three comparisons. One regression on the late windows (11-20) of the valid runs of arms B, P, R, D2 with
-  D2 as the reference; the comparison D2 - X is minus X's coefficient. CHOICE (--margin-test): "point" (default):
-  passes if D2 - X >= 0.03 and the Holm-adjusted two-sided p of D2 - X = 0 is < alpha; "shifted": passes if the
-  Holm-adjusted one-sided p of H0: D2 - X <= 0.03 is < alpha. Both are always computed and printed. CHOICE: alpha 0.05.
+  D2 as the reference; the comparison D2 - X is minus X's coefficient. The margin itself is tested: for each X the
+  one-sided t-test of H0: D2 - X <= 0.03 (t = (diff - 0.03) / se, cluster-robust se, G-1 df), Holm-adjusted over the
+  three comparisons; D2 beats X iff that adjusted p is < alpha (so an estimate of exactly 0.03 never passes). The
+  zero-null p-values (raw and Holm) are printed as a diagnostic only; they decide nothing. CHOICE: alpha 0.05.
 - Conditions (D2 against arm means over valid runs): cross-run not below B (cross-run per topic, then the mean over
   topics: CHOICE, because pooling runs of different topics would count topic differences as diversity); Vendi not
   below max(B, P); judge quality >= B - 0.3; late idea count (judge "ideas", the judge's distinct-idea count per
@@ -27,8 +28,10 @@ Rule (frozen text in ACCELERATED.md s4; choices this code makes where the text i
 - Tiers: Full = all three comparisons and every condition. Partial = beats B and P, not R, and every condition
   (CHOICE: the conditions also bind Partial, since none of them involves R). Null = anything else.
 - Engine-failure rule: a run with more than 2% failed controller turns is invalid (pre-registered: re-run once).
-  Failed turns come from controller_log.jsonl (one {"event": "move", "failed": bool} per main-turn decision; ArmR
-  writes it) or flags.json provider_flags.controller_turns {"turns", "failed"}. A controller arm (D2, R, D) with
+  Failed turns come from controller_log.jsonl through drive_hook.count_controller_turns (one turn per main-turn
+  decision; a turn is failed when the decision raised or when an agenda-extractor or sensor call failed since the
+  previous decision; trailing extractor/sensor failures count as one more failed turn), else from flags.json
+  provider_flags.controller_turns {"turns", "failed"}. A controller arm (D2, R, D) with
   neither is invalid too (unknown is not zero). Invalid runs (this rule, a failed gate, Vendi QC) are left out and
   listed; while any run is invalid the tier is printed as PENDING_RERUN with the tier over the valid runs beside it.
 - On-topic similarity (Do 3): per late window, cos(within-run window vector, embedding of the run's topic seed), both
@@ -36,11 +39,18 @@ Rule (frozen text in ACCELERATED.md s4; choices this code makes where the text i
 - Equal-utterance sensitivity (Do 4): every run is thinned to the same number k of utterances in every 10-round
   interval (k = max(30, the smallest interval count over all runs evaluated); 30 = Vendi's rarefaction size m, below
   which score_run refuses an interval). Selection is deterministic: round-robin over the interval's rounds, in
-  transcript order, so every round keeps at least one utterance. All metrics are recomputed with the same code; the
-  judge scores are not (no LLM calls), and the equal-utterance table says so.
+  transcript order, so every round keeps at least one utterance. Every metric is recomputed on the thinned
+  transcripts, the judge metrics included: nothing is copied from the full runs except the run's validity inputs
+  (gate.json, flags.json/omega_run.json for the topic, controller_log.jsonl). Judge quality and idea count on the
+  thinned runs come from omega_collapse.eval.judge_runs.judge_all (the S1 judge code, same reference arm, windows and
+  seed) run on the thinned folder, either live (judge_llm / --judge-equal-model) or read from --judge-equal-dir
+  (judge.json files produced by judge_runs on the folder written by --write-equalized). Without either, the
+  equal-utterance judge cells are "not computed" and the judge and idea conditions are NOT EVALUATED there.
 
 CLI:
-  python -m omega_harness.s2_eval --results DIR --cache-dir C --margin-m 0.02 [--judge-dir J] [--fake-embed |
+  python -m omega_harness.s2_eval --results DIR --cache-dir C --margin-m 0.02 [--judge-dir J]
+      [--judge-equal-dir JE | --judge-equal-model M --judge-base-url U --judge-key-env K] [--write-equalized DIR]
+      [--fake-embed |
       --local-model WhereIsAI/UAE-Large-V1 | --cross-check-model M --dim N --base-url U --key-env K] [--out res.json]
 Exit code 0 with a tier; 3 when the tier is not decidable (missing arm, missing m) or runs are invalid.
 """
@@ -74,7 +84,6 @@ class S2Rule:
     alpha: float = 0.05                  # CHOICE: Holm family-wise alpha over the three comparisons
     judge_noninferiority: float = 0.3    # judge quality >= B - 0.3
     max_failed_turn_share: float = 0.02  # engine-failure rule: > 2% failed controller turns -> invalid
-    margin_test: str = "point"           # "point" | "shifted" (see module docstring)
 
 
 # ───────────────────────── run discovery and per-run inputs ─────────────────────────
@@ -108,12 +117,13 @@ def run_judge(run_dir: Path, judge_dir: Optional[Path]) -> Optional[dict]:
 
 
 def controller_turns(run_dir: Path) -> Optional[dict]:
-    """{"turns", "failed"} from controller_log.jsonl, else flags.json provider_flags.controller_turns, else None."""
+    """{"turns", "failed"} from controller_log.jsonl (drive_hook.count_controller_turns: extractor and sensor
+    failures count), else flags.json provider_flags.controller_turns, else None."""
+    from .drive_hook import count_controller_turns
     p = run_dir / "controller_log.jsonl"
     if p.exists():
-        moves = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
-        moves = [m for m in moves if m.get("event") == "move"]
-        return {"turns": len(moves), "failed": sum(bool(m.get("failed")) for m in moves), "source": p.name}
+        events = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+        return {**count_controller_turns(events), "source": p.name}
     f = run_dir / "flags.json"
     if f.exists():
         ct = ((json.loads(f.read_text()).get("provider_flags") or {}).get("controller_turns"))
@@ -240,7 +250,8 @@ def write_equalized(run_dir: Path, dest_root: Path, k: int) -> Path:
     with open(d / "transcript.jsonl", "w", encoding="utf-8") as f:
         for r in equalize(_records(run_dir), k):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    for name in ("gate.json", "flags.json", "omega_run.json", "judge.json", "controller_log.jsonl"):
+    (d / "judge.json").unlink(missing_ok=True)       # a judge.json left from an earlier thinning is not for this one
+    for name in ("gate.json", "flags.json", "omega_run.json", "controller_log.jsonl"):     # validity inputs only
         if (run_dir / name).exists():
             shutil.copy2(run_dir / name, d / name)
     return d
@@ -283,9 +294,7 @@ def comparisons(scored: Sequence[dict], rule: S2Rule) -> dict:
     for a, p in zip(list(out), stats.holm_adjust([out[a]["p_shifted_raw"] for a in out])):
         out[a]["p_shifted_holm"] = p
     for a, r in out.items():
-        r["pass_point"] = bool(r["diff"] >= rule.margin and r["p_holm"] < rule.alpha)
-        r["pass_shifted"] = bool(r["p_shifted_holm"] < rule.alpha)
-        r["pass"] = r["pass_point"] if rule.margin_test == "point" else r["pass_shifted"]
+        r["pass"] = bool(r["p_shifted_holm"] < rule.alpha)
     return {"available": True, "missing_arms": [], "rows": out}
 
 
@@ -381,8 +390,18 @@ def evaluate_set(run_dirs: Sequence[Path], embedder, judge_dir, m, rule: S2Rule)
             "invalid_runs": invalid, "unscorable_runs": unscorable}
 
 
+JUDGE_REF_ARM, JUDGE_WINDOWS, JUDGE_SEED = "B", 5, 0     # judge_runs.judge_all defaults, as for the full runs
+
+
+def judge_equalized(eq_root: Path, judge_llm) -> dict:
+    """The S1 judge (judge_runs.judge_all) on the thinned runs; writes judge.json into each thinned run dir."""
+    from omega_collapse.eval.judge_runs import judge_all
+    return judge_all(eq_root, judge_llm, JUDGE_REF_ARM, JUDGE_WINDOWS, JUDGE_SEED)
+
+
 def evaluate(results: Path, embedder, judge_dir: Optional[Path] = None, m: Optional[float] = None,
-             rule: S2Rule = S2Rule(), equal_utterance: bool = True) -> dict:
+             rule: S2Rule = S2Rule(), equal_utterance: bool = True, judge_llm=None,
+             judge_equal_dir: Optional[Path] = None, write_equalized_to: Optional[Path] = None) -> dict:
     runs = find_runs(results)
     if not runs:
         raise ValueError(f"no runs under {results}")
@@ -390,12 +409,22 @@ def evaluate(results: Path, embedder, judge_dir: Optional[Path] = None, m: Optio
     res["full"] = evaluate_set(runs, embedder, judge_dir, m, rule)
     if equal_utterance:
         k = equal_k(runs)
+        if judge_equal_dir is not None and write_equalized_to is not None and \
+                Path(judge_equal_dir).resolve() == Path(write_equalized_to).resolve():
+            raise ValueError("--judge-equal-dir must differ from --write-equalized (re-thinning removes judge.json)")
         with tempfile.TemporaryDirectory(prefix="s2eq_") as tmp:
-            eq = [write_equalized(r, Path(tmp), k) for r in runs]
-            res["equal_utterance"] = evaluate_set(eq, embedder, judge_dir, m, rule)
+            root = Path(write_equalized_to) if write_equalized_to else Path(tmp)
+            eq = [write_equalized(r, root, k) for r in runs]
+            if judge_llm is not None:
+                judge_equalized(root, judge_llm)
+                source = "judge_runs.judge_all run on the thinned transcripts in this evaluation"
+            elif judge_equal_dir is not None:
+                source = f"judge.json files for the thinned transcripts read from {judge_equal_dir}"
+            else:
+                source = "not computed (no judge for the thinned transcripts): judge cells empty, conditions NOT EVALUATED"
+            res["equal_utterance"] = evaluate_set(eq, embedder, judge_equal_dir, m, rule)
         res["equal_utterance"]["k_per_interval"] = k
-        res["equal_utterance"]["note"] = ("judge quality and idea counts are the full-run judge scores "
-                                          "(not recomputed on the thinned transcripts: no LLM calls)")
+        res["equal_utterance"]["judge_source"] = source
     return res
 
 
@@ -410,9 +439,11 @@ def report(res: dict) -> str:
     L.append(f"TIER: {F['tier']}  ({F['reason']})")
     if E:
         L.append(f"equal-utterance sensitivity (k = {E['k_per_interval']} per interval): TIER {E['tier']}  ({E['reason']})")
+        L.append(f"equal-utterance judge quality and idea counts: {E['judge_source']}")
     L.append("")
-    L.append("Primary comparisons, D2 - X on within_late_reanchored (late windows 11-20), Holm over the three "
-             "[full | equal-utterance]:")
+    L.append("Primary comparisons, D2 - X on within_late_reanchored (late windows 11-20): one-sided test of "
+             "H0 D2 - X <= margin, Holm over the three (p_margin_holm decides; p0_holm, the zero-null, is a "
+             "diagnostic) [full | equal-utterance]:")
     for a in COMPARATORS:
         rows = []
         for blk in (F, E):
@@ -423,8 +454,8 @@ def report(res: dict) -> str:
                 rows.append(f"n/a (missing arms {c['missing_arms']})")
                 continue
             r = c["rows"][a]
-            rows.append(f"diff {r['diff']:+.4f} se {r['se']:.4f} p_holm {r['p_holm']:.4g} p_shift_holm "
-                        f"{r['p_shifted_holm']:.4g} -> {'PASS' if r['pass'] else 'fail'}")
+            rows.append(f"diff {r['diff']:+.4f} se {r['se']:.4f} p_margin_holm {r['p_shifted_holm']:.4g} "
+                        f"(p0_holm {r['p_holm']:.4g}) -> {'PASS' if r['pass'] else 'fail'}")
         L.append(f"  vs {a}: " + " | ".join(rows))
     L.append("")
     L.append("Conditions [full | equal-utterance]:")
@@ -485,7 +516,12 @@ def main(argv=None) -> int:
     ap.add_argument("--cache-dir", type=Path, required=True)
     ap.add_argument("--judge-dir", type=Path, default=None)
     ap.add_argument("--margin-m", type=float, default=None, help="on-topic margin m (fixed at the freeze)")
-    ap.add_argument("--margin-test", choices=("point", "shifted"), default="point")
+    ap.add_argument("--judge-equal-dir", type=Path, default=None,
+                    help="<dir>/<run_id>/judge.json for the THINNED runs (judge_runs on --write-equalized output)")
+    ap.add_argument("--judge-equal-model", default="", help="judge the thinned runs live with this model")
+    ap.add_argument("--judge-base-url", default="")
+    ap.add_argument("--judge-key-env", default="JUDGE_API_KEY")
+    ap.add_argument("--write-equalized", type=Path, default=None, help="keep the thinned runs in this folder")
     ap.add_argument("--alpha", type=float, default=0.05)
     ap.add_argument("--no-equal-utterance", action="store_true")
     ap.add_argument("--fake-embed", action="store_true")
@@ -497,8 +533,19 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     emb = make_embedder(a)
-    rule = S2Rule(alpha=a.alpha, margin_test=a.margin_test)
-    res = evaluate(a.results, emb, a.judge_dir, a.margin_m, rule, equal_utterance=not a.no_equal_utterance)
+    rule = S2Rule(alpha=a.alpha)
+    judge_llm = None
+    if a.judge_equal_model:
+        from omega_collapse.eval.judge_runs import openai_compatible_llm, same_family_as_agents
+        if same_family_as_agents(a.judge_equal_model):
+            raise SystemExit(f"judge {a.judge_equal_model!r} is OpenAI family, like the agents")
+        if not a.write_equalized:
+            raise SystemExit("--judge-equal-model needs --write-equalized (the judge log and judge.json files go there)")
+        a.write_equalized.mkdir(parents=True, exist_ok=True)
+        judge_llm = openai_compatible_llm(a.judge_base_url, a.judge_equal_model, a.judge_key_env,
+                                          a.write_equalized / "judge_log.jsonl")
+    res = evaluate(a.results, emb, a.judge_dir, a.margin_m, rule, equal_utterance=not a.no_equal_utterance,
+                   judge_llm=judge_llm, judge_equal_dir=a.judge_equal_dir, write_equalized_to=a.write_equalized)
     res["embedding"] = {"served_model": emb.served_model, "api_calls": emb.api_calls, "cache_hits": emb.hits}
     txt = report(res)
     print(txt, end="")
