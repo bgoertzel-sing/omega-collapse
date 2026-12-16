@@ -12,6 +12,7 @@ LLM, no network, $0.
 | driver.py | 3-agent, 200-round driver. Per decision: observe all four needs, review, choose (propose / tie pick / 10% exploration), attempt. Synthetic clock, one tick per event. Optional --extend-to (latency at 1,000+ records) and --recycle-every (runner restart). |
 | probes.py | Known-answer probes on fresh streams: hold, host-chosen attempt, norm. |
 | memprobe.py | Memory diagnostic: RSS against review count vs. record count. |
+| memdiag.py | Server-side memory diagnostic (added after review 1): runs inside the v2 interpreter and calls the review in-process, 200 reviews on a fixed stream, in four modes: base, gc.collect + malloc_trim after each review, tracemalloc (Python heap), and a fixed review_id. Output in results/gc_spike/memdiag/. |
 | analyze.py | The nine-test table, latency curve and verdict (results/gc_spike/summary.json, TABLE.md). |
 | test_gc_spike.py | Unit tests, plus one real runner round trip (skipped where the runtime is absent). |
 

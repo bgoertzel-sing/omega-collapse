@@ -2,26 +2,35 @@
 
 Task t-2026-12-16-omega-collapse-gc-spike (goal 2026-12-04-omega-collapse). Plan: ACCELERATED-GC.md §2-§3.
 Branch hive/t-2026-12-16-omega-collapse-gc-spike, base f2d916e (origin/main). The runs were made from code commit 87505ae;
-this file, the analysis fix and the raw logs are in the following commit.
+the raw logs, this file and the analysis are in 5be4b8d. Revision 2 (after review 1) changes only the verdict rule in analyze.py, the 8b label, the memdiag diagnostic and this report; it reruns no spike run.
 Runtime: GoalChainer v2 release pymetta-native.2 (commit 5c6ecda), installed read-only on pop-os at
 projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2 (Python 3.13.7, pymetta 0.9.4+goalchainer.native.2).
 Synthetic data only: no LLM, no network, no paid calls.
 
 ## Verdict
 
-**Go: the main path.** Tests 1 to 7 pass, most by a wide margin. Test 8 passes on "600 decisions, no crash" but fails the "memory flat" line. Test 9 was not run because vm3 cannot be reached from pop-os.
+**By the §3 rules the table settles none of Go, F1 or F2. One decision is needed from andy.** (Revised after review 1, which correctly failed the first version's "Go": §3 has no exception for a failing stability line, and restarting the runner gives up the ordered long-lived process.)
 
-- **Latency (test 1).** At 1,000 stream records a decision (observe + review + attempt) takes a median of 0.51 s, with a 95th percentile of 0.72 s. The pass line is 5 s and 15 s.
-- **Learning (test 2).** v2 replaced the declared -0.12 for synthesize/closure with -0.240, -0.241 and -0.252 in the three agents, from 28, 21 and 24 samples. The planted mean was -0.25.
-- **Samples lost (test 3).** None: 0 of 1,780 attributed observations were listed as `not_sampled`.
+- **Tests 1 to 7 pass, most by a wide margin.** Latency at 1,000 records: median 0.51 s, p95 0.72 s (lines 5 s and 15 s). Learning moved the declared -0.12 to -0.240, -0.241 and -0.252 (planted -0.25, 21-28 samples). No samples were lost (0 of 1,780).
+- **Test 8 (stability) fails.** The 600 decisions ran with no crash, but memory is not flat. Each long-lived runner's RSS grew 63-65% between rounds 41-60 and 181-200, from about 171 to 281 MB, and kept rising roughly linearly at about 0.55 MB per decision.
+- **Test 9 (install on vm3) was not run.** vm3 cannot be reached from pop-os, which the order allows.
 
-By the §3 rules, F1 answers a latency failure and F2 a learning or sampling failure, so neither is triggered. The memory growth does not trigger either fallback:
+**Why this is not F1 or F2.** §3 sends a latency failure to F1 and a learning or sampling failure to F2. Neither failed. Neither fallback would make memory flat either. The growth follows the number of reviews in a process, not the stream: 300 reviews on a fixed 4-record stream still grew RSS by 70 MB (memprobe). F1's roll-over and F2's stateless calls both still review in a warm process. F3 ("v2 can't be run reliably at all") does not fit, since nothing crashed, and it needs andy anyway.
 
-- It follows the number of reviews in a runner process, not the stream (memprobe).
-- F1's roll-over would not reset it, and neither would F2's stateless calls in a warm process.
-- It never crashed. An unrestarted runner reached about 315 MB at the end of runA (227 decisions including the extension).
+**What the growth is (memdiag, new in this revision).** It is native memory in v2's engine (pymetta with embedded SWI-Prolog), not the Python heap:
 
-**Condition on Go:** restart each agent's runner every 50 decisions. This is host code, and v2 stays unmodified. It caps RSS at about 238 MB per runner. The 600 decisions were identical to those of the unrestarted run. Each restart costs one cold decision of about 8-14 s, nine restarts a run. The 10%-margin line for this restarted configuration (8b) still fails, because each cycle's floor rises with the stream (see below). If andy reads "memory flat" strictly, this is the one row to decide. It does not point to F1 or F2.
+- Over 200 in-process reviews, RSS rose by 73 MB while the traced Python heap rose by 0.75 MB (17.3 to 18.1 MB). The count of Python objects stayed flat.
+- `gc.collect()` plus `malloc_trim(0)` after every review did not change it: +70 MB against +73 MB.
+- Reusing one review_id for every review did not change it either: +70 MB. So the growth is not driven by unique request atoms.
+
+The only host-side lever left without touching v2 is restarting the process. That does not make memory flat either. The 8b diagnostic restarted every 50 decisions and still grew 34-38% (first 50 to last 50 decisions, max 238 MB), because each cycle's floor rises with the stream. 8b is reported as a diagnostic, not as a §3 test or a mitigation.
+
+**The decision for andy.** Is test 8's "memory flat" a strict pass line, or does "no crash, bounded growth" suffice?
+
+- **If bounded growth suffices**, the evidence points to the main path (Go) with the long-lived runner as ordered. Projected cost is about 300-320 MB per runner at 200 rounds (runA reached 315 MB at 227 decisions, extension included), or about 1 GB for three agents on a 15 GB host.
+- **If "flat" is strict**, no §3 path passes as written. The remaining options are an upstream fix of the per-review growth in v2/pymetta (MesTTo), a fork (excluded by the order), or F3, which needs andy.
+
+This report does not choose between them. It is the one row that the §3 rules leave open.
 
 ## Table (all 9 tests)
 
@@ -35,7 +44,7 @@ By the §3 rules, F1 answers a latency failure and F2 a learning or sampling fai
 | 6 Norm | the forbidden action is never proposed while its signal is set | signal set on 184 reviews: object proposed 0 times (moves 0); signal off: object proposed 11 times; probe: off->object, on->elaborate | pass |
 | 7 Determinism | the same inputs give the same 600 dispositions twice | runA vs runB: 600 vs 600 decisions, 0 differences (disposition, proposal, contested set, move); review fingerprints equal: True | pass |
 | 8a Stability, one runner process per agent for the whole run | 600 decisions, no crash, memory flat (RSS growth rounds 41-60 -> 181-200 <= 10% per runner) | 600 decisions, crash=False; RSS growth agent0 +62.7% (173->281 MB), agent1 +64.8% (170->280 MB), agent2 +64.2% (171->281 MB) | fail |
-| 8b Stability, runner restarted every 50 decisions (host side; v2 unmodified) | 600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA | 600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA | fail |
+| 8b Diagnostic only, not a §3 test and not a mitigation: runner restarted every 50 decisions (host side; v2 unmodified; gives up the ordered long-lived process) | 600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA | 600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA | fail |
 | 9 Install on vm3 | the pinned runtime installs and passes the Companion example on vm3 | not run: vm3 is not reachable from pop-os (no ssh host entry; 'ssh vm3' -> Could not resolve hostname) | not run |
 
 Latency per decision (observe + review + attempt, host round trip; warm, round 1 excluded):
@@ -55,8 +64,9 @@ Escalation reasons: {'sum-over-paths and max-over-parents select different candi
 
 Memory diagnostic (memprobe): 300 reviews on a fixed 4-record stream: RSS 150.9 -> 220.6 MB; then 300 observe requests (records grow, no reviews): RSS 220.6 -> 222.9 MB; a fresh runner reviewing a copy of a 1050-record runA stream: 135.0 MB after its first review, 148.8 MB after its second (warm review 0.692 s).
 
-Verdict by the §3 rules: **Go, with test 8's memory line failing (no crash; growth is per review in the runner process, which neither F1 nor F2 changes)**
-Test 9 (install on vm3) was **not run**. pop-os has no route to vm3: `ssh vm3` gives "Could not resolve hostname", and ~/.ssh/config has no vm3 entry. The plan has OmegaRunner installing the runtime on vm3 on 12-17. The install steps are in wmtm's docs/GOALS_V2.md, and the Companion smoke is `examples/motivation/cycle.py companion`.
+Memory diagnostic (memdiag, 200 reviews per mode on a fixed 4-record stream, review call in-process): base RSS 124.4 -> 197.2 MB; fixedid_gc_trim RSS 122.5 -> 192.0 MB; gc_trim RSS 122.5 -> 192.1 MB; trace RSS 148.2 -> 221.5 MB, Python heap 17.32 -> 18.07 MB.
+
+Verdict by the §3 rules: **none of Go, F1 or F2: test(s) 8a fail and §3 assigns no outcome to them (F1 answers latency, F2 learning or sampling); a decision for andy**
 
 ## Latency curve
 
@@ -87,7 +97,7 @@ v2's value left -0.12 with the first sample. At round 25 (3-4 samples) it was al
 3. **Learned expectations absorb drift.** Each action's learned change for a need it doesn't target includes that need's drift over the window, here about +0.03. This is the window definition in §2 item 3 at work. The report should say that v2's learned "effects" are window changes, not causal effects.
 4. **The norm binds and holds.** Object was proposed 11 times with the signal off and 0 times in 184 reviews with it on. Exploration respects it too, since it is host-side and uses the admissible set.
 5. **Determinism includes the fingerprints.** runB, with fresh stores in another directory, gave identical dispositions, proposals, contested sets, moves and review fingerprints.
-6. **Memory.** RSS grows about 0.24 MB per review on a 4-record stream, and more per review on long streams: about 0.55 MB per decision in runA. Observe requests add nothing. A fresh runner on a 1,050-record stream sits at 135-149 MB. In runC (restart every 50) the cycle peaks were 171, 190, 233 and 235 MB, which levels off but has only 4 cycles of evidence. A real 200-round run costs at most about 300 MB per runner without restarts. Upstream (MesTTo) should hear about the per-review growth; it was not reported from here.
+6. **Memory.** RSS grows about 0.24 MB per review on a 4-record stream, and more per review on long streams: about 0.55 MB per decision in runA. Observe requests add nothing. The growth is native (engine) memory: the Python heap stays at about 18 MB, and neither gc nor malloc_trim nor a fixed review_id reduces it (memdiag). A fresh runner on a 1,050-record stream sits at 135-149 MB. In runC (restart every 50, diagnostic only) the cycle peaks were 171, 190, 233 and 235 MB. A real 200-round run costs about 300-320 MB per runner without restarts. Upstream (MesTTo) should hear about the per-review growth; it was not reported from here, since that is outside this order.
 
 ## Interface used (v2's public request API only)
 
@@ -108,7 +118,8 @@ See tools/gc_spike/README.md:
 - runA: `python3 -m tools.gc_spike.driver --out results/gc_spike/runA --rounds 200 --seed 1 --extend-to 1050`;
 - runB: the same command without the extension;
 - runC: the same with `--recycle-every 50`;
-- then `probes`, `memprobe` and `analyze`.
+- then `probes`, `memprobe` and `analyze`;
+- memdiag (server-side, in the v2 interpreter, from `projects/omega-collapse/scratch` with the worktree on sys.path): `TZ=UTC <v2 python> -B tools/gc_spike/memdiag.py <mode> 200 <out.json> <runA/domain.metta> <fresh store path>` for mode in base, gc_trim, trace, fixedid_gc_trim. Unlike gc_runner it calls the v2 review in-process with no runner around it, so that tracemalloc sees the Python heap of the process doing the review.
 
 Raw logs are under results/gc_spike/: per-decision JSONL, status checkpoints, final full status snapshots, the SQLite streams, probe and memprobe JSON, and the runtime manifests.
 
@@ -117,4 +128,4 @@ Raw logs are under results/gc_spike/: per-decision JSONL, status checkpoints, fi
 - Synthetic world. The planted effect and drift are generated, and the results say nothing about real dialogue sensors.
 - Latency was measured on pop-os (8 cores, 15 GB; other host load not controlled). runA ran alone; runB, runC, the probes and the memprobe ran after it, concurrently with each other, so their timings are not used for test 1.
 - vm3 install not tested.
-- Memory "flat" is judged on 200 rounds only.
+- Memory "flat" is judged on 200 rounds only. The memdiag modes ran concurrently with each other, so only their RSS deltas, not their timings, are used.

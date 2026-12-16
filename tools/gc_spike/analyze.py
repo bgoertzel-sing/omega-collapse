@@ -239,7 +239,8 @@ def analyse(results):
                  "restart_decision_latency_s": [round(x, 3) for x in restart_lat], "crash": not metaC.get("ok")}
         ok = (metaC.get("ok") and len(decC) == 600 and diffc == 0
               and all(late[a] <= 1.10 * early[a] for a in agents))
-        tests.append({"test": "8b Stability, runner restarted every %s decisions (host side; v2 unmodified)" % metaC.get("recycle_every"),
+        tests.append({"test": "8b Diagnostic only, not a §3 test and not a mitigation: runner restarted every %s decisions (host side; v2 unmodified; gives up the ordered long-lived process)" % metaC.get("recycle_every"),
+                      "diagnostic": True,
                       "line": "600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA",
                       "measured": "%d decisions, crash=%s, %d restarts; RSS first50 -> last50 %s, max %s MB; per-cycle peaks %s MB; %d differences vs runA"
                       % (len(decC), not metaC.get("ok"), restarts, ", ".join("%s %.0f->%.0f" % (a, early[a], late[a]) for a in agents),
@@ -271,21 +272,32 @@ def analyse(results):
                     r = reason[:120]
                 esc[r] = esc.get(r, 0) + 1
 
-    fails = {t["test"].split()[0] for t in tests if t["pass"] is False}
-    # §3: F1 answers a latency failure, F2 a learning or sampling failure; F3 is "v2 can't be run reliably at all".
-    # A stability failure without a crash (memory growth) is answered by neither F1 nor F2, so it does not move the
-    # verdict off the main path; it is reported as a condition on Go.
+    fails = {t["test"].split()[0] for t in tests if t["pass"] is False and not t.get("diagnostic")}
+    # §3, read strictly: Go needs every §3 test that was run to pass (test 9 may be not run, as the order allows);
+    # F1 answers a latency failure (test 1), F2 a learning or sampling failure (tests 2, 3); F3 ("v2 can't be run
+    # reliably at all") is not available without andy. §3 maps no outcome to any other failure, so such a table
+    # settles none of Go, F1 or F2, and the verdict says so instead of inventing an exception. Diagnostic rows
+    # (8b) never enter the verdict.
     if fails & {"2", "3"}:
         verdict = "F2"
     elif "1" in fails:
         verdict = "F1"
     elif not fails:
         verdict = "Go"
-    elif fails <= {"8a", "8b"}:
-        verdict = "Go, with test 8's memory line failing (no crash; growth is per review in the runner process, which neither F1 nor F2 changes)"
     else:
-        verdict = "undecided: failing %s" % sorted(fails)
-    return {"tests": tests, "latency_rows": rows, "latency_cold": cold, "latency_curve": curve, "learning": learn,
+        verdict = ("none of Go, F1 or F2: test(s) %s fail and §3 assigns no outcome to them (F1 answers latency, "
+                   "F2 learning or sampling); a decision for andy" % ", ".join(sorted(fails)))
+    md = {}
+    mdir = os.path.join(results, "memdiag")
+    if os.path.isdir(mdir):
+        for f in sorted(os.listdir(mdir)):
+            if f.endswith(".json"):
+                d = json.load(open(os.path.join(mdir, f)))
+                r0, r1 = d["rows"][0], d["rows"][-1]
+                md[d["mode"]] = {"reviews": r1["i"] + 1, "rss_first": r0["rss"], "rss_last": r1["rss"],
+                                 "gc_objects_last": r1["gc_objs"], "py_heap_mb_first": r0.get("py_mb"),
+                                 "py_heap_mb_last": r1.get("py_mb")}
+    return {"memdiag": md, "tests": tests, "latency_rows": rows, "latency_cold": cold, "latency_curve": curve, "learning": learn,
             "samples_lost": lost, "rotation_first100": kinds100, "rotation_per_agent": per_agent,
             "determinism": det, "rss": rss, "recycling": recyc, "memprobe": mem, "move_sources": share, "dispositions": disp, "escalation_reasons": esc, "verdict": verdict,
             "probes": probes, "meta_runA": metaA}
@@ -313,6 +325,13 @@ def table_md(s):
                 "runA stream: %.1f MB after its first review, %.1f MB after its second (warm review %.3f s)."
                 % (m["n"], rv[1]["rss_mb"], rv[-1]["rss_mb"], m["n"], ob[0]["rss_mb"], ob[-1]["rss_mb"],
                    m["fresh"]["event_count"], m["fresh"]["rss_mb"], m["fresh"]["rss_mb_2"], m["fresh"]["rt_warm"]), ""]
+    md = s.get("memdiag")
+    if md:
+        out += ["Memory diagnostic (memdiag, %d reviews per mode on a fixed 4-record stream, review call in-process): %s." % (
+            next(iter(md.values()))["reviews"],
+            "; ".join("%s RSS %.1f -> %.1f MB%s" % (k, v["rss_first"], v["rss_last"],
+                      ", Python heap %.2f -> %.2f MB" % (v["py_heap_mb_first"], v["py_heap_mb_last"]) if v["py_heap_mb_first"] is not None else "")
+                      for k, v in md.items())), ""]
     out += [
             "Verdict by the §3 rules: **%s**" % s["verdict"]]
     return "\n".join(out) + "\n"

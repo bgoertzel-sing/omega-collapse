@@ -376,6 +376,40 @@
    "v2_state": "measured"
   }
  },
+ "memdiag": {
+  "base": {
+   "gc_objects_last": 72384,
+   "py_heap_mb_first": null,
+   "py_heap_mb_last": null,
+   "reviews": 200,
+   "rss_first": 124.4,
+   "rss_last": 197.2
+  },
+  "fixedid_gc_trim": {
+   "gc_objects_last": 72385,
+   "py_heap_mb_first": null,
+   "py_heap_mb_last": null,
+   "reviews": 200,
+   "rss_first": 122.5,
+   "rss_last": 192.0
+  },
+  "gc_trim": {
+   "gc_objects_last": 72385,
+   "py_heap_mb_first": null,
+   "py_heap_mb_last": null,
+   "reviews": 200,
+   "rss_first": 122.5,
+   "rss_last": 192.1
+  },
+  "trace": {
+   "gc_objects_last": 72384,
+   "py_heap_mb_first": 17.32,
+   "py_heap_mb_last": 18.07,
+   "reviews": 200,
+   "rss_first": 148.2,
+   "rss_last": 221.5
+  }
+ },
  "memprobe": {
   "fresh": {
    "event_count": 1050,
@@ -804,10 +838,11 @@
    "test": "8a Stability, one runner process per agent for the whole run"
   },
   {
+   "diagnostic": true,
    "line": "600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA",
    "measured": "600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA",
    "pass": false,
-   "test": "8b Stability, runner restarted every 50 decisions (host side; v2 unmodified)"
+   "test": "8b Diagnostic only, not a \u00a73 test and not a mitigation: runner restarted every 50 decisions (host side; v2 unmodified; gives up the ordered long-lived process)"
   },
   {
    "line": "the pinned runtime installs and passes the Companion example on vm3",
@@ -816,5 +851,5 @@
    "test": "9 Install on vm3"
   }
  ],
- "verdict": "Go, with test 8's memory line failing (no crash; growth is per review in the runner process, which neither F1 nor F2 changes)"
+ "verdict": "none of Go, F1 or F2: test(s) 8a fail and \u00a73 assigns no outcome to them (F1 answers latency, F2 learning or sampling); a decision for andy"
 }

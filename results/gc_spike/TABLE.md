@@ -8,7 +8,7 @@
 | 6 Norm | the forbidden action is never proposed while its signal is set | signal set on 184 reviews: object proposed 0 times (moves 0); signal off: object proposed 11 times; probe: off->object, on->elaborate | pass |
 | 7 Determinism | the same inputs give the same 600 dispositions twice | runA vs runB: 600 vs 600 decisions, 0 differences (disposition, proposal, contested set, move); review fingerprints equal: True | pass |
 | 8a Stability, one runner process per agent for the whole run | 600 decisions, no crash, memory flat (RSS growth rounds 41-60 -> 181-200 <= 10% per runner) | 600 decisions, crash=False; RSS growth agent0 +62.7% (173->281 MB), agent1 +64.8% (170->280 MB), agent2 +64.2% (171->281 MB) | fail |
-| 8b Stability, runner restarted every 50 decisions (host side; v2 unmodified) | 600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA | 600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA | fail |
+| 8b Diagnostic only, not a §3 test and not a mitigation: runner restarted every 50 decisions (host side; v2 unmodified; gives up the ordered long-lived process) | 600 decisions, no crash, memory flat (mean RSS of the last 50 decisions <= 1.10 x the first 50, per runner), decisions identical to runA | 600 decisions, crash=False, 9 restarts; RSS first50 -> last50 agent0 154->207, agent1 154->213, agent2 154->210, max 237.5 MB; per-cycle peaks [170.7, 190.4, 232.7, 235.3] MB; 0 differences vs runA | fail |
 | 9 Install on vm3 | the pinned runtime installs and passes the Companion example on vm3 | not run: vm3 is not reachable from pop-os (no ssh host entry; 'ssh vm3' -> Could not resolve hostname) | not run |
 
 Latency per decision (observe + review + attempt, host round trip; warm, round 1 excluded):
@@ -28,4 +28,6 @@ Escalation reasons: {'sum-over-paths and max-over-parents select different candi
 
 Memory diagnostic (memprobe): 300 reviews on a fixed 4-record stream: RSS 150.9 -> 220.6 MB; then 300 observe requests (records grow, no reviews): RSS 220.6 -> 222.9 MB; a fresh runner reviewing a copy of a 1050-record runA stream: 135.0 MB after its first review, 148.8 MB after its second (warm review 0.692 s).
 
-Verdict by the §3 rules: **Go, with test 8's memory line failing (no crash; growth is per review in the runner process, which neither F1 nor F2 changes)**
+Memory diagnostic (memdiag, 200 reviews per mode on a fixed 4-record stream, review call in-process): base RSS 124.4 -> 197.2 MB; fixedid_gc_trim RSS 122.5 -> 192.0 MB; gc_trim RSS 122.5 -> 192.1 MB; trace RSS 148.2 -> 221.5 MB, Python heap 17.32 -> 18.07 MB.
+
+Verdict by the §3 rules: **none of Go, F1 or F2: test(s) 8a fail and §3 assigns no outcome to them (F1 answers latency, F2 learning or sampling); a decision for andy**
