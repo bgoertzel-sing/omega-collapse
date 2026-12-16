@@ -95,3 +95,73 @@ class LazyD:
     def close(self):
         if self.mem is not None and hasattr(self.mem, "close"):
             self.mem.close()
+
+
+# ───────────────────────── arm R (S2 random-choice control; t-2026-12-16-omega-collapse-arm-r-eval) ─────────────────────────
+class LazyR(LazyD):
+    """Arm R on the vendored scaffold: the same WMTM memory, bge embedder and agenda extractor as LazyD, with the
+    move hook ArmR (omega_collapse.memgoal.moves): admissible kinds by the shared norm filter, the kind drawn
+    uniformly with a seeded RNG, the target by the shared STI sampler. LazyD itself is unchanged.
+
+    embedder_factory / memory_factory (tests, mock runs): () -> embedder and (run_dir, names) -> memory provider;
+    None = BgeEmbedder() and WMTMMemory(run_dir / "armr", names), as LazyD."""
+
+    def __init__(self, run_dir, model, llm_factory=None, seed=0, embedder_factory=None, memory_factory=None):
+        super().__init__(run_dir, model, llm_factory=llm_factory)
+        self.seed, self.embedder_factory, self.memory_factory = seed, embedder_factory, memory_factory
+
+    def _build(self):
+        if self.mem is not None:
+            return
+        from . import shared
+        from omega_collapse.memgoal.agenda import Agenda
+        from omega_collapse.memgoal.extractor import AgendaExtractor
+        from omega_collapse.memgoal.moves import ArmR
+        names = list(shared._STATE["names"])
+        if len(names) < 2:
+            raise RuntimeError(f"agent names unknown at first call: {names}")
+        if self.embedder_factory is not None:
+            emb = self.embedder_factory()
+        else:
+            from omega_collapse.memgoal.embed import BgeEmbedder
+            emb = BgeEmbedder()
+        self.llm = self.llm_factory(self.model) if self.llm_factory else HiveChatLLM(self.model)
+        if self.memory_factory is not None:
+            self.mem = self.memory_factory(self.run_dir, names)
+        else:
+            from omega_collapse.memgoal.wmtm_memory import WMTMMemory
+            self.mem = WMTMMemory(self.run_dir / "armr", names)
+        self.hook = ArmR(names, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem, seed=self.seed)
+
+    def run_flags(self):
+        f = super().run_flags()
+        if self.hook is not None:
+            f["controller_turns"] = self.hook.controller_turns()
+            f["arm_r_seed"] = self.seed
+        return f
+
+    def close(self):
+        """Writes controller_log.jsonl (every decision with its admissible set; S2's engine-failure count reads it)."""
+        if self.hook is not None:
+            self.run_dir.mkdir(parents=True, exist_ok=True)
+            with open(self.run_dir / "controller_log.jsonl", "w", encoding="utf-8") as f:
+                for rec in self.hook.log:
+                    f.write(json.dumps(rec, default=str) + "\n")
+        super().close()
+
+
+# Arm registry for the S2 arms built in this module (config.arm_config covers A0/A/B/P/C/D and is frozen here).
+# R = B's prompt (Ben's goal sentence + Diversified), WMTM memory, and the ArmR move hook; arm label "R" in
+# transcript.jsonl and omega_run.json.
+def arm_r_config(*, seed=0, topic=None, model="gpt-4o-mini", llm_factory=None, lazy=None, **kw):
+    """RunConfig for arm R (same preset as arm D: B's prompt suffix, standard packer) plus its LazyR hook.
+    Returns (cfg, lazy); the caller closes lazy after the run."""
+    import dataclasses
+    from .config import arm_config
+    out = kw.get("out_dir", "runs/tmp")
+    lazy = lazy or LazyR(out, model, llm_factory=llm_factory, seed=seed)
+    cfg = arm_config("D", seed=seed, topic=topic, memory_provider=lazy, move_hook=lazy, **kw)
+    return dataclasses.replace(cfg, arm="R"), lazy
+
+
+ARMS = {"D": LazyD, "R": LazyR}
