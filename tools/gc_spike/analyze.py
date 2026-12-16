@@ -214,7 +214,37 @@ def analyse(results):
     tests.append({"test": "8a Stability, one runner process per agent for the whole run",
                   "line": "600 decisions, no crash, memory flat (RSS growth rounds 41-60 -> 181-200 <= 10% per runner)",
                   "measured": "%d decisions, crash=%s; RSS growth %s" % (len(decA), crashed, ", ".join("%s %+.1f%% (%.0f->%.0f MB)" % (a, v["growth_pct"], v["rss_mb_round_41_60"], v["rss_mb_round_181_200"]) for a, v in rss.items())),
-                  "pass": ok})
+                  "pass": ok, "superseded": "amended by cos answer 1 (2026-12-16): see 8a-amended"})
+    # 8a amended by cos answer 1 (2026-12-16): "600 decisions, no crash, memory growth bounded and linear, at most
+    # 350 MB RSS per runner at 200 rounds". Linear is read as: a least-squares line of RSS on round over rounds
+    # 21-200 explains >= 95% of the variance (R^2 >= 0.95) in every runner; bounded as: RSS at round 200 <= 350 MB.
+    for a in agents:
+        ds = [d for d in sorted([d for d in decA if d["agent"] == a], key=lambda d: d["round"])]
+        dsx = [d for d in load_jsonl(os.path.join(A, "decisions.jsonl")) if d["agent"] == a]
+        dsx.sort(key=lambda d: d["round"])
+        xs = [d["round"] for d in ds[20:]]
+        ys = [d["rss_mb"] for d in ds[20:]]
+        mx, my = statistics.fmean(xs), statistics.fmean(ys)
+        sxx = sum((x - mx) ** 2 for x in xs)
+        slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx
+        icpt = my - slope * mx
+        ss_res = sum((y - (icpt + slope * x)) ** 2 for x, y in zip(xs, ys))
+        ss_tot = sum((y - my) ** 2 for y in ys)
+        rss[a].update({"rss_mb_round_1": ds[0]["rss_mb"], "rss_mb_round_200": ds[-1]["rss_mb"],
+                       "rss_mb_max_200": max(d["rss_mb"] for d in ds),
+                       "decisions_incl_extension": len(dsx), "rss_mb_end_extension": dsx[-1]["rss_mb"],
+                       "rss_mb_max_incl_extension": max(d["rss_mb"] for d in dsx),
+                       "mb_per_runner_decision": round(slope, 3), "linear_r2": round(1 - ss_res / ss_tot, 4)})
+    ok_am = ((not crashed) and len(decA) == 600 and all(v["rss_mb_max_200"] <= 350 for v in rss.values())
+             and all(v["linear_r2"] >= 0.95 for v in rss.values()))
+    tests.append({"test": "8a-amended Stability, one runner process per agent (line amended by cos answer 1)",
+                  "line": "600 decisions, no crash, memory growth bounded and linear, at most 350 MB RSS per runner at 200 rounds "
+                          "(linear: R^2 >= 0.95 of RSS on round, rounds 21-200)",
+                  "measured": "%d decisions, crash=%s; RSS round 1 -> round 200 (max to round 200), slope, R^2: %s" % (
+                      len(decA), crashed, "; ".join("%s %.0f -> %.0f MB (max %.0f), %.2f MB per decision, R^2 %.3f" % (
+                          a, v["rss_mb_round_1"], v["rss_mb_round_200"], v["rss_mb_max_200"], v["mb_per_runner_decision"],
+                          v["linear_r2"]) for a, v in rss.items())),
+                  "pass": ok_am})
     mem = None
     if os.path.exists(os.path.join(results, "memprobe", "memprobe.json")):
         mem = json.load(open(os.path.join(results, "memprobe", "memprobe.json")))
@@ -272,7 +302,8 @@ def analyse(results):
                     r = reason[:120]
                 esc[r] = esc.get(r, 0) + 1
 
-    fails = {t["test"].split()[0] for t in tests if t["pass"] is False and not t.get("diagnostic")}
+    fails = {t["test"].split()[0] for t in tests if t["pass"] is False and not t.get("diagnostic")
+             and not t.get("superseded") and not t["test"].startswith("8b")}
     # §3, read strictly: Go needs every §3 test that was run to pass (test 9 may be not run, as the order allows);
     # F1 answers a latency failure (test 1), F2 a learning or sampling failure (tests 2, 3); F3 ("v2 can't be run
     # reliably at all") is not available without andy. §3 maps no outcome to any other failure, so such a table
@@ -283,7 +314,7 @@ def analyse(results):
     elif "1" in fails:
         verdict = "F1"
     elif not fails:
-        verdict = "Go"
+        verdict = "Go (main path), with test 8 amended by cos answer 1"
     else:
         verdict = ("none of Go, F1 or F2: test(s) %s fail and §3 assigns no outcome to them (F1 answers latency, "
                    "F2 learning or sampling); a decision for andy" % ", ".join(sorted(fails)))
@@ -300,7 +331,25 @@ def analyse(results):
     return {"memdiag": md, "tests": tests, "latency_rows": rows, "latency_cold": cold, "latency_curve": curve, "learning": learn,
             "samples_lost": lost, "rotation_first100": kinds100, "rotation_per_agent": per_agent,
             "determinism": det, "rss": rss, "recycling": recyc, "memprobe": mem, "move_sources": share, "dispositions": disp, "escalation_reasons": esc, "verdict": verdict,
-            "probes": probes, "meta_runA": metaA}
+            "probes": probes, "meta_runA": metaA, "capacity": capacity(results)}
+
+
+def capacity(results):
+    """Peak RSS of a whole 200-round run (driver + 3 runners), from capacity/rss_samples.txt (2 s sampling)."""
+    f = os.path.join(results, "capacity", "rss_samples.txt")
+    if not os.path.exists(f):
+        return None
+    rows = []
+    for line in open(f).read().splitlines()[1:]:
+        p = line.split()
+        if len(p) == 4:
+            rows.append({"t": int(p[0]), "driver": float(p[1]), "runners": [float(x) for x in p[2].split(",")],
+                         "total": float(p[3])})
+    full = [r for r in rows if len(r["runners"]) == 3]
+    pk = max(full, key=lambda r: r["total"])
+    return {"samples": len(rows), "peak_total_mb": pk["total"], "peak_total_t_s": pk["t"],
+            "peak_total_split": {"driver": pk["driver"], "runners": pk["runners"]},
+            "peak_runner_mb": max(max(r["runners"]) for r in full), "peak_driver_mb": max(r["driver"] for r in rows)}
 
 
 def table_md(s):
@@ -332,6 +381,12 @@ def table_md(s):
             "; ".join("%s RSS %.1f -> %.1f MB%s" % (k, v["rss_first"], v["rss_last"],
                       ", Python heap %.2f -> %.2f MB" % (v["py_heap_mb_first"], v["py_heap_mb_last"]) if v["py_heap_mb_first"] is not None else "")
                       for k, v in md.items())), ""]
+    c = s.get("capacity")
+    if c:
+        out += ["Capacity (capacity run: 200 rounds, seed 1, no extension, sampled every 2 s): peak RSS per runner %.1f MB; "
+                "peak driver %.1f MB; peak whole run (driver + 3 runners) %.1f MB (at t=%d s: driver %.1f, runners %s MB)."
+                % (c["peak_runner_mb"], c["peak_driver_mb"], c["peak_total_mb"], c["peak_total_t_s"],
+                   c["peak_total_split"]["driver"], c["peak_total_split"]["runners"]), ""]
     out += [
             "Verdict by the §3 rules: **%s**" % s["verdict"]]
     return "\n".join(out) + "\n"

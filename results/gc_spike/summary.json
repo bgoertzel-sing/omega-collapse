@@ -1,4 +1,19 @@
 {
+ "capacity": {
+  "peak_driver_mb": 14.9453,
+  "peak_runner_mb": 285.5,
+  "peak_total_mb": 868.6,
+  "peak_total_split": {
+   "driver": 14.332,
+   "runners": [
+    283.7,
+    285.5,
+    285.1
+   ]
+  },
+  "peak_total_t_s": 260,
+  "samples": 129
+ },
  "determinism": {
   "differences": 0,
   "fingerprints_equal": true,
@@ -747,21 +762,45 @@
  },
  "rss": {
   "agent0": {
+   "decisions_incl_extension": 226,
    "growth_pct": 62.68,
+   "linear_r2": 0.9755,
    "max": 284.0,
+   "mb_per_runner_decision": 0.795,
+   "rss_mb_end_extension": 303.7,
+   "rss_mb_max_200": 284.0,
+   "rss_mb_max_incl_extension": 303.7,
+   "rss_mb_round_1": 123.9,
    "rss_mb_round_181_200": 280.8,
+   "rss_mb_round_200": 284.0,
    "rss_mb_round_41_60": 172.6
   },
   "agent1": {
+   "decisions_incl_extension": 224,
    "growth_pct": 64.8,
+   "linear_r2": 0.9681,
    "max": 283.4,
+   "mb_per_runner_decision": 0.815,
+   "rss_mb_end_extension": 310.2,
+   "rss_mb_max_200": 283.4,
+   "rss_mb_max_incl_extension": 310.2,
+   "rss_mb_round_1": 123.8,
    "rss_mb_round_181_200": 280.5,
+   "rss_mb_round_200": 283.4,
    "rss_mb_round_41_60": 170.2
   },
   "agent2": {
+   "decisions_incl_extension": 227,
    "growth_pct": 64.22,
+   "linear_r2": 0.9721,
    "max": 284.3,
+   "mb_per_runner_decision": 0.813,
+   "rss_mb_end_extension": 289.8,
+   "rss_mb_max_200": 284.3,
+   "rss_mb_max_incl_extension": 289.8,
+   "rss_mb_round_1": 124.0,
    "rss_mb_round_181_200": 281.2,
+   "rss_mb_round_200": 284.3,
    "rss_mb_round_41_60": 171.3
   }
  },
@@ -835,7 +874,14 @@
    "line": "600 decisions, no crash, memory flat (RSS growth rounds 41-60 -> 181-200 <= 10% per runner)",
    "measured": "600 decisions, crash=False; RSS growth agent0 +62.7% (173->281 MB), agent1 +64.8% (170->280 MB), agent2 +64.2% (171->281 MB)",
    "pass": false,
+   "superseded": "amended by cos answer 1 (2026-12-16): see 8a-amended",
    "test": "8a Stability, one runner process per agent for the whole run"
+  },
+  {
+   "line": "600 decisions, no crash, memory growth bounded and linear, at most 350 MB RSS per runner at 200 rounds (linear: R^2 >= 0.95 of RSS on round, rounds 21-200)",
+   "measured": "600 decisions, crash=False; RSS round 1 -> round 200 (max to round 200), slope, R^2: agent0 124 -> 284 MB (max 284), 0.80 MB per decision, R^2 0.976; agent1 124 -> 283 MB (max 283), 0.81 MB per decision, R^2 0.968; agent2 124 -> 284 MB (max 284), 0.81 MB per decision, R^2 0.972",
+   "pass": true,
+   "test": "8a-amended Stability, one runner process per agent (line amended by cos answer 1)"
   },
   {
    "diagnostic": true,
@@ -851,5 +897,5 @@
    "test": "9 Install on vm3"
   }
  ],
- "verdict": "none of Go, F1 or F2: test(s) 8a fail and \u00a73 assigns no outcome to them (F1 answers latency, F2 learning or sampling); a decision for andy"
+ "verdict": "Go (main path), with test 8 amended by cos answer 1"
 }
