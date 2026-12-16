@@ -1,0 +1,56 @@
+{
+ "band": [
+  0.2,
+  0.8
+ ],
+ "calibrated_on": [
+  "results/s1_ds/transcripts/A_s0",
+  "results/s1_ds/transcripts/A_s1",
+  "results/s1_ds/transcripts/A_s2",
+  "results/s1_ds/transcripts/B_s0",
+  "results/s1_ds/transcripts/B_s1",
+  "results/s1_ds/transcripts/B_s2"
+ ],
+ "fire_if": "level >= threshold",
+ "needs": [
+  "novelty",
+  "coherence",
+  "uptake",
+  "closure"
+ ],
+ "params": {
+  "age_scale": 6.0,
+  "answer_cos": 0.8,
+  "clo_hi": 32.5,
+  "clo_lo": 1.0000000000000009,
+  "coh_hi": 0.6771341413259506,
+  "coh_lo": 0.5330885425209999,
+  "echo_cos": 0.95,
+  "gain": [
+   0.3,
+   0.3,
+   0.3,
+   0.3
+  ],
+  "max_age": 40,
+  "nov_hi": 0.5849921107292175,
+  "nov_lo": 0.050531432032585144,
+  "novelty_window": 3,
+  "rate": [
+   0.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "region_cos": 0.85,
+  "unify_cos": 0.9,
+  "upt_hi": 0.9061667948961257,
+  "upt_lo": 0.7410842716693878
+ },
+ "threshold": {
+  "closure": 0.272819,
+  "coherence": 0.384197,
+  "novelty": 0.480622,
+  "uptake": 0.401928
+ }
+}
