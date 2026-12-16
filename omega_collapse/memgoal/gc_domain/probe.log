@@ -1,0 +1,8 @@
+domain /home/openclaw/research-agent/projects/omegaclaw/d2/wt/omega_collapse/memgoal/gc_domain/omega_d2.metta
+unobserved levels: disposition=escalate proposal=None contested=['develop_neglected', 'connect_clusters', 'predict', 'objection', 'revive_stale', 'far_recall'] forbidden=[] fingerprint=sha256:6aab22e5e5faf538a6abc6c0c90fd0b85af7b65b0195f37699c51f689b8f4eae
+novelty deficit 0.9: disposition=escalate proposal=None contested=['develop_neglected', 'far_recall'] forbidden=[] fingerprint=sha256:a7cc1c111282a0a34300f97db6d5cc14871946a92a0d4153e24beb7cbbb39e71
+coherence deficit 0.9: disposition=propose proposal=connect_clusters contested=[] forbidden=[] fingerprint=sha256:3f6b1a555c0f82fd8ec0d5b662910eed752b5eaf3ad4bdb7428b1838bdeafdad
+closure 0.9, objection target own: disposition=propose proposal=revive_stale contested=[] forbidden=['objection'] fingerprint=sha256:106dff5fb7117cbe1fb42a3e496ddaea45fa9652c1f841e113aef8c9a3cab6cd
+novelty 0.9, dead ends develop_neglected+far_recall: disposition=escalate proposal=None contested=['connect_clusters', 'predict'] forbidden=['develop_neglected', 'far_recall'] fingerprint=sha256:2f6678ba718de671404333d99d17cd5488d1ba4bc9209bd8bdeb8dc5aab2292a
+every kind dead-ended: disposition=blocked proposal=None contested=[] forbidden=['develop_neglected', 'connect_clusters', 'predict', 'objection', 'revive_stale', 'far_recall'] fingerprint=sha256:1491dad2fd96d652c92bd0358953b01648c7b568681d3802cfad2e472ab14827
+all needs in band: disposition=hold proposal=None contested=[] forbidden=[] fingerprint=sha256:128f66c9ca8fbe463c737eb8e111698a906cda742d394be322f3ce324279eb22

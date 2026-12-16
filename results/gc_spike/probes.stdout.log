@@ -1,0 +1,56 @@
+{
+ "hold": {
+  "control_uptake_0.8": {
+   "disposition": "propose",
+   "escalation": null,
+   "fingerprint": "sha256:3e96028e4fb958bf62ff95fa3b2f31e3142ce498ef93da783d5fd171a853c3c8",
+   "hold": null,
+   "proposal": "question"
+  },
+  "in_band": {
+   "disposition": "hold",
+   "escalation": null,
+   "fingerprint": "sha256:c4766fa0f573ba118da6d483f459fea321637382699425ad3d741bdfea88a5f5",
+   "hold": {
+    "satisfied": [
+     "novelty",
+     "coherence",
+     "uptake",
+     "closure"
+    ],
+    "unserved": []
+   },
+   "proposal": null
+  },
+  "pass": true
+ },
+ "host": {
+  "declared": -0.1,
+  "host_attempted": "summarize",
+  "not_sampled": [],
+  "observed_change": -0.02,
+  "pass": true,
+  "proposed": "propose",
+  "v2_change": -0.019999999999999962,
+  "v2_count": 1,
+  "v2_state": "measured"
+ },
+ "norm": {
+  "binds": true,
+  "pass": true,
+  "signal_detected": {
+   "disposition": "propose",
+   "escalation": null,
+   "fingerprint": "sha256:d1ef2caa2b7b8ecf54f90367e6b8ddd5ca99529e319960d30ff263e6da0f8947",
+   "hold": null,
+   "proposal": "elaborate"
+  },
+  "signal_refuted": {
+   "disposition": "propose",
+   "escalation": null,
+   "fingerprint": "sha256:6b7a199348b15d90ec8604411ee3cafc865950cdaa312ea69dbb01da3655e5a7",
+   "hold": null,
+   "proposal": "object"
+  }
+ }
+}
