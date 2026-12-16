@@ -79,7 +79,11 @@ class S2Rule:
 
 # ───────────────────────── run discovery and per-run inputs ─────────────────────────
 def find_runs(results: Path) -> List[Path]:
-    return sorted({p.parent for p in Path(results).rglob("transcript.jsonl")}, key=lambda p: p.name)
+    """Every directory under results holding a transcript.jsonl; direct children are also found when they are
+    symlinks (rglob does not follow them), so a results folder can be assembled from links to existing runs."""
+    found = {p.parent for p in Path(results).rglob("transcript.jsonl")}
+    found |= {p for p in Path(results).iterdir() if p.is_dir() and (p / "transcript.jsonl").exists()}
+    return sorted(found, key=lambda p: p.name)
 
 
 def run_topic(run_dir: Path) -> Optional[str]:

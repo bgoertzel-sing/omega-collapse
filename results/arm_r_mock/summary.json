@@ -1,0 +1,36 @@
+{
+ "rounds": 30,
+ "seed": 3,
+ "decisions": 90,
+ "moves": 89,
+ "kind_counts": {
+  "Objection": 11,
+  "FarRecall": 21,
+  "Predict": 14,
+  "ConnectClusters": 11,
+  "DevelopNeglected": 22,
+  "ReviveStale": 10
+ },
+ "kind_admissible_in_n_decisions": {
+  "DevelopNeglected": 89,
+  "ConnectClusters": 89,
+  "Predict": 89,
+  "Objection": 89,
+  "ReviveStale": 78,
+  "FarRecall": 87
+ },
+ "mean_n_admissible_kinds": 5.788888888888889,
+ "norm_checks": {
+  "moves_with_kind_outside_admissible_set": 0,
+  "objections_against_own_proposal": 0,
+  "targets_dead_at_end_of_run_chosen_after_their_DeadEnd": 0
+ },
+ "controller_turns": {
+  "turns": 90,
+  "failed": 0,
+  "holds": 1
+ },
+ "transcript_arm_labels": [
+  "R"
+ ]
+}
