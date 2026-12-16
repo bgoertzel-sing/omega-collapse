@@ -141,7 +141,7 @@ class DriveD2:
             d.attempt(dec.kind, dec.chosen_by, dec.targets, rnd)
             self.pending_move[agent] = mv
         self.decide_s.append(round(time.perf_counter() - t0, 4))
-        self.log.append({"event": "move", "round": rnd, "agent": agent, "levels": lv,
+        self.log.append({"event": "move", "core": self.core.name, "round": rnd, "agent": agent, "levels": lv,
                          "disposition": dec.disposition, "kind": dec.kind, "chosen_by": dec.chosen_by,
                          "proposed": dec.proposed, "contested": dec.contested, "forbidden": dec.forbidden,
                          "targets": dec.targets, "move": mv.to_dict() if mv else None,
@@ -164,6 +164,17 @@ class DriveD2:
                 "d2_share": {"v2": by("chosen_by", "v2") / n, "tie": by("chosen_by", "tie") / n,
                              "explore": by("chosen_by", "explore") / n, "hold": by("disposition", "hold") / n,
                              "blocked": by("disposition", "blocked") / n},
+                "d2_dispositions": {"proposed": by("disposition", "propose") / n,
+                                    "escalated": by("disposition", "escalate") / n,
+                                    "held": by("disposition", "hold") / n,
+                                    "blocked": by("disposition", "blocked") / n,
+                                    "explored": by("chosen_by", "explore") / n},
+                "d2_v2_calls": getattr(self.core, "calls", None),
+                "d2_v2_failures": getattr(self.core, "failures", None),
+                "d2_v2_failure_share": (self.core.failures / self.core.calls
+                                        if getattr(self.core, "calls", 0) else None),
+                "d2_runner_peak_rss_mb": dict(getattr(self.core, "peak_rss", {}) or {}) or None,
+                "d2_runners": dict(getattr(self.core, "runner_info", {}) or {}) or None,
                 "d2_status": st,
                 "d2_decide_s": {"mean": float(np.mean(self.decide_s)) if self.decide_s else None,
                                 "max": max(self.decide_s) if self.decide_s else None}}
@@ -257,6 +268,10 @@ def mock_run(rounds=10, out="runs/d2-mock", seed=0, agents=("ada", "bo", "cy"), 
                    core_config=cc, seed=seed, explore_rate=explore_rate)
     llm, rng, transcript, turn = MockAgentLLM(), random.Random(seed), [], 0
     t_start = time.time()
+    with (out / "progress.log").open("a") as pf:
+        pf.write(f"core {hook.core.name}\n")
+        for line in getattr(hook.core, "runner_log", []):
+            pf.write(line + "\n")
     try:
         with (out / "transcript.jsonl").open("w") as tf:
             for rnd in range(1, rounds + 1):

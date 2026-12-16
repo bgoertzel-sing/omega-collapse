@@ -288,6 +288,11 @@ class V2NativeCore:
         self.stderr_dir = stderr_dir
         self.streams: dict = {}   # stream -> [runner, selector, seen_observation]
         self.timing: dict = {}    # stream -> list of round-trip seconds
+        self.calls = 0            # v2 requests sent
+        self.failures = 0         # v2 refusals (ok=False) and runner protocol errors
+        self.peak_rss: dict = {}  # stream -> peak runner RSS (MB) seen on any response
+        self.runner_info: dict = {}  # stream -> {pid, protocol, versions, start_s}
+        self.runner_log: list = []   # one text line per runner start, for the run log (A2 evidence)
 
     def _runner(self, stream):
         from omega_harness.gc_runner import GCRunner  # stdlib-only; lazy so --serve never needs it
@@ -296,9 +301,17 @@ class V2NativeCore:
 
     def _call(self, stream, request):
         rn = self.streams[stream][0]
-        res, secs = rn.call(request)
+        self.calls += 1
+        try:
+            res, secs = rn.call(request)
+        except Exception:
+            self.failures += 1
+            raise
         self.timing.setdefault(stream, []).append(secs)
+        if res.get("rss_mb") is not None:
+            self.peak_rss[stream] = max(self.peak_rss.get(stream, 0.0), float(res["rss_mb"]))
         if not res.get("ok"):
+            self.failures += 1
             raise RuntimeError(f"v2 {request.get('operation')} failed for {stream}: {res.get('error')}")
         return res["result"]
 
@@ -306,7 +319,14 @@ class V2NativeCore:
         if stream in self.streams:
             raise ValueError(f"stream {stream!r} already open")
         sel = {"store": os.path.join(self.store_dir, f"{stream}.sqlite3"), "stream": stream}
-        self.streams[stream] = [self._runner(stream), sel, False]
+        rn = self._runner(stream)
+        self.streams[stream] = [rn, sel, False]
+        v = rn.versions or {}
+        self.runner_info[stream] = {"pid": rn.pid, "protocol": v.get("protocol"), "versions": v,
+                                    "start_s": rn.start_s}
+        self.runner_log.append(f"gc_runner.GCRunner started stream={stream} pid={rn.pid} "
+                               f"protocol={v.get('protocol')} goalchainer={v.get('omegaclaw-goalchainer')} "
+                               f"pymetta={v.get('pymetta')} python={v.get('python')} start_s={rn.start_s}")
 
     def observe(self, stream, observations):
         _, sel, _ = self.streams[stream]
