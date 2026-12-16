@@ -133,6 +133,23 @@ def test_exploration_rate_seeded_and_reproducible():
     assert all(c == "v2" for c, _ in _explored(7, 0.0, 300))
 
 
+def test_exploration_on_fully_contested_escalate():
+    # review 1 finding 2: every admissible kind contested (levels unobserved -> escalate on all 6)
+    seen = set()
+    for seed in range(30):
+        d = ref(rate=1.0, seed=seed)
+        r = d.review()
+        assert r.disposition == "escalate" and sorted(r.contested) == sorted(KINDS)
+        assert r.chosen_by == "explore" and r.kind in r.admissible
+        seen.add(r.kind)
+    assert len(seen) >= 4
+    # at the default rate, the explored share on fully contested escalates is about 10%
+    d = ref(rate=0.1, seed=1)
+    out = [d.review().chosen_by for _ in range(2000)]
+    assert set(out) == {"tie", "explore"}
+    assert 0.08 <= out.count("explore") / len(out) <= 0.12
+
+
 def test_default_explore_rate_is_ten_percent():
     assert Drive.from_config("a", {"core": "reference"}).explore_rate == 0.1
 
@@ -148,13 +165,35 @@ def test_outcome_recorded_before_next_attempt():
     d.observe({**LOW, "novelty": 0.5, "uptake": 0.2})
     assert d.status()["samples"] == {}  # buffered, not yet recorded
     d.review()
-    assert d.status()["samples"] == {"develop_neglected": {n: 1 for n in drive.NEEDS}}
+    assert d.status()["samples"] == {}  # a review never records an outcome
+    d.attempt("far_recall")  # recorded just before the next attempt
+    assert d.status()["samples"]["develop_neglected"] == {n: 1 for n in drive.NEEDS}
     learned = d.core.streams["a0"].means()["develop_neglected"]
     assert learned["novelty"] == pytest.approx(-0.4) and learned["uptake"] == pytest.approx(0.1)
-    d.attempt("far_recall")
     d.observe({**LOW, "novelty": 0.2})
-    d.attempt("predict")  # outcome flushed just before the next attempt
+    d.attempt("predict")
     assert d.status()["samples"]["far_recall"]["novelty"] == 1
+
+
+def test_hold_after_attempt_records_no_outcome():
+    # review 1 finding 3: in-band levels after an attempt, then a review that holds
+    d = ref()
+    d.observe({**LOW, "novelty": 0.9})
+    d.review()
+    d.attempt("develop_neglected", "tie")
+    d.observe(LOW)
+    r = d.review()
+    assert r.disposition == "hold"
+    assert d.status()["samples"] == {}
+    r = d.review()  # still hold, still nothing recorded
+    assert r.disposition == "hold" and d.status()["samples"] == {}
+    d.observe({**LOW, "coherence": 0.9})
+    r = d.review()
+    assert r.disposition == "propose"  # the review sees the current levels
+    assert d.status()["samples"] == {}
+    d.attempt(r.kind, r.chosen_by)
+    # the latest level before the next attempt counts: coherence 0.1 -> 0.9
+    assert d.core.streams["a0"].means()["develop_neglected"]["coherence"] == pytest.approx(0.8)
 
 
 def test_validation():
@@ -219,9 +258,87 @@ def test_v2_native_reports_v2_sample_counts():
         d.attempt("develop_neglected")
         d.observe({**LOW, "novelty": 0.4})
         d.review()
+        assert d.status()["samples"] == {}  # a review records no outcome in v2 either
+        d.attempt("far_recall")  # the outcome is recorded just before the next attempt
         st = d.status()
         assert st["samples"] == {"develop_neglected": {n: 1 for n in drive.NEEDS}}
         raw = d.core.rc.call("status", stream="a1", as_of=drive._ts(99))["raw"]
         assert raw["snapshot"]["domain_digest"].startswith("sha256:")
     finally:
         d.close()
+
+
+# ---------------------------------------------------------------- target choice (STI + refractory cooldown)
+def _agenda(stis, speaker="b", stale_q=0):
+    from omega_collapse.memgoal.agenda import Agenda, Atom
+    ag = Agenda()
+    for i, sti in enumerate(stis):
+        ag.add(Atom("Proposal", ag.new_id("Proposal"), text=f"p{i}", speaker=speaker, sti=sti))
+    for i in range(stale_q):
+        ag.add(Atom("OpenQuestion", ag.new_id("OpenQuestion"), text=f"q{i}", status="stale"))
+    return ag
+
+
+def test_target_sampled_by_sti():
+    ag = _agenda([1.0, 1.0, 8.0])
+    tc = drive.TargetChooser("a0", cooldown=0, seed=4)
+    picks = [tc.choose("develop_neglected", ag, r)[0] for r in range(3000)]
+    share = picks.count("P3") / len(picks)
+    assert 0.77 <= share <= 0.83  # 8 / 10
+    assert {"P1", "P2"} <= set(picks)
+    tc2 = drive.TargetChooser("a0", cooldown=0, seed=4)
+    assert picks == [tc2.choose("develop_neglected", ag, r)[0] for r in range(3000)]
+
+
+def test_target_refractory_cooldown():
+    ag = _agenda([1.0, 1.0, 100.0])
+    tc = drive.TargetChooser("a0", cooldown=2, seed=0)
+    used = []
+    for rnd in range(12):
+        t = tc.choose("predict", ag, rnd)
+        tc.record(t, rnd)
+        used.append((rnd, t[0]))
+    last = {}
+    for rnd, t in used:  # no target is reused within `cooldown` rounds
+        assert t not in last or rnd - last[t] > 2
+        last[t] = rnd
+    assert [t for _, t in used].count("P3") == 4  # the high-STI target returns once cooled down
+
+
+def test_target_cooldown_never_blocks_a_kind():
+    ag = _agenda([1.0])
+    tc = drive.TargetChooser("a0", cooldown=5, seed=0)
+    tc.record(["P1"], 0)
+    assert tc.choose("develop_neglected", ag, 1) == ["P1"]
+
+
+def test_target_rules_and_dead_kinds():
+    ag = _agenda([1.0, 2.0], speaker="a0")
+    tc = drive.TargetChooser("a0", seed=0)
+    assert tc.eligible("objection", ag) == []  # never the agent's own proposal
+    dead = tc.dead_kinds(ag)
+    assert "objection" in dead and "revive_stale" in dead and "develop_neglected" not in dead
+    t = tc.choose("connect_clusters", ag, 0)
+    assert sorted(t) == ["P1", "P2"]
+    assert tc.choose("far_recall", ag, 0) == []
+    assert "far_recall" in tc.dead_kinds(ag, recall_available=False)
+
+
+def test_decide_passes_dead_ends_and_picks_targets():
+    ag = _agenda([1.0, 3.0], speaker="b", stale_q=1)
+    d = Drive.from_config("a0", {"core": "reference", "explore_rate": 0.0, "seed": 2, "cooldown": 1})
+    d.observe({**LOW, "closure": 0.9})
+    r = d.decide(ag, rnd=1, objection_target_own=True)  # objection forbidden -> revive_stale
+    assert r.kind == "revive_stale" and r.targets == ["Q1"]
+    d.attempt(r.kind, r.chosen_by, targets=r.targets, rnd=1)
+    assert d.targets.last_used == {"Q1": 1}
+    d.observe({**LOW, "closure": 0.9})
+    r = d.decide(ag, rnd=2)  # objection allowed: another speaker's live proposal is the target
+    assert r.kind == "objection" and r.targets[0] in ("P1", "P2")
+    ag2 = _agenda([1.0], speaker="a0")  # only an own proposal: objection and connect are dead ends
+    d2 = ref(rate=1.0, seed=9)
+    d2.observe({**LOW, "closure": 0.9})
+    for rnd in range(30):
+        r = d2.decide(ag2, rnd)
+        assert {"objection", "connect_clusters", "revive_stale"} <= set(r.forbidden)
+        assert r.kind not in r.forbidden and r.kind is not None

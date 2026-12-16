@@ -4,8 +4,8 @@ The decision core is GoalChainer v2 (pymetta-native.2), unmodified, reviewing th
 omega_collapse/memgoal/gc_domain/omega_d2.metta. This module adds only what the plan
 (2026-12-16-omega-path-ACCELERATED-GC.md section 2) gives to Python: it carries the sensors' need
 levels to the core, turns a review's disposition into a move kind (a tie is broken at random,
-seeded), explores at a fixed, pre-registered rate, and keeps the outcome window of section 2.3.
-Target choice (agenda STI with a refractory cooldown) sits above this interface.
+seeded), explores at a fixed, pre-registered rate, keeps the outcome window of section 2.3, and
+chooses the target (agenda STI with a refractory cooldown, class TargetChooser).
 
 Interface (class Drive):
   observe(levels)                 buffer need levels in [0, 1] (deficits) from the sensors
@@ -14,12 +14,16 @@ Interface (class Drive):
                                   propose -> v2's kind; escalate -> a seeded random pick among the
                                   contested kinds; hold and blocked -> no move. With probability
                                   explore_rate (seeded) a propose/escalate decision is replaced by a
-                                  random admissible kind v2 did not propose (chosen_by="explore").
-  attempt(kind, chosen_by)        record that the agent made a move of this kind
+                                  random admissible kind other than the one chosen; on escalate
+                                  that includes the other contested kinds (chosen_by="explore").
+  decide(agenda, rnd, ...)        review with the agenda's dead-ended kinds, then sample the
+                                  target(s) of the chosen kind by STI with a refractory cooldown
+  attempt(kind, chosen_by, targets, rnd)  record that the agent made a move of this kind
   status()                        counts of dispositions and choices, and per-kind sample counts
 
 Outcome window (section 2.3): levels observed after an attempt are attributed to it (produced_by)
-and recorded at the agent's next review, i.e. just before its next attempt; the latest buffered
+and recorded just before the agent's next attempt, never at a review (a review sees them only as
+unattributed current levels, so a hold or blocked review records no outcome); the latest buffered
 level of each need wins, so Uptake and Closure cover the turns between an agent's move and its
 own next move. v2 closes the window at the next attempt in the same stream (one stream per agent).
 
@@ -334,6 +338,83 @@ def make_core(config: dict):
     return CORES[cfg.pop("core")](**cfg)
 
 
+
+# ---------------------------------------------------------------- target choice (plan s2: Python)
+class TargetChooser:
+    """Agenda-STI target sampling with a refractory cooldown (plan section 2, "Target choice").
+
+    v2 picks the kind; this picks the target. Eligible targets per kind follow the controller's
+    candidate rules (live = not dead-ended): develop_neglected and predict (proposals not yet
+    predicted) take one live proposal, connect_clusters two distinct live proposals, objection one
+    live proposal by another speaker not yet objected, revive_stale one stale open question,
+    far_recall no agenda target (memory supplies it). A target is drawn with probability
+    proportional to its STI, from a seeded RNG. A target this agent used in the last `cooldown`
+    rounds is refractory and excluded; if every eligible target is refractory, the one used longest
+    ago is taken (so the cooldown never by itself blocks a kind). A kind with no eligible target at
+    all is a dead end, which Drive.decide passes to v2 as dead_end_<kind> (the dead-end veto)."""
+
+    def __init__(self, agent: str, *, cooldown: int = 3, seed: int = 0):
+        if cooldown < 0:
+            raise ValueError("cooldown must be >= 0")
+        self.agent, self.cooldown = agent, cooldown
+        self._rng = random.Random(f"{seed}:{agent}:target")
+        self.last_used: dict = {}   # target id -> round this agent last used it
+
+    def eligible(self, kind: str, agenda) -> list:
+        k = kind_id(kind)
+        dead = agenda.dead_targets()
+        props = [p for p in agenda.of("Proposal") if p.id not in dead]
+        if k in ("develop_neglected", "connect_clusters"):
+            return props
+        if k == "predict":
+            done = {a.target for a in agenda.of("Prediction")}
+            return [p for p in props if p.id not in done]
+        if k == "objection":
+            done = {a.target for a in agenda.of("Objection")}
+            return [p for p in props if p.speaker != self.agent and p.id not in done]
+        if k == "revive_stale":
+            return [q for q in agenda.of("OpenQuestion", "stale") if q.id not in dead]
+        return []  # far_recall
+
+    def dead_kinds(self, agenda, recall_available: bool = True) -> list:
+        need = {"connect_clusters": 2}
+        out = []
+        for k in KINDS:
+            if k == "far_recall":
+                if not (recall_available and self.eligible("develop_neglected", agenda)):
+                    out.append(k)
+            elif len(self.eligible(k, agenda)) < need.get(k, 1):
+                out.append(k)
+        return out
+
+    def _draw(self, atoms, rnd):
+        free = [a for a in atoms if rnd - self.last_used.get(a.id, -10**9) > self.cooldown]
+        if not free:
+            return min(atoms, key=lambda a: (self.last_used.get(a.id, -10**9), a.id))
+        free.sort(key=lambda a: a.id)
+        w = [max(a.sti, 1e-9) for a in free]
+        return self._rng.choices(free, weights=w, k=1)[0]
+
+    def choose(self, kind: str, agenda, rnd: int) -> list:
+        """Target ids for a move of this kind in round rnd ([] for far_recall)."""
+        k = kind_id(kind)
+        if k == "far_recall":
+            return []
+        el = self.eligible(k, agenda)
+        if not el:
+            raise ValueError(f"{k} has no eligible target (it should have been dead-ended)")
+        first = self._draw(el, rnd)
+        if k != "connect_clusters":
+            return [first.id]
+        rest = [a for a in el if a.id != first.id]
+        if not rest:
+            raise ValueError("connect_clusters needs two live proposals")
+        return [first.id, self._draw(rest, rnd).id]
+
+    def record(self, targets, rnd: int):
+        for t in targets:
+            self.last_used[t] = rnd
+
 # ---------------------------------------------------------------- the adapter
 @dataclass
 class Decision:
@@ -346,10 +427,12 @@ class Decision:
     admissible: list = field(default_factory=list)
     forbidden: list = field(default_factory=list)
     fingerprint: str | None = None
+    targets: list = field(default_factory=list)  # set by Drive.decide (TargetChooser)
 
 
 class Drive:
-    def __init__(self, agent: str, core, *, explore_rate: float = 0.1, seed: int = 0):
+    def __init__(self, agent: str, core, *, explore_rate: float = 0.1, seed: int = 0,
+                 cooldown: int = 3):
         if not 0.0 <= explore_rate <= 1.0:
             raise ValueError("explore_rate must be in [0, 1]")
         self.agent, self.core, self.explore_rate = agent, core, explore_rate
@@ -357,6 +440,7 @@ class Drive:
         # so the explored share does not depend on how ties were broken.
         self._explore_rng = random.Random(f"{seed}:{agent}:explore")
         self._tie_rng = random.Random(f"{seed}:{agent}:tie")
+        self.targets = TargetChooser(agent, cooldown=cooldown, seed=seed)
         self._tick = 0
         self._pending: dict = {}
         self._last_attempt = None
@@ -370,7 +454,8 @@ class Drive:
     def from_config(cls, agent: str, config: dict, core=None):
         cfg = dict(config)
         rate, seed = cfg.pop("explore_rate", 0.1), cfg.pop("seed", 0)
-        return cls(agent, core or make_core(cfg), explore_rate=rate, seed=seed)
+        cooldown = cfg.pop("cooldown", 3)
+        return cls(agent, core or make_core(cfg), explore_rate=rate, seed=seed, cooldown=cooldown)
 
     def _now(self) -> str:
         self._tick += 1
@@ -398,8 +483,22 @@ class Drive:
         self.core.observe(self.agent, obs)
         self._pending = {}
 
+    def _record_current(self):
+        """Before a review: give the core the current levels without attributing them. Levels
+        observed since the agent's last attempt stay buffered and are attributed to that attempt
+        only just before the agent's next attempt (section 2.3), so a review that ends in hold or
+        blocked, or a move the agent never makes, records no outcome."""
+        if self._last_attempt is None:
+            self._flush()
+            return
+        if not self._pending:
+            return
+        at = self._now()
+        self.core.observe(self.agent, [{"need": n, "level": self._pending[n], "observed_at": at}
+                                       for n in NEEDS if n in self._pending])
+
     def review(self, dead_ends=(), objection_target_own=False) -> Decision:
-        self._flush()
+        self._record_current()
         rid = f"{self.agent}-r{self._tick + 1}"
         r = self.core.review(self.agent, rid, self._now(), signals_for(dead_ends, objection_target_own))
         disp = r["disposition"]
@@ -414,7 +513,8 @@ class Drive:
                 d.kind, d.chosen_by, excluded = d.proposed, "v2", {d.proposed}
             else:
                 pool = sorted(set(d.contested) & set(adm)) or sorted(adm)
-                d.kind, d.chosen_by, excluded = self._tie_rng.choice(pool), "tie", set(d.contested)
+                d.kind, d.chosen_by = self._tie_rng.choice(pool), "tie"
+                excluded = {d.kind}  # every other admissible kind, contested or not, can be explored
             if self._explore_rng.random() < self.explore_rate:
                 pool = sorted(set(adm) - excluded)
                 if pool:
@@ -424,9 +524,11 @@ class Drive:
         self._last_decision = d
         return d
 
-    def attempt(self, kind: str, chosen_by: str | None = None):
+    def attempt(self, kind: str, chosen_by: str | None = None, targets=(), rnd: int | None = None):
         k = kind_id(kind)
-        self._flush()
+        if targets and rnd is not None:
+            self.targets.record(targets, rnd)
+        self._flush()  # outcomes of the previous attempt, attributed just before this one
         self._n_attempts += 1
         aid = f"{self.agent}-a{self._n_attempts}"
         fp = self._last_decision.fingerprint if self._last_decision else None
@@ -436,6 +538,14 @@ class Drive:
         self.counts["attempts"] += 1
         self.attempts_by_kind[k] += 1
         return aid
+
+    def decide(self, agenda, rnd: int, objection_target_own=False, recall_available=True) -> Decision:
+        """Review with the agenda's dead ends, then choose the target(s) for the chosen kind."""
+        r = self.review(dead_ends=self.targets.dead_kinds(agenda, recall_available),
+                        objection_target_own=objection_target_own)
+        if r.kind is not None:
+            r.targets = self.targets.choose(r.kind, agenda, rnd)
+        return r
 
     def status(self) -> dict:
         st = self.core.status(self.agent, self._now())
