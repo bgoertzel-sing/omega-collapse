@@ -262,7 +262,7 @@ def test_v2_native_reports_v2_sample_counts():
         d.attempt("far_recall")  # the outcome is recorded just before the next attempt
         st = d.status()
         assert st["samples"] == {"develop_neglected": {n: 1 for n in drive.NEEDS}}
-        raw = d.core.rc.call("status", stream="a1", as_of=drive._ts(99))["raw"]
+        raw = d.core.status("a1", drive._ts(99))["raw"]
         assert raw["snapshot"]["domain_digest"].startswith("sha256:")
     finally:
         d.close()
