@@ -132,7 +132,7 @@ def main(argv):
     p = dataclasses.asdict(params)
     p["rate"], p["gain"] = list(p["rate"]), list(p["gain"])
     th = {"needs": list(NEEDS), "fire_if": "level >= threshold",
-          "threshold": {n: round(float(thr[k]), 6) for k, n in enumerate(NEEDS)},
+          "threshold": {n: float(thr[k]) for k, n in enumerate(NEEDS)},
           "params": p, "calibrated_on": [f"{u.TDIR}/{r}" for r in calib], "band": list(BAND)}
     with open(os.path.join(out, "thresholds.json"), "w") as f:
         json.dump(th, f, indent=1, sort_keys=True)
