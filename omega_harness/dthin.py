@@ -148,6 +148,7 @@ class LazyDrive(LazyD):
             f["drive_arm"], f["drive_seed"] = self.ARM, self.seed
             f["drive_config"] = dict(self.hook.drive_config)
             f["drive_status"] = self.hook.status()
+            f["sensor_thresholds"] = self.hook.thresholds_ref()     # file behind the "fired" flags, by sha256
         return f
 
     def close(self):

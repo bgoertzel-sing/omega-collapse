@@ -1,0 +1,5 @@
+known answer: fire shares of the replay vs results/sensor_calib/report.json fire_rate (the calibration's own replay of the same runs)
+B_s0 turns 897 fired counts [131, 713, 646, 250] report counts [131, 713, 646, 250] equal True
+B_s1 turns 933 fired counts [243, 695, 629, 265] report counts [243, 695, 629, 265] equal True
+B_s2 turns 895 fired counts [336, 420, 448, 387] report counts [336, 420, 448, 387] equal True
+ALL EQUAL True

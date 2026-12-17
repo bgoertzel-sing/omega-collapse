@@ -300,12 +300,22 @@ def full_run(tmp_path):
     raw = {"snapshot": {"samples": [{"action": "predict", "need": "closure", "expected": -0.01 * i,
                                      "change": -0.01 * i + 0.003 * (-1) ** i} for i in range(20)],
                         "changes": [{"action": "predict", "need": "closure", "count": 20}]}}
+    thr = {"path": "results/sensor_calib/thresholds.json", "sha256": "ab" * 32}
     (d / "flags.json").write_text(json.dumps({"provider_flags": {"drive_status": {
-        a: {"samples": {"predict": {"closure": 20}}, "raw": raw} for a in "ABC"}}}))
+        a: {"samples": {"predict": {"closure": 20}}, "raw": raw} for a in "ABC"}}, "sensor_thresholds": thr}))
     b = tmp_path / "b0"
     _write(b, "sensor_log.jsonl", [sensor(1 + i // 3, turn=i, fired={n: i % 2 == 0 for n in NEEDS},
                                           off_topic=i % 5 == 0) for i in range(600)])
+    (b / "sensor_replay.json").write_text(json.dumps({"thresholds": thr}))
     return d, b
+
+
+def test_unnamed_thresholds_file_is_listed_as_missing(tmp_path):
+    d, b = full_run(tmp_path)
+    (b / "sensor_replay.json").unlink()
+    t = T.build_table(d, [b])
+    assert t["thresholds"]["sha256"] == "ab" * 32 and t["b_thresholds"] == {"b0": None}
+    assert any(R.FIELDS["thresholds"] in f and "b0" in f for f in t["missing_fields"])
 
 
 def test_whole_table_passes_on_a_healthy_run_and_writes_json(tmp_path, capsys):

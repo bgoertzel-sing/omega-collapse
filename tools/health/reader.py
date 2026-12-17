@@ -5,26 +5,35 @@ sensors adding fields, a renamed status key) is therefore an edit here only.
 
 What is read, per run folder (all optional; anything absent comes back as None, never as a default):
 
-  controller_log.jsonl  DriveHook's log (omega_harness/drive_hook.py, written by dthin.LazyDrive.close).
+  controller_log.jsonl  the controller's log: DriveHook (omega_harness/drive_hook.py, written by dthin.LazyDrive.close)
+                        or D2's DriveD2 (memgoal/drive_controller.py: mock_run writes it in the run folder,
+                        LazyD2 in <run>/d2/, read as a fallback).
                         "move" events: round, agent, kind (gc-action id or null), targets, failed.
-                        "sensor" events (NOT LOGGED YET, see FIELDS): one per sensor call, i.e. per (utterance,
-                        observing agent): round, turn, agent, levels {need: level in [0, 1]}, fired {need: bool},
-                        off_topic (bool, the Coherence sensor's off-topic call).
+                        "sensor" events (drive_hook.sensor_record): one per sensor call: round, turn, agent,
+                        levels {need: level in [0, 1]}, fired {need: bool}, off_topic (bool, the Coherence sensor's
+                        off-topic call), thresholds_sha256.
   sensor_log.jsonl      the same "sensor" records for a run that has no controller (arm B): D2's sensors replayed
-                        over the B transcript. Also read for a D2/R run if its controller log has no sensor events.
+                        over the B transcript (tools/health/replay_b.py). Also read for a D2/R run if its controller
+                        log has no sensor events. Its sensor_replay.json names the thresholds file.
   omega_run.json        harness metadata: arm, topic, seed, total_rounds.
+  flags.json            mock-run metadata (drive_controller.mock_run): arm, rounds, seed, ...
   drive status          Drive.status() per agent ({agent: {"samples": {kind: {need: n}}, "raw"?: v2 status}}), looked
                         up in this order: flags.json provider_flags.drive_status, flags.json drive_status,
-                        omega_run.json memory_flags.drive_status, drive_status.json, ../summary.json drive_status
+                        flags.json d2_status (DriveD2), omega_run.json memory_flags.drive_status, omega_run.json
+                        memory_flags.d2_status, drive_status.json, ../summary.json drive_status
                         (the layout of tools/s2_eval/arm_r_mock.py).
+  thresholds reference  {"path", "sha256", ...} of the sensor thresholds file behind the "fired" flags: flags.json
+                        sensor_thresholds, omega_run.json memory_flags.sensor_thresholds, or sensor_replay.json
+                        thresholds (B replay); every sensor record also carries thresholds_sha256.
   v2 status snapshots   GoalChainer v2 "status" answers (gc_runner / drive.py "status" op): drive status "raw" per
                         agent, else files status_final_<agent>.json or v2_status_<agent>.json in the run folder
                         (the layout of tools/gc_spike). snapshot.samples[] = one per (attempt, need) with
                         "expected" (v2's expectation of the level change when the sample was taken) and "change"
                         (the realised level change); snapshot.changes[] = per (action, need) with "count".
 
-Malformed values (a level outside [0, 1], a non-bool fired flag, a move with targets that is not a list) raise
-LogError: the table refuses a log it cannot read rather than guessing.
+Malformed values (a level outside [0, 1], a non-bool fired flag, a move with targets that is not a list, a sample count
+that is not a non-negative integer, a record whose thresholds_sha256 differs from the run's named file) raise LogError:
+the table refuses a log it cannot read rather than guessing.
 """
 from __future__ import annotations
 
@@ -37,8 +46,11 @@ from typing import Dict, List, Optional
 from omega_harness.drive import KINDS, NEEDS   # the six gc-action ids and the four needs of omega_d2.metta
 
 CONTROLLER_LOG = "controller_log.jsonl"
+CONTROLLER_LOG_D2 = os.path.join("d2", "controller_log.jsonl")     # memgoal LazyD2's location
 SENSOR_LOG = "sensor_log.jsonl"
+SENSOR_REPLAY_META = "sensor_replay.json"
 RUN_META = "omega_run.json"
+MOCK_FLAGS = "flags.json"
 
 # The fields a row needs, as printed in a MISSING row and listed in the report (what D2 must log).
 FIELDS = {
@@ -61,6 +73,8 @@ FIELDS = {
                    '(drive_status[agent]["raw"]), or write status_final_<agent>.json'),
     "sample_counts": ('per-kind sample counts: drive_status[agent]["samples"] {kind: {need: n}} '
                       '(Drive.status) or a v2 status snapshot (snapshot.changes[].count)'),
+    "thresholds": ('the sensor thresholds file behind the "fired" flags, named by sha256: flags.json / omega_run.json '
+                   'memory_flags "sensor_thresholds" {"path", "sha256"}, or sensor_replay.json "thresholds"'),
 }
 
 
@@ -97,6 +111,9 @@ class RunLogs:
     drive_status_source: Optional[str] = None
     v2_snapshots: Optional[Dict[str, dict]] = None
     v2_source: Optional[str] = None
+    thresholds: Optional[dict] = None        # {"path", "sha256", ...} of the thresholds file, or None
+    thresholds_source: Optional[str] = None
+    flags: Optional[dict] = None             # flags.json (mock runs)
     sources: Dict[str, str] = field(default_factory=dict)
 
 
@@ -134,18 +151,20 @@ def _snapshot(status):
     return None
 
 
-def _find_drive_status(path, meta):
-    p = os.path.join(path, "flags.json")
-    if os.path.exists(p):
-        fl = _json(p)
-        pf = fl.get("provider_flags") if isinstance(fl, dict) else None
+def _find_drive_status(path, meta, fl=None):
+    if isinstance(fl, dict):
+        pf = fl.get("provider_flags")
         if isinstance(pf, dict) and isinstance(pf.get("drive_status"), dict):
             return pf["drive_status"], "flags.json provider_flags.drive_status"
-        if isinstance(fl, dict) and isinstance(fl.get("drive_status"), dict):
+        if isinstance(fl.get("drive_status"), dict):
             return fl["drive_status"], "flags.json drive_status"
+        if isinstance(fl.get("d2_status"), dict):
+            return fl["d2_status"], "flags.json d2_status"
     mf = (meta or {}).get("memory_flags")
     if isinstance(mf, dict) and isinstance(mf.get("drive_status"), dict):
         return mf["drive_status"], "omega_run.json memory_flags.drive_status"
+    if isinstance(mf, dict) and isinstance(mf.get("d2_status"), dict):
+        return mf["d2_status"], "omega_run.json memory_flags.d2_status"
     p = os.path.join(path, "drive_status.json")
     if os.path.exists(p):
         return _json(p), "drive_status.json"
@@ -162,14 +181,22 @@ def load_run(path) -> RunLogs:
     if not os.path.isdir(path):
         raise LogError(f"{path}: not a run folder")
     r = RunLogs(path=path)
-    p = os.path.join(path, CONTROLLER_LOG)
-    if os.path.exists(p):
-        r.events = _jsonl(p)
-        r.sources["controller_log"] = CONTROLLER_LOG
+    for name in (CONTROLLER_LOG, CONTROLLER_LOG_D2):
+        p = os.path.join(path, name)
+        if os.path.exists(p):
+            r.events = _jsonl(p)
+            r.sources["controller_log"] = name
+            break
     p = os.path.join(path, RUN_META)
     if os.path.exists(p):
         r.meta = _json(p)
         r.sources["meta"] = RUN_META
+    p = os.path.join(path, MOCK_FLAGS)
+    if os.path.exists(p):
+        fl = _json(p)
+        r.flags = fl if isinstance(fl, dict) else None
+        if r.meta is None and r.flags is not None and r.flags.get("arm"):
+            r.sources["meta"] = MOCK_FLAGS
     sens = [e for e in (r.events or []) if e.get("event") == "sensor"]
     if sens:
         r.sensor_records, r.sensor_source = sens, CONTROLLER_LOG + ' "sensor" events'
@@ -178,7 +205,16 @@ def load_run(path) -> RunLogs:
         r.sensor_records, r.sensor_source = recs, SENSOR_LOG
     if r.sensor_source:
         r.sources["sensors"] = r.sensor_source
-    r.drive_status, r.drive_status_source = _find_drive_status(path, r.meta)
+    r.thresholds, r.thresholds_source = _find_thresholds(path, r.meta, r.flags)
+    if r.thresholds_source:
+        r.sources["thresholds"] = r.thresholds_source
+    if r.thresholds is not None:
+        for e in r.sensor_records or []:
+            s = e.get("thresholds_sha256")
+            if s is not None and s != r.thresholds["sha256"]:
+                raise LogError(f"{path}: a sensor record names thresholds {s[:12]}..., the run names "
+                               f"{r.thresholds['sha256'][:12]}...")
+    r.drive_status, r.drive_status_source = _find_drive_status(path, r.meta, r.flags)
     if r.drive_status_source:
         r.sources["drive_status"] = r.drive_status_source
     snaps = {}
@@ -203,10 +239,48 @@ def load_run(path) -> RunLogs:
     return r
 
 
+def _find_thresholds(path, meta, fl):
+    cands = []
+    if isinstance(fl, dict):
+        cands.append((fl.get("sensor_thresholds"), "flags.json sensor_thresholds"))
+    mf = (meta or {}).get("memory_flags")
+    if isinstance(mf, dict):
+        cands.append((mf.get("sensor_thresholds"), "omega_run.json memory_flags.sensor_thresholds"))
+    p = os.path.join(path, SENSOR_REPLAY_META)
+    if os.path.exists(p):
+        sm = _json(p)
+        cands.append((sm.get("thresholds") if isinstance(sm, dict) else None, SENSOR_REPLAY_META + " thresholds"))
+    for t, src in cands:
+        if t is None:
+            continue
+        if not isinstance(t, dict) or not isinstance(t.get("sha256"), str) or len(t["sha256"]) != 64:
+            raise LogError(f"{path}: {src} must be {{'path', 'sha256'}}, got {t!r}")
+        return t, src
+    return None, None
+
+
 # ----------------------------------------------------------------------------------------------- field access
+def thresholds_ref(r: RunLogs) -> Optional[dict]:
+    """{"path", "sha256", ...} of the thresholds file the run's "fired" flags come from, or None if not named."""
+    return r.thresholds
+
+
+def meta_value(r: RunLogs, key):
+    """A run-metadata value (omega_run.json, else the mock run's flags.json; "rounds" stands for total_rounds)."""
+    if r.meta and r.meta.get(key) is not None:
+        return r.meta[key]
+    if r.flags:
+        if key == "total_rounds":
+            key = "rounds"
+        return r.flags.get(key)
+    return None
+
+
 def arm(r: RunLogs) -> Optional[str]:
     if r.meta and r.meta.get("arm"):
         return r.meta["arm"]
+    if r.flags and r.flags.get("arm"):
+        return r.flags["arm"]
     for e in r.events or []:
         if e.get("arm"):
             return e["arm"]
@@ -220,8 +294,8 @@ def last_round(r: RunLogs) -> Optional[int]:
 
 
 def total_rounds(r: RunLogs) -> Optional[int]:
-    v = (r.meta or {}).get("total_rounds")
-    return v if isinstance(v, int) else None
+    v = meta_value(r, "total_rounds")
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
 
 
 def moves(r: RunLogs) -> Optional[List[Move]]:
@@ -280,7 +354,11 @@ def sample_counts(r: RunLogs) -> Optional[Dict[str, Dict[str, Dict[str, int]]]]:
         out = {}
         for agent, st in r.drive_status.items():
             if isinstance(st, dict) and isinstance(st.get("samples"), dict):
-                out[agent] = {k: {n: int(c) for n, c in d.items()} for k, d in st["samples"].items()}
+                out[agent] = {}
+                for k, d in st["samples"].items():
+                    if not isinstance(d, dict):
+                        raise LogError(f"{r.path}: samples of {agent}/{k} must be {{need: n}}, got {d!r}")
+                    out[agent][k] = {n: _count(r, c, f"{agent}/{k}/{n}") for n, c in d.items()}
         if out:
             return out
     if r.v2_snapshots:
@@ -292,11 +370,18 @@ def sample_counts(r: RunLogs) -> Optional[Dict[str, Dict[str, Dict[str, int]]]]:
                 c = e.get("count", e.get("sample_count"))
                 if isinstance(c, list):
                     c = len(c)
-                if a and n and isinstance(c, int):
-                    d.setdefault(a, {})[n] = c
+                if a and n and c is not None:
+                    d.setdefault(a, {})[n] = _count(r, c, f"{agent}/{a}/{n} (v2 status)")
             out[agent] = d
         return out
     return None
+
+
+def _count(r: RunLogs, c, where) -> int:
+    """A sample count: a non-negative integer (an integral float such as 3.0 is accepted), else LogError."""
+    if isinstance(c, bool) or not isinstance(c, (int, float)) or c < 0 or (isinstance(c, float) and not c.is_integer()):
+        raise LogError(f"{r.path}: sample count of {where} must be a non-negative integer, got {c!r}")
+    return int(c)
 
 
 def sample_counts_source(r: RunLogs) -> Optional[str]:
