@@ -1,0 +1,11 @@
+{
+ "seed": 0,
+ "zero_embeddings": 0,
+ "records_written": 366,
+ "records_indexed": 366,
+ "status": "ok",
+ "rounds_done": 100,
+ "rounds_target": 100,
+ "transcript_records": 322,
+ "driver_embedding_failure": false
+}

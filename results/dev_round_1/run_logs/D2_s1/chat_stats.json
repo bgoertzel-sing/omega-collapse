@@ -1,0 +1,10 @@
+{
+ "calls": 652,
+ "retries": 0,
+ "empty": 0,
+ "length_cut": 315,
+ "reasoning_tokens": 0,
+ "prompt_tokens": 2286212,
+ "completion_tokens": 90122,
+ "t": 1797532571.8
+}

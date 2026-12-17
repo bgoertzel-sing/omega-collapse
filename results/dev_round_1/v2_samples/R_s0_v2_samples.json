@@ -1,0 +1,179 @@
+{
+ "KXBZM": {
+  "counts": {
+   "propose": 97,
+   "hold": 0,
+   "escalate": 3,
+   "blocked": 0,
+   "v2": 0,
+   "tie": 0,
+   "explore": 0,
+   "attempts": 100,
+   "uniform": 100
+  },
+  "attempts_by_kind": {
+   "develop_neglected": 19,
+   "connect_clusters": 21,
+   "predict": 14,
+   "objection": 21,
+   "revive_stale": 15,
+   "far_recall": 10
+  },
+  "samples": {
+   "develop_neglected": {
+    "novelty": 18,
+    "coherence": 18,
+    "uptake": 18,
+    "closure": 18
+   },
+   "connect_clusters": {
+    "novelty": 21,
+    "coherence": 21,
+    "uptake": 21,
+    "closure": 21
+   },
+   "predict": {
+    "novelty": 14,
+    "coherence": 14,
+    "uptake": 14,
+    "closure": 14
+   },
+   "objection": {
+    "novelty": 21,
+    "coherence": 21,
+    "uptake": 21,
+    "closure": 21
+   },
+   "revive_stale": {
+    "novelty": 15,
+    "coherence": 15,
+    "uptake": 15,
+    "closure": 15
+   },
+   "far_recall": {
+    "novelty": 10,
+    "coherence": 10,
+    "uptake": 10,
+    "closure": 10
+   }
+  }
+ },
+ "XVZJX": {
+  "counts": {
+   "propose": 34,
+   "hold": 0,
+   "escalate": 65,
+   "blocked": 1,
+   "v2": 0,
+   "tie": 0,
+   "explore": 0,
+   "attempts": 99,
+   "uniform": 99
+  },
+  "attempts_by_kind": {
+   "develop_neglected": 15,
+   "connect_clusters": 16,
+   "predict": 11,
+   "objection": 19,
+   "revive_stale": 19,
+   "far_recall": 19
+  },
+  "samples": {
+   "develop_neglected": {
+    "novelty": 15,
+    "coherence": 15,
+    "uptake": 15,
+    "closure": 15
+   },
+   "connect_clusters": {
+    "novelty": 16,
+    "coherence": 16,
+    "uptake": 16,
+    "closure": 16
+   },
+   "predict": {
+    "novelty": 11,
+    "coherence": 11,
+    "uptake": 11,
+    "closure": 11
+   },
+   "objection": {
+    "novelty": 19,
+    "coherence": 19,
+    "uptake": 19,
+    "closure": 19
+   },
+   "revive_stale": {
+    "novelty": 18,
+    "coherence": 18,
+    "uptake": 18,
+    "closure": 18
+   },
+   "far_recall": {
+    "novelty": 19,
+    "coherence": 19,
+    "uptake": 19,
+    "closure": 19
+   }
+  }
+ },
+ "FDDCU": {
+  "counts": {
+   "propose": 71,
+   "hold": 0,
+   "escalate": 29,
+   "blocked": 0,
+   "v2": 0,
+   "tie": 0,
+   "explore": 0,
+   "attempts": 100,
+   "uniform": 100
+  },
+  "attempts_by_kind": {
+   "develop_neglected": 16,
+   "connect_clusters": 14,
+   "predict": 20,
+   "objection": 15,
+   "revive_stale": 18,
+   "far_recall": 17
+  },
+  "samples": {
+   "develop_neglected": {
+    "novelty": 16,
+    "coherence": 16,
+    "uptake": 16,
+    "closure": 16
+   },
+   "connect_clusters": {
+    "novelty": 14,
+    "coherence": 14,
+    "uptake": 14,
+    "closure": 14
+   },
+   "predict": {
+    "novelty": 20,
+    "coherence": 20,
+    "uptake": 20,
+    "closure": 20
+   },
+   "objection": {
+    "novelty": 15,
+    "coherence": 15,
+    "uptake": 15,
+    "closure": 15
+   },
+   "revive_stale": {
+    "novelty": 17,
+    "coherence": 17,
+    "uptake": 17,
+    "closure": 17
+   },
+   "far_recall": {
+    "novelty": 17,
+    "coherence": 17,
+    "uptake": 17,
+    "closure": 17
+   }
+  }
+ }
+}

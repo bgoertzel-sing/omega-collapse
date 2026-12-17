@@ -1,0 +1,36 @@
+Mechanism-health table (PROPOSAL.md s4.3) for ../dev1_runs/D2_s1
+arm D2, topic 'How do migratory birds find their way?', seed 1, logs to round 100 (total_rounds 100); B runs: 3
+sources: {"controller_log": "d2/controller_log.jsonl", "meta": "omega_run.json", "sensors": "controller_log.jsonl \"sensor\" events", "thresholds": "flags.json provider_flags.sensor_thresholds", "drive_status": "flags.json provider_flags.d2_status", "v2_status": "flags.json provider_flags.d2_status [agent][\"raw\"]"}
+sensor thresholds: run results/sensor_calib/thresholds.json sha256 d2828c7253a069f572f72cf20373fd401ee29e68c47fd82edd06a43adb30ebd6; B B_s0 d2828c7253a0, B_s1 d2828c7253a0, B_s2 d2828c7253a0
+
+#  Test                                       Pass                            Value                               Result
+1  Each sensor fires on baseline transcripts  20-80% of turns                 novelty 0.50, coherence 0.50, uptake 0.50, closure 0.50  PASS
+2  No need pegged above 0.9 or below 0.1      never for more than 30 rounds   93 rounds                           FAIL
+3  Move-kind entropy in rounds 101-200        at least 1.5 of 2.58 bits       -                                   MISSING
+4  Largest share of moves on one target       at most 10%                     0.197 (Q1)                          FAIL
+5  Predicted against realised need reduction  positive correlation            r=-0.043                            FAIL
+6  Off-topic rate on the Coherence sensor     not above arm B's               0.021 vs B 0.050                    PASS
+
+1. PASS: novelty 0.500 (n=2725); coherence 0.500 (n=2725); uptake 0.500 (n=2725); closure 0.500 (n=2725)
+2. FAIL: longest pegged run 93 rounds (MJFMX/closure above 0.9 from round 8)
+3. MISSING: logs end at round 100; the row needs rounds 101-200 (diagnostic only, never a pass: whole-run entropy 2.428 bits)
+   needs: controller_log.jsonl "move" events with "round", "kind", "targets" for rounds 101-200 (a run of at least 200 rounds)
+4. FAIL: Q1: 55 of 279 targeted moves = 0.197
+5. FAIL: Pearson r = -0.0428 over 1184 (attempt, need) samples
+6. PASS: run 0.021 (n=326) vs arm B 0.050 (n=2725)
+
+TABLE: NOT PASSED (2 PASS, 3 FAIL, 1 MISSING)
+
+Per-kind sample counts (v2 status, via flags.json provider_flags.d2_status [agent]["samples"]): samples per (kind, need)
+  kind                 novelty coherence    uptake   closure      KPTSG    MJFMX    OUBDT  (per agent: max over needs)
+  develop_neglected         45        45        45        45          4        5       36
+  connect_clusters          89        89        89        89         50        8       31
+  predict                   60        60        60        60          7       49        4
+  objection                 27        27        27        27          8        9       10
+  revive_stale              55        55        55        55         22       20       13
+  far_recall                20        20        20        20          8        7        5
+
+Fields the logs lack (what D2 must log):
+  - controller_log.jsonl "move" events with "round", "kind", "targets" for rounds 101-200 (a run of at least 200 rounds)
+
+JSON: ../dev1_runs/D2_s1_health2.json

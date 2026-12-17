@@ -18,12 +18,13 @@ What is read, per run folder (all optional; anything absent comes back as None, 
   omega_run.json        harness metadata: arm, topic, seed, total_rounds.
   flags.json            mock-run metadata (drive_controller.mock_run): arm, rounds, seed, ...
   drive status          Drive.status() per agent ({agent: {"samples": {kind: {need: n}}, "raw"?: v2 status}}), looked
-                        up in this order: flags.json provider_flags.drive_status, flags.json drive_status,
+                        up in this order: flags.json provider_flags.drive_status, flags.json provider_flags.d2_status
+                        (s1_run --arm D2), flags.json drive_status,
                         flags.json d2_status (DriveD2), omega_run.json memory_flags.drive_status, omega_run.json
                         memory_flags.d2_status, drive_status.json, ../summary.json drive_status
                         (the layout of tools/s2_eval/arm_r_mock.py).
   thresholds reference  {"path", "sha256", ...} of the sensor thresholds file behind the "fired" flags: flags.json
-                        sensor_thresholds, omega_run.json memory_flags.sensor_thresholds, or sensor_replay.json
+                        sensor_thresholds, flags.json provider_flags.sensor_thresholds (s1_run --arm D2), omega_run.json memory_flags.sensor_thresholds, or sensor_replay.json
                         thresholds (B replay); every sensor record also carries thresholds_sha256.
   v2 status snapshots   GoalChainer v2 "status" answers (gc_runner / drive.py "status" op): drive status "raw" per
                         agent, else files status_final_<agent>.json or v2_status_<agent>.json in the run folder
@@ -156,6 +157,8 @@ def _find_drive_status(path, meta, fl=None):
         pf = fl.get("provider_flags")
         if isinstance(pf, dict) and isinstance(pf.get("drive_status"), dict):
             return pf["drive_status"], "flags.json provider_flags.drive_status"
+        if isinstance(pf, dict) and isinstance(pf.get("d2_status"), dict):      # s1_run --arm D2 (LazyD2.run_flags)
+            return pf["d2_status"], "flags.json provider_flags.d2_status"
         if isinstance(fl.get("drive_status"), dict):
             return fl["drive_status"], "flags.json drive_status"
         if isinstance(fl.get("d2_status"), dict):
@@ -243,6 +246,9 @@ def _find_thresholds(path, meta, fl):
     cands = []
     if isinstance(fl, dict):
         cands.append((fl.get("sensor_thresholds"), "flags.json sensor_thresholds"))
+        pf = fl.get("provider_flags")
+        if isinstance(pf, dict):                                                 # s1_run --arm D2 (LazyD2.run_flags)
+            cands.append((pf.get("sensor_thresholds"), "flags.json provider_flags.sensor_thresholds"))
     mf = (meta or {}).get("memory_flags")
     if isinstance(mf, dict):
         cands.append((mf.get("sensor_thresholds"), "omega_run.json memory_flags.sensor_thresholds"))
