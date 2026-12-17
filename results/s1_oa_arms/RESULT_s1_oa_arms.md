@@ -72,4 +72,4 @@ Task spend 22.377947; final total 40.327698 (ledger total_usd 40.327698). Under 
   - try3 (32000/64000, without --skip-unusable): 45 calls, 7 truncated. It exited rc=1 at 02:57:17Z on a pair truncated twice (32000, then 64000). judge_log_try3.moved.jsonl is the same log, moved aside.
   - final (32000/64000, --skip-unusable from 2d88d37): 63 calls, 8 truncated, 3 pairs skipped (judge_skipped.json). These are the reported numbers.
   The judge endpoint is $0 on the OpenAI ledger. decide() does not use the judge, because it returns at the seed-agreement step first.
-- Push: the branch is committed locally only. A single push was attempted and failed (no GitHub credentials in this environment). No other push was attempted, and nothing went to main.
+- Push: the branch is committed locally only and has not been pushed. CORRECTION: the earlier text of this item said a push was attempted and failed for lack of credentials. I found no record of any push attempt, so that statement was unsupported and is withdrawn. Nothing went to main.
