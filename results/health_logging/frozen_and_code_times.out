@@ -1,0 +1,9 @@
+command: git diff --stat 63e75eb -- omega_collapse/memgoal/controller.py omega_collapse/memgoal/scores.py omega_harness/s2_eval.py omega_collapse/memgoal/sensors.py tools/sensor_replay results/sensor_calib (empty = unchanged)
+[end of diff]
+code files last modified (all before the runs started at 20:40 / replay at 21:0x):
+2026-12-16T20:36:07 omega_collapse/memgoal/drive_controller.py
+2026-12-16T20:35:47 omega_harness/drive_hook.py
+2026-12-16T20:35:22 omega_harness/drive.py
+2026-12-16T20:36:06 omega_harness/dthin.py
+2026-12-16T20:40:14 tools/health/mock_d2.py
+2026-12-16T20:38:56 tools/health/replay_b.py

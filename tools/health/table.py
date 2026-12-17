@@ -2,7 +2,8 @@
 
     python -m tools.health.table <run folder> [--b <arm-B run folder> ...] [--json <out.json>]
 
-Prints the six rows of the table with value, threshold and PASS / FAIL / MISSING / UNDECIDED, then the per-kind
+The JSON goes to --json, else next to the run folder as <run folder>.health_table.json (never inside it: the run
+folder holds only what the run wrote). Prints the six rows of the table with value, threshold and PASS / FAIL / MISSING / UNDECIDED, then the per-kind
 sample counts (v2 status), and writes the same as JSON. Reads only the run logs, through tools/health/reader.py (the
 only module that knows field names). No LLM call, no network.
 
@@ -25,7 +26,8 @@ readings the table leaves open are marked "choice" and are constants or docstrin
 2 no_pegged_need: per agent stream and need, the level of a round is the last reading in that round, carried
   forward through rounds without a reading (choice: the core holds the last level). A round is pegged when that
   level is > 0.9 or < 0.1 (strict). FAIL iff some stream has more than 30 consecutive rounds pegged on the same side;
-  30 passes, 31 fails.
+  30 passes, 31 fails. Every agent that has readings must have levels for all four needs; an (agent, need) stream
+  that is absent gives MISSING (never a pass), even when another agent logged that need.
 3 kind_entropy: Shannon entropy (bits) of the kinds of the moves made in rounds 101-200 (inclusive, all agents
   pooled). PASS iff >= 1.5. The maximum over six kinds is log2(6) = 2.585 (the table's 2.58). MISSING when the logs
   do not reach round 200 (choice: a partial window never passes).
@@ -153,8 +155,10 @@ def row_no_pegged_need(readings: Optional[List[R.Reading]]) -> dict:
     if readings is None:
         return _row("no_pegged_need", MISSING, detail="no sensor readings in the run", needs=[R.FIELDS["sensor_levels"]])
     st = _streams(readings, "levels")
-    present = {n for (_, n) in st}
-    missing = [n for n in R.NEEDS if n not in present]
+    agents = sorted({x.agent for x in readings}, key=str)
+    missing = [f"{a}/{n}" for a in agents for n in R.NEEDS if (a, n) not in st]
+    if not agents:
+        missing = list(R.NEEDS)
     worst = {"rounds": 0, "agent": None, "need": None, "side": None, "from_round": None}
     per = {}
     for (agent, n), lv in sorted(st.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
@@ -284,6 +288,8 @@ def build_table(run_dir, b_dirs=()) -> dict:
         row_off_topic_vs_b(readings, b_read),
     ]
     sc = R.sample_counts(run)
+    thr = R.thresholds_ref(run)
+    b_thr = {os.path.basename(os.path.abspath(b.path)): R.thresholds_ref(b) for b in bs}
     pooled = None
     if sc is not None:
         pooled = {}
@@ -299,9 +305,15 @@ def build_table(run_dir, b_dirs=()) -> dict:
                 missing.append(f)
     if sc is None:
         missing.append(R.FIELDS["sample_counts"])
+    if readings is not None and thr is None:
+        missing.append(R.FIELDS["thresholds"] + " (run)")
+    if b_read is not None and any(v is None for v in b_thr.values()):
+        missing.append(R.FIELDS["thresholds"] + " (B runs: " + ", ".join(k for k, v in b_thr.items() if v is None) + ")")
+    shas = {v["sha256"] for v in list(b_thr.values()) + [thr] if v}
     return {
-        "run": str(run_dir), "arm": R.arm(run), "topic": (run.meta or {}).get("topic"),
-        "seed": (run.meta or {}).get("seed"), "last_round": R.last_round(run), "total_rounds": R.total_rounds(run),
+        "run": str(run_dir), "arm": R.arm(run), "topic": R.meta_value(run, "topic"),
+        "seed": R.meta_value(run, "seed"), "last_round": R.last_round(run), "total_rounds": R.total_rounds(run),
+        "thresholds": thr, "b_thresholds": b_thr, "same_thresholds": len(shas) <= 1,
         "b_runs": [str(b) for b in b_dirs], "sources": run.sources,
         "b_sources": {os.path.basename(os.path.abspath(b.path)): b.sources for b in bs},
         "rows": rows, "all_pass": all(r["status"] == PASS for r in rows),
@@ -335,7 +347,12 @@ def report(t: dict) -> str:
     L = [f"Mechanism-health table (PROPOSAL.md s4.3) for {t['run']}",
          f"arm {t['arm']}, topic {t['topic']!r}, seed {t['seed']}, logs to round {t['last_round']} "
          f"(total_rounds {t['total_rounds']}); B runs: {len(t['b_runs'])}",
-         f"sources: {json.dumps(t['sources'])}", ""]
+         f"sources: {json.dumps(t['sources'])}",
+         "sensor thresholds: run " + (f"{t['thresholds']['path']} sha256 {t['thresholds']['sha256']}"
+                                      if t.get("thresholds") else "not named") +
+         "; B " + (", ".join(f"{k} {v['sha256'][:12]}" if v else f"{k} not named"
+                             for k, v in (t.get("b_thresholds") or {}).items()) or "none") +
+         ("" if t.get("same_thresholds", True) else "  WARNING: run and B use different thresholds files"), ""]
     w = max(len(r["test"]) for r in t["rows"])
     L.append(f"{'#':<2} {'Test':<{w}}  {'Pass':<30}  {'Value':<34}  Result")
     for i, r in enumerate(t["rows"], 1):
@@ -371,14 +388,21 @@ def report(t: dict) -> str:
     return "\n".join(L)
 
 
+def default_json_path(run_dir) -> str:
+    """<parent>/<run folder name>.health_table.json: outside the run folder (the run's own files stay untouched)."""
+    p = os.path.abspath(run_dir).rstrip(os.sep)
+    return os.path.join(os.path.dirname(p), os.path.basename(p) + ".health_table.json")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Mechanism-health table (PROPOSAL.md s4.3) from run logs.")
     ap.add_argument("run", help="D2 or R run folder (controller_log.jsonl, omega_run.json, ...)")
     ap.add_argument("--b", nargs="*", default=[], help="arm-B comparison run folders (rows 1 and 6)")
-    ap.add_argument("--json", help="write the table as JSON here (default: <run>/health_table.json)")
+    ap.add_argument("--json", help="write the table as JSON here (default: <run folder>.health_table.json, next to "
+                                   "the run folder, never inside it)")
     a = ap.parse_args(argv)
     t = build_table(a.run, a.b)
-    out = a.json or os.path.join(a.run, "health_table.json")
+    out = a.json or default_json_path(a.run)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(t, fh, indent=1, sort_keys=False)

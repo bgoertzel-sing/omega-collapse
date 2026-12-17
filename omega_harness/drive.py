@@ -19,7 +19,9 @@ Interface (class Drive):
   decide(agenda, rnd, ...)        review with the agenda's dead-ended kinds, then sample the
                                   target(s) of the chosen kind by STI with a refractory cooldown
   attempt(kind, chosen_by, targets, rnd)  record that the agent made a move of this kind
-  status()                        counts of dispositions and choices, and per-kind sample counts
+  status()                        counts of dispositions and choices, per-kind sample counts, and the
+                                  core's raw status when it gives one ("raw": v2's status answer, whose
+                                  snapshot.samples[] carry "expected" and "change"; the health table's row 5)
 
 Outcome window (section 2.3): levels observed after an attempt are attributed to it (produced_by)
 and recorded just before the agent's next attempt, never at a review (a review sees them only as
@@ -638,9 +640,12 @@ class Drive:
 
     def status(self) -> dict:
         st = self.core.status(self.agent, self._now())
-        return {"agent": self.agent, "core": self.core.name, "explore_rate": self.explore_rate,
-                "counts": dict(self.counts), "attempts_by_kind": dict(self.attempts_by_kind),
-                "samples": st.get("samples", {})}
+        out = {"agent": self.agent, "core": self.core.name, "explore_rate": self.explore_rate,
+               "counts": dict(self.counts), "attempts_by_kind": dict(self.attempts_by_kind),
+               "samples": st.get("samples", {})}
+        if "raw" in st:                      # v2_native: the core's own status answer, kept as given
+            out["raw"] = st["raw"]
+        return out
 
     def close(self):
         self.core.close()

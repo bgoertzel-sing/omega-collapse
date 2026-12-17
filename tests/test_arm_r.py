@@ -324,7 +324,8 @@ def _check_run(recs, log, lazy, arm):
     moves = [x for x in log if x["event"] == "move"]
     chosen = [x for x in moves if x["move"]]
     assert len(chosen) >= 10 and not any(x["failed"] for x in moves)
-    assert not [x for x in log if x["event"] != "move"]                       # no extractor/sensor failure
+    assert not [x for x in log if x["event"] not in ("move", "sensor")]       # no extractor/sensor failure
+    assert [x for x in log if x["event"] == "sensor"]                         # sensor records logged (health table)
     kinds = Counter(x["kind"] for x in chosen)
     assert len(kinds) >= 3 and set(kinds) <= set(D.KINDS)
     ag = lazy.hook.x.agenda

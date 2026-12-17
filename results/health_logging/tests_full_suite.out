@@ -1,0 +1,10 @@
+command: PYTHONPATH=. scratch/arm-r-eval/venv/bin/python -m pytest -q -p no:cacheprovider -rf tests tools/gc_spike tools/health (Python 3.10.12, base 63e75eb + this branch's working tree)
+FAILED tests/test_drive_controller.py::test_flags_report_shares_and_samples
+FAILED tests/test_drive_controller.py::test_no_sensors_module_created_here - ...
+2 failed, 366 passed, 1 skipped, 64 warnings in 893.82s (0:14:53)
+
+The 2 failures fail identically on main 63e75eb (git archive 63e75eb, same command restricted to them):
+=========================== short test summary info ============================
+FAILED tests/test_drive_controller.py::test_flags_report_shares_and_samples
+FAILED tests/test_drive_controller.py::test_no_sensors_module_created_here - ...
+2 failed, 15 deselected, 1 warning in 5.60s

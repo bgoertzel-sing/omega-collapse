@@ -18,11 +18,21 @@ No LLM call, no network.
 A row passes only on logged values. An absent field gives MISSING with the field named; it is never defaulted.
 UNDECIDED means the field is there but there is too little to compute (no moves in the window, fewer than 3 pairs).
 
-## What D2 must log (not on main at 3a96b5c)
+## What the runs log (t-2026-12-17-omega-collapse-health-logging, base 63e75eb)
 
-- `controller_log.jsonl` event `"sensor"`, one per sensor call: `{"event": "sensor", "round", "turn", "agent",
-  "levels": {need: level in [0, 1]}, "fired": {need: bool}, "off_topic": bool}` (rows 2 and 6).
-- `<B run>/sensor_log.jsonl`: the same records from D2's sensors replayed over each arm-B transcript (rows 1 and 6).
-- v2's raw status per agent, kept in the logged drive status (`drive_status[agent]["raw"]`, Drive.status() drops it
-  today) or written as `status_final_<agent>.json`: its `snapshot.samples[]` carry `expected` and `change` (row 5).
-- Runs of at least 200 rounds for row 3 (moves in rounds 101-200).
+- Sensor records, one per sensor call, built by `omega_harness.drive_hook.sensor_record`:
+  `{"event": "sensor", "round", "turn", "agent", "levels": {need: level}, "fired": {need: bool}, "off_topic": bool, "thresholds_sha256", "sat", "level_after"}`.
+  D2's controller (`memgoal/drive_controller.DriveD2`, the s1_run / mock_run path) logs one per NeedSensors.observe_turn
+  (agent = the speaker, levels = its level before the turn); the shared D2/R hook (`drive_hook.DriveHook`) logs one
+  per (utterance, observing agent). "fired" is level >= threshold of the committed `results/sensor_calib/thresholds.json`,
+  read as committed. off_topic is the sensors' own call when they give one, else Coherence satisfaction 0
+  (`drive_hook.off_topic_call`); a sensor function that gives neither logs no off_topic (row 6 then stays MISSING).
+- The thresholds file by path and sha256: flags.json / omega_run.json memory_flags `sensor_thresholds`, and
+  `sensor_replay.json` for B replays. The reader refuses a record whose sha differs from the run's named file.
+- v2's raw status per agent: `Drive.status()["raw"]`, so `drive_status` / `d2_status` carry snapshot.samples (row 5).
+- Arm-B sensor logs: `python -m tools.health.replay_b <B run folders> --out <dir> [--cache <dir>]` writes
+  `<dir>/<run>/sensor_log.jsonl` and `sensor_replay.json`; pass those folders with `--b`.
+- 200-round D2 mock run: `python -m tools.health.mock_d2 run --rounds 200 --seed 7 --out <dir>` (also `extract` and
+  `compare` for decision logs).
+
+The default JSON path is `<run folder>.health_table.json` next to the run folder, never inside it.

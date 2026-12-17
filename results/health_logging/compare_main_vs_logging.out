@@ -1,0 +1,22 @@
+command: PYTHONPATH=. python -m tools.health.mock_d2 compare results/health_logging/main_63e75eb_200_seed7/decisions.jsonl results/health_logging/d2_mock_200_seed7/decisions.jsonl
+{
+ "a": "results/health_logging/main_63e75eb_200_seed7/decisions.jsonl",
+ "b": "results/health_logging/d2_mock_200_seed7/decisions.jsonl",
+ "lines": [
+  600,
+  600
+ ],
+ "identical": true,
+ "first_difference": null,
+ "dispositions_identical": true,
+ "a_line": null,
+ "b_line": null
+}
+rc=0
+
+transcripts (run_id dropped) and move records:
+turns 600 600
+agent texts identical: True
+turns whose move record differs: 12 of which FarRecall: 12 of 265 FarRecall moves
+differing fields: ['context_items', 'task']
+kinds and targets identical on every turn: True

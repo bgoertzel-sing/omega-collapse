@@ -1,0 +1,36 @@
+{
+ "arm": "B",
+ "embedder": {
+  "embedded_now": 7287,
+  "from_cache": 0,
+  "name": "bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "texts": 7287
+ },
+ "fire_share": {
+  "closure": 0.2840300107181136,
+  "coherence": 0.744908896034298,
+  "novelty": 0.2604501607717042,
+  "uptake": 0.6741693461950696
+ },
+ "n_records": 933,
+ "n_turns": 933,
+ "off_topic_share": 0.09431939978563773,
+ "omega_run_sha256": "bb9444b3eab77c0fff7d930d0434518697da62df172379f166ffed772e1f56ba",
+ "record": "one per turn: the speaker's level before the turn (levels), fired = level >= threshold, off_topic = drive_hook.off_topic_call (Coherence satisfaction 0), sat, level_after",
+ "source": "results/s1_ds/transcripts/B_s1",
+ "thresholds": {
+  "fire_if": "level >= threshold",
+  "path": "results/sensor_calib/thresholds.json",
+  "sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+  "threshold": {
+   "closure": 0.45801,
+   "coherence": 0.675076,
+   "novelty": 0.711079,
+   "uptake": 0.649363
+  }
+ },
+ "tool": "tools/health/replay_b.py",
+ "topic": "How do migratory birds find their way?",
+ "transcript_sha256": "8afa8a52b121edbee5d92354a5b5fb04ea2a7021bd644a7ed58fdaf78c1b9d09"
+}

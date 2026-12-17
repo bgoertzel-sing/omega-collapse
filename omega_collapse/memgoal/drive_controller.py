@@ -25,6 +25,13 @@ default NeedSensors from .sensors when that module exists (after sensor-replay m
 below (simple deficits from the Scorer and the agenda, same push interface). Built and tested against
 the c7686e4 interface with a test-only stand-in, not against the real sensors.py.
 
+SENSOR LOG (order t-2026-12-17-omega-collapse-health-logging): after every observe_turn the log gets one
+"sensor" record (omega_harness.drive_hook.sensor_record, the format tools/health/reader.py reads): the
+speaker, its level_before (the level that drives its move, as in the calibration replay), "fired" from the
+committed thresholds file (named by sha256 in the record and in run_flags "sensor_thresholds"), the Coherence
+sensor's off-topic call (drive_hook.off_topic_call), and sat / level_after. The "observe" event is unchanged.
+Logging only reads the sensors' output; no decision depends on it.
+
 mock_run() is the 3-agent mock-LLM driver used for the 200-round determinism check:
     python -m omega_collapse.memgoal.drive_controller --rounds 200 --out runs/d2-mock --core v2_native
 """
@@ -41,6 +48,7 @@ from pathlib import Path
 import numpy as np
 
 from omega_harness import drive as DR
+from omega_harness import drive_hook as DH
 
 from . import moves as M
 from .scores import Scorer
@@ -125,8 +133,9 @@ class DriveD2:
     """MoveHook for arm D2. One Drive (one v2 stream) per agent; all share one core instance."""
 
     def __init__(self, agents, embedder, extractor, *, core_config=None, core=None, scorer: Scorer | None = None,
-                 memory=None, sensors=None, topic=None, explore_rate=0.1, seed=0, cooldown=3):
+                 memory=None, sensors=None, topic=None, explore_rate=0.1, seed=0, cooldown=3, thresholds=None):
         self.agents, self.emb, self.x = list(agents), embedder, extractor
+        self.thresholds = DH.as_thresholds(thresholds)   # the committed sensor thresholds file ("fired" flags)
         self.scorer = scorer or Scorer(embedder)
         self.memory = memory
         self.topic = topic
@@ -182,6 +191,9 @@ class DriveD2:
                          "speaker": utt["speaker"], "n_new_atoms": int(o["n_new_atoms"]), "n_open": len(open_vecs),
                          "level_before": [float(x) for x in o["level_before"]],
                          "level_after": [float(x) for x in o["level_after"]]})
+        self.log.append(DH.sensor_record(utt["round"], utt["turn"], utt["speaker"], o["level_before"], self.thresholds,
+                                         off_topic=DH.off_topic_call(o), sat=o.get("sat"),
+                                         level_after=o.get("level_after")))
 
     def levels(self, agent) -> dict:
         """The agent's current need levels (its next turn's level_before) as {need: float}."""
@@ -276,6 +288,7 @@ class DriveD2:
                 "d2_runner_peak_rss_mb": dict(getattr(self.core, "peak_rss", {}) or {}) or None,
                 "d2_runners": dict(getattr(self.core, "runner_info", {}) or {}) or None,
                 "d2_status": st,
+                "sensor_thresholds": self.thresholds.ref(),
                 "d2_decide_s": latency_stats(self.decide_s)}
 
     def close(self):

@@ -21,6 +21,17 @@ Sensors: no sensor module exists on main at c48162f (drive.py takes levels in ob
 function as a parameter, sensors(agent, utterance, agenda) -> {need: level in [0, 1]}, and calls it identically for
 both arms; whoever wires D2's sensors passes the same function to R through the same arm config.
 
+Sensor log (order t-2026-12-17-omega-collapse-health-logging; read by tools/health/reader.py): every successful
+sensor call adds one controller-log record, built by sensor_record() and shared with D2's controller
+(omega_collapse/memgoal/drive_controller.DriveD2) and the arm-B replay (tools/health/replay_b.py):
+    {"event": "sensor", "round", "turn", "agent", "levels": {need: level}, "fired": {need: bool},
+     "off_topic": bool (only when the sensors give the Coherence call), "thresholds_sha256", ...}
+"fired" is level >= threshold from the committed thresholds file (SensorThresholds, default
+results/sensor_calib/thresholds.json), named by its sha256 in every record and in the run flags
+("sensor_thresholds"). A sensor function may return "off_topic" (and "sat") next to the need levels; they are logged
+and never passed to the drive. off_topic_call() is the rule used when the sensors give per-turn satisfactions but no
+explicit call. Logging reads the levels after the drive has accepted them and changes no decision.
+
 Failure accounting (S2 engine-failure rule, count_controller_turns): one controller turn per main-turn decision. A turn
 is failed when the decision raised, or when any extractor or sensor call failed since the previous decision (the
 decision then ran on an incomplete agenda or stale levels). Failures after the last decision count as one more failed
@@ -28,11 +39,81 @@ turn. omega_harness.s2_eval applies the same function to controller_log.jsonl.
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import random
 import statistics
 
 from omega_collapse.memgoal.moves import make
 from . import drive as D
+
+THRESHOLDS_PATH = os.path.join(D._ROOT, "results", "sensor_calib", "thresholds.json")
+SENSOR_EXTRA_KEYS = ("off_topic", "sat")     # keys a sensor function may return besides the need levels
+
+
+class SensorThresholds:
+    """The committed sensor thresholds file (whatever is committed: definitions may change, the file is read as is).
+    fired(levels) -> {need: level >= threshold}; ref() names the file by path and sha256 for the run metadata."""
+
+    def __init__(self, path=THRESHOLDS_PATH):
+        self.path = os.path.abspath(path)
+        with open(self.path, "rb") as fh:
+            raw = fh.read()
+        self.sha256 = hashlib.sha256(raw).hexdigest()
+        cfg = json.loads(raw)
+        self.fire_if = cfg.get("fire_if", "level >= threshold")
+        if self.fire_if != "level >= threshold":
+            raise ValueError(f"{path}: unsupported fire rule {self.fire_if!r}")
+        thr = cfg.get("threshold") or {}
+        missing = [n for n in D.NEEDS if n not in thr]
+        if missing:
+            raise ValueError(f"{path}: no threshold for {missing}")
+        self.threshold = {n: float(thr[n]) for n in D.NEEDS}
+        self.params = cfg.get("params")
+
+    def fired(self, levels: dict) -> dict:
+        return {n: bool(float(levels[n]) >= self.threshold[n]) for n in D.NEEDS if n in levels}
+
+    def ref(self) -> dict:
+        rel = os.path.relpath(self.path, D._ROOT)
+        return {"path": rel if not rel.startswith("..") else self.path, "sha256": self.sha256,
+                "fire_if": self.fire_if, "threshold": dict(self.threshold)}
+
+
+def as_thresholds(t):
+    """None -> the committed file; a path -> that file; a SensorThresholds -> as is."""
+    if t is None:
+        return SensorThresholds()
+    return t if isinstance(t, SensorThresholds) else SensorThresholds(t)
+
+
+def off_topic_call(obs: dict):
+    """The Coherence sensor's off-topic call for one NeedSensors.observe_turn result: the sensors' own "off_topic" when
+    they give one; else True iff the turn's Coherence satisfaction is 0, i.e. its raw coherence (topic, agenda, echo)
+    is at or below the sensors' calibrated low end coh_lo (the 5th percentile of the baseline A/B turns in the
+    committed thresholds file). None when the result has neither."""
+    if obs.get("off_topic") is not None:
+        return bool(obs["off_topic"])
+    sat = obs.get("sat")
+    if sat is None:
+        return None
+    return bool(float(sat[D.NEEDS.index("coherence")]) <= 0.0)
+
+
+def sensor_record(rnd, turn, agent, levels, thresholds, off_topic=None, **extra) -> dict:
+    """One "sensor" record (module docstring). levels: {need: level} or a sequence in NEEDS order."""
+    if not isinstance(levels, dict):
+        levels = {n: x for n, x in zip(D.NEEDS, list(levels))}
+    lv = {n: float(levels[n]) for n in D.NEEDS if n in levels}
+    rec = {"event": "sensor", "round": rnd, "turn": turn, "agent": agent, "levels": lv,
+           "fired": thresholds.fired(lv), "thresholds_sha256": thresholds.sha256}
+    if off_topic is not None:
+        rec["off_topic"] = bool(off_topic)
+    for k, v in extra.items():
+        if v is not None:
+            rec[k] = [float(x) for x in v] if hasattr(v, "__len__") and not isinstance(v, (str, dict)) else v
+    return rec
 
 # D2's adapter settings, used by both arms (drive.Drive.from_config keys). R ignores explore_rate.
 D2_DRIVE_DEFAULTS = {"core": "v2_native", "explore_rate": 0.1, "cooldown": 3}
@@ -101,14 +182,17 @@ class DriveHook:
     """MoveHook for arm D2 or arm R (module docstring). agents: names; extractor: AgendaExtractor (its .agenda is the
     agenda); memory: provider with items(agent) -> [(text, utility)] (FarRecall); drive_config: drive.Drive.from_config
     keys (core, explore_rate, cooldown; the seed is the seed argument); core: optional shared core object (one runner
-    for all agents' streams) instead of one per agent; sensors: sensors(agent, utt, agenda) -> {need: level} or None."""
+    for all agents' streams) instead of one per agent; sensors: sensors(agent, utt, agenda) -> {need: level} (plus
+    optional "off_topic" and "sat", logged only) or None; thresholds: the sensor thresholds file for the "fired" flags
+    (path or SensorThresholds; None = the committed results/sensor_calib/thresholds.json)."""
 
     def __init__(self, agents, extractor, memory=None, *, arm="D2", seed=0, drive_config=None, sensors=None,
-                 core=None):
+                 core=None, thresholds=None):
         if arm not in ARM_DRIVES:
             raise ValueError(f"arm must be one of {sorted(ARM_DRIVES)}, got {arm!r}")
         self.agents, self.x, self.memory, self.arm, self.seed = list(agents), extractor, memory, arm, seed
         self.sensors = sensors
+        self.thresholds = as_thresholds(thresholds) if sensors is not None else None
         self.drive_config = {**D2_DRIVE_DEFAULTS, **(drive_config or {}), "seed": seed}
         cls = ARM_DRIVES[arm]
         self.drives = {a: cls.from_config(a, self.drive_config, core=core) for a in self.agents}
@@ -133,7 +217,11 @@ class DriveHook:
             return
         for a in self.agents:
             try:
-                self.drives[a].observe(self.sensors(a, utt, self.x.agenda))
+                out = dict(self.sensors(a, utt, self.x.agenda))
+                extra = {k: out.pop(k) for k in SENSOR_EXTRA_KEYS if k in out}
+                self.drives[a].observe(out)
+                self.log.append(sensor_record(utt["round"], utt.get("turn"), a, out, self.thresholds,
+                                              off_topic=extra.get("off_topic"), sat=extra.get("sat")))
             except Exception as e:
                 self.log.append({"event": "sensor_failed", "round": utt["round"], "turn": utt.get("turn"),
                                  "agent": a, "error": f"{type(e).__name__}: {e}"})
@@ -182,6 +270,10 @@ class DriveHook:
 
     def status(self):
         return {a: d.status() for a, d in self.drives.items()}
+
+    def thresholds_ref(self):
+        """The thresholds file the run's "fired" flags come from (run metadata), or None without sensors."""
+        return self.thresholds.ref() if self.thresholds is not None else None
 
     def close(self):
         seen = set()

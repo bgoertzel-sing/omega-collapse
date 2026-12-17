@@ -1,0 +1,17 @@
+command: PYTHONPATH=. python -m tools.health.mock_d2 compare evidence/d2-controller/run200a_decisions.jsonl results/health_logging/d2_mock_200_seed7_stub/decisions.jsonl
+{
+ "a": "evidence/d2-controller/run200a_decisions.jsonl",
+ "b": "results/health_logging/d2_mock_200_seed7_stub/decisions.jsonl",
+ "lines": [
+  600,
+  600
+ ],
+ "identical": true,
+ "first_difference": null,
+ "dispositions_identical": true,
+ "a_line": null,
+ "b_line": null
+}
+rc=0
+b0a4e62543e164c029d447afb608a53b31317035b0d1afc825ca46cd2632fb6a  evidence/d2-controller/run200a_decisions.jsonl
+b0a4e62543e164c029d447afb608a53b31317035b0d1afc825ca46cd2632fb6a  results/health_logging/d2_mock_200_seed7_stub/decisions.jsonl
