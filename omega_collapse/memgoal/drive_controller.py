@@ -32,6 +32,15 @@ committed thresholds file (named by sha256 in the record and in run_flags "senso
 sensor's off-topic call (drive_hook.off_topic_call), and sat / level_after. The "observe" event is unchanged.
 Logging only reads the sensors' output; no decision depends on it.
 
+CALIBRATED SENSORS (order t-2026-12-17-omega-collapse-sensor-wiring): make_sensors builds NeedSensors with the params
+of the committed thresholds file (sensor_params: every key of its "params" goes to SensorParams; an unknown key is an
+error; a key the file lacks keeps the SensorParams default and is logged and listed as "defaulted"), the same file
+whose thresholds give the "fired" flags. run_flags "sensor_params" names that file by sha256 and lists the params
+used. The sensor vectors come from the embedder the calibration used (calibration_embedder: the thresholds file's
+"embedder" entry if it has one, else the BgeEmbedder defaults that tools/sensor_replay/embed_cache.py embedded the
+calibration with); real runs (LazyD2 here, dthin.LazyD2 / LazyR) build exactly that model and revision
+(calibration_bge) and refuse anything else; mock runs keep HashEmbedder, and run_flags "sensor_embedder" says so.
+
 mock_run() is the 3-agent mock-LLM driver used for the 200-round determinism check:
     python -m omega_collapse.memgoal.drive_controller --rounds 200 --out runs/d2-mock --core v2_native
 """
@@ -39,8 +48,11 @@ from __future__ import annotations
 
 import argparse
 import copy
+import dataclasses
 import hashlib
+import inspect
 import json
+import logging
 import random
 import time
 from pathlib import Path
@@ -65,17 +77,100 @@ def latency_stats(xs) -> dict:
 
 NEEDS = ("novelty", "coherence", "uptake", "closure")   # order of the sensors' level vectors
 
+log = logging.getLogger(__name__)
 
-def make_sensors(sensors, topic_vec):
-    """Resolve the `sensors` argument: None -> NeedSensors(topic_vec) from .sensors if present, else a
-    StubSensors needs a scorer and is built by DriveD2; an object with observe_turn -> as is; a callable ->
-    sensors(topic_vec)."""
+
+def sensor_params(thresholds=None):
+    """(SensorParams, ref) from the thresholds file (None = the committed results/sensor_calib/thresholds.json; a
+    path; or a drive_hook.SensorThresholds). Generic over SensorParams' fields: every key of the file's "params" is
+    passed on (lists become tuples where the field's default is a tuple); a key SensorParams does not have is an
+    error; a field the file does not set keeps its default, is logged (warning) and is listed in ref["defaulted"].
+    A file without a "params" object is an error: the sensors never fall back to the defaults silently.
+    ref: {"path", "sha256", "params": every field as used, "from_file": keys read, "defaulted": keys not in the file}."""
+    from .sensors import SensorParams
+    thr = DH.as_thresholds(thresholds)
+    raw = thr.params
+    if not isinstance(raw, dict):
+        raise ValueError(f"{thr.path}: no \"params\" object; refusing to build the sensors with default params")
+    defaults = SensorParams()
+    fields = [f.name for f in dataclasses.fields(SensorParams)]
+    unknown = sorted(set(raw) - set(fields))
+    if unknown:
+        raise ValueError(f"{thr.path}: params {unknown} are not SensorParams fields ({fields})")
+    missing = [k for k in fields if k not in raw]
+    for k in missing:
+        log.warning("%s sets no %r; SensorParams default %r used", thr.path, k, getattr(defaults, k))
+    kw = {k: (tuple(v) if isinstance(getattr(defaults, k), tuple) else v) for k, v in raw.items()}
+    p = SensorParams(**kw)
+    used = {k: (list(getattr(p, k)) if isinstance(getattr(p, k), tuple) else getattr(p, k)) for k in fields}
+    return p, {"path": thr.ref()["path"], "sha256": thr.sha256, "params": used, "from_file": sorted(raw),
+               "defaulted": missing}
+
+
+def calibration_embedder(thresholds=None) -> dict:
+    """The embedder the sensor calibration used: {"model", "revision", "source"}. The thresholds file's "embedder"
+    entry ({"model", "revision"}) when it has one; else the BgeEmbedder() defaults, which is what
+    tools/sensor_replay/embed_cache.py embedded the calibration units with."""
+    thr = DH.as_thresholds(thresholds)
+    spec = (getattr(thr, "config", None) or {}).get("embedder")
+    if spec:
+        if not isinstance(spec, dict) or "model" not in spec:
+            raise ValueError(f"{thr.path}: \"embedder\" must be {{\"model\", \"revision\"}}, got {spec!r}")
+        return {"model": spec["model"], "revision": spec.get("revision"), "source": f"{thr.ref()['path']} embedder"}
+    from .embed import BgeEmbedder
+    sig = inspect.signature(BgeEmbedder.__init__).parameters
+    return {"model": sig["model_name"].default, "revision": sig["revision"].default,
+            "source": "tools/sensor_replay/embed_cache.py: BgeEmbedder() defaults (the thresholds file names no embedder)"}
+
+
+def calibration_bge(thresholds=None):
+    """A BgeEmbedder of exactly the calibration's model and revision (real D2 and R runs)."""
+    from .embed import BgeEmbedder
+    spec = calibration_embedder(thresholds)
+    return BgeEmbedder(model_name=spec["model"], revision=spec["revision"])
+
+
+def embedder_ref(emb, thresholds=None) -> dict:
+    """Run metadata on the sensors' vector source, against the calibration's embedder."""
+    spec = calibration_embedder(thresholds)
+    model = getattr(emb, "model_name", None) or getattr(emb, "name", None) or type(emb).__name__
+    rev = getattr(emb, "revision", None)
+    ok = model == spec["model"] and rev == spec["revision"]
+    out = {"embedder": type(emb).__name__, "model": model, "revision": rev, "calibration": spec,
+           "matches_calibration": ok}
+    if not ok:
+        out["note"] = ("mock run: hash embeddings (HashEmbedder), not the calibration embedder"
+                       if type(emb).__name__ == "HashEmbedder" else "NOT the calibration embedder")
+    return out
+
+
+def require_calibration_embedder(emb, thresholds=None) -> dict:
+    """Real runs: refuse a sensor embedder other than the calibration's model and revision."""
+    ref = embedder_ref(emb, thresholds)
+    if not ref["matches_calibration"]:
+        raise RuntimeError(f"sensor embedder {ref['model']}@{ref['revision']} is not the calibration's "
+                           f"{ref['calibration']['model']}@{ref['calibration']['revision']}")
+    return ref
+
+
+def make_sensors(sensors, topic_vec, thresholds=None):
+    """Resolve the `sensors` argument: None -> NeedSensors(topic_vec, params) from .sensors with the calibrated
+    params of the thresholds file (sensor_params; the instance carries .params_ref for the run metadata), or None
+    when .sensors does not exist (DriveD2 then builds StubSensors); an object with observe_turn -> as is; a
+    callable -> sensors(topic_vec)."""
     if sensors is None:
         try:
-            from .sensors import NeedSensors  # noqa: PLC0415 - lands with sensor-replay
-        except ImportError:
+            from .sensors import NeedSensors  # noqa: PLC0415
+        except ModuleNotFoundError as e:
+            if e.name != f"{__package__}.sensors":
+                raise
             return None
-        return NeedSensors(topic_vec)
+        if topic_vec is None:
+            raise ValueError("NeedSensors need the run topic's embedding (topic_vec is None)")
+        params, ref = sensor_params(thresholds)
+        s = NeedSensors(topic_vec, params)
+        s.params_ref = ref
+        return s
     if hasattr(sensors, "observe_turn"):
         return sensors
     if callable(sensors):
@@ -140,7 +235,7 @@ class DriveD2:
         self.memory = memory
         self.topic = topic
         self.topic_vec = embedder.embed([topic])[0] if topic else None
-        self.sensors = (make_sensors(sensors, self.topic_vec)
+        self.sensors = (make_sensors(sensors, self.topic_vec, self.thresholds)
                         or StubSensors(self.scorer, lambda: self.x.agenda, self.agents))
         self.observed = 0
         self.core = core or DR.make_core(dict(core_config or {"core": "v2_native"}))
@@ -178,32 +273,14 @@ class DriveD2:
         agenda atoms (None -> the sensors treat the whole turn as one atom); open_vecs: open proposals and
         open questions on the agenda after this turn."""
         vec = self.scorer.vecs[-1]                     # the turn's embedding, already computed by score()
-        new = [a.text for a in (ex.new if ex is not None else []) if a.kind != "Link" and a.text]
-        ag = self.x.agenda
-        dead = ag.dead_targets()
-        opn = [a.text for a in ag.of("Proposal") + ag.of("OpenQuestion")    # of(kind, status): one kind per call
-               if a.status == "open" and a.id not in dead and a.text]
-        atom_vecs = list(self.emb.embed(new)) if new else None
-        open_vecs = list(self.emb.embed(opn)) if opn else []
+        atom_vecs, open_vecs = DH.sensor_inputs(self.emb, ex, self.x.agenda)   # shared with arm R (DriveHook)
         o = self.sensors.observe_turn(utt["speaker"], vec, open_vecs=open_vecs, atom_vecs=atom_vecs)
         self.observed += 1
-        self.log.append({"event": "observe", "round": utt["round"], "turn": utt["turn"],
-                         "speaker": utt["speaker"], "n_new_atoms": int(o["n_new_atoms"]), "n_open": len(open_vecs),
-                         "level_before": [float(x) for x in o["level_before"]],
-                         "level_after": [float(x) for x in o["level_after"]]})
-        self.log.append(DH.sensor_record(utt["round"], utt["turn"], utt["speaker"], o["level_before"], self.thresholds,
-                                         off_topic=DH.off_topic_call(o), sat=o.get("sat"),
-                                         level_after=o.get("level_after")))
+        self.log.extend(DH.observe_records(utt, o, len(open_vecs), self.thresholds))
 
     def levels(self, agent) -> dict:
         """The agent's current need levels (its next turn's level_before) as {need: float}."""
-        lv = self.sensors.levels.get(agent)
-        if lv is None:                                 # not yet observed and not initialised by the sensors
-            return {n: 0.5 for n in NEEDS}
-        lv = np.asarray(lv, dtype=float)
-        if lv.shape != (4,):
-            raise ValueError(f"sensor levels for {agent} must have shape (4,), got {lv.shape}")
-        return {n: float(x) for n, x in zip(NEEDS, lv)}
+        return DH.levels_for(self.sensors, agent)
 
     def _recall_text(self, agent, agenda):
         if self.memory is None:
@@ -289,6 +366,8 @@ class DriveD2:
                 "d2_runners": dict(getattr(self.core, "runner_info", {}) or {}) or None,
                 "d2_status": st,
                 "sensor_thresholds": self.thresholds.ref(),
+                "sensor_params": getattr(self.sensors, "params_ref", None),
+                "sensor_embedder": embedder_ref(self.emb, self.thresholds),
                 "d2_decide_s": latency_stats(self.decide_s)}
 
     def close(self):
@@ -317,14 +396,14 @@ class LazyD2:
         from omega_harness import shared
         from omega_harness.dthin import HiveChatLLM
         from .agenda import Agenda
-        from .embed import BgeEmbedder
         from .extractor import AgendaExtractor
         from .wmtm_memory import WMTMMemory
         names = list(shared._STATE["names"])
         if len(names) < 2:
             raise RuntimeError(f"agent names unknown at first call: {names}")
         Path(self.core_config["store_dir"]).mkdir(parents=True, exist_ok=True)
-        emb = BgeEmbedder()
+        emb = calibration_bge()                        # the calibration's model and revision (sensor vectors)
+        require_calibration_embedder(emb)
         self.llm = self.llm_factory(self.model) if self.llm_factory else HiveChatLLM(self.model)
         self.mem = WMTMMemory(self.run_dir / "d2", names)
         self.hook = DriveD2(names, emb, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem,
@@ -366,8 +445,9 @@ class LazyD2:
 
 # ---------------------------------------------------------------- mock end-to-end driver
 def mock_run(rounds=10, out="runs/d2-mock", seed=0, agents=("ada", "bo", "cy"), core_config=None,
-             explore_rate=0.1, sensors=None):
-    """The smoke.py loop (same prompt template, mock agent LLM, mock extractor, HashEmbedder) with DriveD2."""
+             explore_rate=0.1, sensors=None, thresholds=None):
+    """The smoke.py loop (same prompt template, mock agent LLM, mock extractor, HashEmbedder) with DriveD2.
+    The sensors are the calibrated NeedSensors (make_sensors) on hash embeddings; flags.json "sensor_embedder" says so."""
     from .agenda import Agenda
     from .embed import HashEmbedder
     from .extractor import AgendaExtractor, MockLLM
@@ -384,7 +464,7 @@ def mock_run(rounds=10, out="runs/d2-mock", seed=0, agents=("ada", "bo", "cy"), 
     mem = WMTMMemory(out, agents, embedder=emb)
     hook = DriveD2(agents, emb, AgendaExtractor(MockLLM(), Agenda(), embedder=emb), memory=mem,
                    core_config=cc, seed=seed, explore_rate=explore_rate,
-                   sensors=sensors, topic=TOPIC)
+                   sensors=sensors, topic=TOPIC, thresholds=thresholds)
     llm, rng, transcript, turn = MockAgentLLM(), random.Random(seed), [], 0
     t_start = time.time()
     with (out / "progress.log").open("a") as pf:

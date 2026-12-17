@@ -46,7 +46,10 @@ def test_flags_report_shares_and_samples(tmp_path):
     f = json.loads((tmp_path / "d" / "flags.json").read_text())
     sh = f["d2_share"]
     assert abs(sh["v2"] + sh["tie"] + sh["explore"] + sh["hold"] + sh["blocked"] - 1.0) < 1e-9
-    assert f["d2_sensors"] == "stub" and f["d2_core"] == "reference"
+    # main since the sensor-replay merge (PR 18): the default sensors are sensors.NeedSensors with the calibrated
+    # params of the committed thresholds file (sensor-wiring), not the StubSensors fallback
+    assert f["d2_sensors"] == "NeedSensors" and f["d2_core"] == "reference"
+    assert f["sensor_params"]["sha256"] == f["sensor_thresholds"]["sha256"]
     assert set(f["d2_status"]) == {"ada", "bo", "cy"}
 
 
@@ -173,10 +176,15 @@ def test_s1_run_passes_topic_to_lazyd2():
     assert "LazyD2(out, a.model, seed=a.seed, topic=a.topic)" in src
 
 
-def test_no_sensors_module_created_here():
-    """sensors.py belongs to sensor-replay; this branch must not add it."""
+def test_default_sensors_are_the_sensors_module(tmp_path):
+    """sensors.py reached main with sensor-replay (PR 18): with no sensors argument DriveD2 uses its NeedSensors (not
+    the StubSensors fallback, which is left for a checkout without sensors.py)."""
     import omega_collapse.memgoal as mg
-    assert not os.path.exists(os.path.join(os.path.dirname(mg.__file__), "sensors.py"))
+    from omega_collapse.memgoal.drive_controller import StubSensors
+    from omega_collapse.memgoal.sensors import NeedSensors
+    assert os.path.exists(os.path.join(os.path.dirname(mg.__file__), "sensors.py"))
+    s = _run(tmp_path, "ns", rounds=1)["hook"].sensors
+    assert isinstance(s, NeedSensors) and not isinstance(s, StubSensors)
 
 
 def test_bad_sensor_levels_give_counted_failed_turn(tmp_path):

@@ -105,33 +105,49 @@ class LazyDrive(LazyD):
     the sensors and the seed, is passed identically. LazyD itself is unchanged.
 
     drive_config: drive.Drive.from_config keys (default drive_hook.D2_DRIVE_DEFAULTS: the v2_native core);
-    sensors: sensors(agent, utt, agenda) -> {need: level} (D2's sensors; None = no need levels observed);
-    embedder_factory / memory_factory (tests, mock runs): () -> embedder and (run_dir, names) -> memory provider;
-    None = BgeEmbedder() and WMTMMemory(run_dir / <arm>, names), as LazyD."""
+    sensors: None (default) = D2's sensors, NeedSensors with the calibrated params of the committed thresholds file
+    (drive_controller.make_sensors), pushed once per turn exactly as D2's controller does (drive_hook push mode), on
+    the run topic's embedding; or a test sensor function sensors(agent, utt, agenda) -> {need: level} / push object;
+    topic: the run topic (drive_arm_config passes it); embedder_factory / memory_factory (tests, mock runs):
+    () -> embedder and (run_dir, names) -> memory provider; None = the calibration's BgeEmbedder (model and revision
+    the sensor calibration used, drive_controller.calibration_bge; refused if different) and
+    WMTMMemory(run_dir / <arm>, names), as LazyD. Run flags name the sensors, their params and thresholds file
+    (sha256) and the embedder (a mock embedder is flagged as such)."""
 
     ARM = "D2"
 
     def __init__(self, run_dir, model, llm_factory=None, seed=0, embedder_factory=None, memory_factory=None,
-                 drive_config=None, sensors=None):
+                 drive_config=None, sensors=None, topic=None):
         super().__init__(run_dir, model, llm_factory=llm_factory)
         self.seed, self.embedder_factory, self.memory_factory = seed, embedder_factory, memory_factory
-        self.drive_config, self.sensors = drive_config, sensors
+        self.drive_config, self.sensors, self.topic = drive_config, sensors, topic
+        self.emb = None
 
     def _build(self):
         if self.mem is not None:
             return
         from . import shared
-        from .drive_hook import DriveHook
+        from .drive_hook import DriveHook, as_thresholds
+        from omega_collapse.memgoal import drive_controller as DC
         from omega_collapse.memgoal.agenda import Agenda
         from omega_collapse.memgoal.extractor import AgendaExtractor
         names = list(shared._STATE["names"])
         if len(names) < 2:
             raise RuntimeError(f"agent names unknown at first call: {names}")
+        thr = as_thresholds(None)                      # the committed thresholds file: params and "fired" flags
         if self.embedder_factory is not None:
             emb = self.embedder_factory()
         else:
-            from omega_collapse.memgoal.embed import BgeEmbedder
-            emb = BgeEmbedder()
+            emb = DC.calibration_bge(thr)              # the calibration's model and revision
+            DC.require_calibration_embedder(emb, thr)
+        self.emb = emb
+        sensors = self.sensors
+        if sensors is None:
+            if not self.topic:
+                raise RuntimeError(f"arm {self.ARM}: the sensors need the run topic (topic=None)")
+            sensors = DC.make_sensors(None, emb.embed([self.topic])[0], thr)
+            if sensors is None:
+                raise RuntimeError(f"arm {self.ARM}: omega_collapse.memgoal.sensors is missing")
         self.llm = self.llm_factory(self.model) if self.llm_factory else HiveChatLLM(self.model)
         if self.memory_factory is not None:
             self.mem = self.memory_factory(self.run_dir, names)
@@ -139,7 +155,8 @@ class LazyDrive(LazyD):
             from omega_collapse.memgoal.wmtm_memory import WMTMMemory
             self.mem = WMTMMemory(self.run_dir / f"arm{self.ARM.lower()}", names)
         self.hook = DriveHook(names, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem,
-                              arm=self.ARM, seed=self.seed, drive_config=self.drive_config, sensors=self.sensors)
+                              arm=self.ARM, seed=self.seed, drive_config=self.drive_config, sensors=sensors,
+                              thresholds=thr, embedder=emb)
 
     def run_flags(self):
         f = super().run_flags()
@@ -149,12 +166,31 @@ class LazyDrive(LazyD):
             f["drive_config"] = dict(self.hook.drive_config)
             f["drive_status"] = self.hook.status()
             f["sensor_thresholds"] = self.hook.thresholds_ref()     # file behind the "fired" flags, by sha256
+            sref = self.hook.sensors_ref() or {}
+            f["sensors"] = sref.get("sensors")
+            f["sensor_interface"] = sref.get("interface")
+            f["sensor_observations"] = sref.get("observations")
+            f["sensor_params"] = sref.get("params")                  # params used + thresholds file sha256
+            from omega_collapse.memgoal.drive_controller import embedder_ref
+            f["sensor_embedder"] = embedder_ref(self.emb, self.hook.thresholds)
         return f
 
     def close(self):
         """Writes controller_log.jsonl (every decision and every extractor/sensor failure; S2's engine-failure count
-        reads it) and closes the drives' cores."""
+        reads it), puts the final run_flags() (drive status, sensors, params, thresholds sha256, embedder) into the
+        run's omega_run.json memory_flags (omega_harness.run writes that file before the lazy hook exists, so it held
+        {}), and closes the drives' cores."""
         if self.hook is not None:
+            try:
+                flags = json.loads(json.dumps(self.run_flags(), default=str))   # before the cores close
+            except Exception as e:  # noqa: BLE001 - metadata must not hide the log; the error is recorded instead
+                flags = {"run_flags_error": f"{type(e).__name__}: {e}"}
+            meta_p = self.run_dir / "omega_run.json"
+            if meta_p.exists():
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
+                meta["memory_flags"] = flags
+                meta["memory_flags_written"] = "end of run (dthin.LazyDrive.close)"
+                meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
             self.run_dir.mkdir(parents=True, exist_ok=True)
             with open(self.run_dir / "controller_log.jsonl", "w", encoding="utf-8") as f:
                 for rec in self.hook.log:
@@ -182,7 +218,9 @@ def drive_arm_config(arm, *, seed=0, topic=None, model="gpt-4o-mini", llm_factor
     from .config import arm_config
     out = kw.get("out_dir", "runs/tmp")
     lazy = lazy or {"D2": LazyD2, "R": LazyR}[arm](out, model, llm_factory=llm_factory, seed=seed,
-                                                    drive_config=drive_config, sensors=sensors)
+                                                    drive_config=drive_config, sensors=sensors, topic=topic)
+    if getattr(lazy, "topic", "") is None:          # a caller-built lazy hook gets the run topic for its sensors
+        lazy.topic = topic
     cfg = arm_config("D", seed=seed, topic=topic, memory_provider=lazy, move_hook=lazy, **kw)
     return dataclasses.replace(cfg, arm=arm), lazy
 
