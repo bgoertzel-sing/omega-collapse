@@ -52,5 +52,15 @@ class TestCmd(unittest.TestCase):
         self.assertIn("--resume", c); self.assertIn("omega_harness.s1_run", c); self.assertNotIn("--key-file", c)
 
 
+
+class TestDefaultDriver(unittest.TestCase):
+    def test_every_arm_goes_through_s1_run(self):
+        for arm in ("B", "P", "C", "R", "D2", "D"):
+            j = {"name": "x", "arm": arm, "seed": 0, "rounds": 5}
+            c = L.build_cmd(j, "/o", "py", None, None, 1.0, False)
+            self.assertIn("omega_harness.s1_run", c)
+            self.assertEqual(c[c.index("--arm") + 1], arm)
+            self.assertNotIn("--key-file", c)
+
 if __name__ == "__main__":
     unittest.main()

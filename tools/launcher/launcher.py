@@ -8,7 +8,7 @@ Starts harness runs N at once (default 2) under three hard rules:
   * check: after each run, check_run(out, arm) must pass, else no further run starts (exit 4).
 No host paths in code: python = $GC_V2_PYTHON (or current), WMTM via $WMTM_PATH, ledger/key/out by args.
 Usage: python -m tools.launcher.launcher --jobs jobs.json --out-root R [--n 2] [--resume NAME ...]
-jobs.json: [{"name":..., "arm":..., "seed":..., "rounds":..., "topic":..., "budget_usd":..., "driver": "s1_oa"|"s1_run"}]
+jobs.json: [{"name":..., "arm":..., "seed":..., "rounds":..., "topic":..., "budget_usd":..., "driver": "s1_run" (default; every arm via s1_run.py --arm X, no per-arm cases) | "s1_oa" (paid S1-OA seed runs)}]
 """
 import argparse, json, os, subprocess, sys, time
 
@@ -59,7 +59,7 @@ def run_cap(ledger, budget, cap_total, inflight_budgets, score_reserve):
 
 
 def build_cmd(job, out, py, key_file, ledger, cap, resume):
-    drv = job.get("driver", "s1_oa")
+    drv = job.get("driver", "s1_run")
     cmd = [py, "-m", f"omega_harness.{drv}", "--arm", job["arm"], "--seed", str(job["seed"]),
            "--rounds", str(job["rounds"]), "--out", out]
     if job.get("topic"):
@@ -130,7 +130,7 @@ def main(argv=None):
             if ok:
                 infl = sum(float(j.get("budget_usd", 0)) for _, j, _, _ in running.values())
                 led, b = ledger_total(a.ledger), float(job.get("budget_usd", 0))
-                if job.get("driver", "s1_oa") == "s1_oa" and not may_start_usd(led, infl, b, a.cap_total, a.score_reserve):
+                if job.get("driver", "s1_run") == "s1_oa" and not may_start_usd(led, infl, b, a.cap_total, a.score_reserve):
                     log(f"BLOCK {name}: ledger {led:.4f} + inflight {infl} + budget {b} + reserve {a.score_reserve} > cap {a.cap_total}")
                     pending, rc_all = [], 3
                     continue
