@@ -1,4 +1,4 @@
-smoke_s1_ds_bp.*: python -m omega_harness.s2_eval --results <dir> --cache-dir <cache> --judge-dir results/s1_ds/judge --margin-m 0.03221512233751792 --local-model WhereIsAI/UAE-Large-V1 --out results/s2_eval/smoke_s1_ds_bp.json
+smoke_s1_ds_bp.*: python -m omega_harness.s2_eval --results <dir> --cache-dir <cache> --judge-dir results/s1_ds/judge --margin-file results/s2_eval/on_topic_margin_s1_ds.json --local-model WhereIsAI/UAE-Large-V1 --out results/s2_eval/smoke_s1_ds_bp.json
 <dir> held symlinks B_s0 B_s1 B_s2 P_s0 P_s1 P_s2 -> results/s1_ds/transcripts/<same name> (arms B and P only; no D2 or R run exists yet).
 on_topic_margin_s1_ds.*: python tools/s2_eval/on_topic_margin.py --a results/s1_ds/transcripts/A_s{0,1,2} --b results/s1_ds/transcripts/B_s{0,1,2} --cache-dir <cache> --local-model WhereIsAI/UAE-Large-V1 --out results/s2_eval/on_topic_margin_s1_ds.json
 Embedder: WhereIsAI/UAE-Large-V1 snapshot 9c9b2c999b3350cfb3171ed429320668e39b00b8, sentence-transformers 6.1.0, torch 2.12.1+cpu, run locally on pop-os (the hive embedding endpoint key is not on this host).
