@@ -1,0 +1,4 @@
+command (one process per run, OMP_NUM_THREADS=1 MKL_NUM_THREADS=1): PYTHONPATH=. python -m tools.health.replay_b results/s1_ds/transcripts/<B_s0|B_s1|B_s2> --out results/sensor_wiring/b_replay --cache <scratch>/emb_cache (cache from health-logging; bge-small batch-1)
+results/s1_ds/transcripts/B_s0: 897 records, fire novelty 0.146 coherence 0.795 uptake 0.720 closure 0.279, off_topic 0.146; thresholds e0d09d8f13bc
+results/s1_ds/transcripts/B_s1: 933 records, fire novelty 0.260 coherence 0.745 uptake 0.674 closure 0.284, off_topic 0.094; thresholds e0d09d8f13bc
+results/s1_ds/transcripts/B_s2: 895 records, fire novelty 0.375 coherence 0.469 uptake 0.501 closure 0.432, off_topic 0.054; thresholds e0d09d8f13bc

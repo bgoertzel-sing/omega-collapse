@@ -8,7 +8,9 @@ t-2026-12-17-omega-collapse-health-logging, Do 4 and Acceptance 3).
 run: omega_collapse.memgoal.drive_controller.mock_run unchanged (mock agent LLM, mock extractor, HashEmbedder, the
 v2_native core through gc_runner), with the topic added to flags.json. --stub-sensors replaces the sensors with the
 StubSensors fallback, which is what every D2 mock run used before sensors.py reached main (the committed
-evidence/d2-controller/run200a was made that way); without it the run uses NeedSensors, main's default today.
+evidence/d2-controller/run200a was made that way); without it the run uses NeedSensors with the calibrated params of
+results/sensor_calib/thresholds.json (drive_controller.make_sensors; flags.json sensor_params names the file's sha256
+and the params) on hash embeddings (flags.json sensor_embedder says so).
 Afterwards the v2 sqlite stores are deleted (only reviewable files stay) and DIR/decisions.jsonl and DIR/mock_summary.json
 are written.
 
@@ -63,7 +65,7 @@ def run(rounds, seed, out, core="v2_native", stub_sensors=False) -> dict:
     from omega_collapse.memgoal import drive_controller as C
     from omega_collapse.memgoal.smoke import TOPIC
     if stub_sensors:
-        C.make_sensors = lambda sensors, topic_vec: None      # DriveD2 then builds StubSensors (pre-sensors.py)
+        C.make_sensors = lambda sensors, topic_vec, thresholds=None: None   # DriveD2 then builds StubSensors
     r = C.mock_run(rounds, out, seed, core_config={"core": core})
     flags_p = os.path.join(out, "flags.json")
     flags = json.load(open(flags_p, encoding="utf-8"))

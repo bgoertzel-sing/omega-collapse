@@ -21,6 +21,15 @@ Sensors: no sensor module exists on main at c48162f (drive.py takes levels in ob
 function as a parameter, sensors(agent, utterance, agenda) -> {need: level in [0, 1]}, and calls it identically for
 both arms; whoever wires D2's sensors passes the same function to R through the same arm config.
 
+Push sensors (order t-2026-12-17-omega-collapse-sensor-wiring): `sensors` may instead be an object with D2's NeedSensors
+push interface (observe_turn, .levels; omega_collapse/memgoal/sensors.py), which is what dthin.LazyD2 / LazyR build by
+default (omega_collapse.memgoal.drive_controller.make_sensors: NeedSensors with the calibrated params of the thresholds
+file). Then the hook does exactly what D2's controller (drive_controller.DriveD2) does: once per utterance it embeds the
+turn, its new agenda atoms and the open agenda items (sensor_inputs) and calls observe_turn once, logging the same
+"observe" and "sensor" records (observe_records); at each main turn it reads .levels[agent] (levels_for) and passes
+them to Drive.observe before Drive.decide. For R that is sensing only: RandomKindDrive's kind choice is still
+choose_kind_uniform(admissible, rng) and sees no level.
+
 Sensor log (order t-2026-12-17-omega-collapse-health-logging; read by tools/health/reader.py): every successful
 sensor call adds one controller-log record, built by sensor_record() and shared with D2's controller
 (omega_collapse/memgoal/drive_controller.DriveD2) and the arm-B replay (tools/health/replay_b.py):
@@ -71,6 +80,7 @@ class SensorThresholds:
             raise ValueError(f"{path}: no threshold for {missing}")
         self.threshold = {n: float(thr[n]) for n in D.NEEDS}
         self.params = cfg.get("params")
+        self.config = cfg                          # the whole file (e.g. an "embedder" entry naming the calibration model)
 
     def fired(self, levels: dict) -> dict:
         return {n: bool(float(levels[n]) >= self.threshold[n]) for n in D.NEEDS if n in levels}
@@ -114,6 +124,45 @@ def sensor_record(rnd, turn, agent, levels, thresholds, off_topic=None, **extra)
         if v is not None:
             rec[k] = [float(x) for x in v] if hasattr(v, "__len__") and not isinstance(v, (str, dict)) else v
     return rec
+
+def sensor_inputs(emb, ex, agenda):
+    """The vectors D2's push sensors get for one turn besides the turn's own embedding: (atom_vecs, open_vecs).
+    atom_vecs: this turn's new agenda atoms (non-Link, with text; None -> the sensors treat the whole turn as one atom);
+    open_vecs: open proposals and open questions on the agenda after this turn (dead-ended ones excluded)."""
+    new = [a.text for a in (ex.new if ex is not None else []) if a.kind != "Link" and a.text]
+    dead = agenda.dead_targets()
+    opn = [a.text for a in agenda.of("Proposal") + agenda.of("OpenQuestion")    # of(kind, status): one kind per call
+           if a.status == "open" and a.id not in dead and a.text]
+    atom_vecs = list(emb.embed(new)) if new else None
+    open_vecs = list(emb.embed(opn)) if opn else []
+    return atom_vecs, open_vecs
+
+
+def observe_records(utt, obs, n_open, thresholds) -> list:
+    """The two log records of one NeedSensors.observe_turn call: "observe" (as D2 always logged it) and "sensor"
+    (sensor_record: the speaker's level_before, fired flags, off-topic call, sat, level_after)."""
+    return [{"event": "observe", "round": utt["round"], "turn": utt["turn"], "speaker": utt["speaker"],
+             "n_new_atoms": int(obs["n_new_atoms"]), "n_open": int(n_open),
+             "level_before": [float(x) for x in obs["level_before"]],
+             "level_after": [float(x) for x in obs["level_after"]]},
+            sensor_record(utt["round"], utt["turn"], utt["speaker"], obs["level_before"], thresholds,
+                          off_topic=off_topic_call(obs), sat=obs.get("sat"), level_after=obs.get("level_after"))]
+
+
+def levels_for(sensors, agent) -> dict:
+    """{need: level} from push sensors' .levels[agent] (0.5 each before the sensors know the agent)."""
+    lv = sensors.levels.get(agent)
+    if lv is None:
+        return {n: 0.5 for n in D.NEEDS}
+    lv = [float(x) for x in lv]
+    if len(lv) != len(D.NEEDS):
+        raise ValueError(f"sensor levels for {agent} must have shape ({len(D.NEEDS)},), got ({len(lv)},)")
+    return dict(zip(D.NEEDS, lv))
+
+
+def is_push_sensors(sensors) -> bool:
+    return sensors is not None and hasattr(sensors, "observe_turn")
+
 
 # D2's adapter settings, used by both arms (drive.Drive.from_config keys). R ignores explore_rate.
 D2_DRIVE_DEFAULTS = {"core": "v2_native", "explore_rate": 0.1, "cooldown": 3}
@@ -183,16 +232,22 @@ class DriveHook:
     agenda); memory: provider with items(agent) -> [(text, utility)] (FarRecall); drive_config: drive.Drive.from_config
     keys (core, explore_rate, cooldown; the seed is the seed argument); core: optional shared core object (one runner
     for all agents' streams) instead of one per agent; sensors: sensors(agent, utt, agenda) -> {need: level} (plus
-    optional "off_topic" and "sat", logged only) or None; thresholds: the sensor thresholds file for the "fired" flags
-    (path or SensorThresholds; None = the committed results/sensor_calib/thresholds.json)."""
+    optional "off_topic" and "sat", logged only), or push sensors (NeedSensors interface, module docstring), or None;
+    thresholds: the sensor thresholds file for the "fired" flags (path or SensorThresholds; None = the committed
+    results/sensor_calib/thresholds.json); embedder: the vector source of push sensors (default: the extractor's)."""
 
     def __init__(self, agents, extractor, memory=None, *, arm="D2", seed=0, drive_config=None, sensors=None,
-                 core=None, thresholds=None):
+                 core=None, thresholds=None, embedder=None):
         if arm not in ARM_DRIVES:
             raise ValueError(f"arm must be one of {sorted(ARM_DRIVES)}, got {arm!r}")
         self.agents, self.x, self.memory, self.arm, self.seed = list(agents), extractor, memory, arm, seed
         self.sensors = sensors
         self.thresholds = as_thresholds(thresholds) if sensors is not None else None
+        self.push = is_push_sensors(sensors)
+        self.emb = embedder if embedder is not None else getattr(extractor, "embedder", None)
+        if self.push and self.emb is None:
+            raise ValueError("push sensors need an embedder (embedder= or the extractor's)")
+        self.observed = 0
         self.drive_config = {**D2_DRIVE_DEFAULTS, **(drive_config or {}), "seed": seed}
         cls = ARM_DRIVES[arm]
         self.drives = {a: cls.from_config(a, self.drive_config, core=core) for a in self.agents}
@@ -208,12 +263,16 @@ class DriveHook:
 
     def after_utterance(self, utt):
         self._advance(utt["round"])
+        ex = None
         try:
-            self.x.extract(utt)
+            ex = self.x.extract(utt)
         except Exception as e:
             self.log.append({"event": "extract_failed", "round": utt["round"], "turn": utt.get("turn"),
                              "error": f"{type(e).__name__}: {e}"})
         if self.sensors is None:
+            return
+        if self.push:
+            self._observe_push(utt, ex)
             return
         for a in self.agents:
             try:
@@ -225,6 +284,31 @@ class DriveHook:
             except Exception as e:
                 self.log.append({"event": "sensor_failed", "round": utt["round"], "turn": utt.get("turn"),
                                  "agent": a, "error": f"{type(e).__name__}: {e}"})
+
+    def _observe_push(self, utt, ex):
+        """Push sensors: one observe_turn per utterance, as DriveD2._observe (same inputs, same records)."""
+        try:
+            vec = self.emb.embed([utt["text"]])[0]
+            atom_vecs, open_vecs = sensor_inputs(self.emb, ex, self.x.agenda)
+            o = self.sensors.observe_turn(utt["speaker"], vec, open_vecs=open_vecs, atom_vecs=atom_vecs)
+            self.observed += 1
+            self.log.extend(observe_records(utt, o, len(open_vecs), self.thresholds))
+        except Exception as e:
+            self.log.append({"event": "sensor_failed", "round": utt["round"], "turn": utt.get("turn"),
+                             "agent": utt.get("speaker"), "error": f"{type(e).__name__}: {e}"})
+
+    def levels(self, agent):
+        """Push sensors: the agent's current levels (its next turn's level_before); else None."""
+        return levels_for(self.sensors, agent) if self.push else None
+
+    def sensors_ref(self) -> dict:
+        """Run metadata on the sensors: their class, interface, observations, and the params they were built with."""
+        if self.sensors is None:
+            return None
+        return {"sensors": getattr(self.sensors, "name", None) or getattr(self.sensors, "__name__", None)
+                or type(self.sensors).__name__, "interface": "push" if self.push else "function",
+                "observations": self.observed if self.push else None,
+                "params": getattr(self.sensors, "params_ref", None)}
 
     def _memory_items(self, agent):
         if self.memory is None or not hasattr(self.memory, "items"):
@@ -242,6 +326,10 @@ class DriveHook:
         try:
             mem = self._memory_items(agent)
             drv = self.drives[agent]
+            if self.push:                              # as DriveD2.choose_move: current levels, then decide
+                lv = self.levels(agent)
+                rec["levels"] = lv
+                drv.observe(lv)
             d = drv.decide(self.x.agenda, rnd, recall_available=bool(mem))
             rec.update(disposition=d.disposition, core_disposition=getattr(d, "core_disposition", d.disposition),
                        core_proposal=d.proposed, chosen_by=d.chosen_by, kind=d.kind, admissible=sorted(d.admissible),

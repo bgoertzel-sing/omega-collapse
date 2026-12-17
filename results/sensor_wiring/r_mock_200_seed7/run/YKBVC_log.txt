@@ -1,0 +1,1400 @@
+{"round": 1, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on landmarks. Question: how would we measure infrasound?"}
+{"round": 1, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 1, "type": "main_output", "content": "Prediction for P2: removing landmarks shifts headings."}
+{"round": 1, "type": "incoming_msg", "content": "PXFCK: Building on P2, I propose that odour plumes and infrasound share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "GOBOY: Building on P2, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that landmarks and infrasound share one sensor."}
+{"round": 1, "type": "reaction_output", "content": "Building on P4, I propose that starlight and infrasound share one sensor."}
+{"round": 2, "type": "main_output", "content": "Building on P7, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that infrasound and odour plumes share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that magnetite and magnetite share one sensor."}
+{"round": 2, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "GOBOY: Prediction for P5: removing starlight shifts headings."}
+{"round": 2, "type": "reaction_output", "content": "Building on P5, I propose that infrasound and magnetite share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "PXFCK: Objection to P10: birds without cryptochrome still orient."}
+{"round": 3, "type": "reaction_output", "content": "Building on P10, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "GOBOY: Prediction for P6: removing odour plumes shifts headings."}
+{"round": 3, "type": "reaction_output", "content": "Building on P6, I propose that landmarks and odour plumes share one sensor."}
+{"round": 3, "type": "main_output", "content": "Building on P14, I propose that landmarks and starlight share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that infrasound and landmarks share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that magnetite and odour plumes share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "PXFCK: Prediction for P12: removing odour plumes shifts headings."}
+{"round": 4, "type": "reaction_output", "content": "Building on P12, I propose that odour plumes and starlight share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that infrasound and infrasound share one sensor."}
+{"round": 4, "type": "reaction_output", "content": "Building on P7, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 4, "type": "main_output", "content": "Building on P8, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that magnetite and odour plumes share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that magnetite and infrasound share one sensor."}
+{"round": 5, "type": "main_output", "content": "Building on Q2, I propose that starlight and odour plumes share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that infrasound and odour plumes share one sensor."}
+{"round": 5, "type": "reaction_output", "content": "Building on P12, I propose that infrasound and magnetite share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "PXFCK: Objection to P4: birds without cryptochrome still orient."}
+{"round": 5, "type": "reaction_output", "content": "Building on P4, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that starlight and magnetite share one sensor."}
+{"round": 6, "type": "reaction_output", "content": "Building on P7, I propose that infrasound and odour plumes share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "GOBOY: Prediction for P8: removing cryptochrome shifts headings."}
+{"round": 6, "type": "reaction_output", "content": "Building on P8, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 6, "type": "main_output", "content": "Building on P6, I propose that cryptochrome and starlight share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that magnetite and odour plumes share one sensor."}
+{"round": 7, "type": "main_output", "content": "Building on P14, I propose that magnetite and odour plumes share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that starlight and odour plumes share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that magnetite and landmarks share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "PXFCK: Objection to P17: birds without cryptochrome still orient."}
+{"round": 7, "type": "reaction_output", "content": "Building on P17, I propose that landmarks and odour plumes share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "GOBOY: Objection to P3: birds without magnetite still orient."}
+{"round": 7, "type": "reaction_output", "content": "Building on P3, I propose that magnetite and infrasound share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "PXFCK: Objection to P8: birds without cryptochrome still orient."}
+{"round": 8, "type": "reaction_output", "content": "Building on P8, I propose that infrasound and odour plumes share one sensor."}
+{"round": 8, "type": "main_output", "content": "Objection to P19: birds without cryptochrome still orient."}
+{"round": 8, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that infrasound and landmarks share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "GOBOY: Objection to P7: birds without magnetite still orient."}
+{"round": 8, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and odour plumes share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "PXFCK: Objection to P13: birds without infrasound still orient."}
+{"round": 9, "type": "reaction_output", "content": "Building on P13, I propose that landmarks and magnetite share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that starlight and magnetite share one sensor."}
+{"round": 9, "type": "reaction_output", "content": "Building on P12, I propose that odour plumes and magnetite share one sensor."}
+{"round": 9, "type": "main_output", "content": "Building on P8, I propose that starlight and odour plumes share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that starlight and odour plumes share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "GOBOY: Objection to P9: birds without infrasound still orient."}
+{"round": 10, "type": "reaction_output", "content": "Building on P9, I propose that starlight and magnetite share one sensor."}
+{"round": 10, "type": "main_output", "content": "Building on P9, I propose that starlight and magnetite share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "PXFCK: Building on P9, I propose that cryptochrome and starlight share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "GOBOY: Building on P9, I propose that odour plumes and infrasound share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that landmarks and odour plumes share one sensor."}
+{"round": 10, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that starlight and starlight share one sensor."}
+{"round": 11, "type": "reaction_output", "content": "Building on P16, I propose that landmarks and landmarks share one sensor."}
+{"round": 11, "type": "main_output", "content": "Building on P4, I propose that cryptochrome and starlight share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that magnetite and starlight share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that odour plumes and starlight share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 11, "type": "reaction_output", "content": "Building on P6, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that starlight and cryptochrome share one sensor."}
+{"round": 12, "type": "reaction_output", "content": "Building on P19, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 12, "type": "main_output", "content": "Building on P6, I propose that starlight and odour plumes share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that magnetite and landmarks share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "GOBOY: Objection to P21: birds without landmarks still orient."}
+{"round": 12, "type": "reaction_output", "content": "Building on P21, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that landmarks and landmarks share one sensor."}
+{"round": 13, "type": "reaction_output", "content": "Building on P12, I propose that magnetite and starlight share one sensor."}
+{"round": 13, "type": "main_output", "content": "Building on Q1, I propose that magnetite and starlight share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that starlight and landmarks share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that odour plumes and infrasound share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 13, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and cryptochrome share one sensor."}
+{"round": 14, "type": "main_output", "content": "Building on Q2, I propose that landmarks and infrasound share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and cryptochrome share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that infrasound and odour plumes share one sensor."}
+{"round": 14, "type": "reaction_output", "content": "Building on P6, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "PXFCK: Prediction for P10: removing starlight shifts headings."}
+{"round": 14, "type": "reaction_output", "content": "Building on P10, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 15, "type": "main_output", "content": "Objection to P20: birds without landmarks still orient."}
+{"round": 15, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that odour plumes and starlight share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that magnetite and magnetite share one sensor."}
+{"round": 15, "type": "reaction_output", "content": "Building on P13, I propose that starlight and landmarks share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 15, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 16, "type": "main_output", "content": "Building on Q2, I propose that magnetite and starlight share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and starlight share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "PXFCK: Prediction for P3: removing landmarks shifts headings."}
+{"round": 16, "type": "reaction_output", "content": "Building on P3, I propose that magnetite and odour plumes share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "GOBOY: Objection to P14: birds without infrasound still orient."}
+{"round": 16, "type": "reaction_output", "content": "Building on P14, I propose that infrasound and infrasound share one sensor."}
+{"round": 17, "type": "main_output", "content": "Building on Q1, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that odour plumes and landmarks share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that magnetite and starlight share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "GOBOY: Prediction for P18: removing starlight shifts headings."}
+{"round": 17, "type": "reaction_output", "content": "Building on P18, I propose that infrasound and odour plumes share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "PXFCK: Prediction for P19: removing cryptochrome shifts headings."}
+{"round": 17, "type": "reaction_output", "content": "Building on P19, I propose that infrasound and magnetite share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that starlight and starlight share one sensor."}
+{"round": 18, "type": "reaction_output", "content": "Building on Q2, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "GOBOY: Objection to P12: birds without odour plumes still orient."}
+{"round": 18, "type": "reaction_output", "content": "Building on P12, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 18, "type": "main_output", "content": "Building on P14, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that magnetite and landmarks share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that starlight and starlight share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that landmarks and infrasound share one sensor."}
+{"round": 19, "type": "reaction_output", "content": "Building on P6, I propose that magnetite and infrasound share one sensor."}
+{"round": 19, "type": "main_output", "content": "Prediction for P4: removing magnetite shifts headings."}
+{"round": 19, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that infrasound and landmarks share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that magnetite and odour plumes share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 19, "type": "reaction_output", "content": "Building on P13, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that odour plumes and landmarks share one sensor."}
+{"round": 20, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and landmarks share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that starlight and landmarks share one sensor."}
+{"round": 20, "type": "reaction_output", "content": "Building on P12, I propose that starlight and cryptochrome share one sensor."}
+{"round": 20, "type": "main_output", "content": "Building on P20, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that magnetite and infrasound share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 21, "type": "main_output", "content": "Building on P4, I propose that cryptochrome and starlight share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that infrasound and odour plumes share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "PXFCK: Objection to P16: birds without infrasound still orient."}
+{"round": 21, "type": "reaction_output", "content": "Building on P16, I propose that odour plumes and landmarks share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that starlight and starlight share one sensor."}
+{"round": 21, "type": "reaction_output", "content": "Building on P8, I propose that infrasound and odour plumes share one sensor."}
+{"round": 22, "type": "main_output", "content": "Building on P3, I propose that magnetite and odour plumes share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that starlight and infrasound share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that infrasound and landmarks share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "GOBOY: Prediction for P15: removing magnetite shifts headings."}
+{"round": 22, "type": "reaction_output", "content": "Building on P15, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 22, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and starlight share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that infrasound and starlight share one sensor."}
+{"round": 23, "type": "reaction_output", "content": "Building on P12, I propose that starlight and infrasound share one sensor."}
+{"round": 23, "type": "main_output", "content": "Prediction for P11: removing infrasound shifts headings."}
+{"round": 23, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that starlight and cryptochrome share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that magnetite and starlight share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that landmarks and magnetite share one sensor."}
+{"round": 23, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and starlight share one sensor."}
+{"round": 24, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 24, "type": "reaction_output", "content": "Building on P10, I propose that landmarks and infrasound share one sensor."}
+{"round": 24, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 24, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and magnetite share one sensor."}
+{"round": 24, "type": "main_output", "content": "Prediction for P14: removing starlight shifts headings."}
+{"round": 24, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that odour plumes and starlight share one sensor."}
+{"round": 24, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that infrasound and starlight share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "GOBOY: Prediction for P7: removing starlight shifts headings."}
+{"round": 25, "type": "reaction_output", "content": "Building on P7, I propose that infrasound and landmarks share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "PXFCK: Objection to P6: birds without odour plumes still orient."}
+{"round": 25, "type": "reaction_output", "content": "Building on P6, I propose that infrasound and infrasound share one sensor."}
+{"round": 25, "type": "main_output", "content": "Building on P16, I propose that starlight and starlight share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that infrasound and infrasound share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 26, "type": "incoming_msg", "content": "GOBOY: Prediction for P13: removing starlight shifts headings."}
+{"round": 26, "type": "reaction_output", "content": "Building on P13, I propose that magnetite and starlight share one sensor."}
+{"round": 26, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that magnetite and infrasound share one sensor."}
+{"round": 26, "type": "reaction_output", "content": "Building on P14, I propose that landmarks and infrasound share one sensor."}
+{"round": 26, "type": "main_output", "content": "Objection to P5: birds without odour plumes still orient."}
+{"round": 26, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that starlight and infrasound share one sensor."}
+{"round": 26, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that infrasound and magnetite share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 27, "type": "reaction_output", "content": "Building on P18, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 27, "type": "main_output", "content": "Building on Q1, I propose that magnetite and odour plumes share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that odour plumes and magnetite share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "PXFCK: Objection to P15: birds without landmarks still orient."}
+{"round": 27, "type": "reaction_output", "content": "Building on P15, I propose that landmarks and infrasound share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and magnetite share one sensor."}
+{"round": 28, "type": "reaction_output", "content": "Building on Q2, I propose that odour plumes and infrasound share one sensor."}
+{"round": 28, "type": "main_output", "content": "Building on Q2, I propose that odour plumes and starlight share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that infrasound and starlight share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and odour plumes share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that infrasound and infrasound share one sensor."}
+{"round": 28, "type": "reaction_output", "content": "Building on Q2, I propose that odour plumes and infrasound share one sensor."}
+{"round": 29, "type": "main_output", "content": "Objection to P11: birds without odour plumes still orient."}
+{"round": 29, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that infrasound and odour plumes share one sensor."}
+{"round": 29, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 29, "type": "incoming_msg", "content": "PXFCK: Prediction for P17: removing infrasound shifts headings."}
+{"round": 29, "type": "reaction_output", "content": "Building on P17, I propose that starlight and cryptochrome share one sensor."}
+{"round": 29, "type": "incoming_msg", "content": "GOBOY: Objection to P22: birds without infrasound still orient."}
+{"round": 29, "type": "reaction_output", "content": "Building on P22, I propose that landmarks and landmarks share one sensor."}
+{"round": 30, "type": "main_output", "content": "Objection to P18: birds without odour plumes still orient."}
+{"round": 30, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that infrasound and odour plumes share one sensor."}
+{"round": 30, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that landmarks and infrasound share one sensor."}
+{"round": 30, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that odour plumes and infrasound share one sensor."}
+{"round": 30, "type": "reaction_output", "content": "Building on P7, I propose that odour plumes and landmarks share one sensor."}
+{"round": 30, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 30, "type": "reaction_output", "content": "Building on Q2, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 31, "type": "main_output", "content": "Prediction for P16: removing cryptochrome shifts headings."}
+{"round": 31, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that magnetite and starlight share one sensor."}
+{"round": 31, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that magnetite and infrasound share one sensor."}
+{"round": 31, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that starlight and cryptochrome share one sensor."}
+{"round": 31, "type": "reaction_output", "content": "Building on P10, I propose that landmarks and landmarks share one sensor."}
+{"round": 31, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that starlight and infrasound share one sensor."}
+{"round": 31, "type": "reaction_output", "content": "Building on P10, I propose that magnetite and infrasound share one sensor."}
+{"round": 32, "type": "main_output", "content": "Objection to P2: birds without infrasound still orient."}
+{"round": 32, "type": "incoming_msg", "content": "PXFCK: Building on P2, I propose that landmarks and magnetite share one sensor."}
+{"round": 32, "type": "incoming_msg", "content": "GOBOY: Building on P2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 32, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that odour plumes and magnetite share one sensor."}
+{"round": 32, "type": "reaction_output", "content": "Building on P8, I propose that landmarks and landmarks share one sensor."}
+{"round": 32, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that starlight and odour plumes share one sensor."}
+{"round": 32, "type": "reaction_output", "content": "Building on P21, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 33, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that odour plumes and infrasound share one sensor."}
+{"round": 33, "type": "reaction_output", "content": "Building on P4, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 33, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that landmarks and odour plumes share one sensor."}
+{"round": 33, "type": "reaction_output", "content": "Building on Q1, I propose that starlight and cryptochrome share one sensor."}
+{"round": 33, "type": "main_output", "content": "Building on P4, I propose that infrasound and odour plumes share one sensor."}
+{"round": 33, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that starlight and magnetite share one sensor."}
+{"round": 33, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that infrasound and landmarks share one sensor."}
+{"round": 34, "type": "main_output", "content": "Building on Q2, I propose that starlight and landmarks share one sensor."}
+{"round": 34, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and odour plumes share one sensor."}
+{"round": 34, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that landmarks and odour plumes share one sensor."}
+{"round": 34, "type": "incoming_msg", "content": "GOBOY: Prediction for P9: removing magnetite shifts headings."}
+{"round": 34, "type": "reaction_output", "content": "Building on P9, I propose that landmarks and starlight share one sensor."}
+{"round": 34, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that landmarks and landmarks share one sensor."}
+{"round": 34, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 35, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that starlight and starlight share one sensor."}
+{"round": 35, "type": "reaction_output", "content": "Building on Q1, I propose that landmarks and landmarks share one sensor."}
+{"round": 35, "type": "main_output", "content": "Building on Q2, I propose that magnetite and landmarks share one sensor."}
+{"round": 35, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that starlight and infrasound share one sensor."}
+{"round": 35, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that landmarks and landmarks share one sensor."}
+{"round": 35, "type": "incoming_msg", "content": "GOBOY: Prediction for P20: removing infrasound shifts headings."}
+{"round": 35, "type": "reaction_output", "content": "Building on P20, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 36, "type": "incoming_msg", "content": "GOBOY: Prediction for P21: removing odour plumes shifts headings."}
+{"round": 36, "type": "reaction_output", "content": "Building on P21, I propose that landmarks and infrasound share one sensor."}
+{"round": 36, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 36, "type": "reaction_output", "content": "Building on Q2, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 36, "type": "main_output", "content": "Building on P4, I propose that magnetite and odour plumes share one sensor."}
+{"round": 36, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that odour plumes and infrasound share one sensor."}
+{"round": 36, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 37, "type": "main_output", "content": "Building on P7, I propose that infrasound and starlight share one sensor."}
+{"round": 37, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that starlight and magnetite share one sensor."}
+{"round": 37, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that landmarks and odour plumes share one sensor."}
+{"round": 37, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that landmarks and landmarks share one sensor."}
+{"round": 37, "type": "reaction_output", "content": "Building on P5, I propose that infrasound and landmarks share one sensor."}
+{"round": 37, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that infrasound and magnetite share one sensor."}
+{"round": 37, "type": "reaction_output", "content": "Building on P14, I propose that landmarks and odour plumes share one sensor."}
+{"round": 38, "type": "main_output", "content": "Building on P18, I propose that landmarks and landmarks share one sensor."}
+{"round": 38, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 38, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that odour plumes and starlight share one sensor."}
+{"round": 38, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that starlight and odour plumes share one sensor."}
+{"round": 38, "type": "reaction_output", "content": "Building on P14, I propose that magnetite and odour plumes share one sensor."}
+{"round": 38, "type": "incoming_msg", "content": "PXFCK: Building on P9, I propose that starlight and odour plumes share one sensor."}
+{"round": 38, "type": "reaction_output", "content": "Building on P9, I propose that landmarks and magnetite share one sensor."}
+{"round": 39, "type": "main_output", "content": "Building on Q2, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 39, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that starlight and starlight share one sensor."}
+{"round": 39, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that infrasound and starlight share one sensor."}
+{"round": 39, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that landmarks and magnetite share one sensor."}
+{"round": 39, "type": "reaction_output", "content": "Building on P16, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 39, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that starlight and odour plumes share one sensor."}
+{"round": 39, "type": "reaction_output", "content": "Building on Q1, I propose that odour plumes and infrasound share one sensor."}
+{"round": 40, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 40, "type": "reaction_output", "content": "Building on Q2, I propose that landmarks and magnetite share one sensor."}
+{"round": 40, "type": "incoming_msg", "content": "PXFCK: Prediction for P22: removing starlight shifts headings."}
+{"round": 40, "type": "reaction_output", "content": "Building on P22, I propose that landmarks and landmarks share one sensor."}
+{"round": 40, "type": "main_output", "content": "Building on Q2, I propose that infrasound and starlight share one sensor."}
+{"round": 40, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and landmarks share one sensor."}
+{"round": 40, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and landmarks share one sensor."}
+{"round": 41, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that starlight and starlight share one sensor."}
+{"round": 41, "type": "reaction_output", "content": "Building on P3, I propose that magnetite and odour plumes share one sensor."}
+{"round": 41, "type": "main_output", "content": "Building on P6, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 41, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that landmarks and landmarks share one sensor."}
+{"round": 41, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 41, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that landmarks and starlight share one sensor."}
+{"round": 41, "type": "reaction_output", "content": "Building on P12, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 42, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 42, "type": "reaction_output", "content": "Building on P11, I propose that starlight and odour plumes share one sensor."}
+{"round": 42, "type": "main_output", "content": "Building on Q1, I propose that landmarks and odour plumes share one sensor."}
+{"round": 42, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that starlight and odour plumes share one sensor."}
+{"round": 42, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 42, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that starlight and cryptochrome share one sensor."}
+{"round": 42, "type": "reaction_output", "content": "Building on P21, I propose that starlight and landmarks share one sensor."}
+{"round": 43, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that cryptochrome and starlight share one sensor."}
+{"round": 43, "type": "reaction_output", "content": "Building on P16, I propose that odour plumes and landmarks share one sensor."}
+{"round": 43, "type": "main_output", "content": "Building on Q2, I propose that magnetite and odour plumes share one sensor."}
+{"round": 43, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 43, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 43, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that odour plumes and starlight share one sensor."}
+{"round": 43, "type": "reaction_output", "content": "Building on P17, I propose that landmarks and landmarks share one sensor."}
+{"round": 44, "type": "incoming_msg", "content": "GOBOY: Building on P9, I propose that landmarks and landmarks share one sensor."}
+{"round": 44, "type": "reaction_output", "content": "Building on P9, I propose that odour plumes and starlight share one sensor."}
+{"round": 44, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 44, "type": "reaction_output", "content": "Building on P22, I propose that infrasound and starlight share one sensor."}
+{"round": 44, "type": "main_output", "content": "Building on Q2, I propose that magnetite and odour plumes share one sensor."}
+{"round": 44, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that infrasound and magnetite share one sensor."}
+{"round": 44, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that magnetite and landmarks share one sensor."}
+{"round": 45, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that starlight and landmarks share one sensor."}
+{"round": 45, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and starlight share one sensor."}
+{"round": 45, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that starlight and odour plumes share one sensor."}
+{"round": 45, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and infrasound share one sensor."}
+{"round": 45, "type": "main_output", "content": "Building on P11, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 45, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that magnetite and magnetite share one sensor."}
+{"round": 45, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 46, "type": "main_output", "content": "Building on P21, I propose that infrasound and landmarks share one sensor."}
+{"round": 46, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that infrasound and odour plumes share one sensor."}
+{"round": 46, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 46, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that infrasound and magnetite share one sensor."}
+{"round": 46, "type": "reaction_output", "content": "Building on P8, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 46, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that infrasound and landmarks share one sensor."}
+{"round": 46, "type": "reaction_output", "content": "Building on P10, I propose that infrasound and odour plumes share one sensor."}
+{"round": 47, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that infrasound and odour plumes share one sensor."}
+{"round": 47, "type": "reaction_output", "content": "Building on P10, I propose that infrasound and magnetite share one sensor."}
+{"round": 47, "type": "main_output", "content": "Building on Q1, I propose that landmarks and magnetite share one sensor."}
+{"round": 47, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that odour plumes and magnetite share one sensor."}
+{"round": 47, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 47, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that landmarks and landmarks share one sensor."}
+{"round": 47, "type": "reaction_output", "content": "Building on P7, I propose that infrasound and odour plumes share one sensor."}
+{"round": 48, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that starlight and starlight share one sensor."}
+{"round": 48, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 48, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that odour plumes and infrasound share one sensor."}
+{"round": 48, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 48, "type": "main_output", "content": "Building on Q2, I propose that landmarks and magnetite share one sensor."}
+{"round": 48, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that starlight and landmarks share one sensor."}
+{"round": 48, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 49, "type": "main_output", "content": "Building on P20, I propose that starlight and landmarks share one sensor."}
+{"round": 49, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that magnetite and starlight share one sensor."}
+{"round": 49, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that odour plumes and starlight share one sensor."}
+{"round": 49, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that odour plumes and magnetite share one sensor."}
+{"round": 49, "type": "reaction_output", "content": "Building on P19, I propose that infrasound and infrasound share one sensor."}
+{"round": 49, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 49, "type": "reaction_output", "content": "Building on P17, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 50, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that landmarks and odour plumes share one sensor."}
+{"round": 50, "type": "reaction_output", "content": "Building on P6, I propose that odour plumes and magnetite share one sensor."}
+{"round": 50, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that magnetite and odour plumes share one sensor."}
+{"round": 50, "type": "reaction_output", "content": "Building on Q1, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 50, "type": "main_output", "content": "Building on P20, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 50, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 50, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that magnetite and magnetite share one sensor."}
+{"round": 51, "type": "main_output", "content": "Building on P3, I propose that magnetite and starlight share one sensor."}
+{"round": 51, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 51, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that magnetite and starlight share one sensor."}
+{"round": 51, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and magnetite share one sensor."}
+{"round": 51, "type": "reaction_output", "content": "Building on P8, I propose that magnetite and odour plumes share one sensor."}
+{"round": 51, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that landmarks and odour plumes share one sensor."}
+{"round": 51, "type": "reaction_output", "content": "Building on P18, I propose that starlight and odour plumes share one sensor."}
+{"round": 52, "type": "main_output", "content": "I propose that birds rely on infrasound. Question: how would we measure cryptochrome?"}
+{"round": 52, "type": "incoming_msg", "content": "PXFCK: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 52, "type": "incoming_msg", "content": "GOBOY: I propose that birds rely on cryptochrome. Question: how would we measure landmarks?"}
+{"round": 52, "type": "incoming_msg", "content": "PXFCK: Prediction for P23: removing odour plumes shifts headings."}
+{"round": 52, "type": "reaction_output", "content": "Building on P23, I propose that magnetite and infrasound share one sensor."}
+{"round": 52, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that landmarks and starlight share one sensor."}
+{"round": 52, "type": "reaction_output", "content": "Building on P13, I propose that infrasound and magnetite share one sensor."}
+{"round": 53, "type": "main_output", "content": "Building on P11, I propose that infrasound and magnetite share one sensor."}
+{"round": 53, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that cryptochrome and starlight share one sensor."}
+{"round": 53, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that landmarks and magnetite share one sensor."}
+{"round": 53, "type": "incoming_msg", "content": "GOBOY: Prediction for P24: removing landmarks shifts headings."}
+{"round": 53, "type": "reaction_output", "content": "Building on P24, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 53, "type": "incoming_msg", "content": "PXFCK: Objection to P24: birds without magnetite still orient."}
+{"round": 53, "type": "reaction_output", "content": "Building on P24, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 54, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 54, "type": "reaction_output", "content": "Building on P21, I propose that starlight and landmarks share one sensor."}
+{"round": 54, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 54, "type": "reaction_output", "content": "Building on P16, I propose that cryptochrome and starlight share one sensor."}
+{"round": 54, "type": "main_output", "content": "Building on P3, I propose that starlight and odour plumes share one sensor."}
+{"round": 54, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that odour plumes and landmarks share one sensor."}
+{"round": 54, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 55, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that odour plumes and starlight share one sensor."}
+{"round": 55, "type": "reaction_output", "content": "Building on P8, I propose that magnetite and starlight share one sensor."}
+{"round": 55, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 55, "type": "reaction_output", "content": "Building on P15, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 55, "type": "main_output", "content": "Building on Q1, I propose that infrasound and starlight share one sensor."}
+{"round": 55, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that magnetite and infrasound share one sensor."}
+{"round": 55, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that odour plumes and infrasound share one sensor."}
+{"round": 56, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that starlight and landmarks share one sensor."}
+{"round": 56, "type": "reaction_output", "content": "Building on P7, I propose that cryptochrome and starlight share one sensor."}
+{"round": 56, "type": "incoming_msg", "content": "GOBOY: Objection to P23: birds without odour plumes still orient."}
+{"round": 56, "type": "reaction_output", "content": "Building on P23, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 56, "type": "main_output", "content": "Building on P3, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 56, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that infrasound and odour plumes share one sensor."}
+{"round": 56, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that cryptochrome and starlight share one sensor."}
+{"round": 57, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that magnetite and magnetite share one sensor."}
+{"round": 57, "type": "reaction_output", "content": "Building on P4, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 57, "type": "main_output", "content": "Building on P14, I propose that infrasound and magnetite share one sensor."}
+{"round": 57, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 57, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 57, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that infrasound and magnetite share one sensor."}
+{"round": 57, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and starlight share one sensor."}
+{"round": 58, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that odour plumes and magnetite share one sensor."}
+{"round": 58, "type": "reaction_output", "content": "Building on P13, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 58, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that odour plumes and landmarks share one sensor."}
+{"round": 58, "type": "reaction_output", "content": "Building on P15, I propose that infrasound and landmarks share one sensor."}
+{"round": 58, "type": "main_output", "content": "Building on P11, I propose that landmarks and landmarks share one sensor."}
+{"round": 58, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that infrasound and infrasound share one sensor."}
+{"round": 58, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that cryptochrome and starlight share one sensor."}
+{"round": 59, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 59, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 59, "type": "main_output", "content": "Building on P3, I propose that starlight and infrasound share one sensor."}
+{"round": 59, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that landmarks and starlight share one sensor."}
+{"round": 59, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 59, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 59, "type": "reaction_output", "content": "Building on P8, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 60, "type": "main_output", "content": "Building on P17, I propose that magnetite and infrasound share one sensor."}
+{"round": 60, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that landmarks and landmarks share one sensor."}
+{"round": 60, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that landmarks and odour plumes share one sensor."}
+{"round": 60, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that infrasound and landmarks share one sensor."}
+{"round": 60, "type": "reaction_output", "content": "Building on Q4, I propose that magnetite and magnetite share one sensor."}
+{"round": 60, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and landmarks share one sensor."}
+{"round": 60, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and odour plumes share one sensor."}
+{"round": 61, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and infrasound share one sensor."}
+{"round": 61, "type": "reaction_output", "content": "Building on P8, I propose that landmarks and odour plumes share one sensor."}
+{"round": 61, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 61, "type": "reaction_output", "content": "Building on P6, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 61, "type": "main_output", "content": "Building on P13, I propose that infrasound and starlight share one sensor."}
+{"round": 61, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that landmarks and starlight share one sensor."}
+{"round": 61, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that cryptochrome and starlight share one sensor."}
+{"round": 62, "type": "main_output", "content": "Building on P19, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 62, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that infrasound and magnetite share one sensor."}
+{"round": 62, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 62, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and magnetite share one sensor."}
+{"round": 62, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and magnetite share one sensor."}
+{"round": 62, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that starlight and starlight share one sensor."}
+{"round": 62, "type": "reaction_output", "content": "Building on P17, I propose that starlight and magnetite share one sensor."}
+{"round": 63, "type": "main_output", "content": "Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 63, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and starlight share one sensor."}
+{"round": 63, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that infrasound and odour plumes share one sensor."}
+{"round": 63, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 63, "type": "reaction_output", "content": "Building on P18, I propose that magnetite and starlight share one sensor."}
+{"round": 63, "type": "incoming_msg", "content": "GOBOY: Building on P24, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 63, "type": "reaction_output", "content": "Building on P24, I propose that magnetite and magnetite share one sensor."}
+{"round": 64, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and cryptochrome share one sensor."}
+{"round": 64, "type": "reaction_output", "content": "Building on P8, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 64, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 64, "type": "reaction_output", "content": "Building on P12, I propose that magnetite and odour plumes share one sensor."}
+{"round": 64, "type": "main_output", "content": "Building on P4, I propose that infrasound and starlight share one sensor."}
+{"round": 64, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that infrasound and magnetite share one sensor."}
+{"round": 64, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that infrasound and starlight share one sensor."}
+{"round": 65, "type": "main_output", "content": "Building on Q4, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 65, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that odour plumes and starlight share one sensor."}
+{"round": 65, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that infrasound and magnetite share one sensor."}
+{"round": 65, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that magnetite and odour plumes share one sensor."}
+{"round": 65, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and odour plumes share one sensor."}
+{"round": 65, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 65, "type": "reaction_output", "content": "Building on Q3, I propose that odour plumes and starlight share one sensor."}
+{"round": 66, "type": "main_output", "content": "Building on P21, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 66, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that infrasound and infrasound share one sensor."}
+{"round": 66, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that infrasound and odour plumes share one sensor."}
+{"round": 66, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 66, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and starlight share one sensor."}
+{"round": 66, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that starlight and cryptochrome share one sensor."}
+{"round": 66, "type": "reaction_output", "content": "Building on P22, I propose that odour plumes and magnetite share one sensor."}
+{"round": 67, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 67, "type": "reaction_output", "content": "Building on P6, I propose that magnetite and infrasound share one sensor."}
+{"round": 67, "type": "main_output", "content": "Building on P3, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 67, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 67, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that magnetite and starlight share one sensor."}
+{"round": 67, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that infrasound and infrasound share one sensor."}
+{"round": 67, "type": "reaction_output", "content": "Building on P8, I propose that starlight and infrasound share one sensor."}
+{"round": 68, "type": "main_output", "content": "Building on P11, I propose that infrasound and magnetite share one sensor."}
+{"round": 68, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that landmarks and starlight share one sensor."}
+{"round": 68, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that landmarks and odour plumes share one sensor."}
+{"round": 68, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that infrasound and magnetite share one sensor."}
+{"round": 68, "type": "reaction_output", "content": "Building on Q3, I propose that infrasound and landmarks share one sensor."}
+{"round": 68, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 68, "type": "reaction_output", "content": "Building on P4, I propose that starlight and magnetite share one sensor."}
+{"round": 69, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that landmarks and infrasound share one sensor."}
+{"round": 69, "type": "reaction_output", "content": "Building on Q3, I propose that starlight and landmarks share one sensor."}
+{"round": 69, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that odour plumes and infrasound share one sensor."}
+{"round": 69, "type": "reaction_output", "content": "Building on Q4, I propose that starlight and odour plumes share one sensor."}
+{"round": 69, "type": "main_output", "content": "Building on P19, I propose that landmarks and starlight share one sensor."}
+{"round": 69, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and starlight share one sensor."}
+{"round": 69, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 70, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that landmarks and landmarks share one sensor."}
+{"round": 70, "type": "reaction_output", "content": "Building on Q4, I propose that magnetite and odour plumes share one sensor."}
+{"round": 70, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 70, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and magnetite share one sensor."}
+{"round": 70, "type": "main_output", "content": "Building on P18, I propose that starlight and starlight share one sensor."}
+{"round": 70, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 70, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that landmarks and landmarks share one sensor."}
+{"round": 71, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that landmarks and starlight share one sensor."}
+{"round": 71, "type": "reaction_output", "content": "Building on P15, I propose that infrasound and infrasound share one sensor."}
+{"round": 71, "type": "main_output", "content": "Building on P3, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 71, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that magnetite and magnetite share one sensor."}
+{"round": 71, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that odour plumes and starlight share one sensor."}
+{"round": 71, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 71, "type": "reaction_output", "content": "Building on P19, I propose that landmarks and infrasound share one sensor."}
+{"round": 72, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that starlight and landmarks share one sensor."}
+{"round": 72, "type": "reaction_output", "content": "Building on P19, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 72, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and magnetite share one sensor."}
+{"round": 72, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and infrasound share one sensor."}
+{"round": 72, "type": "main_output", "content": "Building on Q4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 72, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that infrasound and magnetite share one sensor."}
+{"round": 72, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that landmarks and starlight share one sensor."}
+{"round": 73, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that magnetite and odour plumes share one sensor."}
+{"round": 73, "type": "reaction_output", "content": "Building on P19, I propose that odour plumes and landmarks share one sensor."}
+{"round": 73, "type": "main_output", "content": "Building on Q3, I propose that starlight and cryptochrome share one sensor."}
+{"round": 73, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that odour plumes and starlight share one sensor."}
+{"round": 73, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that odour plumes and landmarks share one sensor."}
+{"round": 73, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 73, "type": "reaction_output", "content": "Building on P20, I propose that cryptochrome and starlight share one sensor."}
+{"round": 74, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 74, "type": "reaction_output", "content": "Building on P18, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 74, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that starlight and cryptochrome share one sensor."}
+{"round": 74, "type": "reaction_output", "content": "Building on P12, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 74, "type": "main_output", "content": "Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 74, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that infrasound and odour plumes share one sensor."}
+{"round": 74, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that starlight and landmarks share one sensor."}
+{"round": 75, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that odour plumes and starlight share one sensor."}
+{"round": 75, "type": "reaction_output", "content": "Building on Q3, I propose that starlight and cryptochrome share one sensor."}
+{"round": 75, "type": "main_output", "content": "Building on Q1, I propose that odour plumes and starlight share one sensor."}
+{"round": 75, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that starlight and landmarks share one sensor."}
+{"round": 75, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that magnetite and infrasound share one sensor."}
+{"round": 75, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that landmarks and odour plumes share one sensor."}
+{"round": 75, "type": "reaction_output", "content": "Building on P3, I propose that odour plumes and landmarks share one sensor."}
+{"round": 76, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that infrasound and landmarks share one sensor."}
+{"round": 76, "type": "reaction_output", "content": "Building on P20, I propose that infrasound and odour plumes share one sensor."}
+{"round": 76, "type": "main_output", "content": "Building on Q2, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 76, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and infrasound share one sensor."}
+{"round": 76, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and starlight share one sensor."}
+{"round": 76, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 76, "type": "reaction_output", "content": "Building on P10, I propose that starlight and starlight share one sensor."}
+{"round": 77, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that infrasound and odour plumes share one sensor."}
+{"round": 77, "type": "reaction_output", "content": "Building on Q4, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 77, "type": "main_output", "content": "Building on Q3, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 77, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that starlight and starlight share one sensor."}
+{"round": 77, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that landmarks and landmarks share one sensor."}
+{"round": 77, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and cryptochrome share one sensor."}
+{"round": 77, "type": "reaction_output", "content": "Building on P8, I propose that infrasound and infrasound share one sensor."}
+{"round": 78, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that starlight and odour plumes share one sensor."}
+{"round": 78, "type": "reaction_output", "content": "Building on Q4, I propose that infrasound and landmarks share one sensor."}
+{"round": 78, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that cryptochrome and starlight share one sensor."}
+{"round": 78, "type": "reaction_output", "content": "Building on Q3, I propose that odour plumes and infrasound share one sensor."}
+{"round": 78, "type": "main_output", "content": "Building on P7, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 78, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that landmarks and odour plumes share one sensor."}
+{"round": 78, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that infrasound and starlight share one sensor."}
+{"round": 79, "type": "main_output", "content": "Building on P19, I propose that starlight and magnetite share one sensor."}
+{"round": 79, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 79, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 79, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 79, "type": "reaction_output", "content": "I propose that birds rely on starlight. Question: how would we measure landmarks?"}
+{"round": 79, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that odour plumes and infrasound share one sensor."}
+{"round": 79, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and starlight share one sensor."}
+{"round": 80, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that infrasound and magnetite share one sensor."}
+{"round": 80, "type": "reaction_output", "content": "Building on Q1, I propose that infrasound and infrasound share one sensor."}
+{"round": 80, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that starlight and cryptochrome share one sensor."}
+{"round": 80, "type": "reaction_output", "content": "Building on P4, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 80, "type": "main_output", "content": "Prediction for P25: removing starlight shifts headings."}
+{"round": 80, "type": "incoming_msg", "content": "PXFCK: Building on P25, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 80, "type": "incoming_msg", "content": "GOBOY: Building on P25, I propose that magnetite and landmarks share one sensor."}
+{"round": 81, "type": "main_output", "content": "Building on Q2, I propose that infrasound and infrasound share one sensor."}
+{"round": 81, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 81, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 81, "type": "incoming_msg", "content": "GOBOY: Objection to P25: birds without odour plumes still orient."}
+{"round": 81, "type": "reaction_output", "content": "Building on P25, I propose that infrasound and odour plumes share one sensor."}
+{"round": 81, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 81, "type": "reaction_output", "content": "Building on P4, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 82, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that magnetite and odour plumes share one sensor."}
+{"round": 82, "type": "reaction_output", "content": "Building on P18, I propose that starlight and starlight share one sensor."}
+{"round": 82, "type": "main_output", "content": "Building on P6, I propose that magnetite and odour plumes share one sensor."}
+{"round": 82, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that infrasound and magnetite share one sensor."}
+{"round": 82, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that odour plumes and infrasound share one sensor."}
+{"round": 82, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 82, "type": "reaction_output", "content": "Building on Q2, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 83, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that landmarks and infrasound share one sensor."}
+{"round": 83, "type": "reaction_output", "content": "Building on P10, I propose that starlight and infrasound share one sensor."}
+{"round": 83, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that odour plumes and magnetite share one sensor."}
+{"round": 83, "type": "reaction_output", "content": "Building on P20, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 83, "type": "main_output", "content": "Building on Q3, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 83, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 83, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that odour plumes and landmarks share one sensor."}
+{"round": 84, "type": "main_output", "content": "Building on Q4, I propose that magnetite and starlight share one sensor."}
+{"round": 84, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that starlight and cryptochrome share one sensor."}
+{"round": 84, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 84, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that odour plumes and infrasound share one sensor."}
+{"round": 84, "type": "reaction_output", "content": "Building on Q5, I propose that starlight and starlight share one sensor."}
+{"round": 84, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that cryptochrome and starlight share one sensor."}
+{"round": 84, "type": "reaction_output", "content": "Building on P4, I propose that starlight and magnetite share one sensor."}
+{"round": 85, "type": "main_output", "content": "Building on Q2, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 85, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and magnetite share one sensor."}
+{"round": 85, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 85, "type": "incoming_msg", "content": "GOBOY: Building on P9, I propose that landmarks and landmarks share one sensor."}
+{"round": 85, "type": "reaction_output", "content": "Building on P9, I propose that odour plumes and starlight share one sensor."}
+{"round": 85, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 85, "type": "reaction_output", "content": "Building on P19, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 86, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 86, "type": "reaction_output", "content": "Building on Q3, I propose that infrasound and magnetite share one sensor."}
+{"round": 86, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 86, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 86, "type": "main_output", "content": "Building on P3, I propose that landmarks and infrasound share one sensor."}
+{"round": 86, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 86, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that cryptochrome and starlight share one sensor."}
+{"round": 87, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 87, "type": "reaction_output", "content": "Building on P10, I propose that starlight and infrasound share one sensor."}
+{"round": 87, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that landmarks and magnetite share one sensor."}
+{"round": 87, "type": "reaction_output", "content": "Building on Q4, I propose that odour plumes and starlight share one sensor."}
+{"round": 87, "type": "main_output", "content": "Building on P8, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 87, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and cryptochrome share one sensor."}
+{"round": 87, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that landmarks and magnetite share one sensor."}
+{"round": 88, "type": "main_output", "content": "Building on Q5, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 88, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 88, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that infrasound and infrasound share one sensor."}
+{"round": 88, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that starlight and landmarks share one sensor."}
+{"round": 88, "type": "reaction_output", "content": "Building on P13, I propose that landmarks and odour plumes share one sensor."}
+{"round": 88, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 88, "type": "reaction_output", "content": "Building on P16, I propose that starlight and cryptochrome share one sensor."}
+{"round": 89, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 89, "type": "reaction_output", "content": "Building on P10, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 89, "type": "main_output", "content": "Building on Q2, I propose that starlight and starlight share one sensor."}
+{"round": 89, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 89, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 89, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that landmarks and infrasound share one sensor."}
+{"round": 89, "type": "reaction_output", "content": "Building on Q5, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 90, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that magnetite and infrasound share one sensor."}
+{"round": 90, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and magnetite share one sensor."}
+{"round": 90, "type": "main_output", "content": "Building on P15, I propose that magnetite and infrasound share one sensor."}
+{"round": 90, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that magnetite and infrasound share one sensor."}
+{"round": 90, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that starlight and magnetite share one sensor."}
+{"round": 90, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 90, "type": "reaction_output", "content": "Building on P7, I propose that odour plumes and starlight share one sensor."}
+{"round": 91, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 91, "type": "reaction_output", "content": "Building on Q5, I propose that starlight and magnetite share one sensor."}
+{"round": 91, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 91, "type": "reaction_output", "content": "Building on P16, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 91, "type": "main_output", "content": "Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 91, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that odour plumes and starlight share one sensor."}
+{"round": 91, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and odour plumes share one sensor."}
+{"round": 92, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 92, "type": "reaction_output", "content": "Building on P18, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 92, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that odour plumes and landmarks share one sensor."}
+{"round": 92, "type": "reaction_output", "content": "Building on Q4, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 92, "type": "main_output", "content": "Building on P20, I propose that infrasound and landmarks share one sensor."}
+{"round": 92, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that magnetite and landmarks share one sensor."}
+{"round": 92, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 93, "type": "main_output", "content": "Building on Q5, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 93, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 93, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 93, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that odour plumes and infrasound share one sensor."}
+{"round": 93, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 93, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that magnetite and landmarks share one sensor."}
+{"round": 93, "type": "reaction_output", "content": "Building on P5, I propose that starlight and infrasound share one sensor."}
+{"round": 94, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 94, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and starlight share one sensor."}
+{"round": 94, "type": "main_output", "content": "Building on P14, I propose that starlight and cryptochrome share one sensor."}
+{"round": 94, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that landmarks and infrasound share one sensor."}
+{"round": 94, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that starlight and cryptochrome share one sensor."}
+{"round": 94, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that starlight and starlight share one sensor."}
+{"round": 94, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 95, "type": "main_output", "content": "Building on P6, I propose that odour plumes and magnetite share one sensor."}
+{"round": 95, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 95, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that starlight and landmarks share one sensor."}
+{"round": 95, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 95, "type": "reaction_output", "content": "Building on P20, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 95, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 95, "type": "reaction_output", "content": "Building on P7, I propose that infrasound and landmarks share one sensor."}
+{"round": 96, "type": "main_output", "content": "Building on P4, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 96, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that magnetite and infrasound share one sensor."}
+{"round": 96, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 96, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that landmarks and landmarks share one sensor."}
+{"round": 96, "type": "reaction_output", "content": "Building on P5, I propose that starlight and infrasound share one sensor."}
+{"round": 96, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 96, "type": "reaction_output", "content": "Building on Q5, I propose that infrasound and magnetite share one sensor."}
+{"round": 97, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 97, "type": "reaction_output", "content": "Building on P6, I propose that landmarks and infrasound share one sensor."}
+{"round": 97, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that odour plumes and infrasound share one sensor."}
+{"round": 97, "type": "reaction_output", "content": "Building on P4, I propose that starlight and infrasound share one sensor."}
+{"round": 97, "type": "main_output", "content": "Building on P7, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 97, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that infrasound and starlight share one sensor."}
+{"round": 97, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that starlight and infrasound share one sensor."}
+{"round": 98, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 98, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 98, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that infrasound and landmarks share one sensor."}
+{"round": 98, "type": "reaction_output", "content": "Building on P13, I propose that infrasound and infrasound share one sensor."}
+{"round": 98, "type": "main_output", "content": "Building on Q4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 98, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that starlight and cryptochrome share one sensor."}
+{"round": 98, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that landmarks and landmarks share one sensor."}
+{"round": 99, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that magnetite and odour plumes share one sensor."}
+{"round": 99, "type": "reaction_output", "content": "Building on P14, I propose that landmarks and odour plumes share one sensor."}
+{"round": 99, "type": "main_output", "content": "Building on Q3, I propose that landmarks and infrasound share one sensor."}
+{"round": 99, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that magnetite and odour plumes share one sensor."}
+{"round": 99, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 99, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 99, "type": "reaction_output", "content": "Building on P18, I propose that magnetite and starlight share one sensor."}
+{"round": 100, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that magnetite and landmarks share one sensor."}
+{"round": 100, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and starlight share one sensor."}
+{"round": 100, "type": "main_output", "content": "Building on P5, I propose that landmarks and magnetite share one sensor."}
+{"round": 100, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 100, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 100, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 100, "type": "reaction_output", "content": "Building on P18, I propose that landmarks and magnetite share one sensor."}
+{"round": 101, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 101, "type": "reaction_output", "content": "Building on Q4, I propose that landmarks and landmarks share one sensor."}
+{"round": 101, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 101, "type": "reaction_output", "content": "Building on P10, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 101, "type": "main_output", "content": "Building on P2, I propose that infrasound and infrasound share one sensor."}
+{"round": 101, "type": "incoming_msg", "content": "PXFCK: Building on P2, I propose that infrasound and landmarks share one sensor."}
+{"round": 101, "type": "incoming_msg", "content": "GOBOY: Building on P2, I propose that odour plumes and magnetite share one sensor."}
+{"round": 102, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that odour plumes and landmarks share one sensor."}
+{"round": 102, "type": "reaction_output", "content": "Building on P5, I propose that infrasound and infrasound share one sensor."}
+{"round": 102, "type": "main_output", "content": "Building on P21, I propose that magnetite and landmarks share one sensor."}
+{"round": 102, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that cryptochrome and starlight share one sensor."}
+{"round": 102, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that infrasound and starlight share one sensor."}
+{"round": 102, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and odour plumes share one sensor."}
+{"round": 102, "type": "reaction_output", "content": "Building on P10, I propose that infrasound and starlight share one sensor."}
+{"round": 103, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that odour plumes and starlight share one sensor."}
+{"round": 103, "type": "reaction_output", "content": "Building on P5, I propose that landmarks and landmarks share one sensor."}
+{"round": 103, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that landmarks and landmarks share one sensor."}
+{"round": 103, "type": "reaction_output", "content": "Building on P20, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 103, "type": "main_output", "content": "Building on P20, I propose that landmarks and landmarks share one sensor."}
+{"round": 103, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 103, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that infrasound and magnetite share one sensor."}
+{"round": 104, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 104, "type": "reaction_output", "content": "Building on P10, I propose that odour plumes and starlight share one sensor."}
+{"round": 104, "type": "main_output", "content": "Building on Q5, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 104, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that infrasound and infrasound share one sensor."}
+{"round": 104, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 104, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that landmarks and starlight share one sensor."}
+{"round": 104, "type": "reaction_output", "content": "Building on P19, I propose that starlight and cryptochrome share one sensor."}
+{"round": 105, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that landmarks and magnetite share one sensor."}
+{"round": 105, "type": "reaction_output", "content": "Building on P21, I propose that landmarks and landmarks share one sensor."}
+{"round": 105, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 105, "type": "reaction_output", "content": "Building on P21, I propose that magnetite and odour plumes share one sensor."}
+{"round": 105, "type": "main_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure magnetite?"}
+{"round": 105, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 105, "type": "incoming_msg", "content": "GOBOY: I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 106, "type": "main_output", "content": "Building on P6, I propose that landmarks and magnetite share one sensor."}
+{"round": 106, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that odour plumes and infrasound share one sensor."}
+{"round": 106, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 106, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that odour plumes and magnetite share one sensor."}
+{"round": 106, "type": "reaction_output", "content": "Building on Q2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 106, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that infrasound and infrasound share one sensor."}
+{"round": 106, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and landmarks share one sensor."}
+{"round": 107, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 107, "type": "reaction_output", "content": "Building on Q3, I propose that starlight and odour plumes share one sensor."}
+{"round": 107, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that magnetite and magnetite share one sensor."}
+{"round": 107, "type": "reaction_output", "content": "Building on P16, I propose that odour plumes and starlight share one sensor."}
+{"round": 107, "type": "main_output", "content": "Building on P21, I propose that odour plumes and magnetite share one sensor."}
+{"round": 107, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that odour plumes and landmarks share one sensor."}
+{"round": 107, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that infrasound and infrasound share one sensor."}
+{"round": 108, "type": "main_output", "content": "Building on P20, I propose that infrasound and infrasound share one sensor."}
+{"round": 108, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that starlight and magnetite share one sensor."}
+{"round": 108, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 108, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that magnetite and magnetite share one sensor."}
+{"round": 108, "type": "reaction_output", "content": "Building on P19, I propose that magnetite and infrasound share one sensor."}
+{"round": 108, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 108, "type": "reaction_output", "content": "Building on P15, I propose that odour plumes and infrasound share one sensor."}
+{"round": 109, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that starlight and starlight share one sensor."}
+{"round": 109, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 109, "type": "main_output", "content": "Building on P22, I propose that starlight and magnetite share one sensor."}
+{"round": 109, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 109, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that landmarks and starlight share one sensor."}
+{"round": 109, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that magnetite and starlight share one sensor."}
+{"round": 109, "type": "reaction_output", "content": "Building on Q4, I propose that starlight and starlight share one sensor."}
+{"round": 110, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and cryptochrome share one sensor."}
+{"round": 110, "type": "reaction_output", "content": "Building on P8, I propose that starlight and landmarks share one sensor."}
+{"round": 110, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that infrasound and odour plumes share one sensor."}
+{"round": 110, "type": "reaction_output", "content": "Building on P11, I propose that odour plumes and starlight share one sensor."}
+{"round": 110, "type": "main_output", "content": "Building on P7, I propose that magnetite and odour plumes share one sensor."}
+{"round": 110, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 110, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 111, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that starlight and landmarks share one sensor."}
+{"round": 111, "type": "reaction_output", "content": "Building on P13, I propose that landmarks and landmarks share one sensor."}
+{"round": 111, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 111, "type": "reaction_output", "content": "Building on P17, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 111, "type": "main_output", "content": "Building on P9, I propose that magnetite and starlight share one sensor."}
+{"round": 111, "type": "incoming_msg", "content": "PXFCK: Building on P9, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 111, "type": "incoming_msg", "content": "GOBOY: Building on P9, I propose that odour plumes and starlight share one sensor."}
+{"round": 112, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that landmarks and infrasound share one sensor."}
+{"round": 112, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and starlight share one sensor."}
+{"round": 112, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and landmarks share one sensor."}
+{"round": 112, "type": "reaction_output", "content": "Building on P8, I propose that starlight and magnetite share one sensor."}
+{"round": 112, "type": "main_output", "content": "Building on Q6, I propose that infrasound and landmarks share one sensor."}
+{"round": 112, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 112, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 113, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that odour plumes and magnetite share one sensor."}
+{"round": 113, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and infrasound share one sensor."}
+{"round": 113, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that starlight and infrasound share one sensor."}
+{"round": 113, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and starlight share one sensor."}
+{"round": 113, "type": "main_output", "content": "Building on P18, I propose that odour plumes and infrasound share one sensor."}
+{"round": 113, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 113, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that odour plumes and magnetite share one sensor."}
+{"round": 114, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that odour plumes and starlight share one sensor."}
+{"round": 114, "type": "reaction_output", "content": "Building on Q5, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 114, "type": "main_output", "content": "Building on Q4, I propose that landmarks and magnetite share one sensor."}
+{"round": 114, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that landmarks and starlight share one sensor."}
+{"round": 114, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 114, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that landmarks and odour plumes share one sensor."}
+{"round": 114, "type": "reaction_output", "content": "Building on Q5, I propose that starlight and cryptochrome share one sensor."}
+{"round": 115, "type": "main_output", "content": "Building on Q2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 115, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and odour plumes share one sensor."}
+{"round": 115, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and magnetite share one sensor."}
+{"round": 115, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that starlight and landmarks share one sensor."}
+{"round": 115, "type": "reaction_output", "content": "Building on P16, I propose that infrasound and magnetite share one sensor."}
+{"round": 115, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that magnetite and landmarks share one sensor."}
+{"round": 115, "type": "reaction_output", "content": "Building on Q4, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 116, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 116, "type": "reaction_output", "content": "Building on P14, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 116, "type": "main_output", "content": "Building on P12, I propose that magnetite and starlight share one sensor."}
+{"round": 116, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that starlight and magnetite share one sensor."}
+{"round": 116, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that starlight and starlight share one sensor."}
+{"round": 116, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 116, "type": "reaction_output", "content": "Building on P16, I propose that odour plumes and infrasound share one sensor."}
+{"round": 117, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that infrasound and odour plumes share one sensor."}
+{"round": 117, "type": "reaction_output", "content": "Building on P11, I propose that magnetite and odour plumes share one sensor."}
+{"round": 117, "type": "main_output", "content": "Building on P7, I propose that magnetite and infrasound share one sensor."}
+{"round": 117, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that odour plumes and landmarks share one sensor."}
+{"round": 117, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 117, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that odour plumes and infrasound share one sensor."}
+{"round": 117, "type": "reaction_output", "content": "Building on P19, I propose that landmarks and magnetite share one sensor."}
+{"round": 118, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that starlight and odour plumes share one sensor."}
+{"round": 118, "type": "reaction_output", "content": "Building on P5, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 118, "type": "main_output", "content": "Building on Q6, I propose that odour plumes and magnetite share one sensor."}
+{"round": 118, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that magnetite and infrasound share one sensor."}
+{"round": 118, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that infrasound and starlight share one sensor."}
+{"round": 118, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that infrasound and infrasound share one sensor."}
+{"round": 118, "type": "reaction_output", "content": "Building on P18, I propose that starlight and cryptochrome share one sensor."}
+{"round": 119, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that odour plumes and starlight share one sensor."}
+{"round": 119, "type": "reaction_output", "content": "Building on P8, I propose that infrasound and landmarks share one sensor."}
+{"round": 119, "type": "main_output", "content": "Building on P15, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 119, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 119, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that magnetite and infrasound share one sensor."}
+{"round": 119, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that landmarks and landmarks share one sensor."}
+{"round": 119, "type": "reaction_output", "content": "Building on P16, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 120, "type": "main_output", "content": "Building on P11, I propose that magnetite and starlight share one sensor."}
+{"round": 120, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that starlight and magnetite share one sensor."}
+{"round": 120, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that starlight and odour plumes share one sensor."}
+{"round": 120, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 120, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and landmarks share one sensor."}
+{"round": 120, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that infrasound and magnetite share one sensor."}
+{"round": 120, "type": "reaction_output", "content": "Building on Q6, I propose that infrasound and starlight share one sensor."}
+{"round": 121, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that infrasound and magnetite share one sensor."}
+{"round": 121, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and landmarks share one sensor."}
+{"round": 121, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that landmarks and landmarks share one sensor."}
+{"round": 121, "type": "reaction_output", "content": "Building on P13, I propose that starlight and odour plumes share one sensor."}
+{"round": 121, "type": "main_output", "content": "Building on Q5, I propose that landmarks and landmarks share one sensor."}
+{"round": 121, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that odour plumes and landmarks share one sensor."}
+{"round": 121, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that odour plumes and starlight share one sensor."}
+{"round": 122, "type": "main_output", "content": "Building on Q6, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 122, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that magnetite and odour plumes share one sensor."}
+{"round": 122, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that infrasound and odour plumes share one sensor."}
+{"round": 122, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 122, "type": "reaction_output", "content": "Building on Q5, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 122, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 122, "type": "reaction_output", "content": "Building on Q4, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 123, "type": "incoming_msg", "content": "PXFCK: Building on P21, I propose that odour plumes and magnetite share one sensor."}
+{"round": 123, "type": "reaction_output", "content": "Building on P21, I propose that magnetite and landmarks share one sensor."}
+{"round": 123, "type": "main_output", "content": "Building on Q4, I propose that magnetite and magnetite share one sensor."}
+{"round": 123, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that odour plumes and landmarks share one sensor."}
+{"round": 123, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that landmarks and magnetite share one sensor."}
+{"round": 123, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that infrasound and magnetite share one sensor."}
+{"round": 123, "type": "reaction_output", "content": "Building on Q1, I propose that landmarks and odour plumes share one sensor."}
+{"round": 124, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that starlight and infrasound share one sensor."}
+{"round": 124, "type": "reaction_output", "content": "Building on P18, I propose that odour plumes and infrasound share one sensor."}
+{"round": 124, "type": "main_output", "content": "Building on Q3, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 124, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 124, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that landmarks and landmarks share one sensor."}
+{"round": 124, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that starlight and magnetite share one sensor."}
+{"round": 124, "type": "reaction_output", "content": "Building on P7, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 125, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 125, "type": "reaction_output", "content": "Building on Q6, I propose that infrasound and odour plumes share one sensor."}
+{"round": 125, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that odour plumes and landmarks share one sensor."}
+{"round": 125, "type": "reaction_output", "content": "Building on Q6, I propose that odour plumes and landmarks share one sensor."}
+{"round": 125, "type": "main_output", "content": "Building on P7, I propose that landmarks and infrasound share one sensor."}
+{"round": 125, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that infrasound and landmarks share one sensor."}
+{"round": 125, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 126, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that starlight and starlight share one sensor."}
+{"round": 126, "type": "reaction_output", "content": "Building on P22, I propose that magnetite and landmarks share one sensor."}
+{"round": 126, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 126, "type": "reaction_output", "content": "Building on P21, I propose that magnetite and landmarks share one sensor."}
+{"round": 126, "type": "main_output", "content": "Building on P12, I propose that infrasound and magnetite share one sensor."}
+{"round": 126, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 126, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that odour plumes and infrasound share one sensor."}
+{"round": 127, "type": "main_output", "content": "Building on P18, I propose that starlight and infrasound share one sensor."}
+{"round": 127, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that odour plumes and magnetite share one sensor."}
+{"round": 127, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 127, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that magnetite and magnetite share one sensor."}
+{"round": 127, "type": "reaction_output", "content": "Building on P12, I propose that magnetite and infrasound share one sensor."}
+{"round": 127, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that odour plumes and magnetite share one sensor."}
+{"round": 127, "type": "reaction_output", "content": "Building on Q1, I propose that landmarks and infrasound share one sensor."}
+{"round": 128, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that magnetite and starlight share one sensor."}
+{"round": 128, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and magnetite share one sensor."}
+{"round": 128, "type": "main_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 128, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on magnetite. Question: how would we measure cryptochrome?"}
+{"round": 128, "type": "incoming_msg", "content": "GOBOY: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 128, "type": "incoming_msg", "content": "GOBOY: Building on P21, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 128, "type": "reaction_output", "content": "Building on P21, I propose that infrasound and landmarks share one sensor."}
+{"round": 129, "type": "main_output", "content": "Building on P10, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 129, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that infrasound and odour plumes share one sensor."}
+{"round": 129, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 129, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 129, "type": "reaction_output", "content": "Building on P10, I propose that magnetite and odour plumes share one sensor."}
+{"round": 129, "type": "incoming_msg", "content": "GOBOY: Prediction for P26: removing odour plumes shifts headings."}
+{"round": 129, "type": "reaction_output", "content": "Building on P26, I propose that starlight and odour plumes share one sensor."}
+{"round": 130, "type": "main_output", "content": "Building on P7, I propose that starlight and infrasound share one sensor."}
+{"round": 130, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that landmarks and odour plumes share one sensor."}
+{"round": 130, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that infrasound and infrasound share one sensor."}
+{"round": 130, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 130, "type": "reaction_output", "content": "Building on P22, I propose that infrasound and infrasound share one sensor."}
+{"round": 130, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that magnetite and infrasound share one sensor."}
+{"round": 130, "type": "reaction_output", "content": "Building on P6, I propose that infrasound and odour plumes share one sensor."}
+{"round": 131, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 131, "type": "reaction_output", "content": "Building on P8, I propose that landmarks and odour plumes share one sensor."}
+{"round": 131, "type": "incoming_msg", "content": "GOBOY: Objection to P26: birds without magnetite still orient."}
+{"round": 131, "type": "reaction_output", "content": "Building on P26, I propose that landmarks and starlight share one sensor."}
+{"round": 131, "type": "main_output", "content": "Building on Q6, I propose that landmarks and starlight share one sensor."}
+{"round": 131, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that starlight and starlight share one sensor."}
+{"round": 131, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that magnetite and magnetite share one sensor."}
+{"round": 132, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 132, "type": "reaction_output", "content": "Building on P13, I propose that magnetite and odour plumes share one sensor."}
+{"round": 132, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that odour plumes and landmarks share one sensor."}
+{"round": 132, "type": "reaction_output", "content": "Building on P16, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 132, "type": "main_output", "content": "Building on P13, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 132, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that starlight and cryptochrome share one sensor."}
+{"round": 132, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that cryptochrome and starlight share one sensor."}
+{"round": 133, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that starlight and magnetite share one sensor."}
+{"round": 133, "type": "reaction_output", "content": "Building on P10, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 133, "type": "main_output", "content": "Building on P7, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 133, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 133, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 133, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that landmarks and magnetite share one sensor."}
+{"round": 133, "type": "reaction_output", "content": "Building on P22, I propose that starlight and odour plumes share one sensor."}
+{"round": 134, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and landmarks share one sensor."}
+{"round": 134, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and starlight share one sensor."}
+{"round": 134, "type": "main_output", "content": "Building on Q2, I propose that starlight and odour plumes share one sensor."}
+{"round": 134, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that infrasound and odour plumes share one sensor."}
+{"round": 134, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and starlight share one sensor."}
+{"round": 134, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 134, "type": "reaction_output", "content": "Building on P12, I propose that magnetite and magnetite share one sensor."}
+{"round": 135, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that landmarks and landmarks share one sensor."}
+{"round": 135, "type": "reaction_output", "content": "Building on P4, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 135, "type": "main_output", "content": "Building on Q3, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 135, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 135, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that magnetite and infrasound share one sensor."}
+{"round": 135, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that landmarks and starlight share one sensor."}
+{"round": 135, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and magnetite share one sensor."}
+{"round": 136, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 136, "type": "reaction_output", "content": "Building on P3, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 136, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 136, "type": "reaction_output", "content": "Building on P12, I propose that infrasound and magnetite share one sensor."}
+{"round": 136, "type": "main_output", "content": "Building on P11, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 136, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that landmarks and magnetite share one sensor."}
+{"round": 136, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 137, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 137, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 137, "type": "main_output", "content": "Building on P4, I propose that magnetite and infrasound share one sensor."}
+{"round": 137, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 137, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that magnetite and magnetite share one sensor."}
+{"round": 137, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that landmarks and infrasound share one sensor."}
+{"round": 137, "type": "reaction_output", "content": "Building on P16, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 138, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and infrasound share one sensor."}
+{"round": 138, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and starlight share one sensor."}
+{"round": 138, "type": "main_output", "content": "Building on P6, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 138, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that starlight and odour plumes share one sensor."}
+{"round": 138, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that landmarks and odour plumes share one sensor."}
+{"round": 138, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that magnetite and infrasound share one sensor."}
+{"round": 138, "type": "reaction_output", "content": "Building on Q2, I propose that odour plumes and magnetite share one sensor."}
+{"round": 139, "type": "main_output", "content": "Building on Q5, I propose that landmarks and landmarks share one sensor."}
+{"round": 139, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 139, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that infrasound and magnetite share one sensor."}
+{"round": 139, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that infrasound and magnetite share one sensor."}
+{"round": 139, "type": "reaction_output", "content": "Building on P18, I propose that landmarks and odour plumes share one sensor."}
+{"round": 139, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 139, "type": "reaction_output", "content": "Building on P22, I propose that starlight and odour plumes share one sensor."}
+{"round": 140, "type": "main_output", "content": "Building on P17, I propose that starlight and infrasound share one sensor."}
+{"round": 140, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that landmarks and magnetite share one sensor."}
+{"round": 140, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that infrasound and infrasound share one sensor."}
+{"round": 140, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 140, "type": "reaction_output", "content": "Building on P4, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 140, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that starlight and magnetite share one sensor."}
+{"round": 140, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and magnetite share one sensor."}
+{"round": 141, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 141, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and starlight share one sensor."}
+{"round": 141, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that landmarks and starlight share one sensor."}
+{"round": 141, "type": "reaction_output", "content": "Building on P19, I propose that landmarks and starlight share one sensor."}
+{"round": 141, "type": "main_output", "content": "Building on Q3, I propose that odour plumes and infrasound share one sensor."}
+{"round": 141, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that odour plumes and landmarks share one sensor."}
+{"round": 141, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that magnetite and starlight share one sensor."}
+{"round": 142, "type": "main_output", "content": "Building on Q6, I propose that odour plumes and magnetite share one sensor."}
+{"round": 142, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that landmarks and magnetite share one sensor."}
+{"round": 142, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that magnetite and infrasound share one sensor."}
+{"round": 142, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that starlight and starlight share one sensor."}
+{"round": 142, "type": "reaction_output", "content": "Building on Q6, I propose that magnetite and odour plumes share one sensor."}
+{"round": 142, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that starlight and odour plumes share one sensor."}
+{"round": 142, "type": "reaction_output", "content": "Building on P12, I propose that starlight and cryptochrome share one sensor."}
+{"round": 143, "type": "main_output", "content": "Building on Q2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 143, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that infrasound and infrasound share one sensor."}
+{"round": 143, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that starlight and infrasound share one sensor."}
+{"round": 143, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that starlight and odour plumes share one sensor."}
+{"round": 143, "type": "reaction_output", "content": "Building on P15, I propose that infrasound and odour plumes share one sensor."}
+{"round": 143, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that magnetite and landmarks share one sensor."}
+{"round": 143, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and landmarks share one sensor."}
+{"round": 144, "type": "incoming_msg", "content": "PXFCK: Building on P9, I propose that magnetite and starlight share one sensor."}
+{"round": 144, "type": "reaction_output", "content": "Building on P9, I propose that magnetite and landmarks share one sensor."}
+{"round": 144, "type": "main_output", "content": "Building on Q2, I propose that odour plumes and starlight share one sensor."}
+{"round": 144, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 144, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that magnetite and magnetite share one sensor."}
+{"round": 144, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 144, "type": "reaction_output", "content": "Building on Q2, I propose that odour plumes and infrasound share one sensor."}
+{"round": 145, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that cryptochrome and starlight share one sensor."}
+{"round": 145, "type": "reaction_output", "content": "Building on Q5, I propose that odour plumes and infrasound share one sensor."}
+{"round": 145, "type": "main_output", "content": "Building on P16, I propose that starlight and magnetite share one sensor."}
+{"round": 145, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that landmarks and infrasound share one sensor."}
+{"round": 145, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 145, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that starlight and infrasound share one sensor."}
+{"round": 145, "type": "reaction_output", "content": "Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 146, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that infrasound and magnetite share one sensor."}
+{"round": 146, "type": "reaction_output", "content": "Building on P14, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 146, "type": "main_output", "content": "Building on P4, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 146, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that infrasound and odour plumes share one sensor."}
+{"round": 146, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that magnetite and magnetite share one sensor."}
+{"round": 146, "type": "incoming_msg", "content": "GOBOY: Building on P9, I propose that landmarks and infrasound share one sensor."}
+{"round": 146, "type": "reaction_output", "content": "Building on P9, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 147, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that starlight and cryptochrome share one sensor."}
+{"round": 147, "type": "reaction_output", "content": "Building on P12, I propose that cryptochrome and starlight share one sensor."}
+{"round": 147, "type": "main_output", "content": "Building on P19, I propose that starlight and landmarks share one sensor."}
+{"round": 147, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 147, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 147, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 147, "type": "reaction_output", "content": "Building on P13, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 148, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that magnetite and starlight share one sensor."}
+{"round": 148, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and odour plumes share one sensor."}
+{"round": 148, "type": "main_output", "content": "Building on P4, I propose that infrasound and starlight share one sensor."}
+{"round": 148, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that starlight and magnetite share one sensor."}
+{"round": 148, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that starlight and magnetite share one sensor."}
+{"round": 148, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that landmarks and odour plumes share one sensor."}
+{"round": 148, "type": "reaction_output", "content": "Building on P11, I propose that magnetite and infrasound share one sensor."}
+{"round": 149, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that starlight and starlight share one sensor."}
+{"round": 149, "type": "reaction_output", "content": "Building on P12, I propose that starlight and cryptochrome share one sensor."}
+{"round": 149, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that infrasound and odour plumes share one sensor."}
+{"round": 149, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and starlight share one sensor."}
+{"round": 149, "type": "main_output", "content": "Building on Q6, I propose that landmarks and starlight share one sensor."}
+{"round": 149, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 149, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that infrasound and magnetite share one sensor."}
+{"round": 150, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 150, "type": "reaction_output", "content": "Building on P19, I propose that odour plumes and magnetite share one sensor."}
+{"round": 150, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that magnetite and odour plumes share one sensor."}
+{"round": 150, "type": "reaction_output", "content": "Building on P14, I propose that infrasound and landmarks share one sensor."}
+{"round": 150, "type": "main_output", "content": "Building on P13, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 150, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that landmarks and landmarks share one sensor."}
+{"round": 150, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that starlight and infrasound share one sensor."}
+{"round": 151, "type": "incoming_msg", "content": "PXFCK: Building on P9, I propose that odour plumes and landmarks share one sensor."}
+{"round": 151, "type": "reaction_output", "content": "Building on P9, I propose that odour plumes and magnetite share one sensor."}
+{"round": 151, "type": "main_output", "content": "Building on P10, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 151, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 151, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that odour plumes and magnetite share one sensor."}
+{"round": 151, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 151, "type": "reaction_output", "content": "Building on P19, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 152, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 152, "type": "reaction_output", "content": "Building on P6, I propose that magnetite and starlight share one sensor."}
+{"round": 152, "type": "main_output", "content": "Building on Q2, I propose that infrasound and infrasound share one sensor."}
+{"round": 152, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and starlight share one sensor."}
+{"round": 152, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that magnetite and odour plumes share one sensor."}
+{"round": 152, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that landmarks and infrasound share one sensor."}
+{"round": 152, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and cryptochrome share one sensor."}
+{"round": 153, "type": "main_output", "content": "Building on P3, I propose that odour plumes and starlight share one sensor."}
+{"round": 153, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that infrasound and infrasound share one sensor."}
+{"round": 153, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that magnetite and landmarks share one sensor."}
+{"round": 153, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 153, "type": "reaction_output", "content": "Building on P8, I propose that starlight and cryptochrome share one sensor."}
+{"round": 153, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that landmarks and odour plumes share one sensor."}
+{"round": 153, "type": "reaction_output", "content": "Building on P11, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 154, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that infrasound and odour plumes share one sensor."}
+{"round": 154, "type": "reaction_output", "content": "Building on Q6, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 154, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that infrasound and starlight share one sensor."}
+{"round": 154, "type": "reaction_output", "content": "Building on Q5, I propose that infrasound and odour plumes share one sensor."}
+{"round": 154, "type": "main_output", "content": "Building on Q3, I propose that odour plumes and magnetite share one sensor."}
+{"round": 154, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that starlight and odour plumes share one sensor."}
+{"round": 154, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 155, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 155, "type": "reaction_output", "content": "Building on P16, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 155, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that magnetite and magnetite share one sensor."}
+{"round": 155, "type": "reaction_output", "content": "Building on Q5, I propose that infrasound and infrasound share one sensor."}
+{"round": 155, "type": "main_output", "content": "Building on P20, I propose that odour plumes and starlight share one sensor."}
+{"round": 155, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that infrasound and starlight share one sensor."}
+{"round": 155, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 156, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 156, "type": "reaction_output", "content": "Building on Q2, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 156, "type": "main_output", "content": "Building on Q5, I propose that infrasound and starlight share one sensor."}
+{"round": 156, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that starlight and magnetite share one sensor."}
+{"round": 156, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that odour plumes and infrasound share one sensor."}
+{"round": 156, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that infrasound and infrasound share one sensor."}
+{"round": 156, "type": "reaction_output", "content": "Building on Q3, I propose that starlight and magnetite share one sensor."}
+{"round": 157, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 157, "type": "reaction_output", "content": "Building on Q6, I propose that infrasound and odour plumes share one sensor."}
+{"round": 157, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that starlight and infrasound share one sensor."}
+{"round": 157, "type": "reaction_output", "content": "Building on P16, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 157, "type": "main_output", "content": "Building on P18, I propose that infrasound and infrasound share one sensor."}
+{"round": 157, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 157, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that magnetite and starlight share one sensor."}
+{"round": 158, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on starlight. Question: how would we measure landmarks?"}
+{"round": 158, "type": "reaction_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure landmarks?"}
+{"round": 158, "type": "main_output", "content": "Building on P16, I propose that infrasound and landmarks share one sensor."}
+{"round": 158, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 158, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 158, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 158, "type": "reaction_output", "content": "Building on P6, I propose that odour plumes and magnetite share one sensor."}
+{"round": 159, "type": "incoming_msg", "content": "GOBOY: Building on P20, I propose that landmarks and odour plumes share one sensor."}
+{"round": 159, "type": "reaction_output", "content": "Building on P20, I propose that starlight and odour plumes share one sensor."}
+{"round": 159, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that magnetite and landmarks share one sensor."}
+{"round": 159, "type": "reaction_output", "content": "Building on P8, I propose that starlight and infrasound share one sensor."}
+{"round": 159, "type": "main_output", "content": "Building on P6, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 159, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that magnetite and magnetite share one sensor."}
+{"round": 159, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 160, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 160, "type": "reaction_output", "content": "Building on Q3, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 160, "type": "main_output", "content": "Building on P11, I propose that odour plumes and starlight share one sensor."}
+{"round": 160, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that landmarks and odour plumes share one sensor."}
+{"round": 160, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that magnetite and infrasound share one sensor."}
+{"round": 160, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that starlight and starlight share one sensor."}
+{"round": 160, "type": "reaction_output", "content": "Building on Q5, I propose that landmarks and magnetite share one sensor."}
+{"round": 161, "type": "main_output", "content": "Building on P10, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 161, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that magnetite and infrasound share one sensor."}
+{"round": 161, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that odour plumes and starlight share one sensor."}
+{"round": 161, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that magnetite and infrasound share one sensor."}
+{"round": 161, "type": "reaction_output", "content": "Building on P19, I propose that odour plumes and landmarks share one sensor."}
+{"round": 161, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that magnetite and landmarks share one sensor."}
+{"round": 161, "type": "reaction_output", "content": "Building on P4, I propose that odour plumes and magnetite share one sensor."}
+{"round": 162, "type": "main_output", "content": "Building on P11, I propose that magnetite and starlight share one sensor."}
+{"round": 162, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that magnetite and landmarks share one sensor."}
+{"round": 162, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that landmarks and infrasound share one sensor."}
+{"round": 162, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 162, "type": "reaction_output", "content": "Building on P7, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 162, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that odour plumes and magnetite share one sensor."}
+{"round": 162, "type": "reaction_output", "content": "Building on Q4, I propose that starlight and cryptochrome share one sensor."}
+{"round": 163, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that magnetite and odour plumes share one sensor."}
+{"round": 163, "type": "reaction_output", "content": "Building on Q6, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 163, "type": "main_output", "content": "Building on P22, I propose that magnetite and landmarks share one sensor."}
+{"round": 163, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that magnetite and starlight share one sensor."}
+{"round": 163, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that magnetite and starlight share one sensor."}
+{"round": 163, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that landmarks and infrasound share one sensor."}
+{"round": 163, "type": "reaction_output", "content": "Building on P5, I propose that infrasound and infrasound share one sensor."}
+{"round": 164, "type": "main_output", "content": "Building on Q4, I propose that starlight and magnetite share one sensor."}
+{"round": 164, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 164, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that magnetite and magnetite share one sensor."}
+{"round": 164, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that odour plumes and starlight share one sensor."}
+{"round": 164, "type": "reaction_output", "content": "Building on P8, I propose that starlight and starlight share one sensor."}
+{"round": 164, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that infrasound and landmarks share one sensor."}
+{"round": 164, "type": "reaction_output", "content": "Building on Q1, I propose that infrasound and landmarks share one sensor."}
+{"round": 165, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 165, "type": "reaction_output", "content": "Building on P10, I propose that odour plumes and infrasound share one sensor."}
+{"round": 165, "type": "main_output", "content": "Building on Q6, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 165, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that landmarks and landmarks share one sensor."}
+{"round": 165, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 165, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 165, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 166, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that magnetite and starlight share one sensor."}
+{"round": 166, "type": "reaction_output", "content": "Building on Q4, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 166, "type": "main_output", "content": "Building on Q2, I propose that starlight and infrasound share one sensor."}
+{"round": 166, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that landmarks and starlight share one sensor."}
+{"round": 166, "type": "incoming_msg", "content": "GOBOY: Building on Q2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 166, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that magnetite and infrasound share one sensor."}
+{"round": 166, "type": "reaction_output", "content": "Building on P4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 167, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and landmarks share one sensor."}
+{"round": 167, "type": "reaction_output", "content": "Building on P10, I propose that magnetite and landmarks share one sensor."}
+{"round": 167, "type": "main_output", "content": "Building on Q5, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 167, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that magnetite and odour plumes share one sensor."}
+{"round": 167, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that odour plumes and magnetite share one sensor."}
+{"round": 167, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that magnetite and starlight share one sensor."}
+{"round": 167, "type": "reaction_output", "content": "Building on Q4, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 168, "type": "main_output", "content": "I propose that birds rely on infrasound. Question: how would we measure cryptochrome?"}
+{"round": 168, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on starlight. Question: how would we measure cryptochrome?"}
+{"round": 168, "type": "incoming_msg", "content": "GOBOY: I propose that birds rely on landmarks. Question: how would we measure landmarks?"}
+{"round": 168, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that infrasound and landmarks share one sensor."}
+{"round": 168, "type": "reaction_output", "content": "Building on P19, I propose that starlight and landmarks share one sensor."}
+{"round": 168, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that starlight and starlight share one sensor."}
+{"round": 168, "type": "reaction_output", "content": "Building on P3, I propose that infrasound and magnetite share one sensor."}
+{"round": 169, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that magnetite and infrasound share one sensor."}
+{"round": 169, "type": "reaction_output", "content": "Building on Q6, I propose that magnetite and starlight share one sensor."}
+{"round": 169, "type": "main_output", "content": "Building on Q6, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 169, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 169, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that magnetite and landmarks share one sensor."}
+{"round": 169, "type": "incoming_msg", "content": "PXFCK: Building on P13, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 169, "type": "reaction_output", "content": "Building on P13, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 170, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on infrasound. Question: how would we measure magnetite?"}
+{"round": 170, "type": "reaction_output", "content": "I propose that birds rely on starlight. Question: how would we measure infrasound?"}
+{"round": 170, "type": "main_output", "content": "Building on P15, I propose that landmarks and magnetite share one sensor."}
+{"round": 170, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that magnetite and odour plumes share one sensor."}
+{"round": 170, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that starlight and starlight share one sensor."}
+{"round": 170, "type": "incoming_msg", "content": "GOBOY: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 170, "type": "reaction_output", "content": "Building on P1, I propose that cryptochrome and starlight share one sensor."}
+{"round": 171, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that starlight and starlight share one sensor."}
+{"round": 171, "type": "reaction_output", "content": "Building on Q5, I propose that landmarks and infrasound share one sensor."}
+{"round": 171, "type": "main_output", "content": "Building on P22, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 171, "type": "incoming_msg", "content": "PXFCK: Building on P22, I propose that starlight and magnetite share one sensor."}
+{"round": 171, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that starlight and landmarks share one sensor."}
+{"round": 171, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 171, "type": "reaction_output", "content": "Building on P19, I propose that infrasound and magnetite share one sensor."}
+{"round": 172, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that starlight and infrasound share one sensor."}
+{"round": 172, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and magnetite share one sensor."}
+{"round": 172, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that starlight and infrasound share one sensor."}
+{"round": 172, "type": "reaction_output", "content": "Building on P16, I propose that infrasound and landmarks share one sensor."}
+{"round": 172, "type": "main_output", "content": "Building on P10, I propose that infrasound and landmarks share one sensor."}
+{"round": 172, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that landmarks and odour plumes share one sensor."}
+{"round": 172, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that starlight and infrasound share one sensor."}
+{"round": 173, "type": "incoming_msg", "content": "PXFCK: Building on P23, I propose that odour plumes and starlight share one sensor."}
+{"round": 173, "type": "reaction_output", "content": "Building on P23, I propose that magnetite and magnetite share one sensor."}
+{"round": 173, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 173, "type": "reaction_output", "content": "Building on P22, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 173, "type": "main_output", "content": "Building on Q4, I propose that landmarks and infrasound share one sensor."}
+{"round": 173, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that starlight and infrasound share one sensor."}
+{"round": 173, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that magnetite and odour plumes share one sensor."}
+{"round": 174, "type": "main_output", "content": "Building on P12, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 174, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that magnetite and starlight share one sensor."}
+{"round": 174, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 174, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 174, "type": "reaction_output", "content": "Building on Q3, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 174, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that magnetite and starlight share one sensor."}
+{"round": 174, "type": "reaction_output", "content": "Building on P5, I propose that infrasound and landmarks share one sensor."}
+{"round": 175, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that starlight and magnetite share one sensor."}
+{"round": 175, "type": "reaction_output", "content": "Building on P12, I propose that infrasound and odour plumes share one sensor."}
+{"round": 175, "type": "incoming_msg", "content": "PXFCK: Building on P20, I propose that magnetite and infrasound share one sensor."}
+{"round": 175, "type": "reaction_output", "content": "Building on P20, I propose that starlight and landmarks share one sensor."}
+{"round": 175, "type": "main_output", "content": "Building on P8, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 175, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and starlight share one sensor."}
+{"round": 175, "type": "incoming_msg", "content": "GOBOY: Building on P8, I propose that starlight and starlight share one sensor."}
+{"round": 176, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that starlight and starlight share one sensor."}
+{"round": 176, "type": "reaction_output", "content": "Building on P3, I propose that infrasound and landmarks share one sensor."}
+{"round": 176, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 176, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and infrasound share one sensor."}
+{"round": 176, "type": "main_output", "content": "Building on P10, I propose that magnetite and magnetite share one sensor."}
+{"round": 176, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 176, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and magnetite share one sensor."}
+{"round": 177, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that odour plumes and landmarks share one sensor."}
+{"round": 177, "type": "reaction_output", "content": "Building on P15, I propose that starlight and infrasound share one sensor."}
+{"round": 177, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that magnetite and magnetite share one sensor."}
+{"round": 177, "type": "reaction_output", "content": "Building on P18, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 177, "type": "main_output", "content": "Building on P19, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 177, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that infrasound and magnetite share one sensor."}
+{"round": 177, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that landmarks and magnetite share one sensor."}
+{"round": 178, "type": "main_output", "content": "I propose that birds rely on landmarks. Question: how would we measure magnetite?"}
+{"round": 178, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on infrasound. Question: how would we measure odour plumes?"}
+{"round": 178, "type": "incoming_msg", "content": "GOBOY: I propose that birds rely on magnetite. Question: how would we measure magnetite?"}
+{"round": 178, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that magnetite and infrasound share one sensor."}
+{"round": 178, "type": "reaction_output", "content": "Building on Q4, I propose that odour plumes and starlight share one sensor."}
+{"round": 178, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that odour plumes and infrasound share one sensor."}
+{"round": 178, "type": "reaction_output", "content": "Building on P19, I propose that magnetite and odour plumes share one sensor."}
+{"round": 179, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that starlight and starlight share one sensor."}
+{"round": 179, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and magnetite share one sensor."}
+{"round": 179, "type": "incoming_msg", "content": "GOBOY: Building on Q1, I propose that infrasound and infrasound share one sensor."}
+{"round": 179, "type": "reaction_output", "content": "Building on Q1, I propose that magnetite and landmarks share one sensor."}
+{"round": 179, "type": "main_output", "content": "Building on Q4, I propose that infrasound and starlight share one sensor."}
+{"round": 179, "type": "incoming_msg", "content": "PXFCK: Building on Q4, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 179, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that cryptochrome and starlight share one sensor."}
+{"round": 180, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that infrasound and infrasound share one sensor."}
+{"round": 180, "type": "reaction_output", "content": "Building on P5, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 180, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that magnetite and landmarks share one sensor."}
+{"round": 180, "type": "reaction_output", "content": "Building on P12, I propose that odour plumes and infrasound share one sensor."}
+{"round": 180, "type": "main_output", "content": "Building on P7, I propose that landmarks and magnetite share one sensor."}
+{"round": 180, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that infrasound and infrasound share one sensor."}
+{"round": 180, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 181, "type": "main_output", "content": "Building on P17, I propose that odour plumes and magnetite share one sensor."}
+{"round": 181, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that magnetite and starlight share one sensor."}
+{"round": 181, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that starlight and cryptochrome share one sensor."}
+{"round": 181, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that starlight and infrasound share one sensor."}
+{"round": 181, "type": "reaction_output", "content": "Building on P17, I propose that infrasound and odour plumes share one sensor."}
+{"round": 181, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that starlight and odour plumes share one sensor."}
+{"round": 181, "type": "reaction_output", "content": "Building on Q3, I propose that starlight and cryptochrome share one sensor."}
+{"round": 182, "type": "main_output", "content": "Building on P10, I propose that landmarks and infrasound share one sensor."}
+{"round": 182, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that odour plumes and starlight share one sensor."}
+{"round": 182, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that infrasound and landmarks share one sensor."}
+{"round": 182, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that landmarks and infrasound share one sensor."}
+{"round": 182, "type": "reaction_output", "content": "Building on Q6, I propose that landmarks and starlight share one sensor."}
+{"round": 182, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 182, "type": "reaction_output", "content": "Building on P6, I propose that starlight and starlight share one sensor."}
+{"round": 183, "type": "incoming_msg", "content": "GOBOY: Building on P16, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 183, "type": "reaction_output", "content": "Building on P16, I propose that starlight and landmarks share one sensor."}
+{"round": 183, "type": "incoming_msg", "content": "PXFCK: Building on Q2, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 183, "type": "reaction_output", "content": "Building on Q2, I propose that landmarks and odour plumes share one sensor."}
+{"round": 183, "type": "main_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 183, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on starlight. Question: how would we measure cryptochrome?"}
+{"round": 183, "type": "incoming_msg", "content": "GOBOY: I propose that birds rely on magnetite. Question: how would we measure magnetite?"}
+{"round": 184, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 184, "type": "reaction_output", "content": "Building on P7, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 184, "type": "main_output", "content": "Building on P7, I propose that cryptochrome and starlight share one sensor."}
+{"round": 184, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 184, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 184, "type": "incoming_msg", "content": "PXFCK: Building on Q1, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 184, "type": "reaction_output", "content": "Building on Q1, I propose that infrasound and landmarks share one sensor."}
+{"round": 185, "type": "main_output", "content": "Building on P5, I propose that landmarks and landmarks share one sensor."}
+{"round": 185, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that starlight and landmarks share one sensor."}
+{"round": 185, "type": "incoming_msg", "content": "GOBOY: Building on P5, I propose that odour plumes and magnetite share one sensor."}
+{"round": 185, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that starlight and starlight share one sensor."}
+{"round": 185, "type": "reaction_output", "content": "Building on P12, I propose that odour plumes and magnetite share one sensor."}
+{"round": 185, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that landmarks and starlight share one sensor."}
+{"round": 185, "type": "reaction_output", "content": "Building on P19, I propose that odour plumes and magnetite share one sensor."}
+{"round": 186, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that magnetite and landmarks share one sensor."}
+{"round": 186, "type": "reaction_output", "content": "Building on P7, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 186, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that starlight and landmarks share one sensor."}
+{"round": 186, "type": "reaction_output", "content": "Building on P11, I propose that starlight and odour plumes share one sensor."}
+{"round": 186, "type": "main_output", "content": "Building on P10, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 186, "type": "incoming_msg", "content": "PXFCK: Building on P10, I propose that magnetite and magnetite share one sensor."}
+{"round": 186, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 187, "type": "main_output", "content": "Building on P7, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 187, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that infrasound and odour plumes share one sensor."}
+{"round": 187, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that landmarks and starlight share one sensor."}
+{"round": 187, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that infrasound and infrasound share one sensor."}
+{"round": 187, "type": "reaction_output", "content": "Building on Q5, I propose that infrasound and starlight share one sensor."}
+{"round": 187, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that landmarks and infrasound share one sensor."}
+{"round": 187, "type": "reaction_output", "content": "Building on P17, I propose that starlight and infrasound share one sensor."}
+{"round": 188, "type": "incoming_msg", "content": "GOBOY: Building on P22, I propose that landmarks and magnetite share one sensor."}
+{"round": 188, "type": "reaction_output", "content": "Building on P22, I propose that odour plumes and starlight share one sensor."}
+{"round": 188, "type": "main_output", "content": "Building on P7, I propose that magnetite and infrasound share one sensor."}
+{"round": 188, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that infrasound and odour plumes share one sensor."}
+{"round": 188, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 188, "type": "incoming_msg", "content": "PXFCK: Building on Q6, I propose that cryptochrome and starlight share one sensor."}
+{"round": 188, "type": "reaction_output", "content": "Building on Q6, I propose that infrasound and infrasound share one sensor."}
+{"round": 189, "type": "main_output", "content": "Building on P6, I propose that magnetite and landmarks share one sensor."}
+{"round": 189, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that magnetite and starlight share one sensor."}
+{"round": 189, "type": "incoming_msg", "content": "GOBOY: Building on P6, I propose that cryptochrome and starlight share one sensor."}
+{"round": 189, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 189, "type": "reaction_output", "content": "Building on P13, I propose that magnetite and starlight share one sensor."}
+{"round": 189, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 189, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 190, "type": "main_output", "content": "Building on P15, I propose that infrasound and magnetite share one sensor."}
+{"round": 190, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 190, "type": "incoming_msg", "content": "GOBOY: Building on P15, I propose that infrasound and odour plumes share one sensor."}
+{"round": 190, "type": "incoming_msg", "content": "PXFCK: Building on Q7, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 190, "type": "reaction_output", "content": "Building on Q7, I propose that landmarks and landmarks share one sensor."}
+{"round": 190, "type": "incoming_msg", "content": "GOBOY: Building on P17, I propose that starlight and cryptochrome share one sensor."}
+{"round": 190, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and starlight share one sensor."}
+{"round": 191, "type": "incoming_msg", "content": "PXFCK: Building on P16, I propose that magnetite and starlight share one sensor."}
+{"round": 191, "type": "reaction_output", "content": "Building on P16, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 191, "type": "main_output", "content": "Building on Q3, I propose that odour plumes and infrasound share one sensor."}
+{"round": 191, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that starlight and landmarks share one sensor."}
+{"round": 191, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 191, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 191, "type": "reaction_output", "content": "Building on Q3, I propose that odour plumes and starlight share one sensor."}
+{"round": 192, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 192, "type": "reaction_output", "content": "Building on Q3, I propose that magnetite and starlight share one sensor."}
+{"round": 192, "type": "incoming_msg", "content": "GOBOY: Building on P10, I propose that infrasound and infrasound share one sensor."}
+{"round": 192, "type": "reaction_output", "content": "Building on P10, I propose that odour plumes and starlight share one sensor."}
+{"round": 192, "type": "main_output", "content": "Building on P3, I propose that starlight and starlight share one sensor."}
+{"round": 192, "type": "incoming_msg", "content": "PXFCK: Building on P3, I propose that starlight and odour plumes share one sensor."}
+{"round": 192, "type": "incoming_msg", "content": "GOBOY: Building on P3, I propose that starlight and odour plumes share one sensor."}
+{"round": 193, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that starlight and starlight share one sensor."}
+{"round": 193, "type": "reaction_output", "content": "Building on P8, I propose that odour plumes and landmarks share one sensor."}
+{"round": 193, "type": "incoming_msg", "content": "GOBOY: Building on P13, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 193, "type": "reaction_output", "content": "Building on P13, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 193, "type": "main_output", "content": "Building on P14, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 193, "type": "incoming_msg", "content": "PXFCK: Building on P14, I propose that landmarks and landmarks share one sensor."}
+{"round": 193, "type": "incoming_msg", "content": "GOBOY: Building on P14, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 194, "type": "main_output", "content": "Building on P19, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 194, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 194, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 194, "type": "incoming_msg", "content": "GOBOY: Building on Q4, I propose that infrasound and magnetite share one sensor."}
+{"round": 194, "type": "reaction_output", "content": "Building on Q4, I propose that starlight and odour plumes share one sensor."}
+{"round": 194, "type": "incoming_msg", "content": "PXFCK: Building on Q5, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 194, "type": "reaction_output", "content": "Building on Q5, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 195, "type": "incoming_msg", "content": "PXFCK: Building on P6, I propose that magnetite and landmarks share one sensor."}
+{"round": 195, "type": "reaction_output", "content": "Building on P6, I propose that starlight and cryptochrome share one sensor."}
+{"round": 195, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that odour plumes and landmarks share one sensor."}
+{"round": 195, "type": "reaction_output", "content": "Building on P4, I propose that landmarks and starlight share one sensor."}
+{"round": 195, "type": "main_output", "content": "Building on P12, I propose that landmarks and odour plumes share one sensor."}
+{"round": 195, "type": "incoming_msg", "content": "PXFCK: Building on P12, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 195, "type": "incoming_msg", "content": "GOBOY: Building on P12, I propose that magnetite and landmarks share one sensor."}
+{"round": 196, "type": "incoming_msg", "content": "GOBOY: Building on Q6, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 196, "type": "reaction_output", "content": "Building on Q6, I propose that landmarks and odour plumes share one sensor."}
+{"round": 196, "type": "main_output", "content": "Building on P18, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 196, "type": "incoming_msg", "content": "PXFCK: Building on P18, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 196, "type": "incoming_msg", "content": "GOBOY: Building on P18, I propose that magnetite and starlight share one sensor."}
+{"round": 196, "type": "incoming_msg", "content": "PXFCK: Building on P4, I propose that landmarks and landmarks share one sensor."}
+{"round": 196, "type": "reaction_output", "content": "Building on P4, I propose that infrasound and magnetite share one sensor."}
+{"round": 197, "type": "main_output", "content": "Building on Q7, I propose that landmarks and odour plumes share one sensor."}
+{"round": 197, "type": "incoming_msg", "content": "PXFCK: Building on Q7, I propose that infrasound and magnetite share one sensor."}
+{"round": 197, "type": "incoming_msg", "content": "GOBOY: Building on Q7, I propose that starlight and cryptochrome share one sensor."}
+{"round": 197, "type": "incoming_msg", "content": "GOBOY: Building on P4, I propose that odour plumes and infrasound share one sensor."}
+{"round": 197, "type": "reaction_output", "content": "Building on P4, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 197, "type": "incoming_msg", "content": "PXFCK: Building on P11, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 197, "type": "reaction_output", "content": "Building on P11, I propose that landmarks and starlight share one sensor."}
+{"round": 198, "type": "incoming_msg", "content": "GOBOY: Building on P7, I propose that infrasound and infrasound share one sensor."}
+{"round": 198, "type": "reaction_output", "content": "Building on P7, I propose that starlight and odour plumes share one sensor."}
+{"round": 198, "type": "main_output", "content": "Building on P19, I propose that magnetite and odour plumes share one sensor."}
+{"round": 198, "type": "incoming_msg", "content": "PXFCK: Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 198, "type": "incoming_msg", "content": "GOBOY: Building on P19, I propose that landmarks and odour plumes share one sensor."}
+{"round": 198, "type": "incoming_msg", "content": "PXFCK: Building on P9, I propose that starlight and cryptochrome share one sensor."}
+{"round": 198, "type": "reaction_output", "content": "Building on P9, I propose that cryptochrome and starlight share one sensor."}
+{"round": 199, "type": "main_output", "content": "Building on Q3, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 199, "type": "incoming_msg", "content": "PXFCK: Building on Q3, I propose that magnetite and magnetite share one sensor."}
+{"round": 199, "type": "incoming_msg", "content": "GOBOY: Building on Q3, I propose that starlight and odour plumes share one sensor."}
+{"round": 199, "type": "incoming_msg", "content": "PXFCK: Building on P15, I propose that landmarks and infrasound share one sensor."}
+{"round": 199, "type": "reaction_output", "content": "Building on P15, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 199, "type": "incoming_msg", "content": "GOBOY: Building on Q5, I propose that landmarks and landmarks share one sensor."}
+{"round": 199, "type": "reaction_output", "content": "Building on Q5, I propose that infrasound and starlight share one sensor."}
+{"round": 200, "type": "main_output", "content": "I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 200, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 200, "type": "incoming_msg", "content": "GOBOY: I propose that birds rely on cryptochrome. Question: how would we measure infrasound?"}
+{"round": 200, "type": "incoming_msg", "content": "PXFCK: Building on P17, I propose that infrasound and odour plumes share one sensor."}
+{"round": 200, "type": "reaction_output", "content": "Building on P17, I propose that odour plumes and starlight share one sensor."}
+{"round": 200, "type": "incoming_msg", "content": "GOBOY: Building on P11, I propose that landmarks and landmarks share one sensor."}
+{"round": 200, "type": "reaction_output", "content": "Building on P11, I propose that infrasound and magnetite share one sensor."}

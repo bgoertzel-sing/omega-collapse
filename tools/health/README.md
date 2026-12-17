@@ -24,7 +24,8 @@ UNDECIDED means the field is there but there is too little to compute (no moves 
   `{"event": "sensor", "round", "turn", "agent", "levels": {need: level}, "fired": {need: bool}, "off_topic": bool, "thresholds_sha256", "sat", "level_after"}`.
   D2's controller (`memgoal/drive_controller.DriveD2`, the s1_run / mock_run path) logs one per NeedSensors.observe_turn
   (agent = the speaker, levels = its level before the turn); the shared D2/R hook (`drive_hook.DriveHook`) logs one
-  per (utterance, observing agent). "fired" is level >= threshold of the committed `results/sensor_calib/thresholds.json`,
+  per (utterance, observing agent) for a sensor function, and, with D2's NeedSensors (dthin.LazyD2 / LazyR's default since
+  t-2026-12-17-omega-collapse-sensor-wiring), exactly D2's records: one per utterance, agent = the speaker. "fired" is level >= threshold of the committed `results/sensor_calib/thresholds.json`,
   read as committed. off_topic is the sensors' own call when they give one, else Coherence satisfaction 0
   (`drive_hook.off_topic_call`); a sensor function that gives neither logs no off_topic (row 6 then stays MISSING).
 - The thresholds file by path and sha256: flags.json / omega_run.json memory_flags `sensor_thresholds`, and

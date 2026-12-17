@@ -4,10 +4,12 @@ Runs arm R (omega_harness.dthin.LazyR: WMTM memory + drive_hook.DriveHook with R
 with the kind choice replaced) on the vendored scaffold through omega_harness.run, offline: fake OpenAI clients
 (tests/fake_openai.py) with the cue-phrase agent of tests/dthin_golden.py, the extractor MockLLM, the HashEmbedder, the
 real WMTM memory (HashEmbedder recall), D2's core (--core: v2_native = GoalChainer v2, as D2; reference for hosts
-without the v2 runtime) and deterministic stand-in sensors (tests/test_arm_r.py:sensors_a; no sensor module is on
-main). Writes to --out: the run directory (transcript.jsonl, transcript.txt, controller_log.jsonl, omega_run.json) and
-summary.json with the kind counts, how often each kind was admissible, the norm checks recomputed from the log and the
-final agenda, and the controller-turn counts.
+without the v2 runtime) and D2's sensors: NeedSensors with the calibrated params of results/sensor_calib/thresholds.json,
+wired by dthin.LazyR's default exactly as in a real R run (order t-2026-12-17-omega-collapse-sensor-wiring), on hash
+embeddings (the mock's embedder; omega_run.json memory_flags.sensor_embedder says so). Writes to --out: the run
+directory (transcript.jsonl, transcript.txt, controller_log.jsonl, omega_run.json) and summary.json with the kind
+counts, how often each kind was admissible, the norm checks recomputed from the log and the final agenda, the
+controller-turn counts, and the sensor metadata (params, thresholds sha256, embedder, record counts).
 
 usage: python tools/s2_eval/arm_r_mock.py --out results/arm_r_mock --rounds 30 --seed 3 --core v2_native
 """
@@ -38,7 +40,6 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     import dthin_golden as G
     from simulation import llm_clients
-    from test_arm_r import sensors_a
     from omega_harness import drive as D
     from omega_collapse.memgoal.embed import HashEmbedder
     from omega_collapse.memgoal.extractor import MockLLM
@@ -60,7 +61,7 @@ def main(argv=None) -> int:
     dcfg = {"core": a.core, **({"store_dir": str(stores)} if a.core == "v2_native" else {})}
     lazy = LazyR(run_dir, "mock-model", llm_factory=lambda m: MeterMock(), seed=a.seed, embedder_factory=HashEmbedder,
                  memory_factory=lambda d, n: WMTMMemory(d / "armr", n, embedder=HashEmbedder()),
-                 drive_config=dcfg, sensors=sensors_a)
+                 drive_config=dcfg)                  # sensors=None: D2's calibrated NeedSensors
     cfg, lazy = arm_r_config(seed=a.seed, topic="How do migratory birds find their way?", total_rounds=a.rounds,
                              out_dir=str(run_dir), lazy=lazy)
     flags = {}
@@ -94,6 +95,9 @@ def main(argv=None) -> int:
                                                                      default=10 ** 9))},
         "controller_turns": lazy.hook.controller_turns(),
         "drive_status": flags.get("drive_status"),
+        "sensors": {k: flags.get(k) for k in ("sensors", "sensor_interface", "sensor_observations", "sensor_params",
+                                              "sensor_embedder", "sensor_thresholds")},
+        "log_events": dict(Counter(x["event"] for x in log)),
         "transcript_arm_labels": sorted({json.loads(l)["arm"] for l in (run_dir / "transcript.jsonl").read_text().splitlines()}),
     }
     for heavy in (run_dir / "rag_database", run_dir / "armr", stores):   # reviewable files only (no chroma db,
