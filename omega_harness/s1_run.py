@@ -12,6 +12,8 @@ Every arm is built by its own module's builder, through one table (ARMS: arm -> 
 Every arm with WMTM memory (C, D, D2, R) must report bounded_stimulus=true, or the run is marked failed.
 flags.json names the arm, its builder and, for the sensor arms (D2, R), the thresholds file's sha256.
 Paths in omega_run.json and flags.json that lie inside the run folder are stored relative to it.
+Recorded environment overrides (wmtm_env_overrides) keep their names; a value that is a host path outside the run
+folder is stored as "<host path, not recorded>" (WMTM_PATH: the checkout is identified by wmtm_commit).
 Agents and referee: deepseek-v4-flash on the hive endpoint. Vendored RAG recall: local bge-small. Refuses a used out
 dir (fix 2a).
 
@@ -200,9 +202,34 @@ def absolute_paths(obj, found=None):
     elif isinstance(obj, (list, tuple)):
         for v in obj:
             absolute_paths(v, found)
-    elif isinstance(obj, str) and obj.startswith("/") and not any(c in obj for c in " \n\t"):
-        found.append(obj)
+    elif isinstance(obj, str) and obj.startswith("/") and (not any(c in obj for c in " \n\t")
+                                                            or os.path.exists(obj)):
+        found.append(obj)            # a host path with whitespace in it is caught when it exists on this host
     return found
+
+
+HOST_PATH = "<host path, not recorded>"
+
+
+def scrub_env_overrides(obj, root):
+    """Environment overrides recorded in run flags (e.g. WMTMMemory's wmtm_env_overrides: WMTM_PATH, JOURNAL_DIR)
+    keep their names, but a value that is an absolute host path outside the run folder becomes HOST_PATH. What
+    such a path points at is recorded elsewhere by content (wmtm_commit for WMTM_PATH), so the run metadata holds no
+    host path. Paths inside the run folder are made relative as everywhere else."""
+    root = os.path.normpath(root)
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if isinstance(k, str) and k.endswith("_env_overrides") and isinstance(v, dict):
+                out[k] = {ek: (HOST_PATH if isinstance(ev, str) and os.path.isabs(ev)
+                               and relativize(ev, root) == ev else relativize(ev, root))
+                          for ek, ev in v.items()}
+            else:
+                out[k] = scrub_env_overrides(v, root)
+        return out
+    if isinstance(obj, (list, tuple)):
+        return [scrub_env_overrides(v, root) for v in obj]
+    return obj
 
 
 def relativize_omega_run(out):
@@ -212,7 +239,7 @@ def relativize_omega_run(out):
         return None
     with open(p, encoding="utf-8") as f:
         meta = json.load(f)
-    rel = relativize(meta, out)
+    rel = relativize(scrub_env_overrides(meta, out), out)
     rel["paths_relative_to"] = "the run folder (the folder holding this file)"
     with open(p, "w", encoding="utf-8") as f:
         json.dump(rel, f, indent=1)
@@ -315,7 +342,7 @@ def main(argv=None):
              "elapsed_s": round(time.time() - t0, 1),
              "chat_stats": None if mock else dict(he.STATS), "status": status, "error": err,
              "bounded_stimulus": bounded, "sensor_thresholds_sha256": thr,
-             "provider_flags": relativize(pf, out) if pf is not None else None,
+             "provider_flags": relativize(scrub_env_overrides(pf, out), out) if pf is not None else None,
              "mock": mock.describe(a.mock) if mock else None}
     flags["absolute_paths_outside_run"] = sorted(set(absolute_paths(meta or {}) + absolute_paths(flags)))
     with open(os.path.join(out, "flags.json"), "w", encoding="utf-8") as f:

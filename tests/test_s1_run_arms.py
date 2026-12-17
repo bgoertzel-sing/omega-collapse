@@ -33,7 +33,8 @@ THR = ROOT / "results" / "sensor_calib" / "thresholds.json"
 TOPIC = "How do migratory birds find their way?"     # the mock topic (not an S2 topic)
 S2_ARMS = ("B", "P", "C", "R", "D2", "D")
 V2_OK = os.path.exists(os.environ.get("GC_V2_PYTHON", D.DEFAULT_V2_PYTHON))
-WMTM_OK = os.path.isdir(os.environ.get("WMTM_PATH", str(ROOT.parent / "deps" / "wmtm")))
+WMTM_DIR = os.path.abspath(os.environ.get("WMTM_PATH", str(ROOT.parent / "deps" / "wmtm")))
+WMTM_OK = os.path.isdir(WMTM_DIR)
 needs_wmtm = pytest.mark.skipif(not WMTM_OK, reason="pinned WMTM checkout not on this host")
 
 
@@ -81,6 +82,23 @@ def test_relativize_keeps_only_paths_inside_the_run():
     assert s1_run.absolute_paths(got) == ["/x/runs/R_s01/y"]
 
 
+def test_env_override_host_paths_are_not_recorded():
+    root = "/x/runs/R_s0"
+    got = s1_run.scrub_env_overrides({"memory_flags": {"wmtm_env_overrides": {
+        "WMTM_PATH": "/home/someone/deps/wmtm", "JOURNAL_DIR": "/x/runs/R_s0/j", "WMTM_CAPACITY": "7"},
+        "wmtm_commit": "007ca48"}, "other": "/kept/for/the/check"}, root)
+    assert got["memory_flags"]["wmtm_env_overrides"] == {"WMTM_PATH": s1_run.HOST_PATH, "JOURNAL_DIR": "j",
+                                                         "WMTM_CAPACITY": "7"}
+    assert got["memory_flags"]["wmtm_commit"] == "007ca48"
+    assert s1_run.absolute_paths(got) == ["/kept/for/the/check"]     # anything else still shows in the check
+
+
+def test_absolute_paths_catches_an_existing_host_path_with_a_space(tmp_path):
+    d = tmp_path / "a dir"
+    d.mkdir()
+    assert s1_run.absolute_paths({"p": str(d), "q": "/not a path at all"}) == [str(d)]
+
+
 # ── a 3-round mock run per arm through the CLI ──
 PER_ARM = [(arm, "recency") for arm in S2_ARMS] + [(arm, "wmtm") for arm in ("C", "R", "D2", "D")]
 
@@ -90,9 +108,13 @@ def test_three_round_mock_run_per_arm(tmp_path, arm, memory):
     if memory == "wmtm" and not WMTM_OK:
         pytest.skip("pinned WMTM checkout not on this host")
     out = tmp_path / f"{arm}_run"
-    r = _cli(out, arm, memory=memory)
+    # WMTM runs always set WMTM_PATH to an absolute path, as docs/RUNTIME_VM3.md does on vm3 (review 1, finding 1):
+    # the override is recorded by name only, so no host path reaches omega_run.json or flags.json.
+    r = _cli(out, arm, memory=memory, env={"WMTM_PATH": WMTM_DIR} if memory == "wmtm" else None)
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-4000:]
     f = json.loads((out / "flags.json").read_text())
+    if memory == "wmtm":
+        assert f["provider_flags"]["wmtm_env_overrides"]["WMTM_PATH"] == s1_run.HOST_PATH
     assert f["arm"] == arm and f["builder"] == s1_run.ARMS[arm][0] and f["status"] == "ok" and f["error"] is None
     assert f["rounds"] == 3 and f["topic"] == TOPIC and f["seed"] == 7
     assert f["mock"]["chat"].startswith("tests/dthin_golden.CueChat(key='stable')") and f["mock"]["memory"] == memory
