@@ -43,7 +43,7 @@ def test_coherence_on_topic_beats_off_topic():
 def test_uptake_window_is_others_turns_between_own_moves():
     b = NeedSensors(_u(1))
     b.observe_turn("a", _u(0, 1))
-    b.observe_turn("b", _u(0, 1, 0.1))          # builds on a's move
+    b.observe_turn("b", _u(0, 1, 0.6))          # builds on a's move, adding its own new atom
     hi = b.observe_turn("a", _u(0, 0, 0, 1))["sat"][2]
     c = NeedSensors(_u(1))
     c.observe_turn("a", _u(0, 1))
@@ -108,13 +108,13 @@ def test_uptake_counts_only_new_atoms_of_the_move():
     old, new = _u(0, 1), _u(0, 0, 1)
     b.observe_turn("b", old)
     b.observe_turn("a", _u(0, 1, 1), atom_vecs=[old, new])
-    on_old = b.observe_turn("b", old)
-    assert on_old["n_new_atoms"] == 0
+    on_old = b.observe_turn("b", _u(0, 1, 0, 0, 0.6))   # builds on the OLD atom with its own new atom
+    assert on_old["n_new_atoms"] == 1
     s_old = b.observe_turn("a", _u(0, 0, 0, 1))["sat"][2]
     c = NeedSensors(_u(1))
     c.observe_turn("b", old)
     c.observe_turn("a", _u(0, 1, 1), atom_vecs=[old, new])
-    c.observe_turn("b", new)
+    c.observe_turn("b", _u(0, 0, 1, 0.6))        # builds on a's new atom and adds its own (cos .857 < unify)
     s_new = c.observe_turn("a", _u(0, 0, 0, 1))["sat"][2]
     assert s_new > s_old
 
@@ -141,3 +141,35 @@ def test_max_pegged_rounds_known_answer():
     lv[[0, 4], 2] = 0.95               # a: broken by round 2 -> span 1
     mp = max_pegged_rounds(run, lv)
     assert mp["hi"] == [3, 0, 1, 0] and mp["lo"] == [0, 1, 0, 0]
+
+
+def test_uptake_respondent_exact_repeat_earns_nothing():
+    """Review 2 finding 3 (PROPOSAL s3.2): respondents must add their own new atoms; an exact repeat is 0."""
+    b = NeedSensors(_u(1))
+    n = _u(0, 0, 1)
+    b.observe_turn("a", n)                       # a adds a new atom
+    r = b.observe_turn("b", n)                   # b repeats it verbatim
+    assert r["n_new_atoms"] == 0
+    assert b.observe_turn("a", _u(0, 0, 0, 1))["sat"][2] == 0.0
+
+
+def test_novelty_reads_sentence_atoms_not_the_whole_turn():
+    """Review 2 finding 1: Novelty counts new agenda (sentence) atoms, not a new whole-turn vector."""
+    old = _u(0, 1)
+    turn = _u(0, 0, 0, 0, 0, 1)                  # whole-turn vector unlike anything before
+    b = NeedSensors(_u(1))
+    b.observe_turn("b", old)
+    s_old = b.observe_turn("a", turn, atom_vecs=[old])["sat"][0]          # its only atom restates old
+    c = NeedSensors(_u(1))
+    c.observe_turn("b", old)
+    s_new = c.observe_turn("a", turn, atom_vecs=[_u(0, 0, 1)])["sat"][0]  # same turn vector, a new atom
+    assert s_new > s_old
+
+
+def test_drift_applies_to_every_agent_each_turn():
+    """Review 2 finding 2: deficits rise each turn for all agents, not only the speaker."""
+    b = NeedSensors(_u(1))
+    b.observe_turn("a", _u(1, 0.2))
+    a_before = b.levels["a"].copy()
+    b.observe_turn("b", _u(0, 1))
+    assert np.all(b.levels["a"] > a_before)

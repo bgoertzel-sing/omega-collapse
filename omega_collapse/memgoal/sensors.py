@@ -36,7 +36,7 @@ class SensorParams:
     upt_hi: float = 1.0
     clo_lo: float = 0.0           # Closure raw = aged open mass; satisfaction = 1 - map(raw)
     clo_hi: float = 3.0
-    rate: tuple = (0.10, 0.10, 0.10, 0.10)   # drift per agent turn: novelty, coherence, uptake, closure
+    rate: tuple = (0.10, 0.10, 0.10, 0.10)   # drift per dialogue turn, applied to every agent: novelty, coherence, uptake, closure
     gain: tuple = (0.30, 0.30, 0.30, 0.30)   # discharge per unit satisfaction
 
 
@@ -81,12 +81,14 @@ class NeedSensors:
         self.levels: dict = {}        # speaker -> np.array(4)
         self.novel_hist: dict = {}    # speaker -> list[bool] of own turns adding an un-unified atom
         self.last_own: dict = {}      # speaker -> (turn_idx, new atom vecs) of their previous move
-        self.turns: list = []         # (speaker, vec, atom vecs)
+        self.turns: list = []         # (speaker, vec, atom vecs, new atom vecs)
 
     # --- raw readings, each in [0, 1] after the fixed affine map ---
-    def _novelty(self, speaker: str, v: np.ndarray) -> float:
-        prior = [a[2] for a in self.s.atoms]
-        novel = _maxcos(v, prior) < self.p.unify_cos
+    def _novelty(self, speaker: str, v: np.ndarray, new_atoms: list) -> float:
+        """PROPOSAL s3 table: share of the agent's recent turns that add at least one agenda (sentence) atom that
+        unifies with no earlier atom (new_atoms, judged against the whole atom pool), plus the turn's distance
+        from the run's visited-regions map."""
+        novel = len(new_atoms) > 0
         hist = self.novel_hist.setdefault(speaker, [])
         hist.append(novel)
         share = float(np.mean(hist[-self.p.novelty_window:]))
@@ -112,12 +114,14 @@ class NeedSensors:
         pidx, new_atoms = prev
         if not new_atoms:
             return 0.0
-        others = [atoms for (spk, _v, atoms) in self.turns[pidx + 1:idx] if spk != speaker]
+        # PROPOSAL s3.2: others must build on these atoms AND add their own: only a respondent's atoms that were
+        # themselves new when said count; a restated (unified) atom, e.g. an exact repeat, counts for nothing.
+        others = [own_new for (spk, _v, _atoms, own_new) in self.turns[pidx + 1:idx] if spk != speaker]
         if not others:
             return 0.0
         new = np.stack(new_atoms)
-        build = [float(np.max(np.stack(a) @ new.T)) for a in others if a]
-        raw = float(np.mean(build)) if build else 0.0
+        build = [float(np.max(np.stack(a) @ new.T)) if a else 0.0 for a in others]
+        raw = float(np.mean(build))
         return _unit(raw, self.p.upt_lo, self.p.upt_hi)
 
     def _closure(self, idx: int) -> float:
@@ -146,13 +150,20 @@ class NeedSensors:
         atoms = [np.asarray(a, dtype=np.float32) for a in (atom_vecs if atom_vecs is not None else [v])]
         lv = self.levels.setdefault(speaker, np.full(4, 0.5))
         before = lv.copy()
-        sat = np.array([self._novelty(speaker, v), self._coherence(v),
+        # this move's new atoms: unify (cos >= unify_cos) with no earlier atom of the run
+        pool = np.stack(self.s.atom_pool) if self.s.atom_pool else None
+        new_atoms = [a for a in atoms if pool is None or float(np.max(pool @ a)) < self.p.unify_cos]
+        sat = np.array([self._novelty(speaker, v, new_atoms), self._coherence(v),
                         self._uptake(speaker, idx), self._closure(idx)])
+        # drift: every agent's deficits rise each turn; only the speaker's fall, by this turn's outcomes
+        for spk, other in self.levels.items():
+            if spk == speaker:
+                continue
+            for k in range(4):
+                other[k] = drift_step(other[k], 0.0, self.p.rate[k], self.p.gain[k])
         for k in range(4):
             lv[k] = drift_step(lv[k], sat[k], self.p.rate[k], self.p.gain[k])
         # update shared state after reading
-        pool = np.stack(self.s.atom_pool) if self.s.atom_pool else None
-        new_atoms = [a for a in atoms if pool is None or float(np.max(pool @ a)) < self.p.unify_cos]
         self.s.atom_pool.extend(atoms)
         self._resolve(speaker, v, idx)
         self.s.atoms.append((idx, speaker, v))
@@ -160,7 +171,7 @@ class NeedSensors:
             self.s.regions.append(v)
         for q in open_vecs:
             self.s.open_atoms.append(OpenAtom(np.asarray(q, dtype=np.float32), speaker, idx))
-        self.turns.append((speaker, v, atoms))
+        self.turns.append((speaker, v, atoms, new_atoms))
         self.last_own[speaker] = (idx, new_atoms)
         return {"speaker": speaker, "sat": sat, "level_before": before, "level_after": lv.copy(),
                 "n_new_atoms": len(new_atoms)}
