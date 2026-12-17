@@ -38,16 +38,27 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--topic", default=None)
     ap.add_argument("--model", default=he.DS_MODEL)
+    ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
     a = ap.parse_args(argv)
     arm = a.arm.upper()
     out = os.path.abspath(a.out)
-    if os.path.lexists(out) and os.listdir(out):
+    if a.resume:
+        if arm == "D":
+            raise SystemExit("refusing --resume for arm D: LazyD store resume is not supported on this path")
+        if not (os.path.isdir(out) and os.path.exists(os.path.join(out, "transcript.txt"))):
+            raise SystemExit(f"refusing --resume: {out} has no transcript.txt to continue")
+    elif os.path.lexists(out) and os.listdir(out):
         raise SystemExit(f"refusing: {out} exists and is not empty")
     os.makedirs(out, exist_ok=True)
     he.STATS_PATH = os.path.join(out, "chat_stats.json")
+    if a.resume and os.path.exists(he.STATS_PATH):   # keep usage counts of the killed part across a resume
+        prev = json.load(open(he.STATS_PATH))
+        for k, v in prev.items():
+            if k in he.STATS and isinstance(v, (int, float)):   # counters only; the 't' timestamp is not summed
+                he.STATS[k] = he.STATS.get(k, 0) + v
     url = he.install_chat()
     kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out, agent_models=(a.model,) * 3,
-              referee_model=a.model, embed_fn=he.bge_embed_fn)
+              referee_model=a.model, embed_fn=he.bge_embed_fn, resume=a.resume)
     lazy = None
     if arm == "D":
         from .dthin import LazyD
