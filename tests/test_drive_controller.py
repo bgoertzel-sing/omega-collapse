@@ -63,3 +63,37 @@ def test_explore_zero_never_explores(tmp_path):
 def test_d2_arm_registered():
     from omega_harness.config import arm_config
     assert arm_config("D2", topic="t").arm == "D2"
+
+
+def test_engine_failure_gives_counted_no_move_turn(tmp_path, monkeypatch):
+    """Do 4: a runner/refusal failure is a logged, counted no-move turn; the run goes on."""
+    from omega_harness import drive as DR
+    real = DR.ReferenceCore.review
+    calls = {"n": 0}
+
+    def flaky(self, stream, review_id, as_of, signals):
+        calls["n"] += 1
+        if calls["n"] % 4 == 0:
+            raise RuntimeError("injected runner failure")
+        return real(self, stream, review_id, as_of, signals)
+
+    monkeypatch.setattr(DR.ReferenceCore, "review", flaky)
+    r = _run(tmp_path, "g", rounds=4)
+    moves = [x for x in r["hook"].log if x["event"] == "move"]
+    assert len(moves) == len(r["transcript"]) == 12
+    failed = [(x, u) for x, u in zip(moves, r["transcript"]) if x["disposition"] == "failed"]
+    assert len(failed) == 3
+    for x, u in failed:
+        assert x["kind"] is None and x["move"] is None and u["move"] is None
+        assert "injected runner failure" in x["error"]
+    f = r["flags"]
+    assert f["d2_failed_turns"] == 3 and abs(f["d2_failure_share"] - 3 / 12) < 1e-9
+    assert abs(f["d2_dispositions"]["failed"] - 3 / 12) < 1e-9
+
+
+def test_latency_has_median_and_p95(tmp_path):
+    from omega_collapse.memgoal.drive_controller import latency_stats
+    s = latency_stats([1.0, 2.0, 3.0, 4.0, 100.0])
+    assert s["median"] == 3.0 and s["n"] == 5 and 4.0 < s["p95"] <= 100.0
+    f = _run(tmp_path, "h", rounds=2)["flags"]
+    assert set(f["d2_decide_s"]) >= {"mean", "median", "p95", "max"}

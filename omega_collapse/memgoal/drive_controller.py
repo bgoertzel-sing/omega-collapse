@@ -38,6 +38,15 @@ from . import moves as M
 from .scores import Scorer
 
 
+def latency_stats(xs) -> dict:
+    """n, mean, median, p95, max of a list of seconds (None when empty)."""
+    if not xs:
+        return {"n": 0, "mean": None, "median": None, "p95": None, "max": None}
+    a = np.asarray(xs, dtype=float)
+    return {"n": int(a.size), "mean": float(a.mean()), "median": float(np.median(a)),
+            "p95": float(np.percentile(a, 95)), "max": float(a.max())}
+
+
 class StubSensors:
     """STUB for sensors.py. Need levels are deficits in [0, 1] (1 = need fully unmet).
 
@@ -91,6 +100,7 @@ class DriveD2:
         self.pending_move = {}
         self.log = []
         self.decide_s = []
+        self.failed_turns = 0
 
     # ── bookkeeping (same round advance as ThinD: tick STI, finalise stim) ──
     def _advance(self, rnd):
@@ -124,28 +134,41 @@ class DriveD2:
         return good[int(np.argmin(cos))][0]
 
     def choose_move(self, agent, rnd):
+        """One logged decision per turn. An engine failure (runner error, v2 refusal, bad review) gives a
+        counted no-move turn (disposition "failed"): the harness uses the default user turn."""
         self._advance(rnd)
         ag = self.x.agenda
         lv = self.sensors.levels(agent)
         d = self.drives[agent]
-        d.observe(lv)
         recall = self._recall_text(agent, ag)
         t0 = time.perf_counter()
-        dec = d.decide(ag, rnd, recall_available=recall is not None)
-        mv = None
-        if dec.kind is not None:
-            texts = [ag.atoms[t].text for t in dec.targets] if dec.targets else [recall]
-            mv = M.make(dec.move, dec.targets, texts)
-            mv.scores = {"levels": lv, "disposition": dec.disposition, "chosen_by": dec.chosen_by,
-                         "proposed": dec.proposed, "contested": dec.contested}
-            d.attempt(dec.kind, dec.chosen_by, dec.targets, rnd)
+        mv, err = None, None
+        try:
+            d.observe(lv)
+            dec = d.decide(ag, rnd, recall_available=recall is not None)
+            if dec.kind is not None:
+                texts = [ag.atoms[t].text for t in dec.targets] if dec.targets else [recall]
+                mv = M.make(dec.move, dec.targets, texts)
+                mv.scores = {"levels": lv, "disposition": dec.disposition, "chosen_by": dec.chosen_by,
+                             "proposed": dec.proposed, "contested": dec.contested}
+                d.attempt(dec.kind, dec.chosen_by, dec.targets, rnd)
+        except Exception as e:  # noqa: BLE001 - any engine failure becomes a counted no-move turn
+            mv, err = None, f"{type(e).__name__}: {e}"[:500]
+            d._pending = {}
+            d._last_decision = None
+            dec = DR.Decision("failed", None, None, None)
+            self.failed_turns += 1
+        if mv is not None:
             self.pending_move[agent] = mv
         self.decide_s.append(round(time.perf_counter() - t0, 4))
-        self.log.append({"event": "move", "core": self.core.name, "round": rnd, "agent": agent, "levels": lv,
-                         "disposition": dec.disposition, "kind": dec.kind, "chosen_by": dec.chosen_by,
-                         "proposed": dec.proposed, "contested": dec.contested, "forbidden": dec.forbidden,
-                         "targets": dec.targets, "move": mv.to_dict() if mv else None,
-                         "decide_s": self.decide_s[-1]})
+        row = {"event": "move", "core": self.core.name, "round": rnd, "agent": agent, "levels": lv,
+               "disposition": dec.disposition, "kind": dec.kind, "chosen_by": dec.chosen_by,
+               "proposed": dec.proposed, "contested": dec.contested, "forbidden": dec.forbidden,
+               "targets": dec.targets, "move": mv.to_dict() if mv else None,
+               "decide_s": self.decide_s[-1]}
+        if err is not None:
+            row["error"] = err
+        self.log.append(row)
         return mv
 
     def check(self, agent, draft):
@@ -163,21 +186,24 @@ class DriveD2:
                 "d2_decisions": len(moves),
                 "d2_share": {"v2": by("chosen_by", "v2") / n, "tie": by("chosen_by", "tie") / n,
                              "explore": by("chosen_by", "explore") / n, "hold": by("disposition", "hold") / n,
-                             "blocked": by("disposition", "blocked") / n},
+                             "blocked": by("disposition", "blocked") / n,
+                             "failed": by("disposition", "failed") / n},
                 "d2_dispositions": {"proposed": by("disposition", "propose") / n,
                                     "escalated": by("disposition", "escalate") / n,
                                     "held": by("disposition", "hold") / n,
                                     "blocked": by("disposition", "blocked") / n,
+                                    "failed": by("disposition", "failed") / n,
                                     "explored": by("chosen_by", "explore") / n},
                 "d2_v2_calls": getattr(self.core, "calls", None),
                 "d2_v2_failures": getattr(self.core, "failures", None),
-                "d2_v2_failure_share": (self.core.failures / self.core.calls
-                                        if getattr(self.core, "calls", 0) else None),
+                "d2_failed_turns": by("disposition", "failed"),
+                "d2_failure_share": by("disposition", "failed") / n,  # failed turns / turns
+                "d2_v2_call_failure_share": (self.core.failures / self.core.calls
+                                             if getattr(self.core, "calls", 0) else None),
                 "d2_runner_peak_rss_mb": dict(getattr(self.core, "peak_rss", {}) or {}) or None,
                 "d2_runners": dict(getattr(self.core, "runner_info", {}) or {}) or None,
                 "d2_status": st,
-                "d2_decide_s": {"mean": float(np.mean(self.decide_s)) if self.decide_s else None,
-                                "max": max(self.decide_s) if self.decide_s else None}}
+                "d2_decide_s": latency_stats(self.decide_s)}
 
     def close(self):
         self.core.close()
@@ -300,8 +326,8 @@ def mock_run(rounds=10, out="runs/d2-mock", seed=0, agents=("ada", "bo", "cy"), 
         flags = {"arm": "D2", "rounds": rounds, "seed": seed, "agents": list(agents), "core": cc["core"],
                  "elapsed_s": round(time.time() - t_start, 1), **hook.run_flags()}
         if hasattr(hook.core, "timing"):
-            flags["v2_call_s"] = {s: {"n": len(v), "mean": float(np.mean(v)), "max": float(max(v)),
-                                      "last50_mean": float(np.mean(v[-50:]))} for s, v in hook.core.timing.items()}
+            flags["v2_call_s"] = {s: {**latency_stats(v), "last50_mean": float(np.mean(v[-50:]))}
+                                  for s, v in hook.core.timing.items()}
         (out / "controller_log.jsonl").write_text("".join(json.dumps(x, default=str) + "\n" for x in hook.log))
         (out / "flags.json").write_text(json.dumps(flags, indent=1, default=str))
     finally:
