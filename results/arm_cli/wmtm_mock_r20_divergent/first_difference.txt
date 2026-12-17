@@ -1,0 +1,8 @@
+== wmtm_mock_r20_divergent/hs0/transcript.jsonl 180 180
+ first diff line 171 event None round 20 keys ['text', 'move']
+    text Building on P6, I propose that landmarks and magnetite share one sensor. | Building on P3, I propose that odour plumes and landmarks share one sensor.
+    move {'kind': 'FarRecall', 'target_ids': [], 'task': 'Relate this earlier point to the current discussion: [round 5] YKBVC: Building on P6, I propose that odour plumes and magnetite share one sensor.', 'context_items': ['[round 5] YKBVC: Building on P6, I propose that odour plumes and magnetite share one | {'kind': 'FarRecall', 'target_ids': [], 'task': 'Relate this earlier point to the current discussion: [round 6] YKBVC: Building on P3, I propose that odour plumes and cryptochrome share one sensor.', 'context_items': ['[round 6] YKBVC: Building on P3, I propose that odour plumes and cryptochrome sha
+== wmtm_mock_r20_divergent/hs0/controller_log.jsonl 420 420
+ first diff line 399 event move round 20 keys ['move']
+    move {'kind': 'FarRecall', 'target_ids': [], 'task': 'Relate this earlier point to the current discussion: [round 5] YKBVC: Building on P6, I propose that odour plumes and magnetite share one sensor.', 'context_items': ['[round 5] YKBVC: Building on P6, I propose that odour plumes and magnetite share one | {'kind': 'FarRecall', 'target_ids': [], 'task': 'Relate this earlier point to the current discussion: [round 6] YKBVC: Building on P3, I propose that odour plumes and cryptochrome share one sensor.', 'context_items': ['[round 6] YKBVC: Building on P3, I propose that odour plumes and cryptochrome sha
+== wmtm_mock_r20_divergent/hs0/transcript.jsonl 180 180

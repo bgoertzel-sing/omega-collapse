@@ -1,0 +1,24 @@
+command: PYTHONPATH=. scratch/arm-r-eval/venv/bin/python -m pytest -q -p no:cacheprovider -rfs tests tools/gc_spike tools/health (Python 3.10.12, code at 86a8319b3dfecf12cc31d701d066b7bb2b056954, tracked code changes outside results/: 0)
+........................................................................ [ 17%]
+........................................................................ [ 35%]
+........................................................................ [ 52%]
+........................................................................ [ 70%]
+................s....................................................... [ 88%]
+.................................................                        [100%]
+=============================== warnings summary ===============================
+../../../../../.local/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/openclaw/.local/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_guard.py: 63 warnings
+  /home/openclaw/research-agent/projects/omega-collapse/wt/arm-cli/vendor/semantic-collapse-replication/simulation/memory.py:71: UserWarning: [MemoryStore] skip indexing due to zero embedding.
+    warnings.warn("[MemoryStore] skip indexing due to zero embedding.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_wmtm_memory.py:90: sentence-transformers present on this host
+408 passed, 1 skipped, 64 warnings in 515.03s (0:08:35)
+rc=0
