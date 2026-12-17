@@ -55,7 +55,7 @@ def main(argv=None):
         cfg = arm_config("D", topic=a.topic, memory_provider=lazy, move_hook=lazy, **kw)
     elif arm == "D2":
         from omega_collapse.memgoal.drive_controller import LazyD2
-        lazy = LazyD2(out, a.model, seed=a.seed)
+        lazy = LazyD2(out, a.model, seed=a.seed, topic=a.topic)
         cfg = arm_config("D2", topic=a.topic, memory_provider=lazy, move_hook=lazy, **kw)
     else:
         cfg = arm_config(arm, topic=None if arm == "A0" else a.topic, **kw)

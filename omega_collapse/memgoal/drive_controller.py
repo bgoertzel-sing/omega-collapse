@@ -13,9 +13,17 @@ omega_harness.drive.Drive (plan 2026-12-16-omega-path-ACCELERATED-GC.md section 
                             previous move are attributed to that move just before, section 2.3)
   check(a, draft)        always None: D2 has no redo (ThinD's redo is a D-thin feature)
 
-SENSORS ARE A STUB. sensors.py (the calibrated sensors) is not merged yet; StubSensors below has the
-interface the controller needs, levels(agent) -> {novelty, coherence, uptake, closure}, and simple
-deficits from the Scorer and the agenda. Swap it via the `sensors` argument when sensors.py lands.
+SENSORS (push interface, order answer 2 of 2026-12-16): the controller talks to need sensors through the
+NeedSensors interface of omega_collapse/memgoal/sensors.py as of sensor-replay head c7686e4:
+    NeedSensors(topic_vec, params); .levels[speaker] -> np.array(4) in NEEDS order
+    observe_turn(speaker, vec, open_vecs=(), atom_vecs=None) -> {"speaker", "sat", "level_before",
+                                                                 "level_after", "n_new_atoms"}
+after_utterance embeds the turn, its new agenda atoms and the open agenda items and calls observe_turn
+once per turn, in order. choose_move reads .levels[agent]: the state that will be that turn's level_before.
+Which sensors: the `sensors` argument (an object with observe_turn, or a factory topic_vec -> object);
+default NeedSensors from .sensors when that module exists (after sensor-replay merges), else StubSensors
+below (simple deficits from the Scorer and the agenda, same push interface). Built and tested against
+the c7686e4 interface with a test-only stand-in, not against the real sensors.py.
 
 mock_run() is the 3-agent mock-LLM driver used for the 200-round determinism check:
     python -m omega_collapse.memgoal.drive_controller --rounds 200 --out runs/d2-mock --core v2_native
@@ -47,22 +55,52 @@ def latency_stats(xs) -> dict:
             "p95": float(np.percentile(a, 95)), "max": float(a.max())}
 
 
+NEEDS = ("novelty", "coherence", "uptake", "closure")   # order of the sensors' level vectors
+
+
+def make_sensors(sensors, topic_vec):
+    """Resolve the `sensors` argument: None -> NeedSensors(topic_vec) from .sensors if present, else a
+    StubSensors needs a scorer and is built by DriveD2; an object with observe_turn -> as is; a callable ->
+    sensors(topic_vec)."""
+    if sensors is None:
+        try:
+            from .sensors import NeedSensors  # noqa: PLC0415 - lands with sensor-replay
+        except ImportError:
+            return None
+        return NeedSensors(topic_vec)
+    if hasattr(sensors, "observe_turn"):
+        return sensors
+    if callable(sensors):
+        return sensors(topic_vec)
+    raise TypeError(f"sensors must have observe_turn or be a factory, got {type(sensors).__name__}")
+
+
 class StubSensors:
-    """STUB for sensors.py. Need levels are deficits in [0, 1] (1 = need fully unmet).
+    """Fallback when sensors.py is absent; NeedSensors push interface (observe_turn, .levels). Need levels are deficits in [0, 1] (1 = need fully unmet).
 
     novelty    1 - mean(new) over the agent's last `history` turns (new in [0, 2], clipped)
     coherence  share of the agent's last `history` turns that are not related
     uptake     share of the other agents' turns since the agent's last turn that do NOT link to it
                (its T-id or an atom it created)
     closure    share of agenda proposals still open (not objected, predicted or dead)
-    With no evidence a level is 0.5."""
+    With no evidence a level is 0.5. observe_turn ignores the vectors: it recomputes every agent's levels
+    from the Scorer (which has already scored the turn) and the agenda."""
 
     name = "stub"
 
-    def __init__(self, scorer: Scorer, agenda_fn, history: int = 5):
-        self.scorer, self.agenda_fn, self.history = scorer, agenda_fn, history
+    def __init__(self, scorer: Scorer, agenda_fn, agents, history: int = 5):
+        self.scorer, self.agenda_fn, self.history, self.agents = scorer, agenda_fn, history, list(agents)
+        self.levels = {a: self._compute(a) for a in self.agents}
 
-    def levels(self, agent) -> dict:
+    def observe_turn(self, speaker, vec, open_vecs=(), atom_vecs=None) -> dict:
+        before = self.levels.get(speaker, np.full(4, 0.5)).copy()
+        for a in set(self.agents) | {speaker}:
+            self.levels[a] = self._compute(a)
+        return {"speaker": speaker, "sat": 1.0 - self.levels[speaker], "level_before": before,
+                "level_after": self.levels[speaker].copy(),
+                "n_new_atoms": 1 if atom_vecs is None else len(atom_vecs)}
+
+    def _compute(self, agent) -> np.ndarray:
         sc = self.scorer.scores
         own = [s for s in sc if s.speaker == agent][-self.history:]
         nov = float(np.clip(1 - np.mean([s.new for s in own]), 0, 1)) if own else 0.5
@@ -80,18 +118,22 @@ class StubSensors:
         if props:
             done = {a.target for a in ag.of("Objection")} | {a.target for a in ag.of("Prediction")} | ag.dead_targets()
             clo = sum(p.id not in done for p in props) / len(props)
-        return {"novelty": nov, "coherence": coh, "uptake": float(up), "closure": float(clo)}
+        return np.array([nov, coh, float(up), float(clo)], dtype=float)
 
 
 class DriveD2:
     """MoveHook for arm D2. One Drive (one v2 stream) per agent; all share one core instance."""
 
     def __init__(self, agents, embedder, extractor, *, core_config=None, core=None, scorer: Scorer | None = None,
-                 memory=None, sensors=None, explore_rate=0.1, seed=0, cooldown=3):
+                 memory=None, sensors=None, topic=None, explore_rate=0.1, seed=0, cooldown=3):
         self.agents, self.emb, self.x = list(agents), embedder, extractor
         self.scorer = scorer or Scorer(embedder)
         self.memory = memory
-        self.sensors = sensors or StubSensors(self.scorer, lambda: self.x.agenda)
+        self.topic = topic
+        self.topic_vec = embedder.embed([topic])[0] if topic else None
+        self.sensors = (make_sensors(sensors, self.topic_vec)
+                        or StubSensors(self.scorer, lambda: self.x.agenda, self.agents))
+        self.observed = 0
         self.core = core or DR.make_core(dict(core_config or {"core": "v2_native"}))
         self.drives = {a: DR.Drive(a, self.core, explore_rate=explore_rate, seed=seed, cooldown=cooldown)
                        for a in self.agents}
@@ -118,7 +160,38 @@ class DriveD2:
         ex = self.x.extract(utt)
         mem = self.memory.items(utt["speaker"]) if self.memory is not None else ()
         mv = self.pending_move.pop(utt["speaker"], None)
-        return self.scorer.score(utt, ex, mem, mv)
+        ts = self.scorer.score(utt, ex, mem, mv)
+        self._observe(utt, ex)
+        return ts
+
+    def _observe(self, utt, ex):
+        """Vector source, then NeedSensors.observe_turn (once per turn, in order). atom_vecs: this turn's new
+        agenda atoms (None -> the sensors treat the whole turn as one atom); open_vecs: open proposals and
+        open questions on the agenda after this turn."""
+        vec = self.scorer.vecs[-1]                     # the turn's embedding, already computed by score()
+        new = [a.text for a in (ex.new if ex is not None else []) if a.kind != "Link" and a.text]
+        ag = self.x.agenda
+        dead = ag.dead_targets()
+        opn = [a.text for a in ag.of("Proposal") + ag.of("OpenQuestion")    # of(kind, status): one kind per call
+               if a.status == "open" and a.id not in dead and a.text]
+        atom_vecs = list(self.emb.embed(new)) if new else None
+        open_vecs = list(self.emb.embed(opn)) if opn else []
+        o = self.sensors.observe_turn(utt["speaker"], vec, open_vecs=open_vecs, atom_vecs=atom_vecs)
+        self.observed += 1
+        self.log.append({"event": "observe", "round": utt["round"], "turn": utt["turn"],
+                         "speaker": utt["speaker"], "n_new_atoms": int(o["n_new_atoms"]), "n_open": len(open_vecs),
+                         "level_before": [float(x) for x in o["level_before"]],
+                         "level_after": [float(x) for x in o["level_after"]]})
+
+    def levels(self, agent) -> dict:
+        """The agent's current need levels (its next turn's level_before) as {need: float}."""
+        lv = self.sensors.levels.get(agent)
+        if lv is None:                                 # not yet observed and not initialised by the sensors
+            return {n: 0.5 for n in NEEDS}
+        lv = np.asarray(lv, dtype=float)
+        if lv.shape != (4,):
+            raise ValueError(f"sensor levels for {agent} must have shape (4,), got {lv.shape}")
+        return {n: float(x) for n, x in zip(NEEDS, lv)}
 
     def _recall_text(self, agent, agenda):
         if self.memory is None:
@@ -138,12 +211,12 @@ class DriveD2:
         counted no-move turn (disposition "failed"): the harness uses the default user turn."""
         self._advance(rnd)
         ag = self.x.agenda
-        lv = self.sensors.levels(agent)
         d = self.drives[agent]
         recall = self._recall_text(agent, ag)
         t0 = time.perf_counter()
-        mv, err = None, None
+        mv, err, lv = None, None, None
         try:
+            lv = self.levels(agent)
             d.observe(lv)
             dec = d.decide(ag, rnd, recall_available=recall is not None)
             if dec.kind is not None:
@@ -183,7 +256,7 @@ class DriveD2:
         n = len(moves) or 1
         by = lambda k, v: sum(x[k] == v for x in moves)  # noqa: E731
         return {"d2_core": self.core.name, "d2_sensors": getattr(self.sensors, "name", type(self.sensors).__name__),
-                "d2_decisions": len(moves),
+                "d2_decisions": len(moves), "d2_sensor_observations": self.observed,
                 "d2_share": {"v2": by("chosen_by", "v2") / n, "tie": by("chosen_by", "tie") / n,
                              "explore": by("chosen_by", "explore") / n, "hold": by("disposition", "hold") / n,
                              "blocked": by("disposition", "blocked") / n,
@@ -212,7 +285,12 @@ class DriveD2:
 class LazyD2:
     """Arm D2 for the harness: one object serving s2 (memory_provider) and s3 (move_hook), like dthin.LazyD."""
 
-    def __init__(self, run_dir, model, llm_factory=None, core_config=None, seed=0, explore_rate=0.1):
+    def __init__(self, run_dir, model, llm_factory=None, core_config=None, seed=0, explore_rate=0.1,
+                 sensors=None, topic=None):
+        """sensors: injection point for the need sensors (an object with the NeedSensors interface, or a
+        factory topic_vec -> such an object); None -> NeedSensors from .sensors if present, else StubSensors.
+        topic: the run topic; its embedding is the sensors' topic_vec."""
+        self.sensors, self.topic = sensors, topic
         self.run_dir, self.model, self.llm_factory = Path(run_dir), model, llm_factory
         self.core_config = dict(core_config or {"core": "v2_native"})
         self.core_config.setdefault("store_dir", str(self.run_dir / "d2" / "v2"))
@@ -237,7 +315,8 @@ class LazyD2:
         self.llm = self.llm_factory(self.model) if self.llm_factory else HiveChatLLM(self.model)
         self.mem = WMTMMemory(self.run_dir / "d2", names)
         self.hook = DriveD2(names, emb, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem,
-                            core_config=self.core_config, seed=self.seed, explore_rate=self.explore_rate)
+                            core_config=self.core_config, seed=self.seed, explore_rate=self.explore_rate,
+                            sensors=self.sensors, topic=self.topic)
 
     def observe(self, agent, utt):
         self._build(); self.mem.observe(agent, utt)
@@ -274,7 +353,7 @@ class LazyD2:
 
 # ---------------------------------------------------------------- mock end-to-end driver
 def mock_run(rounds=10, out="runs/d2-mock", seed=0, agents=("ada", "bo", "cy"), core_config=None,
-             explore_rate=0.1):
+             explore_rate=0.1, sensors=None):
     """The smoke.py loop (same prompt template, mock agent LLM, mock extractor, HashEmbedder) with DriveD2."""
     from .agenda import Agenda
     from .embed import HashEmbedder
@@ -291,7 +370,8 @@ def mock_run(rounds=10, out="runs/d2-mock", seed=0, agents=("ada", "bo", "cy"), 
     emb = HashEmbedder()
     mem = WMTMMemory(out, agents, embedder=emb)
     hook = DriveD2(agents, emb, AgendaExtractor(MockLLM(), Agenda(), embedder=emb), memory=mem,
-                   core_config=cc, seed=seed, explore_rate=explore_rate)
+                   core_config=cc, seed=seed, explore_rate=explore_rate,
+                   sensors=sensors, topic=TOPIC)
     llm, rng, transcript, turn = MockAgentLLM(), random.Random(seed), [], 0
     t_start = time.time()
     with (out / "progress.log").open("a") as pf:
