@@ -1,0 +1,46 @@
+Mechanism-health table (PROPOSAL.md s4.3) for results/arm_r_mock/run
+arm R, topic 'How do migratory birds find their way?', seed 3, logs to round 30 (total_rounds 30); B runs: 0
+sources: {"controller_log": "controller_log.jsonl", "meta": "omega_run.json", "drive_status": "../summary.json drive_status"}
+
+#  Test                                       Pass                            Value                               Result
+1  Each sensor fires on baseline transcripts  20-80% of turns                 -                                   MISSING
+2  No need pegged above 0.9 or below 0.1      never for more than 30 rounds   -                                   MISSING
+3  Move-kind entropy in rounds 101-200        at least 1.5 of 2.58 bits       -                                   MISSING
+4  Largest share of moves on one target       at most 10%                     0.100 (Q2)                          PASS
+5  Predicted against realised need reduction  positive correlation            -                                   MISSING
+6  Off-topic rate on the Coherence sensor     not above arm B's               - vs B -                            MISSING
+
+1. MISSING: no arm-B sensor readings
+   needs: arm-B baseline sensor readings: <B run>/sensor_log.jsonl, records {"event": "sensor", "round", "turn", "agent", "fired": {need: bool}} from D2's sensors replayed over the B transcript (and --b <B run folders> on the command line)
+2. MISSING: no sensor readings in the run
+   needs: sensor readings with per-need levels: controller_log.jsonl event "sensor" {"round", "turn", "agent", "levels": {need: level in [0, 1]}} for every need novelty/coherence/uptake/closure
+3. MISSING: logs end at round 30; the row needs rounds 101-200 (diagnostic only, never a pass: whole-run entropy 2.518 bits)
+   needs: controller_log.jsonl "move" events with "round", "kind", "targets" for rounds 101-200 (a run of at least 200 rounds)
+4. PASS: Q2: 7 of 70 targeted moves = 0.100
+5. MISSING: no v2 status snapshot with samples
+   needs: v2 status snapshot per agent with snapshot.samples[] {"action", "need", "expected", "change"}: keep Drive.status()'s v2 "raw" status in the logged drive_status (drive_status[agent]["raw"]), or write status_final_<agent>.json
+6. MISSING: run not logged, arm B not logged
+   needs: the Coherence sensor's off-topic call per reading: controller_log.jsonl event "sensor" {"round", "turn", "agent", "off_topic": bool}
+   needs: arm-B off-topic calls: <B run>/sensor_log.jsonl records {"event": "sensor", "off_topic": bool} from the Coherence sensor replayed over the B transcript (and --b <B run folders>)
+
+TABLE: NOT PASSED (5 MISSING, 1 PASS)
+
+Per-kind sample counts (v2 status, via ../summary.json drive_status [agent]["samples"]): samples per (kind, need)
+  kind                 novelty coherence    uptake   closure      PDXMP    PXMOE    SOOKW  (per agent: max over needs)
+  develop_neglected         12        12        12        12          4        5        3
+  connect_clusters           8         8         8         8          4        2        2
+  predict                   19        19        19        19          7        8        4
+  objection                 18        18        18        18          7        6        5
+  revive_stale              11        11        11        11          3        2        6
+  far_recall                18        18        18        18          4        5        9
+
+Fields the logs lack (what D2 must log):
+  - arm-B baseline sensor readings: <B run>/sensor_log.jsonl, records {"event": "sensor", "round", "turn", "agent", "fired": {need: bool}} from D2's sensors replayed over the B transcript (and --b <B run folders> on the command line)
+  - sensor readings with per-need levels: controller_log.jsonl event "sensor" {"round", "turn", "agent", "levels": {need: level in [0, 1]}} for every need novelty/coherence/uptake/closure
+  - controller_log.jsonl "move" events with "round", "kind", "targets" for rounds 101-200 (a run of at least 200 rounds)
+  - v2 status snapshot per agent with snapshot.samples[] {"action", "need", "expected", "change"}: keep Drive.status()'s v2 "raw" status in the logged drive_status (drive_status[agent]["raw"]), or write status_final_<agent>.json
+  - the Coherence sensor's off-topic call per reading: controller_log.jsonl event "sensor" {"round", "turn", "agent", "off_topic": bool}
+  - arm-B off-topic calls: <B run>/sensor_log.jsonl records {"event": "sensor", "off_topic": bool} from the Coherence sensor replayed over the B transcript (and --b <B run folders>)
+
+JSON: results/health_table/arm_r_mock.json
+rc=1
