@@ -1,11 +1,21 @@
 {
- "run": "/home/omegarunner/work/dev1_runs/D2_s1",
+ "run": "../dev1_runs/D2_s1",
  "arm": "D2",
  "topic": "How do migratory birds find their way?",
  "seed": 1,
  "last_round": 100,
  "total_rounds": 100,
- "thresholds": null,
+ "thresholds": {
+  "path": "results/sensor_calib/thresholds.json",
+  "sha256": "d2828c7253a069f572f72cf20373fd401ee29e68c47fd82edd06a43adb30ebd6",
+  "fire_if": "level >= threshold",
+  "threshold": {
+   "novelty": 0.6510644955836223,
+   "coherence": 0.6824959577904716,
+   "uptake": 0.6407724737950964,
+   "closure": 0.4708384053555571
+  }
+ },
  "b_thresholds": {
   "B_s0": {
    "fire_if": "level >= threshold",
@@ -50,7 +60,10 @@
  "sources": {
   "controller_log": "d2/controller_log.jsonl",
   "meta": "omega_run.json",
-  "sensors": "controller_log.jsonl \"sensor\" events"
+  "sensors": "controller_log.jsonl \"sensor\" events",
+  "thresholds": "flags.json provider_flags.sensor_thresholds",
+  "drive_status": "flags.json provider_flags.d2_status",
+  "v2_status": "flags.json provider_flags.d2_status [agent][\"raw\"]"
  },
  "b_sources": {
   "B_s0": {
@@ -191,12 +204,13 @@
    "id": "prediction_correlation",
    "test": "Predicted against realised need reduction",
    "threshold": "positive correlation",
-   "status": "MISSING",
-   "value": null,
-   "detail": "no v2 status snapshot with samples",
-   "needs": [
-    "v2 status snapshot per agent with snapshot.samples[] {\"action\", \"need\", \"expected\", \"change\"}: keep Drive.status()'s v2 \"raw\" status in the logged drive_status (drive_status[agent][\"raw\"]), or write status_final_<agent>.json"
-   ]
+   "status": "FAIL",
+   "value": {
+    "r": -0.04284589836962889,
+    "n": 1184
+   },
+   "detail": "Pearson r = -0.0428 over 1184 (attempt, need) samples",
+   "needs": []
   },
   {
    "id": "off_topic_vs_b",
@@ -215,14 +229,163 @@
  ],
  "all_pass": false,
  "sample_counts": {
-  "source": null,
-  "per_agent": null,
-  "pooled": null
+  "source": "flags.json provider_flags.d2_status [agent][\"samples\"]",
+  "per_agent": {
+   "OUBDT": {
+    "develop_neglected": {
+     "novelty": 36,
+     "coherence": 36,
+     "uptake": 36,
+     "closure": 36
+    },
+    "connect_clusters": {
+     "novelty": 31,
+     "coherence": 31,
+     "uptake": 31,
+     "closure": 31
+    },
+    "predict": {
+     "novelty": 4,
+     "coherence": 4,
+     "uptake": 4,
+     "closure": 4
+    },
+    "objection": {
+     "novelty": 10,
+     "coherence": 10,
+     "uptake": 10,
+     "closure": 10
+    },
+    "revive_stale": {
+     "novelty": 13,
+     "coherence": 13,
+     "uptake": 13,
+     "closure": 13
+    },
+    "far_recall": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    }
+   },
+   "MJFMX": {
+    "develop_neglected": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    },
+    "connect_clusters": {
+     "novelty": 8,
+     "coherence": 8,
+     "uptake": 8,
+     "closure": 8
+    },
+    "predict": {
+     "novelty": 49,
+     "coherence": 49,
+     "uptake": 49,
+     "closure": 49
+    },
+    "objection": {
+     "novelty": 9,
+     "coherence": 9,
+     "uptake": 9,
+     "closure": 9
+    },
+    "revive_stale": {
+     "novelty": 20,
+     "coherence": 20,
+     "uptake": 20,
+     "closure": 20
+    },
+    "far_recall": {
+     "novelty": 7,
+     "coherence": 7,
+     "uptake": 7,
+     "closure": 7
+    }
+   },
+   "KPTSG": {
+    "develop_neglected": {
+     "novelty": 4,
+     "coherence": 4,
+     "uptake": 4,
+     "closure": 4
+    },
+    "connect_clusters": {
+     "novelty": 50,
+     "coherence": 50,
+     "uptake": 50,
+     "closure": 50
+    },
+    "predict": {
+     "novelty": 7,
+     "coherence": 7,
+     "uptake": 7,
+     "closure": 7
+    },
+    "objection": {
+     "novelty": 8,
+     "coherence": 8,
+     "uptake": 8,
+     "closure": 8
+    },
+    "revive_stale": {
+     "novelty": 22,
+     "coherence": 22,
+     "uptake": 22,
+     "closure": 22
+    },
+    "far_recall": {
+     "novelty": 8,
+     "coherence": 8,
+     "uptake": 8,
+     "closure": 8
+    }
+   }
+  },
+  "pooled": {
+   "develop_neglected": {
+    "novelty": 45,
+    "coherence": 45,
+    "uptake": 45,
+    "closure": 45
+   },
+   "connect_clusters": {
+    "novelty": 89,
+    "coherence": 89,
+    "uptake": 89,
+    "closure": 89
+   },
+   "predict": {
+    "novelty": 60,
+    "coherence": 60,
+    "uptake": 60,
+    "closure": 60
+   },
+   "objection": {
+    "novelty": 27,
+    "coherence": 27,
+    "uptake": 27,
+    "closure": 27
+   },
+   "revive_stale": {
+    "novelty": 55,
+    "coherence": 55,
+    "uptake": 55,
+    "closure": 55
+   },
+   "far_recall": {
+    "novelty": 20,
+    "coherence": 20,
+    "uptake": 20,
+    "closure": 20
+   }
+  }
  },
  "missing_fields": [
-  "controller_log.jsonl \"move\" events with \"round\", \"kind\", \"targets\" for rounds 101-200 (a run of at least 200 rounds)",
-  "v2 status snapshot per agent with snapshot.samples[] {\"action\", \"need\", \"expected\", \"change\"}: keep Drive.status()'s v2 \"raw\" status in the logged drive_status (drive_status[agent][\"raw\"]), or write status_final_<agent>.json",
-  "per-kind sample counts: drive_status[agent][\"samples\"] {kind: {need: n}} (Drive.status) or a v2 status snapshot (snapshot.changes[].count)",
-  "the sensor thresholds file behind the \"fired\" flags, named by sha256: flags.json / omega_run.json memory_flags \"sensor_thresholds\" {\"path\", \"sha256\"}, or sensor_replay.json \"thresholds\" (run)"
+  "controller_log.jsonl \"move\" events with \"round\", \"kind\", \"targets\" for rounds 101-200 (a run of at least 200 rounds)"
  ]
 }

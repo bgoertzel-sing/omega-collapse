@@ -368,3 +368,17 @@ def test_committed_arm_r_mock_run():
     assert (ts["target"], ts["moves_on_target"], ts["targeted_moves"]) == ("Q2", 7, 70)
     assert not t["all_pass"] and t["arm"] == "R" and t["last_round"] == 30
     assert sum(sum(d.values()) for d in t["sample_counts"]["pooled"].values()) > 0
+
+
+def test_reader_finds_s1_run_d2_layout(tmp_path):
+    """s1_run --arm D2 (LazyD2.run_flags) keeps d2_status and sensor_thresholds under flags.json provider_flags."""
+    snap = {"snapshot": {"samples": [{"action": "predict", "need": "novelty", "attempt": f"A-a{i}",
+                                       "expected": -0.1 * i, "change": -0.1 * i - 0.01} for i in range(5)]}}
+    d = tmp_path / "run"
+    _write(d, "controller_log.jsonl", [move(1, "predict")])
+    (d / "flags.json").write_text(json.dumps({"provider_flags": {
+        "d2_status": {"A": {"samples": {}, "raw": snap}},
+        "sensor_thresholds": {"path": "t.json", "sha256": "cd" * 32}}}))
+    p = R.prediction_pairs(R.load_run(d))
+    assert len(p) == 5 and T.row_prediction_correlation(p)["status"] == "PASS"
+    assert T.build_table(d, [])["thresholds"]["sha256"] == "cd" * 32
