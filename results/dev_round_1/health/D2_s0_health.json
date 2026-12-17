@@ -1,0 +1,228 @@
+{
+ "run": "/home/omegarunner/work/dev1_runs/D2_s0",
+ "arm": "D2",
+ "topic": "How do migratory birds find their way?",
+ "seed": 0,
+ "last_round": 100,
+ "total_rounds": 100,
+ "thresholds": null,
+ "b_thresholds": {
+  "B_s0": {
+   "fire_if": "level >= threshold",
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "d2828c7253a069f572f72cf20373fd401ee29e68c47fd82edd06a43adb30ebd6",
+   "threshold": {
+    "closure": 0.4708384053555571,
+    "coherence": 0.6824959577904716,
+    "novelty": 0.6510644955836223,
+    "uptake": 0.6407724737950964
+   }
+  },
+  "B_s1": {
+   "fire_if": "level >= threshold",
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "d2828c7253a069f572f72cf20373fd401ee29e68c47fd82edd06a43adb30ebd6",
+   "threshold": {
+    "closure": 0.4708384053555571,
+    "coherence": 0.6824959577904716,
+    "novelty": 0.6510644955836223,
+    "uptake": 0.6407724737950964
+   }
+  },
+  "B_s2": {
+   "fire_if": "level >= threshold",
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "d2828c7253a069f572f72cf20373fd401ee29e68c47fd82edd06a43adb30ebd6",
+   "threshold": {
+    "closure": 0.4708384053555571,
+    "coherence": 0.6824959577904716,
+    "novelty": 0.6510644955836223,
+    "uptake": 0.6407724737950964
+   }
+  }
+ },
+ "same_thresholds": true,
+ "b_runs": [
+  "results/dev_round_1/b_replay/B_s0",
+  "results/dev_round_1/b_replay/B_s1",
+  "results/dev_round_1/b_replay/B_s2"
+ ],
+ "sources": {
+  "controller_log": "d2/controller_log.jsonl",
+  "meta": "omega_run.json",
+  "sensors": "controller_log.jsonl \"sensor\" events"
+ },
+ "b_sources": {
+  "B_s0": {
+   "sensors": "sensor_log.jsonl",
+   "thresholds": "sensor_replay.json thresholds"
+  },
+  "B_s1": {
+   "sensors": "sensor_log.jsonl",
+   "thresholds": "sensor_replay.json thresholds"
+  },
+  "B_s2": {
+   "sensors": "sensor_log.jsonl",
+   "thresholds": "sensor_replay.json thresholds"
+  }
+ },
+ "rows": [
+  {
+   "id": "sensors_fire",
+   "test": "Each sensor fires on baseline transcripts",
+   "threshold": "20-80% of turns",
+   "status": "PASS",
+   "value": {
+    "novelty": {
+     "share": 0.4998165137614679,
+     "n": 2725,
+     "pass": true
+    },
+    "coherence": {
+     "share": 0.4998165137614679,
+     "n": 2725,
+     "pass": true
+    },
+    "uptake": {
+     "share": 0.5001834862385321,
+     "n": 2725,
+     "pass": true
+    },
+    "closure": {
+     "share": 0.5001834862385321,
+     "n": 2725,
+     "pass": true
+    }
+   },
+   "detail": "novelty 0.500 (n=2725); coherence 0.500 (n=2725); uptake 0.500 (n=2725); closure 0.500 (n=2725)",
+   "needs": []
+  },
+  {
+   "id": "no_pegged_need",
+   "test": "No need pegged above 0.9 or below 0.1",
+   "threshold": "never for more than 30 rounds",
+   "status": "FAIL",
+   "value": {
+    "longest": {
+     "rounds": 96,
+     "agent": "XVZJX",
+     "need": "closure",
+     "side": "above 0.9",
+     "from_round": 5
+    },
+    "per_stream": {
+     "FDDCU/closure": 95,
+     "FDDCU/coherence": 0,
+     "FDDCU/novelty": 0,
+     "FDDCU/uptake": 3,
+     "KXBZM/closure": 95,
+     "KXBZM/coherence": 0,
+     "KXBZM/novelty": 0,
+     "KXBZM/uptake": 13,
+     "XVZJX/closure": 96,
+     "XVZJX/coherence": 0,
+     "XVZJX/novelty": 0,
+     "XVZJX/uptake": 4
+    }
+   },
+   "detail": "longest pegged run 96 rounds (XVZJX/closure above 0.9 from round 5)",
+   "needs": []
+  },
+  {
+   "id": "kind_entropy",
+   "test": "Move-kind entropy in rounds 101-200",
+   "threshold": "at least 1.5 of 2.58 bits",
+   "status": "MISSING",
+   "value": {
+    "whole_run_bits": 2.2084,
+    "whole_run_counts": {
+     "objection": 12,
+     "predict": 16,
+     "connect_clusters": 31,
+     "develop_neglected": 102,
+     "far_recall": 43,
+     "revive_stale": 95
+    },
+    "last_round": 100
+   },
+   "detail": "logs end at round 100; the row needs rounds 101-200 (diagnostic only, never a pass: whole-run entropy 2.208 bits)",
+   "needs": [
+    "controller_log.jsonl \"move\" events with \"round\", \"kind\", \"targets\" for rounds 101-200 (a run of at least 200 rounds)"
+   ]
+  },
+  {
+   "id": "target_share",
+   "test": "Largest share of moves on one target",
+   "threshold": "at most 10%",
+   "status": "FAIL",
+   "value": {
+    "share": 0.1484375,
+    "target": "Q1",
+    "moves_on_target": 38,
+    "targeted_moves": 256,
+    "untargeted_moves": 43,
+    "top5": [
+     [
+      "Q1",
+      38
+     ],
+     [
+      "Q2",
+      15
+     ],
+     [
+      "Q3",
+      10
+     ],
+     [
+      "Q4",
+      9
+     ],
+     [
+      "Q5",
+      8
+     ]
+    ]
+   },
+   "detail": "Q1: 38 of 256 targeted moves = 0.148",
+   "needs": []
+  },
+  {
+   "id": "prediction_correlation",
+   "test": "Predicted against realised need reduction",
+   "threshold": "positive correlation",
+   "status": "MISSING",
+   "value": null,
+   "detail": "no v2 status snapshot with samples",
+   "needs": [
+    "v2 status snapshot per agent with snapshot.samples[] {\"action\", \"need\", \"expected\", \"change\"}: keep Drive.status()'s v2 \"raw\" status in the logged drive_status (drive_status[agent][\"raw\"]), or write status_final_<agent>.json"
+   ]
+  },
+  {
+   "id": "off_topic_vs_b",
+   "test": "Off-topic rate on the Coherence sensor",
+   "threshold": "not above arm B's",
+   "status": "PASS",
+   "value": {
+    "run": 0.04375,
+    "n_run": 320,
+    "b": 0.050275229357798164,
+    "n_b": 2725
+   },
+   "detail": "run 0.044 (n=320) vs arm B 0.050 (n=2725)",
+   "needs": []
+  }
+ ],
+ "all_pass": false,
+ "sample_counts": {
+  "source": null,
+  "per_agent": null,
+  "pooled": null
+ },
+ "missing_fields": [
+  "controller_log.jsonl \"move\" events with \"round\", \"kind\", \"targets\" for rounds 101-200 (a run of at least 200 rounds)",
+  "v2 status snapshot per agent with snapshot.samples[] {\"action\", \"need\", \"expected\", \"change\"}: keep Drive.status()'s v2 \"raw\" status in the logged drive_status (drive_status[agent][\"raw\"]), or write status_final_<agent>.json",
+  "per-kind sample counts: drive_status[agent][\"samples\"] {kind: {need: n}} (Drive.status) or a v2 status snapshot (snapshot.changes[].count)",
+  "the sensor thresholds file behind the \"fired\" flags, named by sha256: flags.json / omega_run.json memory_flags \"sensor_thresholds\" {\"path\", \"sha256\"}, or sensor_replay.json \"thresholds\" (run)"
+ ]
+}
