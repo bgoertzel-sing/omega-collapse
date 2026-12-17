@@ -5,6 +5,8 @@ The order asked for fixes to the four need sensors (Novelty, Coherence, Uptake, 
 
 With all switches off, the code reproduces the committed results/sensor_calib exactly (canary diff 0.0). The full test suite has no regressions against base 117b839. Two things are still open. First, A_s1 Closure (77.9%) is close to the top of the band. Second, the A-run Uptake rates (26.5-27.6%) are close to the bottom. Both pass but leave little margin.
 
+Review 1 fixes (commit after 8415b89): the default maps in `SensorParams` are now the B-only calibrated maps from thresholds.json, so the defaults are one consistent set. Before this fix the mock D2 run pegged Novelty and Coherence. The 200-round mock D2 rerun on the fixed defaults gives proposed 50.7% and escalated 49.2%; base 117b839 gave 73.3% and 26.5%. Novelty and Coherence no longer peg. Uptake still pegs in the mock run for up to 133 rounds, because the mock extractor yields no new atom on 365 of 600 turns. A real-LLM D2 run is needed to tell whether this happens outside the mock. The A runs were out of sample for the fit but were looked at while choosing the switch values, so they are not a blind test.
+
 ## Self-check
 | item | status | evidence |
 |---|---|---|
