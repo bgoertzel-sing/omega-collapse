@@ -10,13 +10,32 @@ import hashlib, json, os, re, sys
 FILES = ["flags.json", "omega_run.json", "gate.json", "chat_stats.json", "controller_log.jsonl", "d2/controller_log.jsonl"]
 
 
-def red(o):
+def _h(s):
+    return "<text len=%d sha256:%s>" % (len(s), hashlib.sha256(s.encode()).hexdigest()[:12])
+
+
+# dev-round-2 item 3: dialogue-derived fields are redacted wholesale, whatever their length (short context items
+# such as a 30-character question would otherwise pass the >40-character rule).
+WHOLESALE = {"context_items", "task"}
+
+
+KEEP = {"builder"}   # provenance string (module names), not dialogue: kept as is
+
+
+def red(o, key=None):
+    if key in KEEP:
+        return o
+    if key in WHOLESALE:
+        if isinstance(o, str):
+            return _h(o)
+        if isinstance(o, list):
+            return [_h(x) if isinstance(x, str) else red(x) for x in o]
     if isinstance(o, dict):
-        return {k: red(v) for k, v in o.items()}
+        return {k: red(v, k) for k, v in o.items()}
     if isinstance(o, list):
         return [red(v) for v in o]
     if isinstance(o, str) and len(o) > 40 and re.search(r"\s", o):
-        return "<text len=%d sha256:%s>" % (len(o), hashlib.sha256(o.encode()).hexdigest()[:12])
+        return _h(o)
     return o
 
 
