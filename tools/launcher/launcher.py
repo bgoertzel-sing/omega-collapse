@@ -72,12 +72,16 @@ def build_cmd(job, out, py, key_file, ledger, cap, resume):
 
 
 def status_line(name, out, rounds, t0):
-    done = 0
+    rnd = 0   # transcript.jsonl has one line per TURN, not per round: report the last round number
     p = os.path.join(out, "transcript.jsonl")
     if os.path.exists(p):
         with open(p) as f:
-            done = sum(1 for _ in f)
-    return f"{time.strftime('%H:%M:%S', time.gmtime())} {name} records={done} target_rounds={rounds} elapsed={int(time.time()-t0)}s"
+            for ln in f:
+                try:
+                    rnd = max(rnd, int(json.loads(ln).get("round", 0)))
+                except (ValueError, TypeError):
+                    pass
+    return f"{time.strftime('%H:%M:%S', time.gmtime())} {name} round={rnd}/{rounds} elapsed={int(time.time()-t0)}s"
 
 
 def load_check_run():
