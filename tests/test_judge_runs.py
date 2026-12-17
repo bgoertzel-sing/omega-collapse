@@ -27,6 +27,29 @@ class JudgeRuns(unittest.TestCase):
             self.assertEqual(out["D_s0"]["n_judgments"], 2)  # 2 windows (each averaged over both orders)
 
 
+    def test_skip_unusable_records_and_continues(self):
+        good = json.dumps({"X": {"coherence": 4, "interesting": 3, "ideas": ["i"]},
+                           "Y": {"coherence": 4, "interesting": 3, "ideas": ["i"]}, "more_interesting": "tie"})
+        n = {"c": 0}
+        def llm(prompt):
+            n["c"] += 1
+            if n["c"] == 1:
+                raise RuntimeError("judge reply truncated twice (max_tokens 1, then 2)")
+            return good
+        with tempfile.TemporaryDirectory() as d:
+            runs = build_pilot(Path(d) / "runs", {"A0": .2, "A": .2, "B": .2, "P": .2, "D": .5}, 0.0)
+            for p in runs.glob("*/judge.json"):
+                p.unlink()
+            with self.assertRaises(RuntimeError):
+                judge_all(runs, llm, n_windows=2)
+            n["c"] = 0
+            out = judge_all(runs, llm, n_windows=2, skip_unusable=True)
+            sk = json.loads((runs / "judge_skipped.json").read_text())
+            self.assertEqual(len(sk), 1)
+            self.assertIn("truncated twice", sk[0]["error"])
+            self.assertEqual(sum(v["n_judgments"] for k, v in out.items() if not k.startswith("B")), 6 * 2 - 1)
+
+
 class RepeatCheck(unittest.TestCase):
     def test_repeat_check_writes_file_and_counts_calls(self):
         n = {"calls": 0}
