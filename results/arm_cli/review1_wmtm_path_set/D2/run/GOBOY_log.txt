@@ -1,0 +1,21 @@
+{"round": 1, "type": "incoming_msg", "content": "PXFCK: I propose that birds rely on magnetite. Question: how would we measure landmarks?"}
+{"round": 1, "type": "reaction_output", "content": "I propose that birds rely on starlight. Question: how would we measure magnetite?"}
+{"round": 1, "type": "incoming_msg", "content": "YKBVC: Building on P3, I propose that landmarks and odour plumes share one sensor."}
+{"round": 1, "type": "reaction_output", "content": "Building on P3, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 1, "type": "main_output", "content": "Building on P5, I propose that starlight and odour plumes share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "YKBVC: Building on P5, I propose that odour plumes and infrasound share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "PXFCK: Building on P5, I propose that odour plumes and landmarks share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "YKBVC: Building on P5, I propose that magnetite and odour plumes share one sensor."}
+{"round": 2, "type": "reaction_output", "content": "Building on P5, I propose that magnetite and magnetite share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "PXFCK: Building on P7, I propose that starlight and cryptochrome share one sensor."}
+{"round": 2, "type": "reaction_output", "content": "Building on P7, I propose that starlight and magnetite share one sensor."}
+{"round": 2, "type": "main_output", "content": "Building on P1, I propose that odour plumes and starlight share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "YKBVC: Building on P1, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "PXFCK: Building on P1, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "PXFCK: Building on P1, I propose that magnetite and infrasound share one sensor."}
+{"round": 3, "type": "reaction_output", "content": "Building on P1, I propose that starlight and magnetite share one sensor."}
+{"round": 3, "type": "main_output", "content": "Objection to P8: birds without infrasound still orient."}
+{"round": 3, "type": "incoming_msg", "content": "YKBVC: Building on P8, I propose that magnetite and landmarks share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "PXFCK: Building on P8, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "YKBVC: Objection to P9: birds without landmarks still orient."}
+{"round": 3, "type": "reaction_output", "content": "Building on P9, I propose that infrasound and odour plumes share one sensor."}

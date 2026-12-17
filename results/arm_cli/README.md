@@ -52,3 +52,20 @@ The run digest is sha256 over "<file> <sha256>" lines of transcript.jsonl and th
 3. omega_run.json stored absolute host paths (the v2 store_dir, the WMTM state dirs). s1_run now rewrites every path
    inside the run folder as a path relative to it. R's v2 stores are now in <run>/armr/v2, as D2's are in
    <run>/d2/v2, instead of a fresh /tmp directory per agent.
+
+## Review 1 (code ee831d3)
+
+Finding 1 of review 1: with WMTM_PATH set (as docs/RUNTIME_VM3.md does on vm3), WMTMMemory.run_flags records it in
+wmtm_env_overrides, so the WMTM arms' flags.json (provider_flags) and, for R and D2, omega_run.json held the absolute
+host path, and the four WMTM-memory per-arm tests failed. Fix (omega_harness/s1_run.py, scrub_env_overrides): any
+`*_env_overrides` dict in the run flags or omega_run.json keeps its names; a value that is an absolute path outside the
+run folder is stored as `"<host path, not recorded>"` (the WMTM checkout is identified by `wmtm_commit`), a path
+inside the run folder is made relative. Other absolute paths still go to `absolute_paths_outside_run`, which now also
+lists an existing host path containing whitespace. The per-arm WMTM-memory tests now always pass WMTM_PATH as an
+absolute path to the CLI.
+
+| file | what |
+|---|---|
+| review1_before_fix_26f4239.out | `tests/test_s1_run_arms.py::test_three_round_mock_run_per_arm` at 26f4239 with WMTM_PATH set to an absolute path: 4 failed (C, R, D2, D with wmtm memory, on `absolute_paths_outside_run == []`), 6 passed: the reviewer's failure reproduced here |
+| review1_wmtm_path_set/{R,D2}/run, {R,D2}.out | 3-round R and D2 mock runs (reference core, `--mock-memory wmtm`, seed 7, PYTHONHASHSEED=0) at ee831d3 with WMTM_PATH set to an absolute path: `wmtm_env_overrides` = {"WMTM_PATH": "<host path, not recorded>"}, `absolute_paths_outside_run`: [], and the WMTM_PATH value occurs nowhere in the run files (the .out console line names the out folder, as in the other .out files). Bulky folders (rag_database, agent WMTM state, v2 stores) deleted. |
+| tests_full_suite_review1.out | full suite at ee831d3 with WMTM_PATH set to the absolute path of the pinned checkout |

@@ -1,0 +1,10 @@
+command: WMTM_PATH=<absolute path of the pinned WMTM checkout> PYTHONPATH=. scratch/arm-r-eval/venv/bin/python -m pytest -q -p no:cacheprovider -rfs 'tests/test_s1_run_arms.py::test_three_round_mock_run_per_arm' (code at 26f4239, before the review-1 fix)
+>       assert f["absolute_paths_outside_run"] == []
+>       assert f["absolute_paths_outside_run"] == []
+>       assert f["absolute_paths_outside_run"] == []
+>       assert f["absolute_paths_outside_run"] == []
+FAILED tests/test_s1_run_arms.py::test_three_round_mock_run_per_arm[C-wmtm]
+FAILED tests/test_s1_run_arms.py::test_three_round_mock_run_per_arm[R-wmtm]
+FAILED tests/test_s1_run_arms.py::test_three_round_mock_run_per_arm[D2-wmtm]
+FAILED tests/test_s1_run_arms.py::test_three_round_mock_run_per_arm[D-wmtm]
+4 failed, 6 passed, 1 warning in 28.99s
