@@ -36,10 +36,14 @@ Rule (frozen text in ACCELERATED.md s4; choices this code makes where the text i
   listed; while any run is invalid the tier is printed as PENDING_RERUN with the tier over the valid runs beside it.
 - On-topic similarity (Do 3): per late window, cos(within-run window vector, embedding of the run's topic seed), both
   from semantic.within_run's embedding path on the evaluation embedder; the run value is the late-window mean.
-- Equal-utterance sensitivity (Do 4): every run is thinned to the same number k of utterances in every 10-round
-  interval (k = max(30, the smallest interval count over all runs evaluated); 30 = Vendi's rarefaction size m, below
-  which score_run refuses an interval). Selection is deterministic: round-robin over the interval's rounds, in
-  transcript order, so every round keeps at least one utterance. Every metric is recomputed on the thinned
+- Equal-utterance sensitivity (Do 4): every run is thinned so that, in each 10-round interval w, every run has exactly
+  k[w] utterances, k[w] = the smallest count of interval w over all runs evaluated (CHOICE: per interval rather than
+  one k for all intervals, so one short interval does not thin every other interval below Vendi's rarefaction size
+  30; there is no floor, so equality always holds). An interval below 30 is then short in every run alike and
+  score_run's short-window rule (at most two short late windows) applies to all of them; a run it refuses is listed
+  as unscorable in the equal-utterance column. After thinning, every run's interval counts are checked against k and
+  the evaluation refuses on any difference. Selection is deterministic: round-robin over the interval's rounds, in
+  transcript order. Every metric is recomputed on the thinned
   transcripts, the judge metrics included: nothing is copied from the full runs except the run's validity inputs
   (gate.json, flags.json/omega_run.json for the topic, controller_log.jsonl). Judge quality and idea count on the
   thinned runs come from omega_collapse.eval.judge_runs.judge_all (the S1 judge code, same reference arm, windows and
@@ -216,35 +220,55 @@ def interval_counts(run_dir: Path) -> Dict[int, int]:
     return c
 
 
-def equalize(records: Sequence[dict], k: int) -> List[dict]:
-    """Keep k utterances per 10-round interval: round-robin over the interval's rounds, transcript order within a
-    round; intervals with <= k utterances are kept whole. Output in the original transcript order."""
+def equalize(records: Sequence[dict], k: Dict[int, int]) -> List[dict]:
+    """Keep exactly k[w] utterances in each 10-round interval w: round-robin over the interval's rounds, transcript
+    order within a round. Output in the original transcript order. Refuses (ValueError) an interval with fewer than
+    k[w] utterances or one missing from k, so the result can never be silently unequal (review 2 finding 1)."""
     by_w: Dict[int, Dict[int, List[int]]] = {}
     for i, r in enumerate(records):
         rnd = int(r["round"])
         by_w.setdefault((rnd - 1) // WINDOW_ROUNDS + 1, {}).setdefault(rnd, []).append(i)
     keep = set()
     for w, rounds in by_w.items():
+        if w not in k:
+            raise ValueError(f"interval {w} has no target count in k")
         idx = [i for rr in rounds.values() for i in rr]
-        if len(idx) <= k:
+        if len(idx) < k[w]:
+            raise ValueError(f"interval {w} has {len(idx)} utterances, fewer than its target {k[w]}")
+        if len(idx) == k[w]:
             keep.update(idx)
             continue
+        k_w = k[w]
         queues = [list(rounds[r]) for r in sorted(rounds)]
         taken = 0
-        while taken < k:
+        while taken < k_w:
             for q in queues:
-                if q and taken < k:
+                if q and taken < k_w:
                     keep.add(q.pop(0))
                     taken += 1
     return [records[i] for i in sorted(keep)]
 
 
-def equal_k(run_dirs: Sequence[Path]) -> int:
-    lows = [min(c.values()) for c in (interval_counts(d) for d in run_dirs) if c]
-    return max(vendi.RAREFACTION_M, min(lows)) if lows else vendi.RAREFACTION_M
+def equal_k(run_dirs: Sequence[Path]) -> Dict[int, int]:
+    """k[w] = the smallest count of interval w over all runs evaluated (an interval absent from a run counts 0), so
+    every run can be thinned to exactly k[w] in every interval w. No floor: an interval below Vendi's rarefaction size
+    in one run is thinned to that size in every run, and score_run's short-window rule then applies to all runs alike."""
+    counts = [interval_counts(d) for d in run_dirs]
+    ws = sorted(set().union(*counts)) if counts else []
+    return {w: min(c.get(w, 0) for c in counts) for w in ws}
 
 
-def write_equalized(run_dir: Path, dest_root: Path, k: int) -> Path:
+def check_equalized(eq_dirs: Sequence[Path], k: Dict[int, int]) -> None:
+    """Structural check (sanity gate): every thinned run has exactly k[w] utterances in every interval w."""
+    for d in eq_dirs:
+        got = interval_counts(d)
+        want = {w: n for w, n in k.items() if n > 0}
+        if got != want:
+            bad = {w: (got.get(w, 0), want.get(w, 0)) for w in set(got) | set(want) if got.get(w, 0) != want.get(w, 0)}
+            raise ValueError(f"{d.name}: equal-utterance thinning left unequal intervals {{w: (got, want)}} {bad}")
+
+
+def write_equalized(run_dir: Path, dest_root: Path, k: Dict[int, int]) -> Path:
     d = dest_root / run_dir.name
     d.mkdir(parents=True, exist_ok=True)
     with open(d / "transcript.jsonl", "w", encoding="utf-8") as f:
@@ -415,6 +439,7 @@ def evaluate(results: Path, embedder, judge_dir: Optional[Path] = None, m: Optio
         with tempfile.TemporaryDirectory(prefix="s2eq_") as tmp:
             root = Path(write_equalized_to) if write_equalized_to else Path(tmp)
             eq = [write_equalized(r, root, k) for r in runs]
+            check_equalized(eq, k)
             if judge_llm is not None:
                 judge_equalized(root, judge_llm)
                 source = "judge_runs.judge_all run on the thinned transcripts in this evaluation"
@@ -423,7 +448,7 @@ def evaluate(results: Path, embedder, judge_dir: Optional[Path] = None, m: Optio
             else:
                 source = "not computed (no judge for the thinned transcripts): judge cells empty, conditions NOT EVALUATED"
             res["equal_utterance"] = evaluate_set(eq, embedder, judge_equal_dir, m, rule)
-        res["equal_utterance"]["k_per_interval"] = k
+        res["equal_utterance"]["k_per_interval"] = {str(w): n for w, n in k.items()}
         res["equal_utterance"]["judge_source"] = source
     return res
 
@@ -433,12 +458,19 @@ def _f(v, nd=4):
     return "-" if v is None else (f"{v:.{nd}f}" if isinstance(v, float) else str(v))
 
 
+def _k_text(k: Dict[str, int]) -> str:
+    vals = set(k.values())
+    if len(vals) == 1:
+        return f"k = {vals.pop()} per interval in every run"
+    return "k per interval, the same in every run: " + ", ".join(f"{w}:{n}" for w, n in k.items())
+
+
 def report(res: dict) -> str:
     F, E = res["full"], res.get("equal_utterance")
     L = [f"S2 evaluation of {res['results']} ({res['n_run_dirs']} run dirs); rule {res['rule']}; m = {_f(res['m'])}"]
     L.append(f"TIER: {F['tier']}  ({F['reason']})")
     if E:
-        L.append(f"equal-utterance sensitivity (k = {E['k_per_interval']} per interval): TIER {E['tier']}  ({E['reason']})")
+        L.append(f"equal-utterance sensitivity ({_k_text(E['k_per_interval'])}): TIER {E['tier']}  ({E['reason']})")
         L.append(f"equal-utterance judge quality and idea counts: {E['judge_source']}")
     L.append("")
     L.append("Primary comparisons, D2 - X on within_late_reanchored (late windows 11-20): one-sided test of "
@@ -496,6 +528,16 @@ def load_local_embedder(model: str):
     return mod.LocalSTEmbeddings(model)
 
 
+def margin_from_file(path: Path, served_model: str) -> tuple:
+    """m from an on_topic_margin.py output, refused when it was computed on another embedder than this evaluation's:
+    an on-topic margin is a cosine difference and means nothing in a different embedding space."""
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    if d.get("embedder") != served_model:
+        raise SystemExit(f"{path}: m was computed on embedder {d.get('embedder')!r}, but this evaluation embeds with "
+                         f"{served_model!r}; recompute m on the evaluation embedder")
+    return float(d["m"]), f"{path} (embedder {served_model})"
+
+
 def make_embedder(a) -> object:
     from omega_collapse.metrics.embed import CachedEmbeddings
     if a.fake_embed:
@@ -516,6 +558,9 @@ def main(argv=None) -> int:
     ap.add_argument("--cache-dir", type=Path, required=True)
     ap.add_argument("--judge-dir", type=Path, default=None)
     ap.add_argument("--margin-m", type=float, default=None, help="on-topic margin m (fixed at the freeze)")
+    ap.add_argument("--margin-file", type=Path, default=None,
+                    help="on_topic_margin.py output: m and the embedder it was computed on; refused unless that "
+                         "embedder is this evaluation's embedder (review 2 finding 2)")
     ap.add_argument("--judge-equal-dir", type=Path, default=None,
                     help="<dir>/<run_id>/judge.json for the THINNED runs (judge_runs on --write-equalized output)")
     ap.add_argument("--judge-equal-model", default="", help="judge the thinned runs live with this model")
@@ -533,6 +578,11 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     emb = make_embedder(a)
+    margin_source = "--margin-m (embedder not stated)" if a.margin_m is not None else "none"
+    if a.margin_file is not None:
+        if a.margin_m is not None:
+            raise SystemExit("give --margin-m or --margin-file, not both")
+        a.margin_m, margin_source = margin_from_file(a.margin_file, emb.served_model)
     rule = S2Rule(alpha=a.alpha)
     judge_llm = None
     if a.judge_equal_model:
@@ -547,7 +597,8 @@ def main(argv=None) -> int:
     res = evaluate(a.results, emb, a.judge_dir, a.margin_m, rule, equal_utterance=not a.no_equal_utterance,
                    judge_llm=judge_llm, judge_equal_dir=a.judge_equal_dir, write_equalized_to=a.write_equalized)
     res["embedding"] = {"served_model": emb.served_model, "api_calls": emb.api_calls, "cache_hits": emb.hits}
-    txt = report(res)
+    res["margin_source"] = margin_source
+    txt = f"evaluation embedder: {emb.served_model}; m from {margin_source}\n" + report(res)
     print(txt, end="")
     if a.out:
         a.out.write_text(json.dumps(res, indent=1, default=float))

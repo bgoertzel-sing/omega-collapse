@@ -91,20 +91,75 @@ def test_controller_arm_without_count_is_invalid(tmp_path, emb):
 def test_equal_utterance_reported_next_to_every_metric(results):
     r = results["Full"]
     E = r["equal_utterance"]
-    assert E["k_per_interval"] == 30                         # D2 has 40 per interval, the others 30
+    assert set(E["k_per_interval"].values()) == {30}         # D2 has 40 per interval, the others 30
     d2 = [x for x in E["runs"] if x["arm"] == "D2"][0]
     assert d2["n_utterances"] == 200 * 3                     # thinned to 30 per 10 rounds
     full_d2 = [x for x in r["full"]["runs"] if x["arm"] == "D2"][0]
     assert full_d2["n_utterances"] == 200 * 4
     assert set(E["conditions"]) == set(r["full"]["conditions"])
     txt = S.report(r)
-    assert "equal-utterance sensitivity (k = 30 per interval)" in txt
+    assert "equal-utterance sensitivity (k = 30 per interval in every run)" in txt
     for a in ("B", "P", "R"):
         line = [l for l in txt.splitlines() if l.startswith(f"  vs {a}: ")][0]
         assert line.count("diff") == 2                       # full | equal-utterance
     for c in ("within_late_reanchored", "vendi_late", "cross_run", "on_topic_late"):
         for a in ("D2", "B", "P", "R"):
             assert r["full"]["arms"][a][c] is not None and E["arms"][a][c] is not None
+
+
+def _write_run(d, per_interval):
+    """A transcript with per_interval[w] utterances in 10-round interval w (w = 1, 2, ...), spread over its rounds."""
+    d.mkdir(parents=True)
+    with open(d / "transcript.jsonl", "w", encoding="utf-8") as f:
+        for w, n in enumerate(per_interval, start=1):
+            for i in range(n):
+                rnd = (w - 1) * 10 + 1 + i % 10
+                f.write(json.dumps({"round": rnd, "agent": f"a{i % 3}", "text": f"w{w} u{i} text"}) + "\n")
+    return d
+
+
+def test_equal_counts_with_a_short_interval(tmp_path):
+    """Review 2 finding 1: a 29-utterance interval in one run and 40 in another used to give 29 vs 30. Now every run
+    has exactly the same count in every interval, whatever the counts are."""
+    a = _write_run(tmp_path / "runs" / "B_s0", [40, 29, 40, 35])
+    b = _write_run(tmp_path / "runs" / "D2_s0", [40, 40, 31, 50])
+    k = S.equal_k([a, b])
+    assert k == {1: 40, 2: 29, 3: 31, 4: 35}
+    eq = [S.write_equalized(r, tmp_path / "eq", k) for r in (a, b)]
+    S.check_equalized(eq, k)
+    assert S.interval_counts(eq[0]) == S.interval_counts(eq[1]) == k
+
+
+def test_equal_counts_when_an_interval_is_missing_in_one_run(tmp_path):
+    a = _write_run(tmp_path / "runs" / "B_s0", [40, 40, 0, 40])
+    b = _write_run(tmp_path / "runs" / "D2_s0", [40, 40, 33, 45])
+    k = S.equal_k([a, b])
+    assert k == {1: 40, 2: 40, 3: 0, 4: 40}
+    eq = [S.write_equalized(r, tmp_path / "eq", k) for r in (a, b)]
+    S.check_equalized(eq, k)
+    assert S.interval_counts(eq[0]) == S.interval_counts(eq[1]) == {1: 40, 2: 40, 4: 40}
+
+
+def test_equalize_refuses_a_target_above_the_count(tmp_path):
+    a = _write_run(tmp_path / "runs" / "B_s0", [29, 40])
+    with pytest.raises(ValueError, match="fewer than its target"):
+        S.equalize(S._records(a), {1: 30, 2: 30})
+
+
+def test_check_equalized_refuses_unequal_counts(tmp_path):
+    a = _write_run(tmp_path / "runs" / "B_s0", [29, 30])
+    with pytest.raises(ValueError, match="unequal intervals"):
+        S.check_equalized([a], {1: 30, 2: 30})
+
+
+def test_margin_file_refused_on_another_embedder(tmp_path):
+    """Review 2 finding 2: an m computed on one embedder is refused by an evaluation on another."""
+    p = tmp_path / "m.json"
+    p.write_text(json.dumps({"m": 0.0322, "embedder": "local:WhereIsAI/UAE-Large-V1"}))
+    with pytest.raises(SystemExit, match="recompute m on the evaluation embedder"):
+        S.margin_from_file(p, "text-embedding-3-large")
+    m, src = S.margin_from_file(p, "local:WhereIsAI/UAE-Large-V1")
+    assert m == pytest.approx(0.0322) and "UAE-Large-V1" in src
 
 
 def test_equal_utterance_never_copies_judge_scores(results):
@@ -190,9 +245,11 @@ def test_controller_log_counts_extractor_failures(tmp_path, emb):
 def test_equalize_round_robin():
     recs = [{"round": 1, "text": f"r1u{i}"} for i in range(5)] + [{"round": 2, "text": "r2u0"}] + \
            [{"round": 3, "text": f"r3u{i}"} for i in range(3)]
-    got = [x["text"] for x in S.equalize(recs, 4)]
+    got = [x["text"] for x in S.equalize(recs, {1: 4})]
     assert got == ["r1u0", "r1u1", "r2u0", "r3u0"]          # round robin: r1, r2, r3, then r1 again; original order
-    assert S.equalize(recs, 20) == recs
+    assert S.equalize(recs, {1: 9}) == recs                  # exactly the interval's count: kept whole
+    with pytest.raises(ValueError, match="fewer than its target"):
+        S.equalize(recs, {1: 20})                            # never left short and unequal
 
 
 def test_metrics_are_the_s1_scoring_code(results, tmp_path, emb):

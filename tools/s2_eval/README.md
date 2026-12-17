@@ -22,7 +22,12 @@ and R side by side with R's kind forced to D2's and requires identical moves, ta
 ## Commands
 
     # S2, once the runs exist (text-embedding-3-large is the default embedder)
-    python -m omega_harness.s2_eval --results <dir> --cache-dir <cache> --judge-dir <judge dir> --margin-m <m> --out s2.json
+    python -m omega_harness.s2_eval --results <dir> --cache-dir <cache> --judge-dir <judge dir> --margin-file <m.json> --out s2.json
+    # --margin-file takes on_topic_margin.py's output and refuses it unless its "embedder" is this evaluation's
+    # embedder (an on-topic margin is a cosine difference and does not carry over between embedding spaces).
+    # The committed provisional m (results/s2_eval/on_topic_margin_s1_ds.json) is on local:WhereIsAI/UAE-Large-V1, so
+    # it is accepted only with --local-model WhereIsAI/UAE-Large-V1; a text-embedding-3-large evaluation needs m
+    # recomputed with on_topic_margin.py on that embedder.
     # provisional m on the DeepSeek S1 A and B runs
     python tools/s2_eval/on_topic_margin.py --a results/s1_ds/transcripts/A_s{0,1,2} --b results/s1_ds/transcripts/B_s{0,1,2} \
         --cache-dir <cache> --local-model WhereIsAI/UAE-Large-V1 --out results/s2_eval/on_topic_margin_s1_ds.json
@@ -42,6 +47,7 @@ given) or when some runs are invalid.
 Each of these is a flag or a constant in `S2Rule`:
 
 - **Margin test.** D2 beats X when the Holm-adjusted (over B, P, R) one-sided p for H0: D2 − X ≤ 0.03 is below α. An estimate of exactly 0.03 never passes. The zero-null p is printed as a diagnostic only.
+- **Equal utterances per interval.** In each 10-round interval w every run keeps exactly k[w] utterances, k[w] being the smallest count of w over all runs evaluated (no floor). The evaluation checks the thinned counts and refuses any difference. An interval below Vendi's 30 is then short in every run alike, and score_run's short-window rule applies to all of them.
 - **Equal-utterance judge metrics are recomputed, never copied.** Without a judge for the thinned runs they are reported as not computed, and the judge and idea conditions are NOT EVALUATED in the equal-utterance column.
 - **Extractor and sensor failures count.** A controller turn is failed when its decision raised or when an extractor or sensor call failed since the previous decision.
 - **α = 0.05.**
