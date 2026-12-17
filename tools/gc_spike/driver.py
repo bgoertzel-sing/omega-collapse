@@ -32,7 +32,9 @@ if __package__ in (None, ""):
 from omega_harness.gc_runner import GCRunner   # noqa: E402
 from tools.gc_spike import world as W          # noqa: E402
 
-V2_PYTHON = "/home/openclaw/research-agent/projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2/src/.venv/bin/python"
+V2_PYTHON = os.environ.get(
+    "GC_V2_PYTHON",
+    "/home/openclaw/research-agent/projects/omegaclaw/runtimes/goalchainer-v2-pymetta-native.2/src/.venv/bin/python")
 T0 = dt.datetime(2026, 12, 17, tzinfo=dt.timezone.utc)
 SOURCE = "host:gc-spike"
 
