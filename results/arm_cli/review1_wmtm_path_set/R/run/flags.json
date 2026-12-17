@@ -1,0 +1,275 @@
+{
+ "arm": "R",
+ "arm_label": "R (uniform kind choice on D2's adapter and sensors)",
+ "builder": "omega_harness.dthin.arm_r_config",
+ "seed": 7,
+ "topic": "How do migratory birds find their way?",
+ "agent_models": null,
+ "referee_model": null,
+ "endpoint": "mock: tests/fake_openai + tests/dthin_golden.CueChat(key='stable')",
+ "recall_embedder": "hash-bow (omega_collapse.memgoal.embed.HashEmbedder; mock)",
+ "metric_embedder": "WhereIsAI/UAE-Large-V1",
+ "start_commit": "ee831d381a08ac674614c871d9f2372c69443412",
+ "end_commit": "ee831d381a08ac674614c871d9f2372c69443412",
+ "rounds": 3,
+ "elapsed_s": 2.1,
+ "chat_stats": null,
+ "status": "ok",
+ "error": null,
+ "bounded_stimulus": true,
+ "sensor_thresholds_sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+ "provider_flags": {
+  "memory": "wmtm-per-agent",
+  "wmtm_commit": "007ca489991dc2ef4f18c72dd803383178a177cb",
+  "capacity": 60,
+  "reasoner": "off",
+  "recall_semantic": true,
+  "recall_semantic_min_sim": 0.6,
+  "embedder": "hash-bow",
+  "bounded_stimulus": true,
+  "composite_eviction": false,
+  "wmtm_effective": {
+   "YKBVC": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "PXFCK": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "GOBOY": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   }
+  },
+  "state_dirs": {
+   "YKBVC": "armr/agents/YKBVC/wmtm",
+   "PXFCK": "armr/agents/PXFCK/wmtm",
+   "GOBOY": "armr/agents/GOBOY/wmtm"
+  },
+  "wmtm_env_overrides": {
+   "WMTM_PATH": "<host path, not recorded>"
+  },
+  "extractor_model": "deepseek/deepseek-v4-flash-0731",
+  "extractor_calls": 27,
+  "extractor_usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "controller_turns": {
+   "turns": 9,
+   "failed": 0,
+   "holds": 1,
+   "upstream_failures": 0
+  },
+  "drive_arm": "R",
+  "drive_seed": 7,
+  "drive_config": {
+   "core": "reference",
+   "explore_rate": 0.1,
+   "cooldown": 3,
+   "store_dir": "armr/v2",
+   "stderr_dir": "armr",
+   "seed": 7
+  },
+  "drive_status": {
+   "YKBVC": {
+    "agent": "YKBVC",
+    "core": "reference",
+    "explore_rate": 0.0,
+    "counts": {
+     "propose": 3,
+     "hold": 0,
+     "escalate": 0,
+     "blocked": 0,
+     "v2": 0,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 3,
+     "uniform": 3
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 1,
+     "connect_clusters": 1,
+     "predict": 1,
+     "objection": 0,
+     "revive_stale": 0,
+     "far_recall": 0
+    },
+    "samples": {
+     "predict": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     },
+     "connect_clusters": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     }
+    }
+   },
+   "PXFCK": {
+    "agent": "PXFCK",
+    "core": "reference",
+    "explore_rate": 0.0,
+    "counts": {
+     "propose": 2,
+     "hold": 0,
+     "escalate": 0,
+     "blocked": 1,
+     "v2": 0,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 2,
+     "uniform": 2
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 1,
+     "connect_clusters": 0,
+     "predict": 0,
+     "objection": 1,
+     "revive_stale": 0,
+     "far_recall": 0
+    },
+    "samples": {
+     "develop_neglected": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     }
+    }
+   },
+   "GOBOY": {
+    "agent": "GOBOY",
+    "core": "reference",
+    "explore_rate": 0.0,
+    "counts": {
+     "propose": 3,
+     "hold": 0,
+     "escalate": 0,
+     "blocked": 0,
+     "v2": 0,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 3,
+     "uniform": 3
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 0,
+     "connect_clusters": 1,
+     "predict": 2,
+     "objection": 0,
+     "revive_stale": 0,
+     "far_recall": 0
+    },
+    "samples": {
+     "connect_clusters": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     },
+     "predict": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     }
+    }
+   }
+  },
+  "sensor_thresholds": {
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+   "fire_if": "level >= threshold",
+   "threshold": {
+    "novelty": 0.711079,
+    "coherence": 0.675076,
+    "uptake": 0.649363,
+    "closure": 0.45801
+   }
+  },
+  "sensors": "NeedSensors",
+  "sensor_interface": "push",
+  "sensor_observations": 27,
+  "sensor_params": {
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+   "params": {
+    "unify_cos": 0.9,
+    "region_cos": 0.85,
+    "novelty_window": 3,
+    "echo_cos": 0.95,
+    "answer_cos": 0.8,
+    "age_scale": 6.0,
+    "max_age": 40,
+    "nov_lo": 0.5450903475284576,
+    "nov_hi": 0.5870145112276077,
+    "coh_lo": 0.5330885425209999,
+    "coh_hi": 0.6771341413259506,
+    "upt_lo": 0.6282824873924255,
+    "upt_hi": 0.7872527062892914,
+    "clo_lo": 1.0000000000000009,
+    "clo_hi": 32.5,
+    "rate": [
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "gain": [
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "from_file": [
+    "age_scale",
+    "answer_cos",
+    "clo_hi",
+    "clo_lo",
+    "coh_hi",
+    "coh_lo",
+    "echo_cos",
+    "gain",
+    "max_age",
+    "nov_hi",
+    "nov_lo",
+    "novelty_window",
+    "rate",
+    "region_cos",
+    "unify_cos",
+    "upt_hi",
+    "upt_lo"
+   ],
+   "defaulted": []
+  },
+  "sensor_embedder": {
+   "embedder": "HashEmbedder",
+   "model": "hash-bow",
+   "revision": null,
+   "calibration": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "source": "tools/sensor_replay/embed_cache.py: BgeEmbedder() defaults (the thresholds file names no embedder)"
+   },
+   "matches_calibration": false,
+   "note": "mock run: hash embeddings (HashEmbedder), not the calibration embedder"
+  }
+ },
+ "mock": {
+  "chat": "tests/dthin_golden.CueChat(key='stable') over tests/fake_openai.FakeChat",
+  "extractor": "omega_collapse.memgoal.extractor.MockLLM",
+  "embedder": "hash-bow (omega_collapse.memgoal.embed.HashEmbedder; mock)",
+  "vendored_embedder": "tests/fake_openai.FakeEmbed",
+  "drive_core": "reference",
+  "memory": "wmtm",
+  "memory_provider": "WMTMMemory with HashEmbedder recall (wall-clock dependent)"
+ },
+ "absolute_paths_outside_run": []
+}

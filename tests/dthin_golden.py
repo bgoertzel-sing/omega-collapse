@@ -89,10 +89,28 @@ def _det_lazy(base):
 
 class CueChat:
     """Fake agent chat: answers the move task with extractor cue phrases (so D's agenda fills), otherwise the
-    fake_openai reply. Deterministic in the request text."""
+    fake_openai reply.
 
-    def __init__(self, inner):
-        self.inner, self.calls = inner, inner.calls
+    key="prompt" (default, the D-thin golden's mode): the filler words hash (sha256) the whole request text. That
+    text carries the memory provider's context; WMTM's context holds wall-clock note ids and ages
+    ("[recalled from=ep-note-20261217T093157Z age=0m ...]"), so with WMTM memory the filler differs between runs and
+    hosts (the R mock diverged at round 1 turn 3). Deterministic only with a deterministic memory (RecencyMemory).
+    key="stable" (s1_run --mock, R mock): the filler words hash (sha256) only what does not depend on the clock or the
+    host: the index of this agent call (referee calls not counted), the speaker line ("You are X. ...") and the user
+    turn (the request's last line: the move task, or the vendored default). The reply still answers the user turn."""
+
+    KEYS = ("prompt", "stable")
+
+    def __init__(self, inner, key="prompt"):
+        if key not in self.KEYS:
+            raise ValueError(f"CueChat key {key!r}: one of {self.KEYS}")
+        self.inner, self.calls, self.key, self.n_agent_calls = inner, inner.calls, key, 0
+
+    def filler_key(self, text):
+        if self.key == "prompt":
+            return text
+        lines = text.split("\n")
+        return f"{self.n_agent_calls}\n{lines[0]}\n{lines[-1]}"
 
     def create(self, model, messages, **kw):
         import re
@@ -101,7 +119,8 @@ class CueChat:
         text = self.inner.calls[-1]
         if text.startswith("You are Referee"):
             return r
-        h = int(hashlib.sha256(text.encode()).hexdigest()[:8], 16)
+        h = int(hashlib.sha256(self.filler_key(text).encode()).hexdigest()[:8], 16)
+        self.n_agent_calls += 1
         w = ("magnetite", "starlight", "infrasound", "odour plumes", "landmarks", "cryptochrome")
         a, b = w[h % 6], w[(h // 6) % 6]
         user = text.rsplit("\n", 1)[-1]
@@ -119,10 +138,10 @@ class CueChat:
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=out))])
 
 
-def install_cue_chat(llm_clients):
+def install_cue_chat(llm_clients, key="prompt"):
     import fake_openai
     chat, emb = fake_openai.install(llm_clients)
-    cue = CueChat(chat)
+    cue = CueChat(chat, key=key)
     from types import SimpleNamespace
     llm_clients.GPT_CLIENT = SimpleNamespace(chat=SimpleNamespace(completions=cue))
     return cue, emb

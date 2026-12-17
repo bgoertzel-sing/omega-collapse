@@ -1,0 +1,14 @@
+{
+ "a": "results/sensor_wiring/d2_mock_200_seed7/decisions.jsonl",
+ "b": "results/arm_cli/d2_mock_200_seed7/decisions.jsonl",
+ "lines": [
+  600,
+  600
+ ],
+ "identical": true,
+ "first_difference": null,
+ "dispositions_identical": true,
+ "a_line": null,
+ "b_line": null
+}
+rc=0

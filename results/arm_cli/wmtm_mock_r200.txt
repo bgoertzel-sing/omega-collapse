@@ -1,0 +1,15 @@
+Two 200-round R mock runs through the CLI with the WMTM mock memory, on 86a8319, run concurrently:
+  PYTHONHASHSEED=<h> PYTHONPATH=. python -m omega_harness.s1_run --mock v2_native --mock-memory wmtm --arm R --seed 7 --rounds 200 --topic 'How do migratory birds find their way?' --out /tmp/acli/wm200/hs<h>/run
+  PYTHONPATH=. python tests/s1_mock.py digest /tmp/acli/wm200/hs<h>/run
+PYTHONHASHSEED=0:
+{
+ "transcript.jsonl": "2d4bdff4b8197fbed5e618d835b5af20c0640fb72c8e3bb3c3df110d46f58932",
+ "controller_log.jsonl": "9f567172f1d459206562b0a96f68f62b80f4e5c84a771a78f61eb94ab52ad742",
+ "digest": "c177c042f9dbc7ad8762f761c84ee813206ad0781c53889e5cf180cf04eaf28d"
+}
+PYTHONHASHSEED=1:
+{
+ "transcript.jsonl": "2d4bdff4b8197fbed5e618d835b5af20c0640fb72c8e3bb3c3df110d46f58932",
+ "controller_log.jsonl": "9f567172f1d459206562b0a96f68f62b80f4e5c84a771a78f61eb94ab52ad742",
+ "digest": "c177c042f9dbc7ad8762f761c84ee813206ad0781c53889e5cf180cf04eaf28d"
+}

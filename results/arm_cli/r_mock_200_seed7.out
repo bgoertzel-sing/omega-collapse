@@ -1,0 +1,3 @@
+Fresh mode: randomly created 3 Agents, running 200 rounds...
+{"out": "/home/openclaw/research-agent/projects/omega-collapse/wt/arm-cli/results/arm_cli/r_mock_200_seed7/run", "arm": "R", "builder": "omega_harness.dthin.arm_r_config", "status": "ok", "records": 1800, "rounds_done": 200, "err": null}
+rc=0

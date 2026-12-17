@@ -1,0 +1,28 @@
+{
+ "rounds": 200,
+ "seed": 7,
+ "core": "v2_native",
+ "sensors": "NeedSensors",
+ "stub_sensors_forced": false,
+ "digest": "5b4b9265b3a3134abe7c7fd131aaf85f30999dda730a98a7f74c0ba75f604cbd",
+ "decisions_sha256": "9a5b4acf15905eb327734ca1c4981baa95bbf36540a314cb0c7ffe7f4c2c6cc6",
+ "transcript_sha256": "05678b980d85f0c75a05aea400be94051d1cfa0db6d2a7c37bee12e932ed8a0f",
+ "events": {
+  "move": 600,
+  "observe": 600,
+  "round_end": 199,
+  "sensor": 600
+ },
+ "d2_dispositions": {
+  "proposed": 0.8916666666666667,
+  "escalated": 0.051666666666666666,
+  "held": 0.055,
+  "blocked": 0.0016666666666666668,
+  "failed": 0.0,
+  "explored": 0.09666666666666666
+ },
+ "d2_v2_calls": 2332,
+ "d2_v2_failures": 0,
+ "elapsed_s": 755.9
+}
+rc=0
