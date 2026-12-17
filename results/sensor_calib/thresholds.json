@@ -48,9 +48,9 @@
   "upt_lo": 0.6282824873924255
  },
  "threshold": {
-  "closure": 0.566287,
+  "closure": 0.45801,
   "coherence": 0.675076,
   "novelty": 0.711079,
-  "uptake": 0.713991
+  "uptake": 0.649363
  }
 }

@@ -52,14 +52,9 @@ def max_pegged_rounds(run: dict, levels: np.ndarray, hi: float = 0.9, lo: float 
     return out
 
 
-def main(argv):
-    cache, out = argv
-    os.makedirs(out, exist_ok=True)
-    base = SensorParams()
-    wide = dataclasses.replace(base, nov_lo=-WIDE, nov_hi=WIDE, coh_lo=-WIDE, coh_hi=WIDE, upt_lo=-WIDE, upt_hi=WIDE,
-                               clo_lo=0.0, clo_hi=CLO_WIDE)
-    s1 = [replay_run(cache, r, wide) for r in u.RUNS]
-    sat1 = np.concatenate([np.asarray(r["sat"]) for r in s1])
+def fit_params(base, wide_runs):
+    """Satisfaction mappings (5th-95th percentile of the raw scores) from the given wide replays only."""
+    sat1 = np.concatenate([np.asarray(r["sat"]) for r in wide_runs])
     raw = sat1[:, :3] * (2 * WIDE) - WIDE
     win = raw[:, 2] > -WIDE + 1e-9       # Uptake defined: a previous own move and others' turns since
     mass = (1.0 - sat1[:, 3]) * CLO_WIDE
@@ -68,17 +63,31 @@ def main(argv):
     params = dataclasses.replace(base, nov_lo=float(lo[0]), nov_hi=float(hi[0]), coh_lo=float(lo[1]),
                                  coh_hi=float(hi[1]), upt_lo=float(lo[2]), upt_hi=float(hi[2]),
                                  clo_lo=float(np.percentile(mass, 5)), clo_hi=float(np.percentile(mass, 95)))
+    return params
+
+
+def main(argv):
+    cache, out = argv
+    os.makedirs(out, exist_ok=True)
+    base = SensorParams()
+    wide = dataclasses.replace(base, nov_lo=-WIDE, nov_hi=WIDE, coh_lo=-WIDE, coh_hi=WIDE, upt_lo=-WIDE, upt_hi=WIDE,
+                               clo_lo=0.0, clo_hi=CLO_WIDE)
+    s1 = [replay_run(cache, r, wide) for r in u.RUNS]
+    params = fit_params(base, s1)
     s2 = [replay_run(cache, r, params) for r in u.RUNS]
     levels = _arr(s2, "level")
     sats = _arr(s2, "sat")
     pooled = np.concatenate(list(levels.values()))
     thr = np.median(pooled, axis=0)
     rates = fire_rates(levels, thr)
+    # LORO (review 3, finding 3): refit the WHOLE procedure without the held-out run: satisfaction mappings from
+    # the other five runs' wide replays, a replay of all six with those mappings, the median of the five only.
     loro = {}
     for run in u.RUNS:
-        rest = np.concatenate([lv for r, lv in levels.items() if r != run])
-        t = np.median(rest, axis=0)
-        loro[run] = {"threshold": t.tolist(), "fire": (levels[run] >= t).mean(axis=0).tolist()}
+        p_r = fit_params(base, [r for r in s1 if r["run"] != run])
+        lv_r = _arr([replay_run(cache, r, p_r) for r in u.RUNS], "level")
+        t = np.median(np.concatenate([lv for r, lv in lv_r.items() if r != run]), axis=0)
+        loro[run] = {"threshold": t.tolist(), "fire": (lv_r[run] >= t).mean(axis=0).tolist()}
     health = {}
     for run, lv in levels.items():
         mp = max_pegged_rounds(next(r for r in s2 if r["run"] == run), lv)

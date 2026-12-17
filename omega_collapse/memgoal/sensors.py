@@ -149,7 +149,6 @@ class NeedSensors:
         v = np.asarray(vec, dtype=np.float32)
         atoms = [np.asarray(a, dtype=np.float32) for a in (atom_vecs if atom_vecs is not None else [v])]
         lv = self.levels.setdefault(speaker, np.full(4, 0.5))
-        before = lv.copy()
         # this move's new atoms: unify (cos >= unify_cos) with no earlier atom of the run
         pool = np.stack(self.s.atom_pool) if self.s.atom_pool else None
         new_atoms = [a for a in atoms if pool is None or float(np.max(pool @ a)) < self.p.unify_cos]
@@ -161,7 +160,13 @@ class NeedSensors:
                 continue
             for k in range(4):
                 other[k] = drift_step(other[k], 0.0, self.p.rate[k], self.p.gain[k])
-        for k in range(4):
+        # Uptake and Closure read the window that closed just before this move (ACCELERATED-GC s2.3), so their
+        # outcomes enter the level that decides this move; Novelty and Coherence are outcomes of this move itself
+        # and enter afterwards (review 3, finding 2: no one-own-move lag).
+        for k in (2, 3):
+            lv[k] = drift_step(lv[k], sat[k], self.p.rate[k], self.p.gain[k])
+        before = lv.copy()
+        for k in (0, 1):
             lv[k] = drift_step(lv[k], sat[k], self.p.rate[k], self.p.gain[k])
         # update shared state after reading
         self.s.atom_pool.extend(atoms)

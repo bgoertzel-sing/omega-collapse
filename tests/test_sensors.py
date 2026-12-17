@@ -173,3 +173,17 @@ def test_drift_applies_to_every_agent_each_turn():
     a_before = b.levels["a"].copy()
     b.observe_turn("b", _u(0, 1))
     assert np.all(b.levels["a"] > a_before)
+
+
+def test_uptake_outcome_enters_the_level_of_the_next_own_move():
+    """Review 3 finding 2: the response window closes before the speaker's next move, so its Uptake outcome must
+    change the level that decides that move (level_before), not only level_after."""
+    def run(reply):
+        b = NeedSensors(_u(1))
+        b.observe_turn("a", _u(0, 0, 1))            # a adds a new atom
+        b.observe_turn("b", reply)                  # b builds on it, or ignores it
+        return b.observe_turn("a", _u(0, 0, 0, 0, 0, 0, 1))
+    built = run(_u(0, 0, 1, 0.6))                   # cos .857 < unify_cos: a new atom close to a's
+    ignored = run(_u(0, 0, 0, 0, 1))
+    assert built["sat"][2] > ignored["sat"][2]
+    assert built["level_before"][2] < ignored["level_before"][2]
