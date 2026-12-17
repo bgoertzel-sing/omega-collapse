@@ -1,0 +1,45 @@
+Mechanism-health table (PROPOSAL.md s4.3) for results/gc_spike/runA
+arm None, topic None, seed None, logs to round None (total_rounds None); B runs: 0
+sources: {"v2_status": "status_final_agent0.json, status_final_agent1.json, status_final_agent2.json"}
+
+#  Test                                       Pass                            Value                               Result
+1  Each sensor fires on baseline transcripts  20-80% of turns                 -                                   MISSING
+2  No need pegged above 0.9 or below 0.1      never for more than 30 rounds   -                                   MISSING
+3  Move-kind entropy in rounds 101-200        at least 1.5 of 2.58 bits       -                                   MISSING
+4  Largest share of moves on one target       at most 10%                     -                                   MISSING
+5  Predicted against realised need reduction  positive correlation            r=0.950                             PASS
+6  Off-topic rate on the Coherence sensor     not above arm B's               - vs B -                            MISSING
+
+1. MISSING: no arm-B sensor readings
+   needs: arm-B baseline sensor readings: <B run>/sensor_log.jsonl, records {"event": "sensor", "round", "turn", "agent", "fired": {need: bool}} from D2's sensors replayed over the B transcript (and --b <B run folders> on the command line)
+2. MISSING: no sensor readings in the run
+   needs: sensor readings with per-need levels: controller_log.jsonl event "sensor" {"round", "turn", "agent", "levels": {need: level in [0, 1]}} for every need novelty/coherence/uptake/closure
+3. MISSING: no controller log
+   needs: controller_log.jsonl "move" events with "round", "kind", "targets"
+4. MISSING: no controller log
+   needs: controller_log.jsonl "move" events with "round", "kind", "targets"
+5. PASS: Pearson r = 0.9497 over 1780 (attempt, need) samples
+6. MISSING: run not logged, arm B not logged
+   needs: the Coherence sensor's off-topic call per reading: controller_log.jsonl event "sensor" {"round", "turn", "agent", "off_topic": bool}
+   needs: arm-B off-topic calls: <B run>/sensor_log.jsonl records {"event": "sensor", "off_topic": bool} from the Coherence sensor replayed over the B transcript (and --b <B run folders>)
+
+TABLE: NOT PASSED (5 MISSING, 1 PASS)
+
+Per-kind sample counts (v2 status, via status_final_agent0.json, status_final_agent1.json, status_final_agent2.json): samples per (kind, need)
+  kind                 novelty coherence    uptake   closure     agent0   agent1   agent2  (per agent: max over needs)
+  elaborate                 93        93        93        93         35       38       20
+  object                    33        33        33        33          9        6       18
+  propose                  115       115       115       115         37       40       38
+  question                  88        88        88        88         29       30       29
+  summarize                 33        33        33        33          4       17       12
+  synthesize                83        83        83        83         31       25       27
+
+Fields the logs lack (what D2 must log):
+  - arm-B baseline sensor readings: <B run>/sensor_log.jsonl, records {"event": "sensor", "round", "turn", "agent", "fired": {need: bool}} from D2's sensors replayed over the B transcript (and --b <B run folders> on the command line)
+  - sensor readings with per-need levels: controller_log.jsonl event "sensor" {"round", "turn", "agent", "levels": {need: level in [0, 1]}} for every need novelty/coherence/uptake/closure
+  - controller_log.jsonl "move" events with "round", "kind", "targets"
+  - the Coherence sensor's off-topic call per reading: controller_log.jsonl event "sensor" {"round", "turn", "agent", "off_topic": bool}
+  - arm-B off-topic calls: <B run>/sensor_log.jsonl records {"event": "sensor", "off_topic": bool} from the Coherence sensor replayed over the B transcript (and --b <B run folders>)
+
+JSON: results/health_table/gc_spike_runA_v2status.json
+rc=1
