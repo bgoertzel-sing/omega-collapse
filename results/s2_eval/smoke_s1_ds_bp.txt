@@ -1,0 +1,31 @@
+evaluation embedder: local:WhereIsAI/UAE-Large-V1; m from results/s2_eval/on_topic_margin_s1_ds.json (embedder local:WhereIsAI/UAE-Large-V1)
+S2 evaluation of ../../scratch/arm-r-eval/ds_bp (6 run dirs); rule {'margin': 0.03, 'alpha': 0.05, 'judge_noninferiority': 0.3, 'max_failed_turn_share': 0.02}; m = 0.0322
+TIER: NOT_DECIDABLE  (arms missing: ['D2', 'R'])
+equal-utterance sensitivity (k per interval, the same in every run: 1:37, 2:36, 3:37, 4:34, 5:35, 6:34, 7:33, 8:38, 9:36, 10:36, 11:38, 12:36, 13:30, 14:36, 15:43, 16:36, 17:37, 18:33, 19:31, 20:40): TIER NOT_DECIDABLE  (arms missing: ['D2', 'R'])
+equal-utterance judge quality and idea counts: not computed (no judge for the thinned transcripts): judge cells empty, conditions NOT EVALUATED
+
+Primary comparisons, D2 - X on within_late_reanchored (late windows 11-20): one-sided test of H0 D2 - X <= margin, Holm over the three (p_margin_holm decides; p0_holm, the zero-null, is a diagnostic) [full | equal-utterance]:
+  vs B: n/a (missing arms ['D2', 'R']) | n/a (missing arms ['D2', 'R'])
+  vs P: n/a (missing arms ['D2', 'R']) | n/a (missing arms ['D2', 'R'])
+  vs R: n/a (missing arms ['D2', 'R']) | n/a (missing arms ['D2', 'R'])
+
+Conditions [full | equal-utterance]:
+  cross_run_not_below_B: NOT EVALUATED (arm missing: ['D2']) | NOT EVALUATED (arm missing: ['D2'])
+  vendi_not_below_max_BP: NOT EVALUATED (arm missing: ['D2']) | NOT EVALUATED (arm missing: ['D2'])
+  judge_within_0.3_of_B: NOT EVALUATED (arm missing: ['D2']) | NOT EVALUATED (arm missing: ['D2'])
+  ideas_above_max_BP: NOT EVALUATED (arm missing: ['D2']) | NOT EVALUATED (arm missing: ['D2'])
+  on_topic_guard: NOT EVALUATED (arm missing: ['D2']) | NOT EVALUATED (arm missing: ['D2'])
+  no_lexical_plateau: NOT EVALUATED (arm missing: ['D2']) | NOT EVALUATED (arm missing: ['D2'])
+
+Arm means over valid runs, each cell full / equal-utterance:
+  arm  n_runs  within_late_reanchored  vendi_late  cross_run  judge_quality  ideas_late  on_topic_late  any_lexical_plateau
+  B    3/3  0.1067/0.1258  0.1067/0.1066  0.1046/0.1124  2.9833/-  8.9889/-  0.5161/0.5148  False/False
+  P    3/3  0.0973/0.1068  0.1261/0.1265  0.1100/0.1226  3.5833/-  13.8667/-  0.5261/0.5235  False/False
+
+Runs [valid; failed-turn share; invalid reasons]:
+  B_s0: arm B topic 'How do migratory birds find their way?' seed 0 valid=True failed_turns=- 
+  B_s1: arm B topic 'How do migratory birds find their way?' seed 1 valid=True failed_turns=- 
+  B_s2: arm B topic 'How do migratory birds find their way?' seed 2 valid=True failed_turns=- 
+  P_s0: arm P topic 'How do migratory birds find their way?' seed 0 valid=True failed_turns=- 
+  P_s1: arm P topic 'How do migratory birds find their way?' seed 1 valid=True failed_turns=- 
+  P_s2: arm P topic 'How do migratory birds find their way?' seed 2 valid=True failed_turns=- 

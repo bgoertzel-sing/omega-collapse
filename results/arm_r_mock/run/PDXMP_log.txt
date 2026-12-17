@@ -1,0 +1,210 @@
+{"round": 1, "type": "incoming_msg", "content": "PXMOE: I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 1, "type": "reaction_output", "content": "I propose that birds rely on magnetite. Question: how would we measure landmarks?"}
+{"round": 1, "type": "incoming_msg", "content": "SOOKW: Objection to P2: birds without infrasound still orient."}
+{"round": 1, "type": "reaction_output", "content": "Building on P2, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 1, "type": "main_output", "content": "Prediction for P4: removing cryptochrome shifts headings."}
+{"round": 1, "type": "incoming_msg", "content": "PXMOE: Building on P4, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "SOOKW: Building on P4, I propose that starlight and cryptochrome share one sensor."}
+{"round": 2, "type": "main_output", "content": "Prediction for P5: removing landmarks shifts headings."}
+{"round": 2, "type": "incoming_msg", "content": "PXMOE: Building on P5, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "SOOKW: Building on P5, I propose that infrasound and starlight share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "PXMOE: Prediction for P2: removing magnetite shifts headings."}
+{"round": 2, "type": "reaction_output", "content": "Building on P2, I propose that odour plumes and magnetite share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "SOOKW: Objection to P2: birds without landmarks still orient."}
+{"round": 2, "type": "reaction_output", "content": "Building on P2, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "PXMOE: Prediction for P3: removing infrasound shifts headings."}
+{"round": 3, "type": "reaction_output", "content": "Building on P3, I propose that odour plumes and starlight share one sensor."}
+{"round": 3, "type": "main_output", "content": "Building on P2, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "PXMOE: Building on P2, I propose that infrasound and starlight share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "SOOKW: Building on P2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "SOOKW: Building on P4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 3, "type": "reaction_output", "content": "Building on P4, I propose that magnetite and landmarks share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "PXMOE: Building on P1, I propose that magnetite and landmarks share one sensor."}
+{"round": 4, "type": "reaction_output", "content": "Building on P1, I propose that starlight and odour plumes share one sensor."}
+{"round": 4, "type": "main_output", "content": "Objection to P11: birds without infrasound still orient."}
+{"round": 4, "type": "incoming_msg", "content": "PXMOE: Building on P11, I propose that landmarks and infrasound share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "SOOKW: Building on P11, I propose that starlight and infrasound share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "SOOKW: Building on P6, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 4, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "PXMOE: Building on P4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 5, "type": "reaction_output", "content": "Building on P4, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "SOOKW: Building on P2, I propose that landmarks and magnetite share one sensor."}
+{"round": 5, "type": "reaction_output", "content": "Building on P2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 5, "type": "main_output", "content": "Building on P7, I propose that odour plumes and landmarks share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "PXMOE: Building on P7, I propose that infrasound and infrasound share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "SOOKW: Building on P7, I propose that starlight and landmarks share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "SOOKW: Objection to P4: birds without cryptochrome still orient."}
+{"round": 6, "type": "reaction_output", "content": "Building on P4, I propose that odour plumes and infrasound share one sensor."}
+{"round": 6, "type": "main_output", "content": "Building on P2, I propose that landmarks and odour plumes share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "PXMOE: Building on P2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "SOOKW: Building on P2, I propose that starlight and landmarks share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "PXMOE: Objection to P6: birds without cryptochrome still orient."}
+{"round": 6, "type": "reaction_output", "content": "Building on P6, I propose that magnetite and starlight share one sensor."}
+{"round": 7, "type": "main_output", "content": "Objection to P5: birds without landmarks still orient."}
+{"round": 7, "type": "incoming_msg", "content": "PXMOE: Building on P5, I propose that starlight and starlight share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "SOOKW: Building on P5, I propose that odour plumes and starlight share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "SOOKW: Building on P2, I propose that magnetite and magnetite share one sensor."}
+{"round": 7, "type": "reaction_output", "content": "Building on P2, I propose that starlight and cryptochrome share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "PXMOE: Objection to P3: birds without starlight still orient."}
+{"round": 7, "type": "reaction_output", "content": "Building on P3, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 8, "type": "main_output", "content": "Prediction for P14: removing infrasound shifts headings."}
+{"round": 8, "type": "incoming_msg", "content": "PXMOE: Building on P14, I propose that starlight and infrasound share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "SOOKW: Building on P14, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "PXMOE: Objection to P18: birds without landmarks still orient."}
+{"round": 8, "type": "reaction_output", "content": "Building on P18, I propose that magnetite and magnetite share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "SOOKW: Building on Q2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 8, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 9, "type": "main_output", "content": "Objection to P7: birds without infrasound still orient."}
+{"round": 9, "type": "incoming_msg", "content": "PXMOE: Building on P7, I propose that infrasound and starlight share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "SOOKW: Building on P7, I propose that landmarks and magnetite share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "PXMOE: Objection to P8: birds without infrasound still orient."}
+{"round": 9, "type": "reaction_output", "content": "Building on P8, I propose that magnetite and landmarks share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "SOOKW: Building on P2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 9, "type": "reaction_output", "content": "Building on P2, I propose that starlight and infrasound share one sensor."}
+{"round": 10, "type": "main_output", "content": "Building on P2, I propose that landmarks and magnetite share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "PXMOE: Building on P2, I propose that infrasound and landmarks share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "SOOKW: Building on P2, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "SOOKW: Prediction for P6: removing starlight shifts headings."}
+{"round": 10, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and starlight share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "PXMOE: Building on P14, I propose that starlight and cryptochrome share one sensor."}
+{"round": 10, "type": "reaction_output", "content": "Building on P14, I propose that landmarks and infrasound share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "SOOKW: Objection to P15: birds without magnetite still orient."}
+{"round": 11, "type": "reaction_output", "content": "Building on P15, I propose that starlight and cryptochrome share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "PXMOE: Objection to P13: birds without starlight still orient."}
+{"round": 11, "type": "reaction_output", "content": "Building on P13, I propose that infrasound and magnetite share one sensor."}
+{"round": 11, "type": "main_output", "content": "Objection to P1: birds without landmarks still orient."}
+{"round": 11, "type": "incoming_msg", "content": "PXMOE: Building on P1, I propose that odour plumes and infrasound share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "SOOKW: Building on P1, I propose that starlight and magnetite share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "PXMOE: Prediction for P20: removing odour plumes shifts headings."}
+{"round": 12, "type": "reaction_output", "content": "Building on P20, I propose that infrasound and landmarks share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "SOOKW: Building on Q1, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 12, "type": "reaction_output", "content": "Building on Q1, I propose that cryptochrome and starlight share one sensor."}
+{"round": 12, "type": "main_output", "content": "Objection to P10: birds without landmarks still orient."}
+{"round": 12, "type": "incoming_msg", "content": "PXMOE: Building on P10, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "SOOKW: Building on P10, I propose that landmarks and starlight share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "SOOKW: Prediction for P13: removing magnetite shifts headings."}
+{"round": 13, "type": "reaction_output", "content": "Building on P13, I propose that magnetite and landmarks share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "PXMOE: Prediction for P18: removing cryptochrome shifts headings."}
+{"round": 13, "type": "reaction_output", "content": "Building on P18, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 13, "type": "main_output", "content": "Building on P7, I propose that landmarks and infrasound share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "PXMOE: Building on P7, I propose that odour plumes and starlight share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "SOOKW: Building on P7, I propose that starlight and cryptochrome share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "SOOKW: Prediction for P7: removing odour plumes shifts headings."}
+{"round": 14, "type": "reaction_output", "content": "Building on P7, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "PXMOE: Objection to P12: birds without landmarks still orient."}
+{"round": 14, "type": "reaction_output", "content": "Building on P12, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 14, "type": "main_output", "content": "Building on P6, I propose that starlight and cryptochrome share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "PXMOE: Building on P6, I propose that infrasound and infrasound share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "SOOKW: Building on P6, I propose that starlight and magnetite share one sensor."}
+{"round": 15, "type": "main_output", "content": "Building on Q2, I propose that odour plumes and starlight share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "PXMOE: Building on Q2, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "SOOKW: Building on Q2, I propose that cryptochrome and starlight share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "PXMOE: Building on P2, I propose that landmarks and magnetite share one sensor."}
+{"round": 15, "type": "reaction_output", "content": "Building on P2, I propose that landmarks and magnetite share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "SOOKW: Building on P11, I propose that magnetite and magnetite share one sensor."}
+{"round": 15, "type": "reaction_output", "content": "Building on P11, I propose that magnetite and magnetite share one sensor."}
+{"round": 16, "type": "main_output", "content": "Building on P4, I propose that landmarks and starlight share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "PXMOE: Building on P4, I propose that cryptochrome and starlight share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "SOOKW: Building on P4, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "PXMOE: Prediction for P10: removing cryptochrome shifts headings."}
+{"round": 16, "type": "reaction_output", "content": "Building on P10, I propose that starlight and odour plumes share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "SOOKW: Building on P11, I propose that cryptochrome and starlight share one sensor."}
+{"round": 16, "type": "reaction_output", "content": "Building on P11, I propose that odour plumes and starlight share one sensor."}
+{"round": 17, "type": "main_output", "content": "Building on P5, I propose that infrasound and magnetite share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "PXMOE: Building on P5, I propose that infrasound and magnetite share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "SOOKW: Building on P5, I propose that starlight and cryptochrome share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "SOOKW: Building on Q1, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 17, "type": "reaction_output", "content": "Building on Q1, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "PXMOE: Building on P1, I propose that landmarks and magnetite share one sensor."}
+{"round": 17, "type": "reaction_output", "content": "Building on P1, I propose that landmarks and odour plumes share one sensor."}
+{"round": 18, "type": "main_output", "content": "Building on Q1, I propose that infrasound and magnetite share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "PXMOE: Building on Q1, I propose that cryptochrome and starlight share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "SOOKW: Building on Q1, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "PXMOE: Building on P6, I propose that odour plumes and magnetite share one sensor."}
+{"round": 18, "type": "reaction_output", "content": "Building on P6, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "SOOKW: Building on Q2, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 18, "type": "reaction_output", "content": "Building on Q2, I propose that infrasound and landmarks share one sensor."}
+{"round": 19, "type": "main_output", "content": "Prediction for P17: removing infrasound shifts headings."}
+{"round": 19, "type": "incoming_msg", "content": "PXMOE: Building on P17, I propose that starlight and magnetite share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "SOOKW: Building on P17, I propose that landmarks and landmarks share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "PXMOE: Prediction for P9: removing infrasound shifts headings."}
+{"round": 19, "type": "reaction_output", "content": "Building on P9, I propose that starlight and magnetite share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "SOOKW: Building on Q1, I propose that odour plumes and landmarks share one sensor."}
+{"round": 19, "type": "reaction_output", "content": "Building on Q1, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "PXMOE: Building on P5, I propose that starlight and magnetite share one sensor."}
+{"round": 20, "type": "reaction_output", "content": "Building on P5, I propose that cryptochrome and starlight share one sensor."}
+{"round": 20, "type": "main_output", "content": "Prediction for P15: removing infrasound shifts headings."}
+{"round": 20, "type": "incoming_msg", "content": "PXMOE: Building on P15, I propose that odour plumes and landmarks share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "SOOKW: Building on P15, I propose that landmarks and magnetite share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "SOOKW: Objection to P17: birds without magnetite still orient."}
+{"round": 20, "type": "reaction_output", "content": "Building on P17, I propose that starlight and starlight share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "SOOKW: Objection to P9: birds without starlight still orient."}
+{"round": 21, "type": "reaction_output", "content": "Building on P9, I propose that magnetite and odour plumes share one sensor."}
+{"round": 21, "type": "main_output", "content": "Building on Q2, I propose that magnetite and infrasound share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "PXMOE: Building on Q2, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "SOOKW: Building on Q2, I propose that magnetite and infrasound share one sensor."}
+{"round": 21, "type": "incoming_msg", "content": "PXMOE: Prediction for P8: removing odour plumes shifts headings."}
+{"round": 21, "type": "reaction_output", "content": "Building on P8, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "SOOKW: Building on Q2, I propose that odour plumes and infrasound share one sensor."}
+{"round": 22, "type": "reaction_output", "content": "Building on Q2, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 22, "type": "main_output", "content": "Building on P16, I propose that odour plumes and magnetite share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "PXMOE: Building on P16, I propose that magnetite and starlight share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "SOOKW: Building on P16, I propose that starlight and magnetite share one sensor."}
+{"round": 22, "type": "incoming_msg", "content": "PXMOE: Building on Q1, I propose that landmarks and landmarks share one sensor."}
+{"round": 22, "type": "reaction_output", "content": "Building on Q1, I propose that landmarks and infrasound share one sensor."}
+{"round": 23, "type": "main_output", "content": "Building on P6, I propose that infrasound and landmarks share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "PXMOE: Building on P6, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "SOOKW: Building on P6, I propose that landmarks and magnetite share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "PXMOE: Building on Q2, I propose that magnetite and landmarks share one sensor."}
+{"round": 23, "type": "reaction_output", "content": "Building on Q2, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 23, "type": "incoming_msg", "content": "SOOKW: Building on P18, I propose that starlight and landmarks share one sensor."}
+{"round": 23, "type": "reaction_output", "content": "Building on P18, I propose that magnetite and landmarks share one sensor."}
+{"round": 24, "type": "incoming_msg", "content": "PXMOE: Building on P9, I propose that odour plumes and landmarks share one sensor."}
+{"round": 24, "type": "reaction_output", "content": "Building on P9, I propose that starlight and infrasound share one sensor."}
+{"round": 24, "type": "main_output", "content": "Prediction for P21: removing starlight shifts headings."}
+{"round": 24, "type": "incoming_msg", "content": "PXMOE: Building on P21, I propose that odour plumes and infrasound share one sensor."}
+{"round": 24, "type": "incoming_msg", "content": "SOOKW: Building on P21, I propose that landmarks and landmarks share one sensor."}
+{"round": 24, "type": "incoming_msg", "content": "SOOKW: Building on P3, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 24, "type": "reaction_output", "content": "Building on P3, I propose that starlight and starlight share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "PXMOE: Building on P3, I propose that odour plumes and infrasound share one sensor."}
+{"round": 25, "type": "reaction_output", "content": "Building on P3, I propose that infrasound and infrasound share one sensor."}
+{"round": 25, "type": "main_output", "content": "Building on P17, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "PXMOE: Building on P17, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "SOOKW: Building on P17, I propose that landmarks and infrasound share one sensor."}
+{"round": 25, "type": "incoming_msg", "content": "SOOKW: Building on P4, I propose that cryptochrome and starlight share one sensor."}
+{"round": 25, "type": "reaction_output", "content": "Building on P4, I propose that infrasound and magnetite share one sensor."}
+{"round": 26, "type": "main_output", "content": "Prediction for P16: removing landmarks shifts headings."}
+{"round": 26, "type": "incoming_msg", "content": "PXMOE: Building on P16, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 26, "type": "incoming_msg", "content": "SOOKW: Building on P16, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 26, "type": "incoming_msg", "content": "PXMOE: Prediction for P11: removing magnetite shifts headings."}
+{"round": 26, "type": "reaction_output", "content": "Building on P11, I propose that infrasound and infrasound share one sensor."}
+{"round": 26, "type": "incoming_msg", "content": "SOOKW: Building on P4, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 26, "type": "reaction_output", "content": "Building on P4, I propose that infrasound and landmarks share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "SOOKW: Prediction for P12: removing odour plumes shifts headings."}
+{"round": 27, "type": "reaction_output", "content": "Building on P12, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 27, "type": "main_output", "content": "Building on P18, I propose that starlight and infrasound share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "PXMOE: Building on P18, I propose that magnetite and starlight share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "SOOKW: Building on P18, I propose that landmarks and magnetite share one sensor."}
+{"round": 27, "type": "incoming_msg", "content": "PXMOE: Building on P7, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 27, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "SOOKW: Building on P3, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 28, "type": "reaction_output", "content": "Building on P3, I propose that landmarks and landmarks share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "PXMOE: Building on P7, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 28, "type": "reaction_output", "content": "Building on P7, I propose that odour plumes and infrasound share one sensor."}
+{"round": 28, "type": "main_output", "content": "Objection to P14: birds without infrasound still orient."}
+{"round": 28, "type": "incoming_msg", "content": "PXMOE: Building on P14, I propose that infrasound and infrasound share one sensor."}
+{"round": 28, "type": "incoming_msg", "content": "SOOKW: Building on P14, I propose that landmarks and starlight share one sensor."}
+{"round": 29, "type": "main_output", "content": "Objection to P21: birds without starlight still orient."}
+{"round": 29, "type": "incoming_msg", "content": "PXMOE: Building on P21, I propose that starlight and landmarks share one sensor."}
+{"round": 29, "type": "incoming_msg", "content": "SOOKW: Building on P21, I propose that cryptochrome and starlight share one sensor."}
+{"round": 29, "type": "incoming_msg", "content": "PXMOE: Building on P4, I propose that infrasound and magnetite share one sensor."}
+{"round": 29, "type": "reaction_output", "content": "Building on P4, I propose that landmarks and magnetite share one sensor."}
+{"round": 29, "type": "incoming_msg", "content": "SOOKW: Building on P3, I propose that landmarks and starlight share one sensor."}
+{"round": 29, "type": "reaction_output", "content": "Building on P3, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 30, "type": "incoming_msg", "content": "SOOKW: Building on P7, I propose that infrasound and magnetite share one sensor."}
+{"round": 30, "type": "reaction_output", "content": "Building on P7, I propose that starlight and magnetite share one sensor."}
+{"round": 30, "type": "incoming_msg", "content": "PXMOE: Building on Q2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 30, "type": "reaction_output", "content": "Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 30, "type": "main_output", "content": "Prediction for P22: removing infrasound shifts headings."}
+{"round": 30, "type": "incoming_msg", "content": "PXMOE: Building on P22, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 30, "type": "incoming_msg", "content": "SOOKW: Building on P22, I propose that starlight and starlight share one sensor."}

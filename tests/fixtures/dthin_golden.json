@@ -1,0 +1,15 @@
+{
+ "base_commit": "f2d916e9596ef2f5e7b435eb3bf3655e2d5f77fe",
+ "code_dirty_at_write": false,
+ "smoke": {
+  "transcript.jsonl": "9b2bb18892d37559ba89107a9e5865b7c70d678ab034a34c763550ff5fbcfff4",
+  "controller_log.jsonl": "64ff56962352c0aa8542638b945769e4f8a542fe3ec284877a0a95c783e76d23",
+  "redo_log.jsonl": "c71c0c7b30fba4d69d4ba14eff193a51f0519c0128fda4dbc2f3977efe43abdc"
+ },
+ "harness": {
+  "transcript.jsonl": "f2afcc3eea34b67eeb7655a912345fa5b064e51294a9745cc40b7a722f5b668c",
+  "transcript.txt": "fc9b788b1c3fed8caba024cde72bcf2d6916c179b43905a2871be4e949c7fe41",
+  "llm_requests": "f71eb6fa7a847a53a124aace40bbba319c78af47244fef30ac3e52196cebbc8f",
+  "controller_log": "13e008d95d8781c2aa5e9ae70ab8edf85e743532f454def0fa0984690b8c4d7a"
+ }
+}

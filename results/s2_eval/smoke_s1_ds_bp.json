@@ -1,0 +1,434 @@
+{
+ "rule": {
+  "margin": 0.03,
+  "alpha": 0.05,
+  "judge_noninferiority": 0.3,
+  "max_failed_turn_share": 0.02
+ },
+ "m": 0.03221512233751792,
+ "results": "../../scratch/arm-r-eval/ds_bp",
+ "n_run_dirs": 6,
+ "full": {
+  "tier": "NOT_DECIDABLE",
+  "tier_valid_runs_only": "NOT_DECIDABLE",
+  "reason": "arms missing: ['D2', 'R']",
+  "comparisons": {
+   "available": false,
+   "missing_arms": [
+    "D2",
+    "R"
+   ],
+   "rows": {}
+  },
+  "conditions": {
+   "cross_run_not_below_B": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "vendi_not_below_max_BP": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "judge_within_0.3_of_B": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "ideas_above_max_BP": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "on_topic_guard": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "no_lexical_plateau": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   }
+  },
+  "arms": {
+   "B": {
+    "n_runs": 3,
+    "within_late_reanchored": 0.10665616790453593,
+    "vendi_late": 0.10674073447582906,
+    "cross_run": 0.1046176771322886,
+    "judge_quality": 2.983333333333333,
+    "ideas_late": 8.988888888888889,
+    "on_topic_late": 0.516072803735733,
+    "any_lexical_plateau": false,
+    "topics": [
+     "How do migratory birds find their way?"
+    ]
+   },
+   "P": {
+    "n_runs": 3,
+    "within_late_reanchored": 0.0972944974899292,
+    "vendi_late": 0.12611443881347054,
+    "cross_run": 0.11002777020136514,
+    "judge_quality": 3.5833333333333335,
+    "ideas_late": 13.866666666666665,
+    "on_topic_late": 0.5260869105656942,
+    "any_lexical_plateau": false,
+    "topics": [
+     "How do migratory birds find their way?"
+    ]
+   }
+  },
+  "runs": [
+   {
+    "run_id": "B_s0",
+    "arm": "B",
+    "seed": 0,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 897,
+    "within_late_reanchored": 0.09746420979499817,
+    "vendi_late": 0.11055009798013118,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5318108588457108,
+    "judge_quality": 3.25,
+    "ideas_late": 8.966666666666667,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "B_s1",
+    "arm": "B",
+    "seed": 1,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 933,
+    "within_late_reanchored": 0.11323156356811523,
+    "vendi_late": 0.10884402108910196,
+    "lexical_plateau": false,
+    "on_topic_late": 0.4996195614337921,
+    "judge_quality": 2.8833333333333333,
+    "ideas_late": 8.7,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "B_s2",
+    "arm": "B",
+    "seed": 2,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 895,
+    "within_late_reanchored": 0.10927273035049438,
+    "vendi_late": 0.10082808435825404,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5167879909276962,
+    "judge_quality": 2.816666666666667,
+    "ideas_late": 9.3,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "P_s0",
+    "arm": "P",
+    "seed": 0,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 861,
+    "within_late_reanchored": 0.09998072981834412,
+    "vendi_late": 0.1250258123365885,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5180466622114182,
+    "judge_quality": 3.5,
+    "ideas_late": 11.6,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "P_s1",
+    "arm": "P",
+    "seed": 1,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 768,
+    "within_late_reanchored": 0.08819472193717956,
+    "vendi_late": 0.12442083781237442,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5075845450162888,
+    "judge_quality": 3.65,
+    "ideas_late": 15.2,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "P_s2",
+    "arm": "P",
+    "seed": 2,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 747,
+    "within_late_reanchored": 0.10370804071426391,
+    "vendi_late": 0.12889666629144872,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5526295244693756,
+    "judge_quality": 3.6,
+    "ideas_late": 14.8,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   }
+  ],
+  "invalid_runs": [],
+  "unscorable_runs": []
+ },
+ "equal_utterance": {
+  "tier": "NOT_DECIDABLE",
+  "tier_valid_runs_only": "NOT_DECIDABLE",
+  "reason": "arms missing: ['D2', 'R']",
+  "comparisons": {
+   "available": false,
+   "missing_arms": [
+    "D2",
+    "R"
+   ],
+   "rows": {}
+  },
+  "conditions": {
+   "cross_run_not_below_B": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "vendi_not_below_max_BP": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "judge_within_0.3_of_B": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "ideas_above_max_BP": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "on_topic_guard": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   },
+   "no_lexical_plateau": {
+    "pass": false,
+    "evaluated": false,
+    "detail": "arm missing: ['D2']"
+   }
+  },
+  "arms": {
+   "B": {
+    "n_runs": 3,
+    "within_late_reanchored": 0.12577407360076906,
+    "vendi_late": 0.10661907296567379,
+    "cross_run": 0.11244651675224304,
+    "judge_quality": null,
+    "ideas_late": null,
+    "on_topic_late": 0.5147966007391612,
+    "any_lexical_plateau": false,
+    "topics": [
+     "How do migratory birds find their way?"
+    ]
+   },
+   "P": {
+    "n_runs": 3,
+    "within_late_reanchored": 0.10678447087605795,
+    "vendi_late": 0.12651106063422748,
+    "cross_run": 0.12256517012914019,
+    "judge_quality": null,
+    "ideas_late": null,
+    "on_topic_late": 0.5234606077273687,
+    "any_lexical_plateau": false,
+    "topics": [
+     "How do migratory birds find their way?"
+    ]
+   }
+  },
+  "runs": [
+   {
+    "run_id": "B_s0",
+    "arm": "B",
+    "seed": 0,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 716,
+    "within_late_reanchored": 0.13483285903930664,
+    "vendi_late": 0.11019395707783472,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5326686531305314,
+    "judge_quality": null,
+    "ideas_late": null,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "B_s1",
+    "arm": "B",
+    "seed": 1,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 716,
+    "within_late_reanchored": 0.1259240686893463,
+    "vendi_late": 0.10908138248036241,
+    "lexical_plateau": false,
+    "on_topic_late": 0.4913526922464371,
+    "judge_quality": null,
+    "ideas_late": null,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "B_s2",
+    "arm": "B",
+    "seed": 2,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 716,
+    "within_late_reanchored": 0.11656529307365418,
+    "vendi_late": 0.10058187933882423,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5203684568405151,
+    "judge_quality": null,
+    "ideas_late": null,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "P_s0",
+    "arm": "P",
+    "seed": 0,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 716,
+    "within_late_reanchored": 0.11552788019180298,
+    "vendi_late": 0.1253585990722073,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5022453188896179,
+    "judge_quality": null,
+    "ideas_late": null,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "P_s1",
+    "arm": "P",
+    "seed": 1,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 716,
+    "within_late_reanchored": 0.1000144362449646,
+    "vendi_late": 0.12504315448675288,
+    "lexical_plateau": false,
+    "on_topic_late": 0.503149101138115,
+    "judge_quality": null,
+    "ideas_late": null,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   },
+   {
+    "run_id": "P_s2",
+    "arm": "P",
+    "seed": 2,
+    "topic": "How do migratory birds find their way?",
+    "n_utterances": 716,
+    "within_late_reanchored": 0.10481109619140624,
+    "vendi_late": 0.1291314283437222,
+    "lexical_plateau": false,
+    "on_topic_late": 0.5649874031543731,
+    "judge_quality": null,
+    "ideas_late": null,
+    "controller_turns": null,
+    "failed_turn_share": null,
+    "engine_note": "no controller",
+    "gate_ok": true,
+    "vendi_qc_ok": true,
+    "valid": true,
+    "invalid_reasons": []
+   }
+  ],
+  "invalid_runs": [],
+  "unscorable_runs": [],
+  "k_per_interval": {
+   "1": 37,
+   "2": 36,
+   "3": 37,
+   "4": 34,
+   "5": 35,
+   "6": 34,
+   "7": 33,
+   "8": 38,
+   "9": 36,
+   "10": 36,
+   "11": 38,
+   "12": 36,
+   "13": 30,
+   "14": 36,
+   "15": 43,
+   "16": 36,
+   "17": 37,
+   "18": 33,
+   "19": 31,
+   "20": 40
+  },
+  "judge_source": "not computed (no judge for the thinned transcripts): judge cells empty, conditions NOT EVALUATED"
+ },
+ "embedding": {
+  "served_model": "local:WhereIsAI/UAE-Large-V1",
+  "api_calls": 73,
+  "cache_hits": 10770
+ },
+ "margin_source": "results/s2_eval/on_topic_margin_s1_ds.json (embedder local:WhereIsAI/UAE-Large-V1)"
+}

@@ -1,0 +1,9 @@
+Smoke (local UAE-Large-V1) vs S1-DS scores (results/s1_ds/scores/ALL_score.json, hive-endpoint UAE-Large-V1), same runs, same metric code
+run reanchored_smoke reanchored_s1 vendi_smoke vendi_s1 plateau_smoke plateau_s1
+B_s0 0.0975 0.0977 0.1106 0.1107 False False
+B_s1 0.1132 0.1143 0.1088 0.1092 False False
+B_s2 0.1093 0.1097 0.1008 0.1011 False False
+P_s0 0.1000 0.1000 0.1250 0.1253 False False
+P_s1 0.0882 0.0886 0.1244 0.1246 False False
+P_s2 0.1037 0.1042 0.1289 0.1291 False False
+cross_run B smoke 0.1046 s1 0.1052; P smoke 0.1100 s1 0.1105

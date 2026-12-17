@@ -1,0 +1,51 @@
+{
+ "per_run_on_topic_late": {
+  "A": {
+   "A_s0": 0.491353502869606,
+   "A_s1": 0.5018262207508087,
+   "A_s2": 0.5938728213310241
+  },
+  "B": {
+   "B_s0": 0.5318108588457108,
+   "B_s1": 0.4996195614337921,
+   "B_s2": 0.5167879909276962
+  }
+ },
+ "mean_A": 0.529017514983813,
+ "mean_B": 0.516072803735733,
+ "gap_AB": 0.012944711248079943,
+ "noise_B_2sd": 0.03221512233751792,
+ "m": 0.03221512233751792,
+ "rule": "m = max(max(0, mean_A - mean_B), 2 * sd_B)",
+ "embedder": "local:WhereIsAI/UAE-Large-V1",
+ "inputs": {
+  "A_s0": {
+   "transcript.jsonl_sha256": "71d3b49fa3c90710f00c62de4a7d59048f069ad43b2402d9b2cb93f6144cac5c",
+   "topic": "How do migratory birds find their way?"
+  },
+  "A_s1": {
+   "transcript.jsonl_sha256": "721a0bf99f66d0a8c3c4aeb636e6c9de0ba70373f9d9aa15deaae7156af749eb",
+   "topic": "How do migratory birds find their way?"
+  },
+  "A_s2": {
+   "transcript.jsonl_sha256": "a46a9f6d98ca3dfa9713f33281b332b003e025af5374b9be520a4efa94d8afce",
+   "topic": "How do migratory birds find their way?"
+  },
+  "B_s0": {
+   "transcript.jsonl_sha256": "4f64bd8527524a5bd1e9f70cc227e16f979547fa75166ae865d94176c0740ab6",
+   "topic": "How do migratory birds find their way?"
+  },
+  "B_s1": {
+   "transcript.jsonl_sha256": "8afa8a52b121edbee5d92354a5b5fb04ea2a7021bd644a7ed58fdaf78c1b9d09",
+   "topic": "How do migratory birds find their way?"
+  },
+  "B_s2": {
+   "transcript.jsonl_sha256": "0167307724502d5b0e4e4f441cfe8086077b7b5b3efa6ed15ec54fff4aae97e0",
+   "topic": "How do migratory birds find their way?"
+  }
+ },
+ "embedding": {
+  "api_calls": 121,
+  "cache_hits": 5
+ }
+}
