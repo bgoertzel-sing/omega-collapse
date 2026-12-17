@@ -342,3 +342,25 @@ def test_decide_passes_dead_ends_and_picks_targets():
         r = d2.decide(ag2, rnd)
         assert {"objection", "connect_clusters", "revive_stale"} <= set(r.forbidden)
         assert r.kind not in r.forbidden and r.kind is not None
+
+
+def test_revive_stale_per_target_cooldown_and_cap():
+    """dev-round-2 item 2: one agent revives a stale question at most revive_cap times, revive_cooldown rounds apart;
+    with no revivable question revive_stale is a dead kind (D2: dead-end veto; R: dropped from the admissible set)."""
+    from omega_harness.drive import TargetChooser
+    from omega_collapse.memgoal.agenda import Agenda, Atom
+    ag = Agenda()
+    ag.add(Atom("OpenQuestion", "q1", "why?", status="stale"))
+    tc = TargetChooser("A", revive_cooldown=8, revive_cap=2)
+    tc._rnd = 1
+    assert [q.id for q in tc.eligible("ReviveStale", ag)] == ["q1"]
+    tc.record(["q1"], 1, "revive_stale")
+    for r, ok in ((5, False), (9, False), (10, True)):
+        tc._rnd = r
+        assert bool(tc.eligible("ReviveStale", ag)) is ok
+    tc.record(["q1"], 10, "revive_stale")
+    tc._rnd = 100
+    assert tc.eligible("ReviveStale", ag) == []
+    assert "revive_stale" in tc.dead_kinds(ag)
+    tc.record(["q1"], 100, "develop_neglected")      # other kinds don't count toward the cap
+    assert tc.revived["q1"][0] == 2

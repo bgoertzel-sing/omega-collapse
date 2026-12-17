@@ -444,10 +444,17 @@ class TargetChooser:
     ago is taken (so the cooldown never by itself blocks a kind). A kind with no eligible target at
     all is a dead end, which Drive.decide passes to v2 as dead_end_<kind> (the dead-end veto)."""
 
-    def __init__(self, agent: str, *, cooldown: int = 3, seed: int = 0):
-        if cooldown < 0:
-            raise ValueError("cooldown must be >= 0")
+    # dev-round-2 item 2: revive_stale per-target cooldown and retry cap. A stale question this agent already
+    # revived `revive_cap` times, or revived within the last `revive_cooldown` rounds, is not eligible. With no
+    # eligible question the kind is dead-ended, so v2 (D2) and the core's admissible set (R) both drop it.
+    def __init__(self, agent: str, *, cooldown: int = 3, seed: int = 0, revive_cooldown: int = 8,
+                 revive_cap: int = 2):
+        if cooldown < 0 or revive_cooldown < 0 or revive_cap < 1:
+            raise ValueError("cooldown/revive_cooldown must be >= 0 and revive_cap >= 1")
         self.agent, self.cooldown = agent, cooldown
+        self.revive_cooldown, self.revive_cap = revive_cooldown, revive_cap
+        self.revived: dict = {}     # question id -> [times this agent revived it, last round]
+        self._rnd = None            # round of the current decide (for the revive cooldown)
         self._rng = random.Random(f"{seed}:{agent}:target")
         self.last_used: dict = {}   # target id -> round this agent last used it
 
@@ -464,7 +471,7 @@ class TargetChooser:
             done = {a.target for a in agenda.of("Objection")}
             return [p for p in props if p.speaker != self.agent and p.id not in done]
         if k == "revive_stale":
-            return [q for q in agenda.of("OpenQuestion", "stale") if q.id not in dead]
+            return [q for q in agenda.of("OpenQuestion", "stale") if q.id not in dead and self._revivable(q.id)]
         return []  # far_recall
 
     def dead_kinds(self, agenda, recall_available: bool = True) -> list:
@@ -502,9 +509,18 @@ class TargetChooser:
             raise ValueError("connect_clusters needs two live proposals")
         return [first.id, self._draw(rest, rnd).id]
 
-    def record(self, targets, rnd: int):
+    def _revivable(self, qid) -> bool:
+        n, last = self.revived.get(qid, (0, None))
+        if n >= self.revive_cap:
+            return False
+        return last is None or self._rnd is None or self._rnd - last > self.revive_cooldown
+
+    def record(self, targets, rnd: int, kind: str | None = None):
         for t in targets:
             self.last_used[t] = rnd
+        if kind is not None and kind_id(kind) == "revive_stale":
+            for t in targets:
+                self.revived[t] = [self.revived.get(t, (0, None))[0] + 1, rnd]
 
 # ---------------------------------------------------------------- the adapter
 @dataclass
@@ -618,7 +634,7 @@ class Drive:
     def attempt(self, kind: str, chosen_by: str | None = None, targets=(), rnd: int | None = None):
         k = kind_id(kind)
         if targets and rnd is not None:
-            self.targets.record(targets, rnd)
+            self.targets.record(targets, rnd, k)
         self._flush()  # outcomes of the previous attempt, attributed just before this one
         self._n_attempts += 1
         aid = f"{self.agent}-a{self._n_attempts}"
@@ -632,6 +648,7 @@ class Drive:
 
     def decide(self, agenda, rnd: int, objection_target_own=False, recall_available=True) -> Decision:
         """Review with the agenda's dead ends, then choose the target(s) for the chosen kind."""
+        self.targets._rnd = rnd
         r = self.review(dead_ends=self.targets.dead_kinds(agenda, recall_available),
                         objection_target_own=objection_target_own)
         if r.kind is not None:
