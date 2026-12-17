@@ -53,13 +53,23 @@ def collect_excerpts(runs_dir: Path, windows: List[int]) -> List[Excerpt]:
 
 
 def judge_all(runs_dir: Path, llm: Callable[[str], str], ref_arm: str = "B", n_windows: int = 5,
-              seed: int = 0) -> Dict[str, Dict[str, float]]:
+              seed: int = 0, skip_unusable: bool = False) -> Dict[str, Dict[str, float]]:
+    """skip_unusable (default off): a pair whose judge reply is unusable (e.g. truncated
+    twice) is recorded in runs_dir/judge_skipped.json and left out, instead of aborting."""
     rng = random.Random(seed)
     windows = sorted(rng.sample(range(11, 21), n_windows))
     ex = collect_excerpts(runs_dir, windows)
     acc: Dict[str, List[Dict[str, float]]] = {}
+    skipped: List[Dict[str, object]] = []
     for a, b in plan_pairs(ex, ref_arm, seed):
-        r = judge_pair(llm, a, b, rng)
+        try:
+            r = judge_pair(llm, a, b, rng)
+        except RuntimeError as e:
+            if not skip_unusable:
+                raise
+            skipped.append({"a": a.run_id, "b": b.run_id, "window": a.window, "error": str(e)})
+            (runs_dir / "judge_skipped.json").write_text(json.dumps(skipped, indent=1))
+            continue
         acc.setdefault(a.run_id, []).append(r["a"])
         acc.setdefault(b.run_id, []).append(r["b"])
     out = {}
@@ -131,6 +141,7 @@ def main(argv=None) -> int:
     ap.add_argument("--key-env", default="JUDGE_API_KEY")
     ap.add_argument("--ref-arm", default="B")
     ap.add_argument("--windows", type=int, default=5)
+    ap.add_argument("--skip-unusable", action="store_true", help="record and skip pairs with unusable judge replies instead of aborting")
     ap.add_argument("--repeat-check", type=int, default=0, metavar="N",
                     help="only run the repeatability check on N pairs (judge_repeatability.json)")
     ap.add_argument("--repeats", type=int, default=2)
@@ -144,7 +155,7 @@ def main(argv=None) -> int:
         r = repeat_check(a.runs_dir, llm, a.repeat_check, a.repeats, a.ref_arm)
         print(json.dumps({k: v for k, v in r.items() if k != "items"}, indent=1))
         return 0
-    print(json.dumps(judge_all(a.runs_dir, llm, a.ref_arm, a.windows), indent=1))
+    print(json.dumps(judge_all(a.runs_dir, llm, a.ref_arm, a.windows, skip_unusable=a.skip_unusable), indent=1))
     return 0
 
 

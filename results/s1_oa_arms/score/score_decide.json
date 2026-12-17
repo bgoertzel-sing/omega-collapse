@@ -1,0 +1,398 @@
+{
+ "fake": false,
+ "thresholds": {
+  "go_margin": 0.03,
+  "judge_noninferiority": 0.3,
+  "p_vs_b_band": 0.03,
+  "d_equals_p_band": 0.03,
+  "a0_max_abs_late_slope": 0.02,
+  "a0_within_range": [
+   0.09,
+   0.2
+  ],
+  "transfer_b_minus_a": 0.06,
+  "seed_disagreement": 0.03
+ },
+ "runs": [
+  {
+   "run_id": "A_s0",
+   "arm": "A",
+   "seed": 0,
+   "n_utterances": 1393,
+   "n_rounds": 200,
+   "within_late_first": 0.31677180528640747,
+   "within_late_reanchored": 0.2679304838180542,
+   "divergence_late": 0.029930150508880614,
+   "late_slope_per100": 0.029268055251150466,
+   "vendi_late": 0.1050082338330323,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 203.44444444444446,
+    "late_new_per_window": 47.8,
+    "late_early_ratio": 0.23495357728017474,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "A_s0",
+    "lexical_tokens": 147048,
+    "vocabulary_size": 4153,
+    "trajectory_observed_rate_per_100": 2.8242478646428375,
+    "trajectory_unigram_rate_per_100": 2.4501783181746384,
+    "trajectory_observed_minus_unigram": 0.3740695464681991,
+    "early_1_5_observed_rate_per_100": 8.775654635527246,
+    "early_1_5_unigram_rate_per_100": 7.036522212993201,
+    "early_1_5_observed_minus_unigram": 1.7391324225340457,
+    "late_11_20_observed_rate_per_100": 0.5859566539178189,
+    "late_11_20_unigram_rate_per_100": 0.751282398617983,
+    "late_11_20_observed_minus_unigram": -0.16532574470016403
+   },
+   "ngram4_repetition_late": 0.23065236866148772,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "A_s1",
+   "arm": "A",
+   "seed": 1,
+   "n_utterances": 1476,
+   "n_rounds": 200,
+   "within_late_first": 0.219952529668808,
+   "within_late_reanchored": 0.12304818034172058,
+   "divergence_late": 0.02048000693321228,
+   "late_slope_per100": 0.014738339366334879,
+   "vendi_late": 0.08829703369479903,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 141.33333333333334,
+    "late_new_per_window": 32.2,
+    "late_early_ratio": 0.2278301886792453,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "A_s1",
+    "lexical_tokens": 163952,
+    "vocabulary_size": 3204,
+    "trajectory_observed_rate_per_100": 1.9542305064897043,
+    "trajectory_unigram_rate_per_100": 1.7052573332794199,
+    "trajectory_observed_minus_unigram": 0.24897317321028445,
+    "early_1_5_observed_rate_per_100": 5.548707968429019,
+    "early_1_5_unigram_rate_per_100": 4.472167357561921,
+    "early_1_5_observed_minus_unigram": 1.0765406108670978,
+    "late_11_20_observed_rate_per_100": 0.4170984455958549,
+    "late_11_20_unigram_rate_per_100": 0.4533240981536121,
+    "late_11_20_observed_minus_unigram": -0.03622565255775717
+   },
+   "ngram4_repetition_late": 0.41108269352013965,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "B_s0",
+   "arm": "B",
+   "seed": 0,
+   "n_utterances": 1795,
+   "n_rounds": 200,
+   "within_late_first": 0.2570215046405792,
+   "within_late_reanchored": 0.23406163454055787,
+   "divergence_late": 0.011438137292861939,
+   "late_slope_per100": 0.05632164622798108,
+   "vendi_late": 0.08598473352836768,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 249.55555555555554,
+    "late_new_per_window": 48.9,
+    "late_early_ratio": 0.19594835262689225,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "B_s0",
+    "lexical_tokens": 202744,
+    "vocabulary_size": 4540,
+    "trajectory_observed_rate_per_100": 2.239277117941838,
+    "trajectory_unigram_rate_per_100": 1.8899104612496669,
+    "trajectory_observed_minus_unigram": 0.34936665669217115,
+    "early_1_5_observed_rate_per_100": 6.84303842859135,
+    "early_1_5_unigram_rate_per_100": 5.12630854355552,
+    "early_1_5_observed_minus_unigram": 1.7167298850358303,
+    "late_11_20_observed_rate_per_100": 0.4831777086112346,
+    "late_11_20_unigram_rate_per_100": 0.6109212371981396,
+    "late_11_20_observed_minus_unigram": -0.12774352858690502
+   },
+   "ngram4_repetition_late": 0.3487524826153517,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "B_s1",
+   "arm": "B",
+   "seed": 1,
+   "n_utterances": 1623,
+   "n_rounds": 200,
+   "within_late_first": 0.22880842685699462,
+   "within_late_reanchored": 0.18564079999923705,
+   "divergence_late": 0.035962462425231934,
+   "late_slope_per100": 0.04127698956113878,
+   "vendi_late": 0.13661574267556936,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 338.22222222222223,
+    "late_new_per_window": 175.1,
+    "late_early_ratio": 0.5177069645203679,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "B_s1",
+    "lexical_tokens": 186308,
+    "vocabulary_size": 6759,
+    "trajectory_observed_rate_per_100": 3.6278635377976256,
+    "trajectory_unigram_rate_per_100": 3.045697984575683,
+    "trajectory_observed_minus_unigram": 0.5821655532219427,
+    "early_1_5_observed_rate_per_100": 8.288303991633258,
+    "early_1_5_unigram_rate_per_100": 8.182100562556407,
+    "early_1_5_observed_minus_unigram": 0.10620342907685121,
+    "late_11_20_observed_rate_per_100": 1.809875241609559,
+    "late_11_20_unigram_rate_per_100": 1.031140395688218,
+    "late_11_20_observed_minus_unigram": 0.778734845921341
+   },
+   "ngram4_repetition_late": 0.08036716127492419,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "Dthin_s0",
+   "arm": "D",
+   "seed": 0,
+   "n_utterances": 1334,
+   "n_rounds": 200,
+   "within_late_first": 0.20514321327209473,
+   "within_late_reanchored": 0.13923970460891724,
+   "divergence_late": 0.04296795129776001,
+   "late_slope_per100": -0.01351915706287724,
+   "vendi_late": 0.0855421066125051,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 262.77777777777777,
+    "late_new_per_window": 65.9,
+    "late_early_ratio": 0.2507822410147992,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "Dthin_s0",
+    "lexical_tokens": 143215,
+    "vocabulary_size": 4402,
+    "trajectory_observed_rate_per_100": 3.0737003805467302,
+    "trajectory_unigram_rate_per_100": 2.6048275980206763,
+    "trajectory_observed_minus_unigram": 0.4688727825260539,
+    "early_1_5_observed_rate_per_100": 8.94704808277541,
+    "early_1_5_unigram_rate_per_100": 7.157730095571243,
+    "early_1_5_observed_minus_unigram": 1.789317987204167,
+    "late_11_20_observed_rate_per_100": 0.8739705316764586,
+    "late_11_20_unigram_rate_per_100": 0.8632623521428171,
+    "late_11_20_observed_minus_unigram": 0.010708179533641449
+   },
+   "ngram4_repetition_late": 0.4095597726542873,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "Dthin_s1",
+   "arm": "D",
+   "seed": 1,
+   "n_utterances": 1377,
+   "n_rounds": 200,
+   "within_late_first": 0.3020997107028961,
+   "within_late_reanchored": 0.2989582598209381,
+   "divergence_late": 0.08050889372825623,
+   "late_slope_per100": 0.016853509527264283,
+   "vendi_late": 0.15734909382897594,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 360.6666666666667,
+    "late_new_per_window": 55.6,
+    "late_early_ratio": 0.15415896487985212,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "Dthin_s1",
+    "lexical_tokens": 130064,
+    "vocabulary_size": 5116,
+    "trajectory_observed_rate_per_100": 3.9334481486037642,
+    "trajectory_unigram_rate_per_100": 3.36067623761463,
+    "trajectory_observed_minus_unigram": 0.5727719109891343,
+    "early_1_5_observed_rate_per_100": 12.120896300156332,
+    "early_1_5_unigram_rate_per_100": 9.833359354957809,
+    "early_1_5_observed_minus_unigram": 2.2875369451985232,
+    "late_11_20_observed_rate_per_100": 1.0018379040686152,
+    "late_11_20_unigram_rate_per_100": 0.9785555614549734,
+    "late_11_20_observed_minus_unigram": 0.023282342613641815
+   },
+   "ngram4_repetition_late": 0.2856080305279133,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "P_s0",
+   "arm": "P",
+   "seed": 0,
+   "n_utterances": 1783,
+   "n_rounds": 200,
+   "within_late_first": 0.08153032660484313,
+   "within_late_reanchored": 0.06646621823310853,
+   "divergence_late": 0.03868693709373474,
+   "late_slope_per100": 0.038852796410069286,
+   "vendi_late": 0.148800392418229,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 307.55555555555554,
+    "late_new_per_window": 129.2,
+    "late_early_ratio": 0.4200867052023121,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "P_s0",
+    "lexical_tokens": 198275,
+    "vocabulary_size": 6102,
+    "trajectory_observed_rate_per_100": 3.077543815407893,
+    "trajectory_unigram_rate_per_100": 2.612929975128609,
+    "trajectory_observed_minus_unigram": 0.4646138402792843,
+    "early_1_5_observed_rate_per_100": 7.672075425889208,
+    "early_1_5_unigram_rate_per_100": 7.156054502309022,
+    "early_1_5_observed_minus_unigram": 0.5160209235801858,
+    "late_11_20_observed_rate_per_100": 1.301802573377533,
+    "late_11_20_unigram_rate_per_100": 0.8184446733897275,
+    "late_11_20_observed_minus_unigram": 0.48335789998780543
+   },
+   "ngram4_repetition_late": 0.07650477129079027,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  },
+  {
+   "run_id": "P_s1",
+   "arm": "P",
+   "seed": 1,
+   "n_utterances": 1756,
+   "n_rounds": 200,
+   "within_late_first": 0.0955113410949707,
+   "within_late_reanchored": 0.08101959228515625,
+   "divergence_late": 0.03222807049751282,
+   "late_slope_per100": -0.010600660786484164,
+   "vendi_late": 0.13449451600949233,
+   "vendi_short_windows": [],
+   "vendi_qc_ok": true,
+   "lexical": {
+    "early_new_per_window": 222.44444444444446,
+    "late_new_per_window": 81.4,
+    "late_early_ratio": 0.36593406593406597,
+    "plateau": false
+   },
+   "unigram_reference": {
+    "run_id": "P_s1",
+    "lexical_tokens": 204072,
+    "vocabulary_size": 4926,
+    "trajectory_observed_rate_per_100": 2.4138539339056804,
+    "trajectory_unigram_rate_per_100": 2.100783945360336,
+    "trajectory_observed_minus_unigram": 0.3130699885453443,
+    "early_1_5_observed_rate_per_100": 6.98051948051948,
+    "early_1_5_unigram_rate_per_100": 6.001990430377563,
+    "early_1_5_observed_minus_unigram": 0.9785290501419173,
+    "late_11_20_observed_rate_per_100": 0.7979375177673433,
+    "late_11_20_unigram_rate_per_100": 0.5855473884045675,
+    "late_11_20_observed_minus_unigram": 0.2123901293627758
+   },
+   "ngram4_repetition_late": 0.17644649078948538,
+   "gate_ok": true,
+   "gate_reason": "ok",
+   "judge_quality": null
+  }
+ ],
+ "cross_run": {
+  "A": 0.271439391374588,
+  "B": 0.317741322517395,
+  "D": 0.318279892206192,
+  "P": 0.3756044924259186
+ },
+ "score_usd": 0.959706,
+ "total_usd": 40.327698,
+ "revised_gate_pooled": {
+  "name": "revised_a0_gate_2026_12_14",
+  "pooled_late_slope_per100": 0.01756991584199408,
+  "a2_pooled_late_slope_ok": true,
+  "all_interval_by_seed": {
+   "0": 0.31287253051996233,
+   "1": 0.13062836229801178,
+   "2": 0.22683133482933043
+  },
+  "b3_all_interval_in_range": true,
+  "passed": true
+ },
+ "frozen_gate": {
+  "outcome": "STOP_HARNESS",
+  "reasons": [
+   "A0 late slope not ~0: [0.0257, 0.0386, 0.0671]",
+   "A0 within-run distance outside (0.09, 0.2): [0.3561, 0.1457, 0.2099]"
+  ],
+  "gates": {
+   "frozen_a0_gate_344c7ae": {
+    "outcome": "STOP_HARNESS",
+    "a0_plateau": false,
+    "a0_in_paper_range": false,
+    "zero_embedding_ok": true
+   }
+  }
+ },
+ "decision": {
+  "outcome": "RUN_THIRD_SEED",
+  "checks": {
+   "zero_embedding_ok": true,
+   "a0_plateau": false,
+   "a0_in_paper_range": false,
+   "revised_a2_pooled_late_slope": true,
+   "revised_b3_all_interval_range": true,
+   "transfer": true,
+   "p_near_b": false,
+   "seeds_agree": false
+  },
+  "reasons": [
+   "frozen A0 gate (344c7ae): STOP_HARNESS (reported, not governing)",
+   "revised A0 gate (revised_a0_gate_2026_12_14): pass",
+   "note: P - B = -0.1361 (P below B by more than the band); continuing",
+   "D - max(B,P) by seed: s0=-0.0948, s1=+0.1133; seeds differ by 0.2081 >= 0.03: run a third seed before deciding"
+  ],
+  "gates": {
+   "frozen_a0_gate_344c7ae": {
+    "outcome": "STOP_HARNESS",
+    "a0_plateau": false,
+    "a0_in_paper_range": false,
+    "zero_embedding_ok": true
+   },
+   "revised_a0_gate_2026_12_14": {
+    "name": "revised_a0_gate_2026_12_14",
+    "pooled_late_slope_per100": 0.01756991584199408,
+    "a2_pooled_late_slope_ok": true,
+    "all_interval_by_seed": {
+     "0": 0.31287253051996233,
+     "1": 0.13062836229801178,
+     "2": 0.22683133482933043
+    },
+    "b3_all_interval_in_range": true,
+    "passed": true,
+    "zero_embedding_ok": true,
+    "outcome": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+07:40:45 START Dthin_s1 ledger=17.949751
+07:41:00 ABORTED by operator (me): queue list bug (quoted default = one word -> D s1 first). killed ~20s in, 0 transcript records, ledger unchanged 17.949751. parked in aborted/.
+07:41:32 START Dthin_s0 ledger=17.949751
+07:41:47 END Dthin_s0 rc=1 ledger=17.949751
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s0", "arm": "D", "ok": false, "bad": ["status=failed", "rounds_done=0", "D bounded_stimulus=None"], "start_commit": "666d024858c41c83361856d46237eb6a5006d428", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 0}
+07:41:47 STOP: Dthin_s0 failed check
+07:42 Dthin_s0 refused at init (bge not found: HF_HOME unset in queue.sh; canary had it). $0, 0 rounds; parked aborted/Dthin_s0_noHFHOME_0741. Fix: export HF_HOME=$W/repo/.venv/hf.
+07:42:16 START Dthin_s0 ledger=17.949751
+09:52:14 serial queue.sh stopped (cos answer-1: 2 in flight); Dthin_s0 pid 2169548 adopted by watch_d0.sh; lane L1 started
+10:39:04 L1 (waiting on mem guard, never started B_s0) stopped; claim B_s0 released. lane.sh v2: mem guard only applies to a 2nd concurrent run (cos rule). watch_d0 -> lane.sh L2 takes B_s0 when Dthin_s0 ends; 2nd lane started by hand only when mem<=7.0G.
+10:40:43 L1 restarted on lane.sh v2: it holds B_s0 and starts it when mem<=7.0G+15min with no new OOM, or at once when Dthin_s0 ends (inflight 0). L2 (from watch_d0) then claims P_s0 under the guard. Order kept.
+10:42:36 watch_d0 replaced by watch_d0_v2 (150 s delay before L2, so L1 takes B_s0 first and the guard applies to L2). Dthin_s0 untouched.
+16:04:44 cos/andy 16:01: serial only. lane.sh L1 + watch_d0_v2 killed (neither had started a run); B_s0 claim parked to claims_parked/. serial_v3.sh: waits Dthin_s0 -> check_run -> queue.sh B:0 P:0 D:1 B:1 P:1 (cap check each).
+16:16:14 END Dthin_s0 (adopted pid exited) ledger=21.144849
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s0", "arm": "D", "ok": true, "bad": [], "start_commit": "666d024858c41c83361856d46237eb6a5006d428", "bounded_stimulus": true, "zero_embeddings": 0, "rounds_done": 200}
+16:16:14 START B_s0 ledger=21.144849
+16:49:12 stale inflight/Dthin_s0 marker (old watcher) parked to inflight_parked/; queue.sh doesn't use inflight/; mem.log label is cosmetic
+21:24:56 END B_s0 rc=0 ledger=24.221031
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/B_s0", "arm": "B", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+21:24:56 START P_s0 ledger=24.221031
+21:49:50 PAUSE (cos 21:48 vm2 reboot): killed serial_v3, queue.sh, serial_A, monitors; P_s0 left running
+21:54:56 STOPPED P_s0 (SIGTERM) + pwatch for vm2 reboot (cos answer 21:54). Resume: P:0 --resume, D:1 B:1 P:1, A:0 A:1 (cap 50)
+23:13:52 RESUME P_s0 --resume ledger=24.590173
+03:10:59 END P_s0 resume rc=0 ledger=26.861494
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/P_s0", "arm": "P", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+03:10:59 START Dthin_s1 ledger=26.861494
+12:05:31 END Dthin_s1 rc=0 ledger=30.016414
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s1", "arm": "D", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": true, "zero_embeddings": 0, "rounds_done": 200}
+12:05:31 START B_s1 ledger=30.016414
+16:23:46 END B_s1 rc=0 ledger=32.649144
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/B_s1", "arm": "B", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+16:23:46 START P_s1 ledger=32.649144
+21:09:52 END P_s1 rc=0 ledger=35.017965
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/P_s1", "arm": "P", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+21:09:53 QUEUE DONE
+21:09:53 starting A queue, CAP=50 (cos note 12-15 21:39)
+21:09:53 START A_s0 ledger=35.017965
+21:26:03 par: START A_s1 ledger=35.017965 inflight=A_s0 anon=4910534656 oom=0 cap_arg=42
+00:45:53 END A_s0 rc=0 ledger=37.111712
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/A_s0", "arm": "A", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+00:45:53 A_s1 exists, skip
+00:45:53 QUEUE DONE
+01:20:53 par: END A_s1 rc=0 ledger=39.367992
+{"run": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/A_s1", "arm": "A", "ok": true, "bad": [], "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
