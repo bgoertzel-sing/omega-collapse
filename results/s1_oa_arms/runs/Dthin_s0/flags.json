@@ -1,0 +1,75 @@
+{
+ "arm": "D",
+ "seed": 0,
+ "start_commit": "666d024858c41c83361856d46237eb6a5006d428",
+ "end_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0",
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)"
+ ],
+ "referee_model": "gpt-4o-mini (vendored default)",
+ "embedder": "text-embedding-3-large (vendored)",
+ "rounds": 200,
+ "elapsed_s": 30801.7,
+ "status": "ok",
+ "error": null,
+ "spend_run_usd": 3.195098,
+ "spend_total_usd": 21.144849,
+ "calls": {
+  "gpt-4o-mini": 4578,
+  "text-embedding-3-large": 4693
+ },
+ "tokens": {
+  "gpt-4o-mini": [
+   18233142,
+   590406
+  ],
+  "text-embedding-3-large": [
+   814488,
+   0
+  ]
+ },
+ "cap": 40.0,
+ "reserve": 2.0,
+ "provider_flags": {
+  "memory": "wmtm-per-agent",
+  "wmtm_commit": "007ca489991dc2ef4f18c72dd803383178a177cb",
+  "capacity": 60,
+  "reasoner": "off",
+  "recall_semantic": true,
+  "recall_semantic_min_sim": 0.6,
+  "embedder": "bge-small-en-v1.5",
+  "bounded_stimulus": true,
+  "composite_eviction": false,
+  "wmtm_effective": {
+   "KXBZM": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "XVZJX": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "FDDCU": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   }
+  },
+  "state_dirs": {
+   "KXBZM": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s0/dthin/agents/KXBZM/wmtm",
+   "XVZJX": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s0/dthin/agents/XVZJX/wmtm",
+   "FDDCU": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s0/dthin/agents/FDDCU/wmtm"
+  },
+  "wmtm_env_overrides": {},
+  "extractor_model": "gpt-4o-mini",
+  "extractor_calls": 1334,
+  "extractor_usage": {
+   "prompt_tokens": 1129156,
+   "completion_tokens": 138020
+  }
+ },
+ "bounded_stimulus": true,
+ "composite_eviction": false
+}

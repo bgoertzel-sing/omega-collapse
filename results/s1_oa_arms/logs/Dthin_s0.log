@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 43287.34it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 45620.16it/s]
+Fresh mode: randomly created 3 Agents, running 200 rounds...
+{"out": "/hive/protomega/work/omega-collapse/s1_oa_arms/runs/Dthin_s0", "status": "ok", "rounds_done": 200, "run_usd": 3.1951, "total_usd": 21.144849, "err": null}
