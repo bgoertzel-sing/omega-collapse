@@ -8,19 +8,24 @@ With all switches off, the code reproduces the committed results/sensor_calib ex
 ## Self-check
 | item | status | evidence |
 |---|---|---|
-| Do 1: calibrate on B only, score A out of sample | done | `calibrate.py --calib`, report.json `calib`=B_s0..2, `out_of_sample`=A_s0..2, §3 |
-| Do 2: Novelty atom saturation | done | `novelty_atom="share"`, test `test_novelty_atom_share_is_graded_not_saturating`, §2 row "share" |
-| Do 3: A/B shift (relative readings) | done | `rel_window=30`, N/C 47-53% on all 6 runs, §2-3 |
-| Do 4: Closure peg <= 30 rounds | done | `closure_cap=6` + `open_unify=0.80`, max Closure peg 2 (A_s1), §3 |
-| 20-80 band, all needs x runs | done | 24/24 in 26.5-77.9%, §3 |
-| canary, switches off = committed base | done | diff 0.0 vs 117b839 results/sensor_calib, §4 |
-| tree clean, all evidence committed | done | `git status` clean after commit; results/sensor_calib in branch |
-| SHA256SUMS | done | regenerated from the existing list, `sha256sum -c` OK |
-| credit | done | builds on sensor-replay (PR #18, cd9f926) and D2 controller (PR #17), both in base 117b839; data = the committed results/s1_ds transcripts already in the repo; no outside code or data |
-| no note or chat text in the repo | done | added lines contain code, numbers and this report only; grep of the diff for transcript phrases 0 hits; seed-string leak check 0 hits |
-| full suite | done | full `pytest tests/` on commit 8de73ae (code identical to this commit; only this report changed since): 218 passed, 50 failed, 6 errors, 2 skipped. Base 117b839: 213 passed, 50 failed, 6 errors, 2 skipped. The FAILED/ERROR sets are identical (56 = 56, `comm` diff empty); none is in test_sensors (21/21 pass); +5 passed = the new switch tests |
-| numbers from final runs only | done | §3 and §4 come from the final defaults run (fin_newdef = results/sensor_calib/report.json, byte-equal), the final canary (fin_canary_off) and the final pytest run; §2 is the labelled sweep history that led to the choice |
-| delivery | done | committed on branch hive/t-2026-12-17-omega-collapse-sensor-fix in the task worktree; not pushed, per hive rules (hive repos are commit-only; merge after review) |
+| A1 fire table 4x6 + LORO over B, all 20-80 or each miss named | done | results/sensor_calib/report.json `fire_rate` (§3): 24/24 in 26.5-77.9%, no miss; `loro` B_s0/B_s1/B_s2 (§3) all in band (32.4-66.9%); A runs are out of sample (`out_of_sample`=A_s0..2, `calib`=B_s0..2) |
+| A2 peg table <= 30 rounds | done | report.json `health.*.max_pegged_rounds_hi/lo` (§3): max 5 (B_s0 Uptake), all `peg_test_pass_30` true; Closure on A max 2 |
+| A3 thresholds + all params in one committed file, full precision, sha256, tables reproduce | done | results/sensor_calib/thresholds.json (thresholds unrounded, e.g. N 0.6510644955836223, plus every SensorParams field); `python -m tools.sensor_replay.reproduce CACHE results/sensor_calib` printed `REPRODUCE OK` (6/6 runs, fire and peg ==, no tolerance; output committed as results/sensor_calib/reproduce.out); `sha256sum -c SHA256SUMS` OK |
+| A4 no sensor imports eval metrics; only s1_ds A/B transcripts read | done | `grep -nE "^\s*(import|from) " omega_collapse/memgoal/sensors.py` -> only `__future__`, `dataclasses`, `numpy`; grep for vendi/interval/eval/topics in sensors.py and tools/sensor_replay hits only the docstring saying none is used. Files opened (report.json `opened`): results/s1_ds/transcripts/{A_s0,A_s1,A_s2,B_s0,B_s1,B_s2}/{omega_run.json,transcript.jsonl}, 12 files, nothing else (units.load_run refuses any other run) |
+| A5 mock-run dispositions reported, all committed with code and base refs | done | 200-round mock D2 run (`drive_controller --rounds 200 --seed 7 --core v2_native`, controller unchanged from base 117b839, default NeedSensors = new defaults): 600 decisions, proposed 50.2%, escalated 48.7%, held 1.0%, blocked 0.17%, failed 0, explored 9.7% (chosen_by explore); v2 calls 2386, failures 0. Evidence results/sensor_fix_mock/{decisions.jsonl,flags.json} (text-free), SHA256SUMS OK. Code+evidence on branch hive/t-2026-12-17-omega-collapse-sensor-fix, base 117b839 |
+| U1 (useless if one run decides a tight threshold) | done | threshold = median over all three B runs pooled; B LORO thresholds (drop one B run) N .6487-.6551, C .6799-.6841, U .6389-.6449, Clo .4693-.4820, and the held-out B run stays in band each time, so no single run sets it |
+| U2 (useless if N+C summed, or Vendi/interval distance/S2 topics used) | done | Novelty and Coherence are separate entries of the 4-need level vector and are never added (sensors.py `sat = np.array([self._novelty(...), self._coherence(v), ...])`); per-run corr(N,C) level 0.29-0.39 (report.json `health.*.corr_nov_coh_level`); no Vendi, interval distance or S2 topic code imported or called (A4 grep) |
+| Do 1-6 | done | Do 1 `--calib`; Do 2 `novelty_atom="share"`; Do 3 `rel_window=30` (window declared); Do 4 `closure_cap=6` + `open_unify=0.80` (declared); Do 5 full precision + reproduce.py; Do 6 = A5 |
+
+Standing checks
+| check | answer | how I know |
+|---|---|---|
+| everything committed, git status clean | yes | `git status --short` empty after the final commit; committed, not pushed (hive rule: never push, merge after review) |
+| checksums pass | yes | `sha256sum -c SHA256SUMS` OK in results/sensor_calib and results/sensor_fix_mock |
+| credit for code/data used | yes | builds on sensor-replay (PR #18) and D2 controller (PR #17), both in base 117b839; data = results/s1_ds transcripts already in the repo; no outside code |
+| no note or chat text in a repository | yes | added files are code, numbers and this report; mock decisions.jsonl keeps no task/move/context/text fields (key check); grep of added lines for transcript phrases 0 hits |
+| full test suite run | yes | full `pytest -q tests/` on bb1c6ad: 218 passed / 50 failed / 6 errors / 2 skipped; FAILED/ERROR set identical to base 117b839 (56 = 56), none in test_sensors (§4) |
+| report numbers from final runs only | yes | §3 = committed results/sensor_calib/report.json (final full-precision run, reproduced by reproduce.py); A5 numbers = committed results/sensor_fix_mock/flags.json; §2 is the labelled sweep history that led to the choice |
 
 ## 1. What changed (branch hive/t-2026-12-17-omega-collapse-sensor-fix, base 117b839, committed, not pushed)
 | file | change |
@@ -28,7 +33,9 @@ With all switches off, the code reproduces the committed results/sensor_calib ex
 | `omega_collapse/memgoal/sensors.py` | 4 switches in `SensorParams` (0/"any" = old behaviour): `novelty_atom` (Do 2: fraction of a turn's atoms that are new, not "any new atom"), `rel_window` (Do 3: Novelty/Coherence raw minus the median of the run's previous N raw readings), `closure_cap` (Do 4: an open atom weighs nothing after N turns), `open_unify` (Do 4b: a new open atom at cos >= x to an already-open atom is a restatement and is not added again). |
 | `tools/sensor_replay/calibrate.py` | `--calib R,..` fits mappings and thresholds on a subset and scores the rest out of sample. LORO runs only inside the calibration set. `--set field=value` overrides SensorParams. The report records `calib`, `out_of_sample` and `overrides`. |
 | `tests/test_sensors.py` | 5 new switch tests and a defaults test. The older tests pin the pre-fix behaviour through `_LEGACY` (all switches off). 21/21 pass. |
-| `results/sensor_calib/` | regenerated with B-only calibration on the new defaults. SHA256SUMS regenerated. |
+| `tools/sensor_replay/reproduce.py` | Do 5: rebuilds fire/peg tables from the committed thresholds.json and compares exactly. |
+| `results/sensor_fix_mock/` | Do 6: text-free decisions and flags of the 200-round mock D2 run, SHA256SUMS. |
+| `results/sensor_calib/` | thresholds now at full precision; reproduce.out added; regenerated with B-only calibration on the new defaults. SHA256SUMS regenerated. |
 
 ## 2. Path to the chosen setting (B-only fit, A = out of sample; fire % N/C/U/Clo, Closure max peg in rounds)
 | variant | A_s0 | A_s1 | A_s2 | verdict |
@@ -58,7 +65,8 @@ B LORO (within B): B_s0 48.9/48.8/63.4/46.7, B_s1 49.1/54.3/55.7/34.1, B_s2 51.6
 ## 4. Checks
 - Canary: with all switches off, the run (`--set novelty_atom=any --set rel_window=0 --set closure_cap=0 --set open_unify=0`, all 6 runs) reproduces 117b839 results/sensor_calib. Thresholds and fire rates differ by 0.0.
 - The new defaults with no overrides reproduce the do6_cap6_ou80 sweep exactly (diff 0.0).
-- Full pytest: 56 FAILED/ERROR at base 117b839, the same 56 on the branch. All are ModuleNotFoundError/RuntimeError outside the sensor scope, so they come from the environment. Before the tests were updated the branch had 6 more failures: these were sensor tests that depended on the old defaults, and they now pass through `_LEGACY`.
+- Full pytest (`pytest -q tests/` on bb1c6ad, the final code; only this report changed after it): 218 passed, 50 failed, 6 errors, 2 skipped. Base 117b839: 213 passed, 50 failed, 6 errors, 2 skipped. The FAILED/ERROR sets are identical (56 = 56, `comm` diff empty) and none is in test_sensors (21/21 pass); they are ModuleNotFoundError/RuntimeError outside the sensor scope, i.e. environment. +5 passed = the new switch tests.
+- Do 5 reproduce: `python -m tools.sensor_replay.reproduce CACHE results/sensor_calib` -> REPRODUCE OK (6/6 runs, fire and peg tables ==).
 - Leak check of the added lines against seed strings: 0 hits.
 
 ## 5. Choices the order left open
