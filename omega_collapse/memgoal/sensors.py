@@ -37,6 +37,9 @@ class SensorParams:
     answer_cos: float = 0.80      # Closure: a later turn by someone else at cos >= this answers an open atom
     age_scale: float = 6.0        # Closure: an open atom weighs min(1, age_in_turns / age_scale)
     max_age: int = 40             # Closure: an open atom unanswered this many turns leaves the agenda
+    no_reopen: bool = True        # dev-round-2 Do 1: an open atom that left the agenda (max_age) is never re-opened by
+                                  # a restatement at cos >= open_unify; live D2/R pass the whole open agenda each turn,
+                                  # which re-opened every aged-out item with a fresh age (Closure pegged, round-1 r2)
     # fixed affine maps raw -> [0, 1]; defaults = the B-only calibration in results/sensor_calib/thresholds.json
     # (sensor-fix review 1: with rel_window on, N/C raw is centred on 0, so the maps must be the calibrated ones)
     nov_lo: float = -0.10092757259927856
@@ -75,6 +78,7 @@ class DialogueState:
     regions: list = field(default_factory=list)     # region centre vectors
     open_atoms: list = field(default_factory=list)  # OpenAtom
     atom_pool: list = field(default_factory=list)   # every agenda-atom vector so far (Uptake: what is new)
+    ever_open: list = field(default_factory=list)   # every open-atom vector ever opened (dev-round-2 Do 1, no_reopen)
     t: int = 0
 
 
@@ -201,10 +205,11 @@ class NeedSensors:
             self.s.regions.append(v)
         for q in open_vecs:
             q = np.asarray(q, dtype=np.float32)
-            if self.p.open_unify > 0 and self.s.open_atoms and \
-                    float(np.max(np.stack([o.vec for o in self.s.open_atoms]) @ q)) >= self.p.open_unify:
+            ref = self.s.ever_open if self.p.no_reopen else [o.vec for o in self.s.open_atoms]
+            if self.p.open_unify > 0 and ref and float(np.max(np.stack(ref) @ q)) >= self.p.open_unify:
                 continue
             self.s.open_atoms.append(OpenAtom(q, speaker, idx))
+            self.s.ever_open.append(q)
         self.turns.append((speaker, v, atoms, new_atoms))
         self.last_own[speaker] = (idx, new_atoms)
         return {"speaker": speaker, "sat": sat, "level_before": before, "level_after": lv.copy(),
