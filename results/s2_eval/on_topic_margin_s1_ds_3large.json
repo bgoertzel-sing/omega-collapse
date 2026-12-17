@@ -47,5 +47,12 @@
  "embedding": {
   "api_calls": 121,
   "cache_hits": 5
+ },
+ "spend": {
+  "usd": 0.157762,
+  "tokens": 1213555,
+  "api_calls": 121,
+  "cap_usd": 1.0,
+  "priced_by": "tiktoken pre-call pricing at $0.13/1M tokens (cap wrapper work/rt_tools/capped_margin.py, outside repo)"
  }
 }
