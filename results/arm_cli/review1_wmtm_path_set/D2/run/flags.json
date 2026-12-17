@@ -1,0 +1,275 @@
+{
+ "arm": "D2",
+ "arm_label": "D2 (GoalChainer v2)",
+ "builder": "omega_harness.config.arm_config + omega_collapse.memgoal.drive_controller.LazyD2",
+ "seed": 7,
+ "topic": "How do migratory birds find their way?",
+ "agent_models": null,
+ "referee_model": null,
+ "endpoint": "mock: tests/fake_openai + tests/dthin_golden.CueChat(key='stable')",
+ "recall_embedder": "hash-bow (omega_collapse.memgoal.embed.HashEmbedder; mock)",
+ "metric_embedder": "WhereIsAI/UAE-Large-V1",
+ "start_commit": "ee831d381a08ac674614c871d9f2372c69443412",
+ "end_commit": "ee831d381a08ac674614c871d9f2372c69443412",
+ "rounds": 3,
+ "elapsed_s": 1.7,
+ "chat_stats": null,
+ "status": "ok",
+ "error": null,
+ "bounded_stimulus": true,
+ "sensor_thresholds_sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+ "provider_flags": {
+  "memory": "wmtm-per-agent",
+  "wmtm_commit": "007ca489991dc2ef4f18c72dd803383178a177cb",
+  "capacity": 60,
+  "reasoner": "off",
+  "recall_semantic": true,
+  "recall_semantic_min_sim": 0.6,
+  "embedder": "hash-bow",
+  "bounded_stimulus": true,
+  "composite_eviction": false,
+  "wmtm_effective": {
+   "YKBVC": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "PXFCK": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "GOBOY": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   }
+  },
+  "state_dirs": {
+   "YKBVC": "d2/agents/YKBVC/wmtm",
+   "PXFCK": "d2/agents/PXFCK/wmtm",
+   "GOBOY": "d2/agents/GOBOY/wmtm"
+  },
+  "wmtm_env_overrides": {
+   "WMTM_PATH": "<host path, not recorded>"
+  },
+  "d2_core": "reference",
+  "d2_sensors": "NeedSensors",
+  "d2_decisions": 9,
+  "d2_sensor_observations": 27,
+  "d2_share": {
+   "v2": 0.8888888888888888,
+   "tie": 0.0,
+   "explore": 0.0,
+   "hold": 0.0,
+   "blocked": 0.1111111111111111,
+   "failed": 0.0
+  },
+  "d2_dispositions": {
+   "proposed": 0.8888888888888888,
+   "escalated": 0.0,
+   "held": 0.0,
+   "blocked": 0.1111111111111111,
+   "failed": 0.0,
+   "explored": 0.0
+  },
+  "d2_v2_calls": null,
+  "d2_v2_failures": null,
+  "d2_failed_turns": 0,
+  "d2_failure_share": 0.0,
+  "d2_v2_call_failure_share": null,
+  "d2_runner_peak_rss_mb": null,
+  "d2_runners": null,
+  "d2_status": {
+   "YKBVC": {
+    "agent": "YKBVC",
+    "core": "reference",
+    "explore_rate": 0.1,
+    "counts": {
+     "propose": 3,
+     "hold": 0,
+     "escalate": 0,
+     "blocked": 0,
+     "v2": 3,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 3
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 0,
+     "connect_clusters": 2,
+     "predict": 0,
+     "objection": 1,
+     "revive_stale": 0,
+     "far_recall": 0
+    },
+    "samples": {
+     "connect_clusters": {
+      "novelty": 2,
+      "coherence": 2,
+      "uptake": 2,
+      "closure": 2
+     }
+    }
+   },
+   "PXFCK": {
+    "agent": "PXFCK",
+    "core": "reference",
+    "explore_rate": 0.1,
+    "counts": {
+     "propose": 2,
+     "hold": 0,
+     "escalate": 0,
+     "blocked": 1,
+     "v2": 2,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 2
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 0,
+     "connect_clusters": 2,
+     "predict": 0,
+     "objection": 0,
+     "revive_stale": 0,
+     "far_recall": 0
+    },
+    "samples": {
+     "connect_clusters": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     }
+    }
+   },
+   "GOBOY": {
+    "agent": "GOBOY",
+    "core": "reference",
+    "explore_rate": 0.1,
+    "counts": {
+     "propose": 3,
+     "hold": 0,
+     "escalate": 0,
+     "blocked": 0,
+     "v2": 3,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 3
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 0,
+     "connect_clusters": 2,
+     "predict": 0,
+     "objection": 1,
+     "revive_stale": 0,
+     "far_recall": 0
+    },
+    "samples": {
+     "connect_clusters": {
+      "novelty": 2,
+      "coherence": 2,
+      "uptake": 2,
+      "closure": 2
+     }
+    }
+   }
+  },
+  "sensor_thresholds": {
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+   "fire_if": "level >= threshold",
+   "threshold": {
+    "novelty": 0.711079,
+    "coherence": 0.675076,
+    "uptake": 0.649363,
+    "closure": 0.45801
+   }
+  },
+  "sensor_params": {
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "e0d09d8f13bcaa8f4e3db2fe4b96953e28ada9a945ce650723bd504b73749aa5",
+   "params": {
+    "unify_cos": 0.9,
+    "region_cos": 0.85,
+    "novelty_window": 3,
+    "echo_cos": 0.95,
+    "answer_cos": 0.8,
+    "age_scale": 6.0,
+    "max_age": 40,
+    "nov_lo": 0.5450903475284576,
+    "nov_hi": 0.5870145112276077,
+    "coh_lo": 0.5330885425209999,
+    "coh_hi": 0.6771341413259506,
+    "upt_lo": 0.6282824873924255,
+    "upt_hi": 0.7872527062892914,
+    "clo_lo": 1.0000000000000009,
+    "clo_hi": 32.5,
+    "rate": [
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "gain": [
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "from_file": [
+    "age_scale",
+    "answer_cos",
+    "clo_hi",
+    "clo_lo",
+    "coh_hi",
+    "coh_lo",
+    "echo_cos",
+    "gain",
+    "max_age",
+    "nov_hi",
+    "nov_lo",
+    "novelty_window",
+    "rate",
+    "region_cos",
+    "unify_cos",
+    "upt_hi",
+    "upt_lo"
+   ],
+   "defaulted": []
+  },
+  "sensor_embedder": {
+   "embedder": "HashEmbedder",
+   "model": "hash-bow",
+   "revision": null,
+   "calibration": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "source": "tools/sensor_replay/embed_cache.py: BgeEmbedder() defaults (the thresholds file names no embedder)"
+   },
+   "matches_calibration": false,
+   "note": "mock run: hash embeddings (HashEmbedder), not the calibration embedder"
+  },
+  "d2_decide_s": {
+   "n": 9,
+   "mean": 0.0003111111111111112,
+   "median": 0.0003,
+   "p95": 0.0004,
+   "max": 0.0004
+  },
+  "extractor_model": "deepseek/deepseek-v4-flash-0731",
+  "extractor_calls": 27,
+  "extractor_usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  }
+ },
+ "mock": {
+  "chat": "tests/dthin_golden.CueChat(key='stable') over tests/fake_openai.FakeChat",
+  "extractor": "omega_collapse.memgoal.extractor.MockLLM",
+  "embedder": "hash-bow (omega_collapse.memgoal.embed.HashEmbedder; mock)",
+  "vendored_embedder": "tests/fake_openai.FakeEmbed",
+  "drive_core": "reference",
+  "memory": "wmtm",
+  "memory_provider": "WMTMMemory with HashEmbedder recall (wall-clock dependent)"
+ },
+ "absolute_paths_outside_run": []
+}

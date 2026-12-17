@@ -1,0 +1,69 @@
+
+===== Round 1 order: ['PXFCK', 'YKBVC', 'GOBOY'] =====
+[Round 1] (MAIN) PXFCK said: 'I propose that birds rely on magnetite. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) YKBVC said: 'I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) GOBOY said: 'I propose that birds rely on starlight. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (MAIN) YKBVC said: 'Prediction for P3: removing odour plumes shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) PXFCK said: 'Building on P3, I propose that cryptochrome and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) GOBOY said: 'Building on P3, I propose that starlight and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (MAIN) GOBOY said: 'Building on P5, I propose that infrasound and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) YKBVC said: 'Building on P5, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) PXFCK said: 'Building on P5, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 2 order: ['YKBVC', 'PXFCK', 'GOBOY'] =====
+[Round 2] (MAIN) YKBVC said: 'Building on P6, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) PXFCK said: 'Building on P6, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) GOBOY said: 'Building on P6, I propose that magnetite and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (MAIN) PXFCK said: 'Building on P7, I propose that infrasound and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) YKBVC said: 'Building on P7, I propose that landmarks and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) GOBOY said: 'Building on P7, I propose that cryptochrome and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (MAIN) GOBOY said: 'Prediction for P1: removing landmarks shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) YKBVC said: 'Building on P1, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) PXFCK said: 'Building on P1, I propose that magnetite and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 3 order: ['PXFCK', 'GOBOY', 'YKBVC'] =====
+[Round 3] (MAIN) PXFCK said: 'Objection to P2: birds without landmarks still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) YKBVC said: 'Building on P2, I propose that landmarks and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) GOBOY said: 'Building on P2, I propose that infrasound and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (MAIN) GOBOY said: 'Prediction for P7: removing landmarks shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) YKBVC said: 'Building on P7, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) PXFCK said: 'Building on P7, I propose that cryptochrome and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (MAIN) YKBVC said: 'Building on P2, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) PXFCK said: 'Building on P2, I propose that magnetite and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) GOBOY said: 'Building on P2, I propose that starlight and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
