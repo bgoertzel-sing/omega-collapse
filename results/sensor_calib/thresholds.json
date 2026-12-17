@@ -4,9 +4,6 @@
   0.8
  ],
  "calibrated_on": [
-  "results/s1_ds/transcripts/A_s0",
-  "results/s1_ds/transcripts/A_s1",
-  "results/s1_ds/transcripts/A_s2",
   "results/s1_ds/transcripts/B_s0",
   "results/s1_ds/transcripts/B_s1",
   "results/s1_ds/transcripts/B_s2"
@@ -21,10 +18,11 @@
  "params": {
   "age_scale": 6.0,
   "answer_cos": 0.8,
-  "clo_hi": 32.5,
-  "clo_lo": 1.0000000000000009,
-  "coh_hi": 0.6771341413259506,
-  "coh_lo": 0.5330885425209999,
+  "clo_hi": 1.3333333333333308,
+  "clo_lo": 0.0,
+  "closure_cap": 6,
+  "coh_hi": 0.06437268257141111,
+  "coh_lo": -0.06590162813663482,
   "echo_cos": 0.95,
   "gain": [
    0.3,
@@ -33,9 +31,11 @@
    0.3
   ],
   "max_age": 40,
-  "nov_hi": 0.5870145112276077,
-  "nov_lo": 0.5450903475284576,
+  "nov_hi": 0.05956452978781155,
+  "nov_lo": -0.10092757259927856,
+  "novelty_atom": "share",
   "novelty_window": 3,
+  "open_unify": 0.8,
   "rate": [
    0.1,
    0.1,
@@ -43,14 +43,15 @@
    0.1
   ],
   "region_cos": 0.85,
+  "rel_window": 30,
   "unify_cos": 0.9,
-  "upt_hi": 0.7872527062892914,
-  "upt_lo": 0.6282824873924255
+  "upt_hi": 0.7761874650915463,
+  "upt_lo": 0.6141210995614529
  },
  "threshold": {
-  "closure": 0.45801,
-  "coherence": 0.675076,
-  "novelty": 0.711079,
-  "uptake": 0.649363
+  "closure": 0.470838,
+  "coherence": 0.682496,
+  "novelty": 0.651064,
+  "uptake": 0.640772
  }
 }

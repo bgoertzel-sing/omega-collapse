@@ -66,27 +66,52 @@ def fit_params(base, wide_runs):
     return params
 
 
+def _parse(argv):
+    """cache out [--calib R,R,..] [--set field=value ...]  (sensor-fix Do 1: calibrate on a subset, score the rest)"""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cache")
+    ap.add_argument("out")
+    ap.add_argument("--calib", default=",".join(u.RUNS), help="runs the mappings and thresholds are fitted on")
+    ap.add_argument("--set", action="append", default=[], help="SensorParams override, field=value")
+    a = ap.parse_args(argv)
+    calib = tuple(r for r in a.calib.split(",") if r)
+    bad = [r for r in calib if r not in u.RUNS]
+    if bad or not calib:
+        raise SystemExit(f"--calib: unknown runs {bad}")
+    over = {}
+    defaults = dataclasses.asdict(SensorParams())
+    for kv in a.set:
+        k, v = kv.split("=", 1)
+        if k not in defaults:
+            raise SystemExit(f"--set: unknown SensorParams field {k}")
+        over[k] = type(defaults[k])(v)
+    return a.cache, a.out, calib, over
+
+
 def main(argv):
-    cache, out = argv
+    cache, out, calib, over = _parse(argv)
     os.makedirs(out, exist_ok=True)
-    base = SensorParams()
+    base = dataclasses.replace(SensorParams(), **over)
     wide = dataclasses.replace(base, nov_lo=-WIDE, nov_hi=WIDE, coh_lo=-WIDE, coh_hi=WIDE, upt_lo=-WIDE, upt_hi=WIDE,
                                clo_lo=0.0, clo_hi=CLO_WIDE)
     s1 = [replay_run(cache, r, wide) for r in u.RUNS]
-    params = fit_params(base, s1)
+    params = fit_params(base, [r for r in s1 if r["run"] in calib])
     s2 = [replay_run(cache, r, params) for r in u.RUNS]
     levels = _arr(s2, "level")
     sats = _arr(s2, "sat")
     pooled = np.concatenate(list(levels.values()))
-    thr = np.median(pooled, axis=0)
+    thr = np.median(np.concatenate([lv for r, lv in levels.items() if r in calib]), axis=0)
     rates = fire_rates(levels, thr)
     # LORO (review 3, finding 3): refit the WHOLE procedure without the held-out run: satisfaction mappings from
     # the other five runs' wide replays, a replay of all six with those mappings, the median of the five only.
     loro = {}
-    for run in u.RUNS:
-        p_r = fit_params(base, [r for r in s1 if r["run"] != run])
+    for run in calib:   # LORO inside the calibration set only
+        if len(calib) < 2:
+            break
+        p_r = fit_params(base, [r for r in s1 if r["run"] != run and r["run"] in calib])
         lv_r = _arr([replay_run(cache, r, p_r) for r in u.RUNS], "level")
-        t = np.median(np.concatenate([lv for r, lv in lv_r.items() if r != run]), axis=0)
+        t = np.median(np.concatenate([lv for r, lv in lv_r.items() if r != run and r in calib]), axis=0)
         loro[run] = {"threshold": t.tolist(), "fire": (lv_r[run] >= t).mean(axis=0).tolist()}
     health = {}
     for run, lv in levels.items():
@@ -108,18 +133,20 @@ def main(argv):
     p["rate"], p["gain"] = list(p["rate"]), list(p["gain"])
     th = {"needs": list(NEEDS), "fire_if": "level >= threshold",
           "threshold": {n: round(float(thr[k]), 6) for k, n in enumerate(NEEDS)},
-          "params": p, "calibrated_on": [f"{u.TDIR}/{r}" for r in u.RUNS], "band": list(BAND)}
+          "params": p, "calibrated_on": [f"{u.TDIR}/{r}" for r in calib], "band": list(BAND)}
     with open(os.path.join(out, "thresholds.json"), "w") as f:
         json.dump(th, f, indent=1, sort_keys=True)
         f.write("\n")
-    rep = {"fire_rate": rates, "loro": loro, "health": health, "pooled": pool,
+    rep = {"fire_rate": rates, "loro": loro, "calib": list(calib), "overrides": over,
+           "out_of_sample": [r for r in u.RUNS if r not in calib], "health": health, "pooled": pool,
            "n_turns": {r["run"]: r["n_turns"] for r in s2}, "opened": list(u.OPENED)}
     with open(os.path.join(out, "report.json"), "w") as f:
         json.dump(rep, f, indent=1, sort_keys=True)
         f.write("\n")
     for run in u.RUNS:
         print(run, " ".join(f"{n[:3]}={100*x:5.1f}%" for n, x in zip(NEEDS, rates[run])),
-              "| LORO", " ".join(f"{100*x:5.1f}" for x in loro[run]["fire"]),
+              "| OOS" if run not in calib else "| LORO",
+              " ".join(f"{100*x:5.1f}" for x in loro[run]["fire"]) if run in loro else "-",
               "| peg>.9", " ".join(f"{100*x:4.1f}" for x in health[run]["pegged_hi"]),
               "| peg<.1", " ".join(f"{100*x:4.1f}" for x in health[run]["pegged_lo"]),
               "| maxpeg hi", health[run]["max_pegged_rounds_hi"], "lo", health[run]["max_pegged_rounds_lo"],
