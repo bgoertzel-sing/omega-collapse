@@ -23,19 +23,30 @@ class SensorParams:
     unify_cos: float = 0.90       # an atom "unifies" with an earlier atom at cos >= this (Agenda default)
     region_cos: float = 0.85      # visited-regions map: a turn joins its nearest region at cos >= this
     novelty_window: int = 3       # the agent's recent turns counted for the novel-atom share
+    novelty_atom: str = "share"    # atom term per turn: "any" = 1 if any atom is new (saturates, sensor-fix Do 2),
+                                  # "share" = fraction of the turn's atoms that are new
+    rel_window: int = 30          # sensor-fix Do 3: >0 makes Novelty/Coherence raw relative to the median of the
+                                  # run's previous rel_window raw readings of that need (0 = off)
+    closure_cap: int = 6          # sensor-fix Do 4: >0 = one open atom weighs nothing after this many turns (0 = off)
+    open_unify: float = 0.80      # sensor-fix Do 4b: >0 = a new open atom at cos >= this to an atom already open is
+                                  # a restatement and is not added again (0 = off). The comparison is against every
+                                  # atom still in open_atoms, including ones past closure_cap that no longer weigh
+                                  # in Closure (they stay until max_age), so a question re-asked after closure_cap
+                                  # turns is neither counted nor re-opened until the old atom ages out.
     echo_cos: float = 0.95        # Coherence: cos to a recent turn above this is echo
     answer_cos: float = 0.80      # Closure: a later turn by someone else at cos >= this answers an open atom
     age_scale: float = 6.0        # Closure: an open atom weighs min(1, age_in_turns / age_scale)
     max_age: int = 40             # Closure: an open atom unanswered this many turns leaves the agenda
-    # fixed affine maps raw -> [0, 1] (calibrated once, pooled over all replay runs)
-    nov_lo: float = 0.0
-    nov_hi: float = 1.0
-    coh_lo: float = 0.0
-    coh_hi: float = 1.0
-    upt_lo: float = 0.0
-    upt_hi: float = 1.0
+    # fixed affine maps raw -> [0, 1]; defaults = the B-only calibration in results/sensor_calib/thresholds.json
+    # (sensor-fix review 1: with rel_window on, N/C raw is centred on 0, so the maps must be the calibrated ones)
+    nov_lo: float = -0.10092757259927856
+    nov_hi: float = 0.05956452978781155
+    coh_lo: float = -0.06590162813663482
+    coh_hi: float = 0.06437268257141111
+    upt_lo: float = 0.6141210995614529
+    upt_hi: float = 0.7761874650915463
     clo_lo: float = 0.0           # Closure raw = aged open mass; satisfaction = 1 - map(raw)
-    clo_hi: float = 3.0
+    clo_hi: float = 1.3333333333333308
     rate: tuple = (0.10, 0.10, 0.10, 0.10)   # drift per dialogue turn, applied to every agent: novelty, coherence, uptake, closure
     gain: tuple = (0.30, 0.30, 0.30, 0.30)   # discharge per unit satisfaction
 
@@ -82,19 +93,32 @@ class NeedSensors:
         self.novel_hist: dict = {}    # speaker -> list[bool] of own turns adding an un-unified atom
         self.last_own: dict = {}      # speaker -> (turn_idx, new atom vecs) of their previous move
         self.turns: list = []         # (speaker, vec, atom vecs, new atom vecs)
+        self.raw_hist: dict = {}      # need index -> raw readings so far (rel_window only)
 
     # --- raw readings, each in [0, 1] after the fixed affine map ---
-    def _novelty(self, speaker: str, v: np.ndarray, new_atoms: list) -> float:
+    def _relative(self, k: int, raw: float) -> float:
+        """Do 3: raw minus the median of the run's previous rel_window raw readings of need k (all speakers)."""
+        if self.p.rel_window <= 0:
+            return raw
+        hist = self.raw_hist.setdefault(k, [])
+        rel = raw - float(np.median(hist[-self.p.rel_window:])) if hist else 0.0
+        hist.append(raw)
+        return rel
+
+    def _novelty(self, speaker: str, v: np.ndarray, new_atoms: list, n_atoms: int = 1) -> float:
         """PROPOSAL s3 table: share of the agent's recent turns that add at least one agenda (sentence) atom that
         unifies with no earlier atom (new_atoms, judged against the whole atom pool), plus the turn's distance
         from the run's visited-regions map."""
-        novel = len(new_atoms) > 0
+        if self.p.novelty_atom == "share":
+            novel = len(new_atoms) / max(1, n_atoms)
+        else:
+            novel = float(len(new_atoms) > 0)
         hist = self.novel_hist.setdefault(speaker, [])
         hist.append(novel)
         share = float(np.mean(hist[-self.p.novelty_window:]))
         dist = 1.0 - _maxcos(v, self.s.regions) if self.s.regions else 1.0
         raw = 0.5 * share + 0.5 * dist   # two parts of the one Novelty need
-        return _unit(raw, self.p.nov_lo, self.p.nov_hi)
+        return _unit(self._relative(0, raw), self.p.nov_lo, self.p.nov_hi)
 
     def _coherence(self, v: np.ndarray) -> float:
         topic = float(self.s.topic @ v)
@@ -102,7 +126,7 @@ class NeedSensors:
         recent = [t[1] for t in self.turns[-3:]]
         echo = max(0.0, _maxcos(v, recent) - self.p.echo_cos) / (1.0 - self.p.echo_cos) if recent else 0.0
         raw = 0.5 * topic + 0.5 * agenda - 0.5 * echo
-        return _unit(raw, self.p.coh_lo, self.p.coh_hi)
+        return _unit(self._relative(1, raw), self.p.coh_lo, self.p.coh_hi)
 
     def _uptake(self, speaker: str, idx: int) -> float:
         """ACCELERATED-GC s2.3: how much OTHERS' turns between this speaker's previous move and now build on the
@@ -128,7 +152,8 @@ class NeedSensors:
         """ACCELERATED-GC s2.3: the Closure outcome is read from the agenda as it stands just before this move,
         so only turns up to idx-1 (the window since the speaker's previous move) can have closed atoms; this
         move's own answers are applied afterwards by _resolve() and count for the NEXT reading."""
-        live = [o for o in self.s.open_atoms if idx - o.born <= self.p.max_age]
+        live = [o for o in self.s.open_atoms if idx - o.born <= self.p.max_age
+                and (self.p.closure_cap <= 0 or idx - o.born <= self.p.closure_cap)]
         mass = sum(min(1.0, (idx - o.born) / self.p.age_scale) for o in live)
         return 1.0 - _unit(mass, self.p.clo_lo, self.p.clo_hi)
 
@@ -152,7 +177,7 @@ class NeedSensors:
         # this move's new atoms: unify (cos >= unify_cos) with no earlier atom of the run
         pool = np.stack(self.s.atom_pool) if self.s.atom_pool else None
         new_atoms = [a for a in atoms if pool is None or float(np.max(pool @ a)) < self.p.unify_cos]
-        sat = np.array([self._novelty(speaker, v, new_atoms), self._coherence(v),
+        sat = np.array([self._novelty(speaker, v, new_atoms, len(atoms)), self._coherence(v),
                         self._uptake(speaker, idx), self._closure(idx)])
         # drift: every agent's deficits rise each turn; only the speaker's fall, by this turn's outcomes
         for spk, other in self.levels.items():
@@ -175,7 +200,11 @@ class NeedSensors:
         if not self.s.regions or _maxcos(v, self.s.regions) < self.p.region_cos:
             self.s.regions.append(v)
         for q in open_vecs:
-            self.s.open_atoms.append(OpenAtom(np.asarray(q, dtype=np.float32), speaker, idx))
+            q = np.asarray(q, dtype=np.float32)
+            if self.p.open_unify > 0 and self.s.open_atoms and \
+                    float(np.max(np.stack([o.vec for o in self.s.open_atoms]) @ q)) >= self.p.open_unify:
+                continue
+            self.s.open_atoms.append(OpenAtom(q, speaker, idx))
         self.turns.append((speaker, v, atoms, new_atoms))
         self.last_own[speaker] = (idx, new_atoms)
         return {"speaker": speaker, "sat": sat, "level_before": before, "level_after": lv.copy(),

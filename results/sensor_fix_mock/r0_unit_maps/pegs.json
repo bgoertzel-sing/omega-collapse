@@ -1,0 +1,27 @@
+{
+ "observations": 600,
+ "rounds": 200,
+ "hi": 0.9,
+ "needs": {
+  "novelty": {
+   "share_obs_gt_hi": 0.8183333333333334,
+   "longest_rounds_all": 40,
+   "longest_rounds_any": 195
+  },
+  "coherence": {
+   "share_obs_gt_hi": 0.95,
+   "longest_rounds_all": 185,
+   "longest_rounds_any": 194
+  },
+  "uptake": {
+   "share_obs_gt_hi": 0.8466666666666667,
+   "longest_rounds_all": 69,
+   "longest_rounds_any": 188
+  },
+  "closure": {
+   "share_obs_gt_hi": 0.07333333333333333,
+   "longest_rounds_all": 0,
+   "longest_rounds_any": 6
+  }
+ }
+}
