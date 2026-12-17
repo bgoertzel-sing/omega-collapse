@@ -1,33 +1,33 @@
 {
  "d2_core": "v2_native",
  "d2_decide_s": {
-  "max": 6.3805,
-  "mean": 1.9482741666666668,
-  "median": 2.0002500000000003,
+  "max": 6.5227,
+  "mean": 0.5891415000000001,
+  "median": 0.5486,
   "n": 600,
-  "p95": 2.8062099999999996
+  "p95": 0.8037199999999997
  },
  "d2_decisions": 600,
  "d2_dispositions": {
   "blocked": 0.0016666666666666668,
-  "escalated": 0.4866666666666667,
-  "explored": 0.09666666666666666,
+  "escalated": 0.49166666666666664,
+  "explored": 0.09833333333333333,
   "failed": 0.0,
-  "held": 0.01,
-  "proposed": 0.5016666666666667
+  "held": 0.0,
+  "proposed": 0.5066666666666667
  },
  "d2_failed_turns": 0,
  "d2_failure_share": 0.0,
  "d2_runner_peak_rss_mb": {
-  "ada": 351.2,
-  "bo": 351.9,
-  "cy": 351.2
+  "ada": 373.4,
+  "bo": 373.6,
+  "cy": 373.3
  },
  "d2_runners": {
   "ada": {
-   "pid": 2389291,
+   "pid": 2510740,
    "protocol": "gc-runner-v1",
-   "start_s": 0.136,
+   "start_s": 0.145,
    "versions": {
     "omegaclaw-goalchainer": "0.1.0",
     "protocol": "gc-runner-v1",
@@ -36,9 +36,9 @@
    }
   },
   "bo": {
-   "pid": 2389292,
+   "pid": 2510741,
    "protocol": "gc-runner-v1",
-   "start_s": 0.126,
+   "start_s": 0.117,
    "versions": {
     "omegaclaw-goalchainer": "0.1.0",
     "protocol": "gc-runner-v1",
@@ -47,9 +47,9 @@
    }
   },
   "cy": {
-   "pid": 2389293,
+   "pid": 2510742,
    "protocol": "gc-runner-v1",
-   "start_s": 0.112,
+   "start_s": 0.118,
    "versions": {
     "omegaclaw-goalchainer": "0.1.0",
     "protocol": "gc-runner-v1",
@@ -62,53 +62,53 @@
  "d2_sensors": "NeedSensors",
  "d2_share": {
   "blocked": 0.0016666666666666668,
-  "explore": 0.09666666666666666,
+  "explore": 0.09833333333333333,
   "failed": 0.0,
-  "hold": 0.01,
-  "tie": 0.44166666666666665,
-  "v2": 0.45
+  "hold": 0.0,
+  "tie": 0.44666666666666666,
+  "v2": 0.4533333333333333
  },
  "d2_status": {
   "ada": {
    "agent": "ada",
    "attempts_by_kind": {
-    "connect_clusters": 1,
-    "develop_neglected": 28,
-    "far_recall": 146,
+    "connect_clusters": 7,
+    "develop_neglected": 49,
+    "far_recall": 126,
     "objection": 5,
-    "predict": 10,
-    "revive_stale": 4
+    "predict": 13,
+    "revive_stale": 0
    },
    "core": "v2_native",
    "counts": {
-    "attempts": 194,
+    "attempts": 200,
     "blocked": 0,
-    "escalate": 105,
-    "explore": 19,
-    "hold": 6,
-    "propose": 89,
-    "tie": 96,
-    "v2": 79
+    "escalate": 90,
+    "explore": 21,
+    "hold": 0,
+    "propose": 110,
+    "tie": 81,
+    "v2": 98
    },
    "explore_rate": 0.1,
    "samples": {
     "connect_clusters": {
-     "closure": 1,
-     "coherence": 1,
-     "novelty": 1,
-     "uptake": 1
+     "closure": 7,
+     "coherence": 7,
+     "novelty": 7,
+     "uptake": 7
     },
     "develop_neglected": {
-     "closure": 28,
-     "coherence": 28,
-     "novelty": 28,
-     "uptake": 28
+     "closure": 48,
+     "coherence": 48,
+     "novelty": 48,
+     "uptake": 48
     },
     "far_recall": {
-     "closure": 145,
-     "coherence": 145,
-     "novelty": 145,
-     "uptake": 145
+     "closure": 126,
+     "coherence": 126,
+     "novelty": 126,
+     "uptake": 126
     },
     "objection": {
      "closure": 5,
@@ -117,143 +117,125 @@
      "uptake": 5
     },
     "predict": {
-     "closure": 10,
-     "coherence": 10,
-     "novelty": 10,
-     "uptake": 10
-    },
-    "revive_stale": {
-     "closure": 4,
-     "coherence": 4,
-     "novelty": 4,
-     "uptake": 4
+     "closure": 13,
+     "coherence": 13,
+     "novelty": 13,
+     "uptake": 13
     }
    }
   },
   "bo": {
    "agent": "bo",
    "attempts_by_kind": {
-    "connect_clusters": 7,
-    "develop_neglected": 57,
-    "far_recall": 99,
-    "objection": 4,
-    "predict": 9,
-    "revive_stale": 24
+    "connect_clusters": 6,
+    "develop_neglected": 27,
+    "far_recall": 123,
+    "objection": 23,
+    "predict": 21,
+    "revive_stale": 0
    },
    "core": "v2_native",
    "counts": {
     "attempts": 200,
     "blocked": 0,
-    "escalate": 122,
+    "escalate": 105,
     "explore": 21,
     "hold": 0,
-    "propose": 78,
-    "tie": 109,
-    "v2": 70
+    "propose": 95,
+    "tie": 96,
+    "v2": 83
    },
    "explore_rate": 0.1,
    "samples": {
     "connect_clusters": {
-     "closure": 7,
-     "coherence": 7,
-     "novelty": 7,
-     "uptake": 7
+     "closure": 6,
+     "coherence": 6,
+     "novelty": 6,
+     "uptake": 6
     },
     "develop_neglected": {
-     "closure": 56,
-     "coherence": 56,
-     "novelty": 56,
-     "uptake": 56
+     "closure": 27,
+     "coherence": 27,
+     "novelty": 27,
+     "uptake": 27
     },
     "far_recall": {
-     "closure": 99,
-     "coherence": 99,
-     "novelty": 99,
-     "uptake": 99
+     "closure": 123,
+     "coherence": 123,
+     "novelty": 123,
+     "uptake": 123
     },
     "objection": {
-     "closure": 4,
-     "coherence": 4,
-     "novelty": 4,
-     "uptake": 4
+     "closure": 23,
+     "coherence": 23,
+     "novelty": 23,
+     "uptake": 23
     },
     "predict": {
-     "closure": 9,
-     "coherence": 9,
-     "novelty": 9,
-     "uptake": 9
-    },
-    "revive_stale": {
-     "closure": 24,
-     "coherence": 24,
-     "novelty": 24,
-     "uptake": 24
+     "closure": 20,
+     "coherence": 20,
+     "novelty": 20,
+     "uptake": 20
     }
    }
   },
   "cy": {
    "agent": "cy",
    "attempts_by_kind": {
-    "connect_clusters": 115,
-    "develop_neglected": 4,
-    "far_recall": 3,
-    "objection": 52,
+    "connect_clusters": 55,
+    "develop_neglected": 5,
+    "far_recall": 114,
+    "objection": 17,
     "predict": 8,
-    "revive_stale": 17
+    "revive_stale": 0
    },
    "core": "v2_native",
    "counts": {
     "attempts": 199,
     "blocked": 1,
-    "escalate": 65,
-    "explore": 18,
+    "escalate": 100,
+    "explore": 17,
     "hold": 0,
-    "propose": 134,
-    "tie": 60,
-    "v2": 121
+    "propose": 99,
+    "tie": 91,
+    "v2": 91
    },
    "explore_rate": 0.1,
    "samples": {
     "connect_clusters": {
-     "closure": 115,
-     "coherence": 115,
-     "novelty": 115,
-     "uptake": 115
+     "closure": 55,
+     "coherence": 55,
+     "novelty": 55,
+     "uptake": 55
     },
     "develop_neglected": {
-     "closure": 4,
-     "coherence": 4,
-     "novelty": 4,
-     "uptake": 4
+     "closure": 5,
+     "coherence": 5,
+     "novelty": 5,
+     "uptake": 5
     },
     "far_recall": {
-     "closure": 3,
-     "coherence": 3,
-     "novelty": 3,
-     "uptake": 3
+     "closure": 113,
+     "coherence": 113,
+     "novelty": 113,
+     "uptake": 113
     },
     "objection": {
-     "closure": 52,
-     "coherence": 52,
-     "novelty": 52,
-     "uptake": 52
-    },
-    "predict": {
-     "closure": 7,
-     "coherence": 7,
-     "novelty": 7,
-     "uptake": 7
-    },
-    "revive_stale": {
      "closure": 17,
      "coherence": 17,
      "novelty": 17,
      "uptake": 17
+    },
+    "predict": {
+     "closure": 8,
+     "coherence": 8,
+     "novelty": 8,
+     "uptake": 8
     }
    }
   }
  },
  "d2_v2_call_failure_share": 0.0,
- "d2_v2_calls": 2386,
+ "d2_v2_calls": 2398,
  "d2_v2_failures": 0
 }

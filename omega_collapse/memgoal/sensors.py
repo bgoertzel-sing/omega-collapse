@@ -29,20 +29,24 @@ class SensorParams:
                                   # run's previous rel_window raw readings of that need (0 = off)
     closure_cap: int = 6          # sensor-fix Do 4: >0 = one open atom weighs nothing after this many turns (0 = off)
     open_unify: float = 0.80      # sensor-fix Do 4b: >0 = a new open atom at cos >= this to an atom already open is
-                                  # a restatement and is not added again (0 = off)
+                                  # a restatement and is not added again (0 = off). The comparison is against every
+                                  # atom still in open_atoms, including ones past closure_cap that no longer weigh
+                                  # in Closure (they stay until max_age), so a question re-asked after closure_cap
+                                  # turns is neither counted nor re-opened until the old atom ages out.
     echo_cos: float = 0.95        # Coherence: cos to a recent turn above this is echo
     answer_cos: float = 0.80      # Closure: a later turn by someone else at cos >= this answers an open atom
     age_scale: float = 6.0        # Closure: an open atom weighs min(1, age_in_turns / age_scale)
     max_age: int = 40             # Closure: an open atom unanswered this many turns leaves the agenda
-    # fixed affine maps raw -> [0, 1] (calibrated once, pooled over all replay runs)
-    nov_lo: float = 0.0
-    nov_hi: float = 1.0
-    coh_lo: float = 0.0
-    coh_hi: float = 1.0
-    upt_lo: float = 0.0
-    upt_hi: float = 1.0
+    # fixed affine maps raw -> [0, 1]; defaults = the B-only calibration in results/sensor_calib/thresholds.json
+    # (sensor-fix review 1: with rel_window on, N/C raw is centred on 0, so the maps must be the calibrated ones)
+    nov_lo: float = -0.10092757259927856
+    nov_hi: float = 0.05956452978781155
+    coh_lo: float = -0.06590162813663482
+    coh_hi: float = 0.06437268257141111
+    upt_lo: float = 0.6141210995614529
+    upt_hi: float = 0.7761874650915463
     clo_lo: float = 0.0           # Closure raw = aged open mass; satisfaction = 1 - map(raw)
-    clo_hi: float = 3.0
+    clo_hi: float = 1.3333333333333308
     rate: tuple = (0.10, 0.10, 0.10, 0.10)   # drift per dialogue turn, applied to every agent: novelty, coherence, uptake, closure
     gain: tuple = (0.30, 0.30, 0.30, 0.30)   # discharge per unit satisfaction
 

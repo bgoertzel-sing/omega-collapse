@@ -12,7 +12,7 @@ With all switches off, the code reproduces the committed results/sensor_calib ex
 | A2 peg table <= 30 rounds | done | report.json `health.*.max_pegged_rounds_hi/lo` (§3): max 5 (B_s0 Uptake), all `peg_test_pass_30` true; Closure on A max 2 |
 | A3 thresholds + all params in one committed file, full precision, sha256, tables reproduce | done | results/sensor_calib/thresholds.json (thresholds unrounded, e.g. N 0.6510644955836223, plus every SensorParams field); `python -m tools.sensor_replay.reproduce CACHE results/sensor_calib` printed `REPRODUCE OK` (6/6 runs, fire and peg ==, no tolerance; output committed as results/sensor_calib/reproduce.out); `sha256sum -c SHA256SUMS` OK |
 | A4 no sensor imports eval metrics; only s1_ds A/B transcripts read | done | `grep -nE "^\s*(import|from) " omega_collapse/memgoal/sensors.py` -> only `__future__`, `dataclasses`, `numpy`; grep for vendi/interval/eval/topics in sensors.py and tools/sensor_replay hits only the docstring saying none is used. Files opened (report.json `opened`): results/s1_ds/transcripts/{A_s0,A_s1,A_s2,B_s0,B_s1,B_s2}/{omega_run.json,transcript.jsonl}, 12 files, nothing else (units.load_run refuses any other run) |
-| A5 mock-run dispositions reported, all committed with code and base refs | done | 200-round mock D2 run (`drive_controller --rounds 200 --seed 7 --core v2_native`, controller unchanged from base 117b839, default NeedSensors = new defaults): 600 decisions, proposed 50.2%, escalated 48.7%, held 1.0%, blocked 0.17%, failed 0, explored 9.7% (chosen_by explore); v2 calls 2386, failures 0. Evidence results/sensor_fix_mock/{decisions.jsonl,flags.json} (text-free), SHA256SUMS OK. Code+evidence on branch hive/t-2026-12-17-omega-collapse-sensor-fix, base 117b839 |
+| A5 mock-run dispositions reported, all committed with code and base refs | done (rerun after review 1) | 200-round mock D2 run (`drive_controller --rounds 200 --seed 7 --core v2_native`, controller unchanged from base 117b839, default NeedSensors = new defaults incl. the B-only calibrated maps): 600 decisions, proposed 50.7%, escalated 49.2%, held 0%, blocked 0.17%, failed 0, explored 9.8%; v2 calls 2398, failures 0. Base 117b839 (docs/D2_CONTROLLER_REPORT.md): proposed 73.3%, escalated 26.5%, held 0%, blocked 0.2%, explored 9.8%. Peg table §3b (`python -m tools.sensor_replay.mock_pegs`). Evidence results/sensor_fix_mock/{decisions.jsonl,flags.json,pegs.json} (text-free), the review-0 run with unit maps in r0_unit_maps/, SHA256SUMS OK |
 | U1 (useless if one run decides a tight threshold) | done | threshold = median over all three B runs pooled; B LORO thresholds (drop one B run) N .6487-.6551, C .6799-.6841, U .6389-.6449, Clo .4693-.4820, and the held-out B run stays in band each time, so no single run sets it |
 | U2 (useless if N+C summed, or Vendi/interval distance/S2 topics used) | done | Novelty and Coherence are separate entries of the 4-need level vector and are never added (sensors.py `sat = np.array([self._novelty(...), self._coherence(v), ...])`); per-run corr(N,C) level 0.29-0.39 (report.json `health.*.corr_nov_coh_level`); no Vendi, interval distance or S2 topic code imported or called (A4 grep) |
 | Do 1-6 | done | Do 1 `--calib`; Do 2 `novelty_atom="share"`; Do 3 `rel_window=30` (window declared); Do 4 `closure_cap=6` + `open_unify=0.80` (declared); Do 5 full precision + reproduce.py; Do 6 = A5 |
@@ -24,15 +24,22 @@ Standing checks
 | checksums pass | yes | `sha256sum -c SHA256SUMS` OK in results/sensor_calib and results/sensor_fix_mock |
 | credit for code/data used | yes | builds on sensor-replay (PR #18) and D2 controller (PR #17), both in base 117b839; data = results/s1_ds transcripts already in the repo; no outside code |
 | no note or chat text in a repository | yes | added files are code, numbers and this report; mock decisions.jsonl keeps no task/move/context/text fields (key check); grep of added lines for transcript phrases 0 hits |
-| full test suite run | yes | full `pytest -q tests/` on bb1c6ad: 218 passed / 50 failed / 6 errors / 2 skipped; FAILED/ERROR set identical to base 117b839 (56 = 56), none in test_sensors (§4) |
+| full test suite run | yes | full `pytest -q tests/` on the review-1 code: 219 passed / 50 failed / 6 errors / 2 skipped; FAILED/ERROR set identical to base 117b839 (56 = 56), none in test_sensors (§4) |
 | report numbers from final runs only | yes | §3 = committed results/sensor_calib/report.json (final full-precision run, reproduced by reproduce.py); A5 numbers = committed results/sensor_fix_mock/flags.json; §2 is the labelled sweep history that led to the choice |
+
+## Review 1 fixes
+- The `SensorParams` default maps (nov/coh/upt/clo lo/hi) were unit maps while the switches were on; with `rel_window` on, raw N/C is centred on 0, so the mock run pegged N and C. The defaults now equal results/sensor_calib/thresholds.json `params` (one consistent set); `test_default_params_equal_committed_calibration` pins this, and `_LEGACY` in the tests sets the old unit maps explicitly.
+- Mock D2 rerun with the fixed defaults; peg stats measured per need (§3b). N and C no longer peg. Uptake still pegs in the mock: the mock extractor yields a new atom on only 235 of 600 turns (`n_new_atoms` 0 on 365); `_uptake` returns 0 sat (level 1) whenever the speaker's previous move added no new atom or no respondent added a new atom (sensors.py `_uptake`), which covers most mock turns. That is a property of the mock path, not evidence about real runs; the replay on real transcripts (§3) has Uptake max peg 5.
+- `open_unify` docstring: atoms past `closure_cap` still block re-opening until `max_age`.
+- reproduce.py `--tol-turns K` (default 0 = exact): one B_s1 turn sits bit-exactly on a pooled-median threshold, so a cache rebuilt elsewhere may flip it; use `--tol-turns 1` off-machine.
+- Caveat: the A runs were out of sample for the fit, but the switch values in §2 were chosen while looking at A fire rates and pegs, so A is not a blind test of the chosen setting.
 
 ## 1. What changed (branch hive/t-2026-12-17-omega-collapse-sensor-fix, base 117b839, committed, not pushed)
 | file | change |
 |---|---|
 | `omega_collapse/memgoal/sensors.py` | 4 switches in `SensorParams` (0/"any" = old behaviour): `novelty_atom` (Do 2: fraction of a turn's atoms that are new, not "any new atom"), `rel_window` (Do 3: Novelty/Coherence raw minus the median of the run's previous N raw readings), `closure_cap` (Do 4: an open atom weighs nothing after N turns), `open_unify` (Do 4b: a new open atom at cos >= x to an already-open atom is a restatement and is not added again). |
 | `tools/sensor_replay/calibrate.py` | `--calib R,..` fits mappings and thresholds on a subset and scores the rest out of sample. LORO runs only inside the calibration set. `--set field=value` overrides SensorParams. The report records `calib`, `out_of_sample` and `overrides`. |
-| `tests/test_sensors.py` | 5 new switch tests and a defaults test. The older tests pin the pre-fix behaviour through `_LEGACY` (all switches off). 21/21 pass. |
+| `tests/test_sensors.py` | 5 new switch tests, a defaults test and (review 1) a defaults = thresholds.json test. The older tests pin the pre-fix behaviour through `_LEGACY` (all switches off, unit maps). 22/22 pass. |
 | `tools/sensor_replay/reproduce.py` | Do 5: rebuilds fire/peg tables from the committed thresholds.json and compares exactly. |
 | `results/sensor_fix_mock/` | Do 6: text-free decisions and flags of the 200-round mock D2 run, SHA256SUMS. |
 | `results/sensor_calib/` | thresholds now at full precision; reproduce.out added; regenerated with B-only calibration on the new defaults. SHA256SUMS regenerated. |
@@ -62,11 +69,21 @@ Why open_unify: in A_s0 rounds >= 100 there are 551 opens. 94% of them have cos 
 
 B LORO (within B): B_s0 48.9/48.8/63.4/46.7, B_s1 49.1/54.3/55.7/34.1, B_s2 51.6/46.7/32.4/66.9. Thresholds: N .651, C .682, U .641, Clo .471.
 
+## 3b. Mock D2 run pegs (results/sensor_fix_mock/pegs.json; share of observations with level > .9 / longest run of rounds with all obs > .9 / with any obs > .9)
+| need | fixed defaults (calibrated maps) | review-0 (unit maps) |
+|---|---|---|
+| Novelty | 7.2% / 0 / 11 | 81.8% / 40 / 195 |
+| Coherence | 0.5% / 0 / 2 | 95.0% / 185 / 194 |
+| Uptake | 94.5% / 133 / 188 | 84.7% / 69 / 188 |
+| Closure | 46.8% / 15 / 51 | 7.3% / 0 / 6 |
+
+Uptake fails the 30-round limit in the mock only (mock extractor/embedder, see Review 1 fixes).
+
 ## 4. Checks
 - Canary: with all switches off, the run (`--set novelty_atom=any --set rel_window=0 --set closure_cap=0 --set open_unify=0`, all 6 runs) reproduces 117b839 results/sensor_calib. Thresholds and fire rates differ by 0.0.
 - The new defaults with no overrides reproduce the do6_cap6_ou80 sweep exactly (diff 0.0).
-- Full pytest (`pytest -q tests/` on bb1c6ad, the final code; only this report changed after it): 218 passed, 50 failed, 6 errors, 2 skipped. Base 117b839: 213 passed, 50 failed, 6 errors, 2 skipped. The FAILED/ERROR sets are identical (56 = 56, `comm` diff empty) and none is in test_sensors (21/21 pass); they are ModuleNotFoundError/RuntimeError outside the sensor scope, i.e. environment. +5 passed = the new switch tests.
-- Do 5 reproduce: `python -m tools.sensor_replay.reproduce CACHE results/sensor_calib` -> REPRODUCE OK (6/6 runs, fire and peg tables ==).
+- Full pytest after review 1 (`pytest -q tests/` on the final code): 219 passed, 50 failed, 6 errors, 2 skipped; FAILED/ERROR set identical to base (56 = 56, `comm -3` empty); +1 = the new defaults test. Before review 1 (bb1c6ad): 218 passed, 50 failed, 6 errors, 2 skipped. Base 117b839: 213 passed, 50 failed, 6 errors, 2 skipped. The FAILED/ERROR sets are identical (56 = 56, `comm` diff empty) and none is in test_sensors (21/21 pass); they are ModuleNotFoundError/RuntimeError outside the sensor scope, i.e. environment. +5 passed = the new switch tests.
+- Do 5 reproduce: `python -m tools.sensor_replay.reproduce CACHE results/sensor_calib` -> REPRODUCE OK (6/6 runs, fire and peg tables ==); rerun after review 1 on the new defaults: same output, REPRODUCE OK.
 - Leak check of the added lines against seed strings: 0 hits.
 
 ## 5. Choices the order left open
@@ -75,5 +92,7 @@ B LORO (within B): B_s0 48.9/48.8/63.4/46.7, B_s1 49.1/54.3/55.7/34.1, B_s2 51.6
 - The controller interface is unchanged (same SensorParams/NeedSensors API), so the controller wiring was not touched.
 
 ## 6. Open
+- Uptake pegs in the mock D2 run (133 rounds); a real-LLM D2 run is needed to say whether it pegs outside the mock.
+- A was seen while choosing switch values; a fresh held-out run would be the blind test.
 - A_s1 Closure at 77.9% and A Uptake at about 27% pass, but with little margin.
 - Uptake is the only need that differs a lot between A and B (A about 27%, B 38-58%). That may be a real difference between the arms, not a sensor fault.

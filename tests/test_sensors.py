@@ -7,7 +7,9 @@ import numpy as np
 from omega_collapse.memgoal.sensors import NEEDS, NeedSensors, SensorParams, drift_step
 
 # switches off: the pre-fix sensor behaviour, which the older unit tests pin
-_LEGACY = dict(novelty_atom="any", rel_window=0, closure_cap=0, open_unify=0.0)
+# legacy = switches off and the pre-calibration unit maps (the defaults now carry the B-only calibrated maps)
+_LEGACY = dict(novelty_atom="any", rel_window=0, closure_cap=0, open_unify=0.0,
+               nov_lo=0.0, nov_hi=1.0, coh_lo=0.0, coh_hi=1.0, upt_lo=0.0, upt_hi=1.0)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -242,3 +244,12 @@ def test_open_unify_does_not_re_add_a_restated_open_atom():
         b.observe_turn("a", _u(1), [restated, other])
     assert len(off.s.open_atoms) == 3
     assert len(on.s.open_atoms) == 2                     # restatement skipped, the distinct one kept
+
+
+def test_default_params_equal_committed_calibration():
+    """sensor-fix review 1: the defaults must be one consistent set (switches and maps) = thresholds.json params."""
+    import dataclasses, json
+    P = json.loads((ROOT / "results/sensor_calib/thresholds.json").read_text())["params"]
+    d = dataclasses.asdict(SensorParams())
+    for k, v in P.items():
+        assert (list(d[k]) if isinstance(d[k], tuple) else d[k]) == v, k
