@@ -1,0 +1,39 @@
+{
+ "arm": "B",
+ "seed": 1,
+ "start_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0",
+ "end_commit": "a202405822b5d473c358cd4b288e93b8d93d08a0",
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)"
+ ],
+ "referee_model": "gpt-4o-mini (vendored default)",
+ "embedder": "text-embedding-3-large (vendored)",
+ "rounds": 200,
+ "elapsed_s": 15475.4,
+ "status": "ok",
+ "error": null,
+ "spend_run_usd": 2.63273,
+ "spend_total_usd": 32.649144,
+ "calls": {
+  "gpt-4o-mini": 3246,
+  "text-embedding-3-large": 5267
+ },
+ "tokens": {
+  "gpt-4o-mini": [
+   14969034,
+   430540
+  ],
+  "text-embedding-3-large": [
+   992700,
+   0
+  ]
+ },
+ "cap": 40.0,
+ "reserve": 2.0,
+ "provider_flags": null,
+ "bounded_stimulus": null,
+ "composite_eviction": null
+}

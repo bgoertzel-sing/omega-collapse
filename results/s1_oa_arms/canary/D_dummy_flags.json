@@ -1,0 +1,63 @@
+{
+ "arm": "D",
+ "seed": 0,
+ "start_commit": "666d024858c41c83361856d46237eb6a5006d428",
+ "end_commit": "666d024858c41c83361856d46237eb6a5006d428",
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)"
+ ],
+ "referee_model": "gpt-4o-mini (vendored default)",
+ "embedder": "text-embedding-3-large (vendored)",
+ "rounds": 2,
+ "elapsed_s": 198.6,
+ "status": "failed",
+ "error": "AuthenticationError: Error code: 401 - Incorrect API key provided: sk-dummy***********alid. You can find your API key at https://platform.openai.com/account/api-keys.",
+ "spend_run_usd": 0.0,
+ "spend_total_usd": 0.0,
+ "calls": {},
+ "tokens": {},
+ "cap": 40.0,
+ "reserve": 2.0,
+ "provider_flags": {
+  "memory": "wmtm-per-agent",
+  "wmtm_commit": "007ca489991dc2ef4f18c72dd803383178a177cb",
+  "capacity": 60,
+  "reasoner": "off",
+  "recall_semantic": true,
+  "recall_semantic_min_sim": 0.6,
+  "embedder": "bge-small-en-v1.5",
+  "bounded_stimulus": true,
+  "composite_eviction": false,
+  "wmtm_effective": {
+   "KXBZM": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "XVZJX": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "FDDCU": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   }
+  },
+  "state_dirs": {
+   "KXBZM": "/hive/protomega/work/omega-collapse/s1_oa_arms/canary/D_dummy/dthin/agents/KXBZM/wmtm",
+   "XVZJX": "/hive/protomega/work/omega-collapse/s1_oa_arms/canary/D_dummy/dthin/agents/XVZJX/wmtm",
+   "FDDCU": "/hive/protomega/work/omega-collapse/s1_oa_arms/canary/D_dummy/dthin/agents/FDDCU/wmtm"
+  },
+  "wmtm_env_overrides": {},
+  "extractor_model": "gpt-4o-mini",
+  "extractor_calls": 0,
+  "extractor_usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  }
+ },
+ "bounded_stimulus": true,
+ "composite_eviction": false
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "a": "P_s0",
+  "b": "B_s0",
+  "window": 11,
+  "error": "judge reply truncated twice (max_tokens 32000, then 64000)"
+ },
+ {
+  "a": "Dthin_s1",
+  "b": "B_s1",
+  "window": 11,
+  "error": "judge reply truncated twice (max_tokens 32000, then 64000)"
+ },
+ {
+  "a": "Dthin_s1",
+  "b": "B_s1",
+  "window": 13,
+  "error": "judge reply truncated twice (max_tokens 32000, then 64000)"
+ }
+]
