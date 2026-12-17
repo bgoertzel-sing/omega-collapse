@@ -42,23 +42,23 @@ Result: **268 passed, 2 failed, 1 skipped** in about 240 s.
 
 The committed reference is `evidence/d2-controller/run200a_decisions.jsonl` (seed 7, decision digest `27ff8f4c…adac`: blocked 1 / propose 440 / escalate 159).
 
-- **Comparison tool canary** (`work/rt_tools/compare.py`): comparing run200a with itself gives the same digest and 0 mismatches. Changing one row is detected.
-- **Run on current main** (`drive_controller --rounds 200 --seed 7 --core v2_native`): exit 0, wall 16:28. The digest `d0c197f3…a5e1` is **different**. Main now uses `NeedSensors` by default, and run200a was recorded with `StubSensors`. This is a change in the controller, not in the runtime.
-- **Same run with the sensors module blocked** (`work/rt_tools/mock_stub.py`, flags `d2_sensors=stub`): exit 0, wall 15:37, driver max RSS 290 MB. The digest equals `27ff8f4c…adac`, with **0 of 600 decisions mismatched**. The vm3 runtime reproduces the committed evidence exactly.
+- **Comparison tool canary** (`tools/rt_tools/compare.py`): comparing run200a with itself gives the same digest and 0 mismatches. Changing one row is detected.
+- **Run on current main** (`drive_controller --rounds 200 --seed 7 --core v2_native`): exit 0, wall 16:28. The digest `d0c197f3…a516` is **different**. Main now uses `NeedSensors` by default, and run200a was recorded with `StubSensors`. This is a change in the controller, not in the runtime.
+- **Same run with the sensors module blocked** (`tools/rt_tools/mock_stub.py`, flags `d2_sensors=stub`): exit 0, wall 15:37, driver max RSS 290 MB. The digest equals `27ff8f4c…adac`, with **0 of 600 decisions mismatched**. The vm3 runtime reproduces the committed evidence exactly.
 
 ## Capacity (concurrent 200-round 3-agent mock runs)
 
-Each run is `mock_stub.py --rounds 200 --seed 7 --core v2_native`: one driver plus 3 GCRunner processes. Wall time and max RSS come from `/usr/bin/time -v`. Memory was sampled every 5 s with `free -m` (`work/rt_tools/memsample.sh`). vm3 has **no swap**, so the limit is available RAM rather than swap. Every run's decision digest was checked against run200a.
+Each run is `mock_stub.py --rounds 200 --seed 7 --core v2_native`: one driver plus 3 GCRunner processes. Wall time and max RSS come from `/usr/bin/time -v`. Memory was sampled every 5 s with `free -m` (`tools/rt_tools/memsample.sh`). vm3 has **no swap**, so the limit is available RAM rather than swap. Every run's decision digest was checked against run200a.
 
-| Concurrent | Wall per run | Driver max RSS | Runner RSS at end | Min available | Max used | Digests |
+| Concurrent | Wall per run | Driver max RSS | Runner peak RSS (`d2_runner_peak_rss_mb`, 3 runners) | Min available | Max used | Digests |
 |---|---|---|---|---|---|---|
-| 1 | 15:37 | 290 MB | ~282 MB ×3 | not sampled¹ | — | match, 0/600 mismatched |
-| 2 | 22:53 / 22:53 | 290 / 290 MB | ~282 MB ×3 each | 11.8 GB | 2.97 GB | both match, 0/600 |
-| 3 | 25:53 / 25:52 / 25:51 | 290 / 289 / 290 MB | ~274 MB ×3 each (round 180) | 10.97 GB | 3.81 GB | all 3 match, 0/600 |
+| 1 | 15:37 | 290 MB | 281.3–281.9 MB | not sampled¹ | — | match, 0/600 mismatched |
+| 2 | 22:53 / 22:53 | 290 / 290 MB | 281.5–281.8 / 281.2–282.1 MB | 11.8 GB | 2.97 GB | both match, 0/600 |
+| 3 | 25:53 / 25:52 / 25:51 | 290 / 289 / 290 MB | 281.6–282.2 / 281.4–281.7 / 281.5–282.0 MB | 10.97 GB | 3.81 GB | all 3 match, 0/600 |
 
 ¹ Memory was not sampled during the single run; its peak is bounded by the driver plus 3 runner RSS (~1.1 GB).
 
-Memory per run is about 830 MB (cap2 836, cap3 831; `rt_tools/headroom.py`). With 25% of 15,988 MB kept free and a 1.3 GB base, memory alone would allow **N_mem ≈ 12**.
+Memory per run is about 830 MB (cap2 836, cap3 831; `tools/rt_tools/headroom.py`). With 25% of 15,988 MB kept free and a 1.3 GB base, memory alone would allow **N_mem ≈ 12**.
 
 CPU is the binding limit. Each run is 4 processes. At 3 concurrent the load average was about 5.2 on 4 CPUs, and per-run wall time grew from 15:37 (1 run) to 22:53 (2) and 25:52 (3). Throughput was 3.8 runs/h at 1, 5.2 runs/h at 2, and 7.0 runs/h at 3. Keeping 25% CPU headroom (load ≤ 3 on 4 CPUs) gives **N_cpu = 2**. 3 still works and is faster in total, but it oversubscribes the CPUs.
 
@@ -69,7 +69,7 @@ CPU is the binding limit. Each run is 4 processes. At 3 concurrent the load aver
 Output: `results/s2_eval/on_topic_margin_s1_ds_3large.json`. The rule is unchanged: `m = max(max(0, mean_A - mean_B), 2 * sd_B)`.
 
 - **Inputs:** the six transcripts (A_s0..2, B_s0..2) have sha256 identical to `on_topic_margin_s1_ds.json`. I checked all six.
-- **Spend cap:** `work/rt_tools/capped_margin.py` prices each call with tiktoken before making it, with a cap of $1.00. Canary: a cap of $0.0001 refused the first call before it was sent. Real run: $0.1578 (1,213,555 tokens, 121 calls). The embeddings are cached outside the repo, and no key was printed or logged.
+- **Spend cap:** `tools/rt_tools/capped_margin.py` prices each call with tiktoken before making it, with a cap of $1.00. Canary: a cap of $0.0001 refused the first call before it was sent. Real run: $0.1578 (1,213,555 tokens, 121 calls). The embeddings are cached outside the repo, and no key was printed or logged.
 
 | Embedder | mean_A | mean_B | gap_AB | 2·sd_B | m |
 |---|---|---|---|---|---|
