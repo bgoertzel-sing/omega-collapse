@@ -64,3 +64,17 @@ class TestDefaultDriver(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CheckRunRoundsTest(unittest.TestCase):
+    def test_expected_rounds_arg(self):
+        import json, subprocess, sys, tempfile, os
+        here = os.path.dirname(os.path.abspath(__file__))
+        cr = os.path.join(here, "..", "results", "s1_seed2", "check_run.py")
+        with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
+            json.dump({"status": "ok", "rounds_done": 20, "zero_embeddings": 0,
+                       "records_written": 5, "records_indexed": 5}, open(os.path.join(d, "gate.json"), "w"))
+            json.dump({"start_commit": "x"}, open(os.path.join(d, "flags.json"), "w"))
+            run = lambda *a: subprocess.run([sys.executable, cr, d, "B", *a], capture_output=True).returncode
+            self.assertEqual(run("20"), 0)
+            self.assertEqual(run(), 1)  # default 200 still refuses a 20r run
