@@ -113,7 +113,7 @@ def main(argv=None):
                 del running[name]
                 log(f"END {name} rc={p.returncode} ledger={ledger_total(a.ledger):.6f}")
                 if not a.no_check:
-                    c = subprocess.run(load_check_run() + [out, job["arm"]], capture_output=True, text=True)
+                    c = subprocess.run(load_check_run() + [out, job["arm"], str(job["rounds"])], capture_output=True, text=True)
                     log(f"CHECK {name} {'ok' if c.returncode == 0 else 'FAILED'} {c.stdout.strip()[-200:]}")
                     if c.returncode != 0:
                         pending, rc_all = [], 4
