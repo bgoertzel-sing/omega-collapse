@@ -1,0 +1,35 @@
+== R_s1 20:25:02
+Mechanism-health table (PROPOSAL.md s4.3) for /home/omegarunner/work/dev3_runs/do4/R_s1
+arm R, topic 'How do migratory birds find their way?', seed 1, logs to round 200 (total_rounds 200); B runs: 3
+sources: {"controller_log": "controller_log.jsonl", "meta": "omega_run.json", "sensors": "controller_log.jsonl \"sensor\" events", "thresholds": "flags.json provider_flags.sensor_thresholds", "drive_status": "flags.json provider_flags.drive_status", "v2_status": "flags.json provider_flags.drive_status [agent][\"raw\"]"}
+sensor thresholds: run results/sensor_calib/thresholds.json sha256 68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8; B B_s0 68bbfee20869, B_s1 68bbfee20869, B_s2 68bbfee20869
+
+#  Test                                       Pass                            Value                               Result
+1  Each sensor fires on baseline transcripts  20-80% of turns                 novelty 0.50, coherence 0.50, uptake 0.50, closure 0.50  PASS
+2  No need pegged above 0.9 or below 0.1      never for more than 30 rounds   1 rounds                            PASS
+3  Move-kind entropy in rounds 101-200        at least 1.5 of 2.58 bits       2.435 bits                          PASS
+4  Largest share of moves on one target       at most 10%                     0.012 (Q1)                          PASS
+5  Predicted against realised need reduction  positive correlation            r=0.016                             PASS
+6  Off-topic rate on the Coherence sensor     not above arm B's               0.065 vs B 0.050                    FAIL
+
+1. PASS: novelty 0.500 (n=2725); coherence 0.500 (n=2725); uptake 0.500 (n=2725); closure 0.500 (n=2725)
+2. PASS: longest pegged run 1 rounds (OUBDT/coherence above 0.9 from round 118)
+3. PASS: 2.435 of 2.585 bits over 300 moves
+4. PASS: Q1: 6 of 484 targeted moves = 0.012
+5. PASS: Pearson r = 0.0157 over 2384 (attempt, need) samples
+6. FAIL: run 0.065 (n=681) vs arm B 0.050 (n=2725)
+
+TABLE: NOT PASSED (5 PASS, 1 FAIL)
+
+Per-kind sample counts (v2 status, via flags.json provider_flags.drive_status [agent]["samples"]): samples per (kind, need)
+  kind                 novelty coherence    uptake   closure      KPTSG    MJFMX    OUBDT  (per agent: max over needs)
+  develop_neglected        114       114       114       114         38       41       35
+  connect_clusters         105       105       105       105         36       34       35
+  predict                  111       111       111       111         40       38       33
+  objection                114       114       114       114         32       39       43
+  revive_stale              38        38        38        38         13       12       13
+  far_recall               114       114       114       114         40       34       40
+
+JSON: /home/omegarunner/work/dev3_runs/do4/R_s1.health_table.json
+exit 1 R_s1
+ALLDONE

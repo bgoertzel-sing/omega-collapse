@@ -1,3 +1,25 @@
 Fresh mode: randomly created 3 Agents, running 200 rounds...
-{"out": "/home/openclaw/research-agent/projects/omega-collapse/wt/arm-cli/results/arm_cli/r_mock_200_seed7/run", "arm": "R", "builder": "omega_harness.dthin.arm_r_config", "status": "ok", "records": 1800, "rounds_done": 200, "err": null}
-rc=0
+{"out": "/home/omegarunner/work/dev3_runs/do3/r_mock_200_seed7/run", "arm": "R", "builder": "omega_harness.dthin.arm_r_config", "status": "ok", "records": 1800, "rounds_done": 200, "err": null}
+	Command being timed: "../oc-smoke/venv/bin/python -m omega_harness.s1_run --mock v2_native --mock-memory recency --arm R --seed 7 --rounds 200 --topic How do migratory birds find their way? --out ../dev3_runs/do3/r_mock_200_seed7/run"
+	User time (seconds): 467.18
+	System time (seconds): 94.12
+	Percent of CPU this job got: 6%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:14:09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 577380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14972
+	Minor (reclaiming a frame) page faults: 1054617
+	Voluntary context switches: 13448457
+	Involuntary context switches: 7524980
+	Swaps: 0
+	File system inputs: 72
+	File system outputs: 10869984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

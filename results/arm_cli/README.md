@@ -15,13 +15,16 @@ Expected (results/arm_cli/r_mock_200_seed7/run, PYTHONHASHSEED=0; the same run u
 
 | | sha256 |
 |---|---|
-| transcript.jsonl | c79b0e10f45d13229c473cc094e48936b5afa4b5c9e927c2676330d9f02e607e |
-| controller_log.jsonl | c2004aa968a981cb42cfb0d0498348432f921791d04396db495ac860fd5085db |
-| digest (tests/s1_mock.run_digest) | 49550fa1d4c1c3e5d4c2d61d189e3d978f934188b6b63cd445a37308d99c48ea |
-| first 20 rounds (`digest <run> 20`) | c47102fd4055ac39a570ff6ab4b851e590c4a08d1bcc23060ca46eeba6d747aa |
+| transcript.jsonl | d8551f4da0807a1cae05ee7cf2a677d4a36f9d39ab9dd221f99bd03c614f8f45 |
+| controller_log.jsonl | 0c5dc0004f1d6e2874878b8b4977de8224a9e3ec433d1fb4a66c624b078dcc40 |
+| digest (tests/s1_mock.run_digest) | 3b888ffc4ac66ce2e32b70e4ecf2bbdf39f2b6fcddae770119f206ef1fbc9815 |
+| first 20 rounds (`digest <run> 20`) | 746d1f0f5fe2a10a7602e74bb86bc2fde71461c20fc45554086dfb80a85d1f3b |
 
 v2_native needs the GoalChainer v2 runtime (GC_V2_PYTHON); WMTM is not used by the default mock memory.
 The run digest is sha256 over "<file> <sha256>" lines of transcript.jsonl and the controller log, sorted by name.
+
+Regenerated in dev-round-3 (t-2026-12-18-omega-collapse-dev-round-3) at fb77bdd on vm3 with the GoalChainer v2 runtime (goalchainer-v2-pymetta-native.2), same command, PYTHONHASHSEED=0. Previous digest 49550fa1..., first 20 rounds c47102fd...; the first-20 digest test failed against the old run on the v2 runtime. The vendored chroma db (rag_database/) and v2 stores (armr/) were not copied into this folder.
+
 
 ## Files
 

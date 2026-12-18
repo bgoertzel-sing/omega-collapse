@@ -1,0 +1,4 @@
+../dev2_runs/D2_s0: 631 turns, fire novelty 0.529 coherence 0.574 uptake 0.827 closure 0.437, off_topic 0.054; thresholds 645f25c56886
+../dev2_runs/R_s0: 605 turns, fire novelty 0.461 coherence 0.539 uptake 0.555 closure 0.458, off_topic 0.017; thresholds 645f25c56886
+../dev2_runs/D2_s1: 614 turns, fire novelty 0.477 coherence 0.529 uptake 0.590 closure 0.476, off_topic 0.033; thresholds 645f25c56886
+../dev2_runs/R_s1: 647 turns, fire novelty 0.504 coherence 0.484 uptake 0.377 closure 0.451, off_topic 0.028; thresholds 645f25c56886

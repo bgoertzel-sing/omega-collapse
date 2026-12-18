@@ -1,0 +1,36 @@
+{
+ "arm": "B",
+ "embedder": {
+  "embedded_now": 0,
+  "from_cache": 7287,
+  "name": null,
+  "revision": null,
+  "texts": 7287
+ },
+ "fire_share": {
+  "closure": 0.4640943193997856,
+  "coherence": 0.5219721329046088,
+  "novelty": 0.4962486602357985,
+  "uptake": 0.5037513397642015
+ },
+ "n_records": 933,
+ "n_turns": 933,
+ "off_topic_share": 0.04823151125401929,
+ "omega_run_sha256": "bb9444b3eab77c0fff7d930d0434518697da62df172379f166ffed772e1f56ba",
+ "record": "one per turn: the speaker's level before the turn (levels), fired = level >= threshold, off_topic = drive_hook.off_topic_call (Coherence satisfaction 0), sat, level_after",
+ "source": "results/s1_ds/transcripts/B_s1",
+ "thresholds": {
+  "fire_if": "level >= threshold",
+  "path": "results/sensor_calib/thresholds.json",
+  "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+  "threshold": {
+   "closure": 0.5688645947057963,
+   "coherence": 0.6859881692369633,
+   "novelty": 0.6510644751284909,
+   "uptake": 0.6495867445399909
+  }
+ },
+ "tool": "tools/health/replay_b.py",
+ "topic": "How do migratory birds find their way?",
+ "transcript_sha256": "8afa8a52b121edbee5d92354a5b5fb04ea2a7021bd644a7ed58fdaf78c1b9d09"
+}

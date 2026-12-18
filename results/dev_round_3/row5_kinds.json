@@ -1,0 +1,330 @@
+{
+ "D2_s0": {
+  "kind:connect_clusters": {
+   "n": 464,
+   "r": -0.105,
+   "pred_mean": 0.004,
+   "real_mean": 0.0023,
+   "pred_sd": 0.0265,
+   "real_sd": 0.0726
+  },
+  "kind:develop_neglected": {
+   "n": 760,
+   "r": -0.064,
+   "pred_mean": 0.0096,
+   "real_mean": 0.0009,
+   "pred_sd": 0.0185,
+   "real_sd": 0.0753
+  },
+  "kind:far_recall": {
+   "n": 476,
+   "r": -0.004,
+   "pred_mean": 0.0008,
+   "real_mean": 0.0006,
+   "pred_sd": 0.0272,
+   "real_sd": 0.0733
+  },
+  "kind:objection": {
+   "n": 220,
+   "r": -0.133,
+   "pred_mean": 0.0085,
+   "real_mean": -0.0004,
+   "pred_sd": 0.0334,
+   "real_sd": 0.078
+  },
+  "kind:predict": {
+   "n": 372,
+   "r": -0.047,
+   "pred_mean": 0.0011,
+   "real_mean": -0.0069,
+   "pred_sd": 0.0345,
+   "real_sd": 0.0739
+  },
+  "kind:revive_stale": {
+   "n": 92,
+   "r": -0.123,
+   "pred_mean": -0.0036,
+   "real_mean": -0.005,
+   "pred_sd": 0.0519,
+   "real_sd": 0.0702
+  },
+  "need:closure": {
+   "n": 596,
+   "r": -0.063,
+   "pred_mean": 0.0054,
+   "real_mean": -0.0001,
+   "pred_sd": 0.0276,
+   "real_sd": 0.0824
+  },
+  "need:coherence": {
+   "n": 596,
+   "r": 0.009,
+   "pred_mean": 0.0068,
+   "real_mean": -0.0009,
+   "pred_sd": 0.0297,
+   "real_sd": 0.0686
+  },
+  "need:novelty": {
+   "n": 596,
+   "r": -0.058,
+   "pred_mean": 0.004,
+   "real_mean": -0.0005,
+   "pred_sd": 0.026,
+   "real_sd": 0.0585
+  },
+  "need:uptake": {
+   "n": 596,
+   "r": -0.124,
+   "pred_mean": 0.003,
+   "real_mean": -0.0003,
+   "pred_sd": 0.0297,
+   "real_sd": 0.0847
+  }
+ },
+ "R_s0": {
+  "kind:connect_clusters": {
+   "n": 452,
+   "r": -0.058,
+   "pred_mean": -0.005,
+   "real_mean": -0.0046,
+   "pred_sd": 0.0275,
+   "real_sd": 0.0704
+  },
+  "kind:develop_neglected": {
+   "n": 440,
+   "r": -0.123,
+   "pred_mean": 0.0052,
+   "real_mean": 0.0034,
+   "pred_sd": 0.0236,
+   "real_sd": 0.0722
+  },
+  "kind:far_recall": {
+   "n": 520,
+   "r": 0.021,
+   "pred_mean": -0.0004,
+   "real_mean": 0.0015,
+   "pred_sd": 0.0256,
+   "real_sd": 0.0711
+  },
+  "kind:objection": {
+   "n": 464,
+   "r": -0.063,
+   "pred_mean": 0.0025,
+   "real_mean": 0.0083,
+   "pred_sd": 0.0273,
+   "real_sd": 0.0705
+  },
+  "kind:predict": {
+   "n": 424,
+   "r": -0.05,
+   "pred_mean": -0.0052,
+   "real_mean": -0.0131,
+   "pred_sd": 0.0302,
+   "real_sd": 0.0688
+  },
+  "kind:revive_stale": {
+   "n": 84,
+   "r": -0.101,
+   "pred_mean": 0.0174,
+   "real_mean": -0.0005,
+   "pred_sd": 0.0558,
+   "real_sd": 0.0792
+  },
+  "need:closure": {
+   "n": 596,
+   "r": -0.101,
+   "pred_mean": -0.0007,
+   "real_mean": -0.0004,
+   "pred_sd": 0.0283,
+   "real_sd": 0.0714
+  },
+  "need:coherence": {
+   "n": 596,
+   "r": 0.048,
+   "pred_mean": -0.0008,
+   "real_mean": -0.001,
+   "pred_sd": 0.031,
+   "real_sd": 0.0726
+  },
+  "need:novelty": {
+   "n": 596,
+   "r": -0.042,
+   "pred_mean": 0.0014,
+   "real_mean": -0.0003,
+   "pred_sd": 0.0263,
+   "real_sd": 0.0577
+  },
+  "need:uptake": {
+   "n": 596,
+   "r": -0.078,
+   "pred_mean": 0.0004,
+   "real_mean": -0.001,
+   "pred_sd": 0.0296,
+   "real_sd": 0.0814
+  }
+ },
+ "D2_s1": {
+  "kind:connect_clusters": {
+   "n": 660,
+   "r": -0.069,
+   "pred_mean": 0.013,
+   "real_mean": 0.0043,
+   "pred_sd": 0.0232,
+   "real_sd": 0.0702
+  },
+  "kind:develop_neglected": {
+   "n": 424,
+   "r": -0.033,
+   "pred_mean": 0.0028,
+   "real_mean": 0.0,
+   "pred_sd": 0.0256,
+   "real_sd": 0.0703
+  },
+  "kind:far_recall": {
+   "n": 760,
+   "r": 0.026,
+   "pred_mean": 0.0039,
+   "real_mean": -0.0013,
+   "pred_sd": 0.0247,
+   "real_sd": 0.0782
+  },
+  "kind:objection": {
+   "n": 136,
+   "r": 0.114,
+   "pred_mean": -0.0072,
+   "real_mean": -0.0268,
+   "pred_sd": 0.0515,
+   "real_sd": 0.0723
+  },
+  "kind:predict": {
+   "n": 124,
+   "r": -0.187,
+   "pred_mean": -0.0165,
+   "real_mean": -0.021,
+   "pred_sd": 0.0537,
+   "real_sd": 0.0757
+  },
+  "kind:revive_stale": {
+   "n": 280,
+   "r": -0.025,
+   "pred_mean": 0.0117,
+   "real_mean": 0.0101,
+   "pred_sd": 0.0317,
+   "real_sd": 0.0779
+  },
+  "need:closure": {
+   "n": 596,
+   "r": 0.006,
+   "pred_mean": 0.0079,
+   "real_mean": -0.001,
+   "pred_sd": 0.0321,
+   "real_sd": 0.0872
+  },
+  "need:coherence": {
+   "n": 596,
+   "r": 0.081,
+   "pred_mean": 0.0039,
+   "real_mean": -0.0007,
+   "pred_sd": 0.0313,
+   "real_sd": 0.0697
+  },
+  "need:novelty": {
+   "n": 596,
+   "r": -0.0,
+   "pred_mean": 0.0048,
+   "real_mean": -0.0005,
+   "pred_sd": 0.0288,
+   "real_sd": 0.0602
+  },
+  "need:uptake": {
+   "n": 596,
+   "r": -0.061,
+   "pred_mean": 0.0053,
+   "real_mean": -0.0004,
+   "pred_sd": 0.0299,
+   "real_sd": 0.0791
+  }
+ },
+ "R_s1": {
+  "kind:connect_clusters": {
+   "n": 420,
+   "r": 0.018,
+   "pred_mean": 0.0049,
+   "real_mean": 0.0032,
+   "pred_sd": 0.0343,
+   "real_sd": 0.069
+  },
+  "kind:develop_neglected": {
+   "n": 456,
+   "r": -0.053,
+   "pred_mean": -0.0049,
+   "real_mean": -0.0057,
+   "pred_sd": 0.031,
+   "real_sd": 0.0732
+  },
+  "kind:far_recall": {
+   "n": 456,
+   "r": 0.072,
+   "pred_mean": 0.0185,
+   "real_mean": 0.0056,
+   "pred_sd": 0.0312,
+   "real_sd": 0.0722
+  },
+  "kind:objection": {
+   "n": 456,
+   "r": -0.061,
+   "pred_mean": -0.0139,
+   "real_mean": -0.0084,
+   "pred_sd": 0.0312,
+   "real_sd": 0.0743
+  },
+  "kind:predict": {
+   "n": 444,
+   "r": -0.09,
+   "pred_mean": 0.0026,
+   "real_mean": 0.0031,
+   "pred_sd": 0.0253,
+   "real_sd": 0.0695
+  },
+  "kind:revive_stale": {
+   "n": 152,
+   "r": 0.093,
+   "pred_mean": 0.0197,
+   "real_mean": 0.0021,
+   "pred_sd": 0.0498,
+   "real_sd": 0.0823
+  },
+  "need:closure": {
+   "n": 596,
+   "r": -0.048,
+   "pred_mean": 0.001,
+   "real_mean": -0.0006,
+   "pred_sd": 0.0316,
+   "real_sd": 0.0693
+  },
+  "need:coherence": {
+   "n": 596,
+   "r": 0.083,
+   "pred_mean": 0.0016,
+   "real_mean": -0.0003,
+   "pred_sd": 0.0369,
+   "real_sd": 0.0715
+  },
+  "need:novelty": {
+   "n": 596,
+   "r": 0.008,
+   "pred_mean": 0.0044,
+   "real_mean": -0.0001,
+   "pred_sd": 0.0301,
+   "real_sd": 0.0611
+  },
+  "need:uptake": {
+   "n": 596,
+   "r": 0.008,
+   "pred_mean": 0.0032,
+   "real_mean": -0.0004,
+   "pred_sd": 0.0376,
+   "real_sd": 0.0863
+  }
+ }
+}

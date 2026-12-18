@@ -18,11 +18,12 @@
  "params": {
   "age_scale": 6.0,
   "answer_cos": 0.8,
-  "clo_hi": 1.3333333333333308,
-  "clo_lo": 0.0,
+  "clo_hi": 1.0,
+  "clo_lo": -0.5,
+  "clo_relative": true,
   "closure_cap": 6,
-  "coh_hi": 0.06437268257141111,
-  "coh_lo": -0.06590162813663482,
+  "coh_hi": 0.06526078581809996,
+  "coh_lo": -0.0652797669172287,
   "echo_cos": 0.95,
   "gain": [
    0.3,
@@ -32,8 +33,8 @@
   ],
   "max_age": 40,
   "no_reopen": true,
-  "nov_hi": 0.05956452978781155,
-  "nov_lo": -0.10092757259927856,
+  "nov_hi": 0.05956455064943722,
+  "nov_lo": -0.10092753981672394,
   "novelty_atom": "share",
   "novelty_window": 3,
   "open_unify": 0.8,
@@ -46,13 +47,14 @@
   "region_cos": 0.85,
   "rel_window": 30,
   "unify_cos": 0.9,
-  "upt_hi": 0.7761874650915463,
-  "upt_lo": 0.6141210995614529
+  "upt_hi": 0.07892111465334886,
+  "upt_lo": -0.07867389867703134,
+  "upt_relative": true
  },
  "threshold": {
-  "closure": 0.4708384053555571,
-  "coherence": 0.6824959577904716,
-  "novelty": 0.6510644955836223,
-  "uptake": 0.6407724737950964
+  "closure": 0.5688645947057963,
+  "coherence": 0.6859881692369633,
+  "novelty": 0.6510644751284909,
+  "uptake": 0.6495867445399909
  }
 }

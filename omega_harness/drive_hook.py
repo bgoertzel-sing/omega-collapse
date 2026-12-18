@@ -125,14 +125,22 @@ def sensor_record(rnd, turn, agent, levels, thresholds, off_topic=None, **extra)
             rec[k] = [float(x) for x in v] if hasattr(v, "__len__") and not isinstance(v, (str, dict)) else v
     return rec
 
-def sensor_inputs(emb, ex, agenda):
+def turn_open_texts(text) -> list:
+    """The open atoms one turn raises: its own question and objection sentences (tools/sensor_replay/units), exactly
+    the input the B replay (tools/health/replay_b.py) and the sensor calibration gave the sensors (dev-round-3 Do 1)."""
+    from tools.sensor_replay import units as U
+    return U.questions(text or "") + U.objections(text or "")
+
+
+def sensor_inputs(emb, ex, agenda, text=None):
     """The vectors D2's push sensors get for one turn besides the turn's own embedding: (atom_vecs, open_vecs).
     atom_vecs: this turn's new agenda atoms (non-Link, with text; None -> the sensors treat the whole turn as one atom);
-    open_vecs: open proposals and open questions on the agenda after this turn (dead-ended ones excluded)."""
+    open_vecs: the open atoms THIS turn raises (turn_open_texts: its own questions and objections, as in the B replay
+    the thresholds come from). dev-round-3 Do 1: no longer the whole open agenda after the turn, which re-fed every
+    still-open agenda item each turn and pegged Closure (round-2 row 2). The same open_vecs feed Coherence's agenda
+    term (NeedSensors.open_atoms), so it gets the same change. `agenda` is kept for the callers' signature."""
     new = [a.text for a in (ex.new if ex is not None else []) if a.kind != "Link" and a.text]
-    dead = agenda.dead_targets()
-    opn = [a.text for a in agenda.of("Proposal") + agenda.of("OpenQuestion")    # of(kind, status): one kind per call
-           if a.status == "open" and a.id not in dead and a.text]
+    opn = turn_open_texts(text)
     atom_vecs = list(emb.embed(new)) if new else None
     open_vecs = list(emb.embed(opn)) if opn else []
     return atom_vecs, open_vecs
@@ -289,7 +297,7 @@ class DriveHook:
         """Push sensors: one observe_turn per utterance, as DriveD2._observe (same inputs, same records)."""
         try:
             vec = self.emb.embed([utt["text"]])[0]
-            atom_vecs, open_vecs = sensor_inputs(self.emb, ex, self.x.agenda)
+            atom_vecs, open_vecs = sensor_inputs(self.emb, ex, self.x.agenda, utt["text"])
             o = self.sensors.observe_turn(utt["speaker"], vec, open_vecs=open_vecs, atom_vecs=atom_vecs)
             self.observed += 1
             self.log.extend(observe_records(utt, o, len(open_vecs), self.thresholds))
