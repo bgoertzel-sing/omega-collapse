@@ -1,0 +1,47 @@
++ export TMPDIR=/hive/protomega/runtimes/tmp UV_CACHE_DIR=/hive/protomega/runtimes/uvcache UV_PYTHON_INSTALL_DIR=/hive/protomega/runtimes/uvpython
++ UV=/hive/protomega/runtimes/tools/uvenv/bin/uv
++ tar -xzf /hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/dl/pymetta-native2-linux-x86_64.tar.gz -C /hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/wheels
++ echo TAR_RC=0
+TAR_RC=0
++ ls /hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/wheels
+LGPL-2.0.txt
+pymetta-0.9.4+goalchainer.native.2-f50f8272710b2d56
+pymetta-native2-NOTICE.txt
++ cd /hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src
++ GOALCHAINER_NATIVE_WHEELS=/hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/wheels /hive/protomega/runtimes/tools/uvenv/bin/uv run --python 3.13 --no-project scripts/native-wheels.py place
+Downloading cpython-3.13.18-linux-x86_64-gnu (download) (30.2MiB)
+ Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+native-wheels/pymetta-0.9.4+goalchainer.native.2-f50f8272710b2d56
++ echo PLACE_RC=0
+PLACE_RC=0
++ /hive/protomega/runtimes/tools/uvenv/bin/uv sync --frozen --python 3.13 --extra dev
+Using CPython 3.13.18
+Creating virtual environment at: .venv
+   Building omegaclaw-goalchainer @ file:///hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src
+Downloading numpy (15.9MiB)
+Downloading pygments (1.2MiB)
+Downloading hypothesis (1.1MiB)
+ Downloaded hypothesis
+ Downloaded pygments
+ Downloaded numpy
+      Built omegaclaw-goalchainer @ file:///hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src
+Prepared 12 packages in 4.81s
+Installed 12 packages in 293ms
+ + annotated-types==0.8.0
+ + docstring-parser==0.18.0
+ + hypothesis==6.163.0
+ + iniconfig==2.3.0
+ + numpy==2.5.1
+ + omegaclaw-goalchainer==0.1.0 (from file:///hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src)
+ + packaging==26.2
+ + pluggy==1.6.0
+ + pygments==2.20.0
+ + pymetta==0.9.4+goalchainer.native.2
+ + pytest==9.1.1
+ + sortedcontainers==2.4.0
++ echo SYNC_RC=0
+SYNC_RC=0
++ .venv/bin/python scripts/native-wheels.py check
+native-wheels: pymetta 0.9.4+goalchainer.native.2 is pymetta-0.9.4+goalchainer.native.2-cp313-cp313-manylinux_2_28_x86_64.whl, sha256 524ac53c83f36dcdb1485a67902eaa618cc5a7e9bf65835e5a68c3caf871f08e, from native-wheels/pymetta-0.9.4+goalchainer.native.2-f50f8272710b2d56: its 1879 files are installed as its RECORD lists them, engine libswipl.so sha256 9957c7860a08b72223c3114f8b1f8728e62954dca8c289a49d22462974bd2168
++ echo CHECK_RC=0
+CHECK_RC=0

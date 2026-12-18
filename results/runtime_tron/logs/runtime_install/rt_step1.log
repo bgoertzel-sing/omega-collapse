@@ -1,0 +1,6 @@
+Cloning into '/hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src'...
+warning: templates not found in /usr/share/git-core/templates
+fatal: unable to find remote helper for 'https'
+CLONE_RC=128
+DL_RC=0
+/hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/dl/pymetta-native2-linux-x86_64.tar.gz: OK

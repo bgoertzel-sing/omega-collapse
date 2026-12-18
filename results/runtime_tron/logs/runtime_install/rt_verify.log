@@ -1,0 +1,9 @@
+HEAD=5c6ecda6a646b8045bebb9080c842f03d3a29def
+TAG=pymetta-native.2
+ 1a7624e2bab02be6ec6f9a262c5955f348ad1702 external/OmegaClaw-Core (1a7624e)
+ 38b147345a3d195637377a9d0f6017e2f50aa105 external/PeTTaChainer (38b1473)
+PORCELAIN_LINES=0
+pymetta-native2-linux-x86_64.tar.gz
+90ae8da8e9fee5cca181b5ddcfa212b73403e572133ec9877484c9f30b8b330c  pymetta-native2-linux-x86_64.tar.gz
+Python 3.13.18
+VERIFY_DONE
