@@ -1,0 +1,24 @@
+core v2_native
+gc_runner.GCRunner started stream=ada pid=1749080 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.18 start_s=0.137
+gc_runner.GCRunner started stream=bo pid=1749082 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.18 start_s=0.16
+gc_runner.GCRunner started stream=cy pid=1749085 protocol=gc-runner-v1 goalchainer=0.1.0 pymetta=0.9.4+goalchainer.native.2 python=3.13.18 start_s=0.15
+round 10/200 turns 30 elapsed 110.9s rss {'ada': 137.4, 'bo': 137.0, 'cy': 136.7}
+round 20/200 turns 60 elapsed 210.0s rss {'ada': 140.6, 'bo': 140.3, 'cy': 140.4}
+round 30/200 turns 90 elapsed 303.6s rss {'ada': 144.4, 'bo': 144.3, 'cy': 144.2}
+round 40/200 turns 120 elapsed 379.7s rss {'ada': 158.7, 'bo': 158.6, 'cy': 158.7}
+round 50/200 turns 150 elapsed 462.8s rss {'ada': 161.1, 'bo': 161.0, 'cy': 161.1}
+round 60/200 turns 180 elapsed 555.8s rss {'ada': 165.2, 'bo': 164.8, 'cy': 164.0}
+round 70/200 turns 210 elapsed 653.6s rss {'ada': 183.3, 'bo': 185.6, 'cy': 174.6}
+round 80/200 turns 240 elapsed 778.3s rss {'ada': 192.3, 'bo': 192.4, 'cy': 192.2}
+round 90/200 turns 270 elapsed 915.1s rss {'ada': 195.9, 'bo': 195.5, 'cy': 195.4}
+round 100/200 turns 300 elapsed 1021.0s rss {'ada': 199.5, 'bo': 199.6, 'cy': 199.1}
+round 110/200 turns 330 elapsed 1135.2s rss {'ada': 203.7, 'bo': 203.4, 'cy': 202.9}
+round 120/200 turns 360 elapsed 1223.2s rss {'ada': 207.4, 'bo': 206.9, 'cy': 206.6}
+round 130/200 turns 390 elapsed 1307.7s rss {'ada': 213.6, 'bo': 213.1, 'cy': 213.2}
+round 140/200 turns 420 elapsed 1404.3s rss {'ada': 217.7, 'bo': 217.2, 'cy': 216.5}
+round 150/200 turns 450 elapsed 1502.8s rss {'ada': 235.5, 'bo': 240.1, 'cy': 234.4}
+round 160/200 turns 480 elapsed 1624.0s rss {'ada': 260.8, 'bo': 260.5, 'cy': 259.6}
+round 170/200 turns 510 elapsed 1733.7s rss {'ada': 266.5, 'bo': 265.7, 'cy': 265.6}
+round 180/200 turns 540 elapsed 1852.1s rss {'ada': 273.4, 'bo': 272.6, 'cy': 272.1}
+round 190/200 turns 570 elapsed 1968.2s rss {'ada': 277.0, 'bo': 276.6, 'cy': 276.1}
+round 200/200 turns 600 elapsed 2083.0s rss {'ada': 280.8, 'bo': 280.2, 'cy': 279.5}
