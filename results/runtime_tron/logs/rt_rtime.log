@@ -1,0 +1,10 @@
+== wt-main-rt HEAD=71bab5f START=18:58:24 load=4.04 4.69 5.26
+rc=0 wall_s=1056 END=19:16:00 load=5.56 7.26 6.78
+digest20 ea9a4fb0dd6cdcf7890c1d3990b5cc63f6314908c43b8a646eb98c6e372b1658
+Fresh mode: randomly created 3 Agents, running 20 rounds...
+{"out": "/hive/protomega/work/omega-collapse/ptmp/rtime_wt-main-rt/run", "arm": "R", "builder": "omega_harness.dthin.arm_r_config", "status": "ok", "records": 180, "rounds_done": 20, "err": null}
+== wt-tron-runtime HEAD=062fb22 START=19:16:00 load=5.56 7.26 6.78
+rc=0 wall_s=846 END=19:30:06 load=5.06 5.21 5.83
+digest20 ea9a4fb0dd6cdcf7890c1d3990b5cc63f6314908c43b8a646eb98c6e372b1658
+Fresh mode: randomly created 3 Agents, running 20 rounds...
+{"out": "/hive/protomega/work/omega-collapse/ptmp/rtime_wt-tron-runtime/run", "arm": "R", "builder": "omega_harness.dthin.arm_r_config", "status": "ok", "records": 180, "rounds_done": 20, "err": null}

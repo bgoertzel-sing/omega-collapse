@@ -1,0 +1,15 @@
+            self.assertEqual(L.load_check_run()[1], "/x/check_run.py")
+        finally:
+            if old is None: os.environ.pop("CHECK_RUN", None)
+            else: os.environ["CHECK_RUN"] = old
+>       self.assertEqual(L.load_check_run("/y/c.py")[1], "/y/c.py")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: load_check_run() takes 0 positional arguments but 1 was given
+
+tests/test_launcher.py:146: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_launcher.py::PaidCapAllDrivers::test_mock_job_is_free - Att...
+FAILED tests/test_launcher.py::PaidCapAllDrivers::test_paid_s1_run_over_cap_refused
+FAILED tests/test_launcher.py::CheckRunLocation::test_default_is_repo_tool_path
+FAILED tests/test_launcher.py::CheckRunLocation::test_setting_overrides - Typ...
+4 failed, 15 passed in 1.66s

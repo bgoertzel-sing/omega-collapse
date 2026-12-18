@@ -1,0 +1,14 @@
+13:23:02 START dsB_1 pid=1040935 resume=False anon=5689249792 oom=0 max_par=2
+13:23:07 START dsB_2 pid=1041041 resume=False anon=5717143552 oom=0 max_par=2
+13:28:02 dsB_1 round=2/20 elapsed=300s
+13:28:02 dsB_2 round=1/20 elapsed=295s
+13:32:07 END dsB_2 rc=1 ledger=43.266587
+13:32:07 CHECK dsB_2 FAILED sB_2", "arm": "B", "ok": false, "bad": ["status=failed", "rounds_done=4"], "start_commit": "2f4f52a2c527d37459119656a18f51e692141619", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 4}
+13:33:02 dsB_1 round=5/20 elapsed=600s
+13:38:02 dsB_1 round=8/20 elapsed=900s
+13:43:02 dsB_1 round=12/20 elapsed=1200s
+13:48:02 dsB_1 round=15/20 elapsed=1500s
+13:53:03 dsB_1 round=17/20 elapsed=1800s
+13:57:13 END dsB_1 rc=0 ledger=43.266587
+13:57:13 CHECK dsB_1 FAILED dsB_test/runs/dsB_1", "arm": "B", "ok": false, "bad": ["rounds_done=20"], "start_commit": "2f4f52a2c527d37459119656a18f51e692141619", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+13:57:18 DONE rc=4 ledger=43.266587

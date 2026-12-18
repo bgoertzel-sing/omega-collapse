@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   9%|▉         | 18/199 [00:00<00:01, 130.83it/s]Loading weights:  16%|█▌        | 32/199 [00:00<00:01, 103.97it/s]Loading weights:  22%|██▏       | 44/199 [00:00<00:01, 108.57it/s]Loading weights:  44%|████▍     | 88/199 [00:00<00:00, 196.09it/s]Loading weights:  54%|█████▍    | 108/199 [00:00<00:00, 171.08it/s]Loading weights:  69%|██████▉   | 137/199 [00:00<00:00, 202.63it/s]Loading weights:  80%|███████▉  | 159/199 [00:01<00:00, 141.25it/s]Loading weights: 100%|██████████| 199/199 [00:01<00:00, 175.68it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 50160.25it/s]
+Fresh mode: randomly created 3 Agents, running 200 rounds...
+{"out": "/hive/protomega/work/omega-collapse/s1_seed2/runs/Dthin_s2", "status": "ok", "rounds_done": 200, "run_usd": 3.8375, "total_usd": 47.104038, "err": null}

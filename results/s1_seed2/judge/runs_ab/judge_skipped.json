@@ -1,0 +1,8 @@
+[
+ {
+  "a": "A_s2",
+  "b": "B_s2",
+  "window": 11,
+  "error": "judge reply truncated twice (max_tokens 32000, then 64000)"
+ }
+]

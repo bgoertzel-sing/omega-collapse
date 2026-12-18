@@ -266,6 +266,7 @@ def main(argv=None):
                     help="offline mock run (tests/s1_mock.py; no network, $0) with this drive core for D2 and R")
     ap.add_argument("--mock-memory", default="recency", choices=("recency", "wmtm"),
                     help="with --mock: memory of C/D/D2/R (recency: deterministic; wmtm: real WMTM, wall-clock dependent)")
+    ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
     a = ap.parse_args(argv)
     if a.mock_memory != "recency" and not a.mock:
         raise SystemExit("--mock-memory needs --mock")
@@ -273,7 +274,12 @@ def main(argv=None):
     if arm not in ARMS:
         raise SystemExit(f"unknown arm {a.arm!r}: one of {', '.join(ARMS)}")
     out = os.path.abspath(a.out)
-    if os.path.lexists(out) and os.listdir(out):
+    if a.resume:
+        if arm == "D":
+            raise SystemExit("refusing --resume for arm D: LazyD store resume is not supported on this path")
+        if not (os.path.isdir(out) and os.path.exists(os.path.join(out, "transcript.txt"))):
+            raise SystemExit(f"refusing --resume: {out} has no transcript.txt to continue")
+    elif os.path.lexists(out) and os.listdir(out):
         raise SystemExit(f"refusing: {out} exists and is not empty")
     os.makedirs(out, exist_ok=True)
     mock = None
@@ -286,9 +292,16 @@ def main(argv=None):
         kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out)          # the vendored clients, faked
     else:
         he.STATS_PATH = os.path.join(out, "chat_stats.json")
+        if a.resume and os.path.exists(he.STATS_PATH):   # keep usage counts of the killed part across a resume
+            prev = json.load(open(he.STATS_PATH))
+            for k, v in prev.items():
+                if k in he.STATS and isinstance(v, (int, float)):   # counters only; the 't' timestamp is not summed
+                    he.STATS[k] = he.STATS.get(k, 0) + v
         url = he.install_chat()
         kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out, agent_models=(a.model,) * 3,
                   referee_model=a.model, embed_fn=he.bge_embed_fn)
+        if a.resume:
+            kw["resume"] = True
     cfg, lazy, builder = build(arm, a, out, kw, mock)
     zero = 0
     start_commit = _commit()          # the code this run starts with (before any round)

@@ -1,0 +1,55 @@
+MAIN4_GONE 17:57:40
+== wt-main-rt HEAD=71bab5f START=17:57:40 load=5.62 6.24 6.01
+    def test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds(tmp_path):
+        digests = []
+        for hs in ("0", "1"):
+            out = tmp_path / f"hs{hs}" / "run"
+            r = _cli(out, "R", rounds=20, core="v2_native", env={"PYTHONHASHSEED": hs})
+            assert r.returncode == 0, r.stderr[-4000:]
+            digests.append(s1_mock.run_digest(out))
+        assert digests[0] == digests[1], digests
+        # the committed 200-round R mock (results/arm_cli/r_mock_200_seed7) starts with the same 20 rounds
+        committed = ROOT / "results" / "arm_cli" / "r_mock_200_seed7" / "run"
+        if committed.exists():
+>           assert s1_mock.run_digest(committed, rounds=20)["digest"] == s1_mock.run_digest(out, rounds=20)["digest"]
+E           AssertionError: assert 'c47102fd4055...46eeba6d747aa' == 'ea9a4fb0dd6c...98c6e372b1658'
+E             
+E             - ea9a4fb0dd6cdcf7890c1d3990b5cc63f6314908c43b8a646eb98c6e372b1658
+E             + c47102fd4055ac39a570ff6ab4b851e590c4a08d1bcc23060ca46eeba6d747aa
+
+tests/test_s1_run_arms.py:232: AssertionError
+============================= slowest 5 durations ==============================
+1682.58s call     tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds
+231.33s call     tests/test_arm_r.py::test_dthin_output_byte_identical_to_base
+1.09s setup    tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+1 failed, 1 passed, 36 deselected in 1915.59s (0:31:55)
+== wt-main-rt END=18:29:40
+== wt-tron-runtime HEAD=062fb22 START=18:29:40 load=4.65 5.58 6.18
+
+self = <Popen: returncode: -9 args: ['/hive/protomega/work/omega-collapse/repo/.ven...>
+endtime = 245473.40738231, orig_timeout = 900, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/hive/protomega/work/omega-collapse/repo/.venv/bin/python', '-m', 'omega_harness.s1_run', '--mock', 'v2_native', '--mock-memory', 'recency', '--arm', 'R', '--seed', '7', '--rounds', '20', '--out', '/hive/protomega/work/omega-collapse/ptmp/iso_wt-tron-runtime/test_r_mock_first_20_rounds_sa0/hs0/run', '--topic', 'How do migratory birds find their way?']' timed out after 900 seconds
+
+/usr/lib/python3.11/subprocess.py:1251: TimeoutExpired
+============================= slowest 5 durations ==============================
+900.66s call     tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds
+164.82s call     tests/test_arm_r.py::test_dthin_output_byte_identical_to_base
+0.38s setup    tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+1 failed, 1 passed, 36 deselected in 1067.02s (0:17:47)
+== wt-tron-runtime END=18:47:30

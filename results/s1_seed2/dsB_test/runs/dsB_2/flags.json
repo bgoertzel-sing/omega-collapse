@@ -1,0 +1,31 @@
+{
+ "arm": "B",
+ "arm_label": "B",
+ "seed": 1,
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731"
+ ],
+ "referee_model": "deepseek/deepseek-v4-flash-0731",
+ "endpoint": "https://llm.a.singularitycompute.com/v1",
+ "recall_embedder": "BAAI/bge-small-en-v1.5 (local, pinned)",
+ "metric_embedder": "WhereIsAI/UAE-Large-V1",
+ "start_commit": "2f4f52a2c527d37459119656a18f51e692141619+dirty",
+ "end_commit": "2d01cd905c3dbcf92c3261a36c71fdf202d6daea",
+ "rounds": 20,
+ "elapsed_s": 1908.3,
+ "chat_stats": {
+  "calls": 211,
+  "retries": 0,
+  "empty": 0,
+  "length_cut": 106,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 608284,
+  "completion_tokens": 29936
+ },
+ "status": "ok",
+ "error": null,
+ "provider_flags": null
+}

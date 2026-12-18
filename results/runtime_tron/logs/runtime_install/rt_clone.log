@@ -1,0 +1,32 @@
+Cloning into '/hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src'...
+Note: switching to '5c6ecda6a646b8045bebb9080c842f03d3a29def'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Submodule 'external/OmegaClaw-Core' (https://github.com/singnet/Omega.git) registered for path 'external/OmegaClaw-Core'
+Submodule 'external/PeTTaChainer' (https://github.com/MesTTo/PeTTaChainer.git) registered for path 'external/PeTTaChainer'
+Cloning into '/hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src/external/OmegaClaw-Core'...
+Cloning into '/hive/protomega/runtimes/goalchainer-v2-pymetta-native.2/src/external/PeTTaChainer'...
+From https://github.com/singnet/Omega
+ * branch            1a7624e2bab02be6ec6f9a262c5955f348ad1702 -> FETCH_HEAD
+Submodule path 'external/OmegaClaw-Core': checked out '1a7624e2bab02be6ec6f9a262c5955f348ad1702'
+From https://github.com/MesTTo/PeTTaChainer
+ * branch            38b147345a3d195637377a9d0f6017e2f50aa105 -> FETCH_HEAD
+Submodule path 'external/PeTTaChainer': checked out '38b147345a3d195637377a9d0f6017e2f50aa105'
+CLONE_RC=0
+5c6ecda6a646b8045bebb9080c842f03d3a29def
+ 1a7624e2bab02be6ec6f9a262c5955f348ad1702 external/OmegaClaw-Core (1a7624e)
+ 38b147345a3d195637377a9d0f6017e2f50aa105 external/PeTTaChainer (38b1473)

@@ -1,0 +1,3 @@
+HEAD=9a5b80e500a7aec65253c9f9604fc74b986326c4 START=05:34:18 1797572058
+MOCK_RC=0 END=06:03:22 1797573802
+{"moves": 600, "ref_rows": 600, "cores": ["v2_native"], "digest": "27ff8f4c077c44a18ce9f05882c098865e38f2930902692e70eee3e78893adac", "ref_digest_expected": "27ff8f4c077c44a18ce9f05882c098865e38f2930902692e70eee3e78893adac", "digest_match": true, "row_mismatches": 0, "first_mismatch": [], "dispositions": {"blocked": 1, "propose": 440, "escalate": 159}}
