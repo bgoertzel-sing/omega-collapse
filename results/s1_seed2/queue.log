@@ -1,0 +1,16 @@
+07:27:13 START Dthin_s2 arm=D ledger=40.327698 inflight_budgets=0 cap_arg=44.327698 anon=4679925760 oom=0 maxpar=2
+07:28:13 START B_s2 arm=B ledger=40.327698 inflight_budgets=4 cap_arg=44.327698 anon=4951212032 oom=0 maxpar=2
+12:48:23 END B_s2 rc=0 ledger=43.266587
+{"run": "/hive/protomega/work/omega-collapse/s1_seed2/runs/B_s2", "arm": "B", "ok": true, "bad": [], "start_commit": "4111691e04efbd3f569a852c0fbd542aebca2f34", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+12:48:38 START P_s2 arm=P ledger=43.266587 inflight_budgets=4 cap_arg=46.766587 anon=5617954816 oom=0 maxpar=2
+18:38:25 END Dthin_s2 rc=0 ledger=47.104038
+{"run": "/hive/protomega/work/omega-collapse/s1_seed2/runs/Dthin_s2", "arm": "D", "ok": true, "bad": [], "start_commit": "4111691e04efbd3f569a852c0fbd542aebca2f34", "bounded_stimulus": true, "zero_embeddings": 0, "rounds_done": 200}
+18:38:37 BLOCK before A_s2: ledger 47.104038 + inflight budgets 3.5 + budget 3.0 + score reserve 2.0 > 55.33
+18:44:25 END P_s2 rc=0 ledger=49.296494
+{"run": "/hive/protomega/work/omega-collapse/s1_seed2/runs/P_s2", "arm": "P", "ok": true, "bad": [], "start_commit": "2f4f52a2c527d37459119656a18f51e692141619", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+18:44:25 QUEUE DONE ledger=49.296494
+18:56:03 RELAUNCH A_s2 only (QUEUE=A_s2:A:3.0) after 18:38 BLOCK; P_s2 done, projection 49.296494+3.0+2.0=54.30<55.33
+18:56:03 START A_s2 arm=A ledger=49.296494 inflight_budgets=0 cap_arg=52.296494 anon=4793114624 oom=0 maxpar=2
+22:50:49 END A_s2 rc=0 ledger=51.243128
+{"run": "/hive/protomega/work/omega-collapse/s1_seed2/runs/A_s2", "arm": "A", "ok": true, "bad": [], "start_commit": "2d01cd905c3dbcf92c3261a36c71fdf202d6daea", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 200}
+22:50:49 QUEUE DONE ledger=51.243128

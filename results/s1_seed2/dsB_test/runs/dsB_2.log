@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2259.16it/s]
+Fresh mode: randomly created 3 Agents, running 20 rounds...
+{"out": "/hive/protomega/work/omega-collapse/dsB_test/runs/dsB_2", "status": "failed", "records": 22, "rounds_done": 4, "err": "Terminated: signal 15"}

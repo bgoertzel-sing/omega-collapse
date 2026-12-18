@@ -1,0 +1,496 @@
+{
+ "runs": [
+  {
+   "run": "canary_A0",
+   "usd": 0.007903,
+   "calls": {
+    "gpt-4o-mini": 36,
+    "text-embedding-3-large": 46
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     26557,
+     4579
+    ],
+    "text-embedding-3-large": [
+     9018,
+     0
+    ]
+   },
+   "utc": "2026-12-08 19:18:54"
+  },
+  {
+   "run": "canary_A0b",
+   "usd": 0.007324,
+   "calls": {
+    "gpt-4o-mini": 36,
+    "text-embedding-3-large": 42
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     23698,
+     4536
+    ],
+    "text-embedding-3-large": [
+     8063,
+     0
+    ]
+   },
+   "utc": "2026-12-08 19:23:13"
+  },
+  {
+   "run": "A0_s0",
+   "usd": 2.712723,
+   "calls": {
+    "gpt-4o-mini": 3342,
+    "text-embedding-3-large": 5456
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     15428467,
+     443265
+    ],
+    "text-embedding-3-large": [
+     1019185,
+     0
+    ]
+   },
+   "utc": "2026-12-08 23:33:49"
+  },
+  {
+   "run": "A0_s1",
+   "usd": 3.011606,
+   "calls": {
+    "gpt-4o-mini": 3582,
+    "text-embedding-3-large": 5948
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     17214003,
+     474218
+    ],
+    "text-embedding-3-large": [
+     1115193,
+     0
+    ]
+   },
+   "utc": "2026-12-09 03:38:53"
+  },
+  {
+   "run": "canary_resume_r4",
+   "usd": 0.013093,
+   "calls": {
+    "gpt-4o-mini": 32,
+    "text-embedding-3-large": 42
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     63657,
+     4153
+    ],
+    "text-embedding-3-large": [
+     8096,
+     0
+    ]
+   },
+   "utc": "2026-12-09 05:54:50"
+  },
+  {
+   "run": "windows_canary200",
+   "usd": 0.0,
+   "calls": {},
+   "tokens": {},
+   "utc": "2026-12-09 06:15:34"
+  },
+  {
+   "run": "windows_canary200",
+   "usd": 0.0,
+   "calls": {},
+   "tokens": {},
+   "utc": "2026-12-09 06:16:13"
+  },
+  {
+   "run": "A0_s0",
+   "usd": 2.923083,
+   "calls": {
+    "text-embedding-3-large": 5752,
+    "gpt-4o-mini": 3476
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     1069592,
+     0
+    ],
+    "gpt-4o-mini": [
+     16721458,
+     459695
+    ]
+   },
+   "utc": "2026-12-09 09:56:45"
+  },
+  {
+   "run": "A0_s1",
+   "usd": 3.076091,
+   "calls": {
+    "text-embedding-3-large": 6002,
+    "gpt-4o-mini": 3600
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     1123552,
+     0
+    ],
+    "gpt-4o-mini": [
+     17624398,
+     477283
+    ]
+   },
+   "utc": "2026-12-09 14:32:28"
+  },
+  {
+   "run": "windows_400",
+   "usd": 0.092739,
+   "calls": {
+    "text-embedding-3-large": 40
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     713378,
+     0
+    ]
+   },
+   "utc": "2026-12-09 14:35:56"
+  },
+  {
+   "run": "canary_A0_r2",
+   "usd": 0.007484,
+   "calls": {
+    "gpt-4o-mini": 36,
+    "text-embedding-3-large": 42
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     24389,
+     4604
+    ],
+    "text-embedding-3-large": [
+     8182,
+     0
+    ]
+   },
+   "utc": "2026-12-14 16:54:16"
+  },
+  {
+   "run": "A0_s2",
+   "usd": 6.00466,
+   "calls": {
+    "gpt-4o-mini": 7114,
+    "text-embedding-3-large": 11804
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     34371645,
+     940580
+    ],
+    "text-embedding-3-large": [
+     2188965,
+     0
+    ]
+   },
+   "utc": "2026-12-15 03:26:12"
+  },
+  {
+   "run": "windows_3seeds",
+   "usd": 0.093045,
+   "calls": {
+    "text-embedding-3-large": 40
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     715729,
+     0
+    ]
+   },
+   "utc": "2026-12-15 03:41:40"
+  },
+  {
+   "run": "Dthin_s0_refused_init_0741",
+   "usd": 0.0,
+   "calls": {},
+   "tokens": {},
+   "utc": "2026-12-15 07:41:45"
+  },
+  {
+   "run": "Dthin_s0",
+   "usd": 3.195098,
+   "calls": {
+    "gpt-4o-mini": 4578,
+    "text-embedding-3-large": 4693
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     18233142,
+     590406
+    ],
+    "text-embedding-3-large": [
+     814488,
+     0
+    ]
+   },
+   "utc": "2026-12-15 16:15:35"
+  },
+  {
+   "run": "B_s0",
+   "usd": 3.076182,
+   "calls": {
+    "gpt-4o-mini": 3590,
+    "text-embedding-3-large": 5952
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     17632585,
+     476692
+    ],
+    "text-embedding-3-large": [
+     1117534,
+     0
+    ]
+   },
+   "utc": "2026-12-15 21:24:52"
+  },
+  {
+   "run": "P_s0_prekill",
+   "usd": 0.369142,
+   "hand_booked": true,
+   "basis": "estimate: 24/200 rounds x B_s0 metered cost 3.076182; run SIGTERMed 21:55Z for vm2 reboot, Meter commits only at run end (cos answers 21:54Z/22:52Z)",
+   "utc": "2026-12-15 23:13:52"
+  },
+  {
+   "run": "P_s0",
+   "usd": 2.271321,
+   "calls": {
+    "text-embedding-3-large": 5246,
+    "gpt-4o-mini": 3152
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     986280,
+     0
+    ],
+    "gpt-4o-mini": [
+     12616864,
+     417625
+    ]
+   },
+   "utc": "2026-12-16 03:10:58"
+  },
+  {
+   "run": "Dthin_s1",
+   "usd": 3.15492,
+   "calls": {
+    "gpt-4o-mini": 4706,
+    "text-embedding-3-large": 4865
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     18167480,
+     550203
+    ],
+    "text-embedding-3-large": [
+     766740,
+     0
+    ]
+   },
+   "utc": "2026-12-16 12:05:14"
+  },
+  {
+   "run": "B_s1",
+   "usd": 2.63273,
+   "calls": {
+    "gpt-4o-mini": 3246,
+    "text-embedding-3-large": 5267
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     14969034,
+     430540
+    ],
+    "text-embedding-3-large": [
+     992700,
+     0
+    ]
+   },
+   "utc": "2026-12-16 16:23:45"
+  },
+  {
+   "run": "P_s1",
+   "usd": 2.368821,
+   "calls": {
+    "gpt-4o-mini": 3512,
+    "text-embedding-3-large": 5794
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     12988537,
+     464794
+    ],
+    "text-embedding-3-large": [
+     1089720,
+     0
+    ]
+   },
+   "utc": "2026-12-16 21:09:50"
+  },
+  {
+   "run": "A_s0",
+   "usd": 2.093747,
+   "calls": {
+    "gpt-4o-mini": 2786,
+    "text-embedding-3-large": 4347
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     11784367,
+     368369
+    ],
+    "text-embedding-3-large": [
+     808236,
+     0
+    ]
+   },
+   "utc": "2026-12-17 00:45:52"
+  },
+  {
+   "run": "A_s1",
+   "usd": 2.25628,
+   "calls": {
+    "gpt-4o-mini": 2952,
+    "text-embedding-3-large": 4676
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     12734323,
+     389894
+    ],
+    "text-embedding-3-large": [
+     863043,
+     0
+    ]
+   },
+   "utc": "2026-12-17 01:20:52"
+  },
+  {
+   "run": "score_s1_oa_arms",
+   "usd": 0.959706,
+   "calls": {
+    "text-embedding-3-large": 968
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     7382353,
+     0
+    ]
+   },
+   "utc": "2026-12-17 01:27:22"
+  },
+  {
+   "run": "Dthin_s2_refused_init_0722",
+   "usd": 0.0,
+   "calls": {},
+   "tokens": {},
+   "utc": "2026-12-17 07:22:10",
+   "note": "WMTM pin check refused: git not on PATH in seed2_queue.sh; 0 rounds, 0 calls"
+  },
+  {
+   "run": "B_s2",
+   "usd": 2.938889,
+   "calls": {
+    "gpt-4o-mini": 3458,
+    "text-embedding-3-large": 5688
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     16844069,
+     461745
+    ],
+    "text-embedding-3-large": [
+     1040244,
+     0
+    ]
+   },
+   "utc": "2026-12-17 12:48:19"
+  },
+  {
+   "run": "Dthin_s2",
+   "usd": 3.837451,
+   "calls": {
+    "gpt-4o-mini": 5372,
+    "text-embedding-3-large": 5750
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     22146901,
+     638157
+    ],
+    "text-embedding-3-large": [
+     1019401,
+     0
+    ]
+   },
+   "utc": "2026-12-17 18:38:10"
+  },
+  {
+   "run": "P_s2",
+   "usd": 2.192456,
+   "calls": {
+    "gpt-4o-mini": 3600,
+    "text-embedding-3-large": 5970
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     11735182,
+     477620
+    ],
+    "text-embedding-3-large": [
+     1120052,
+     0
+    ]
+   },
+   "utc": "2026-12-17 18:44:24"
+  },
+  {
+   "run": "A_s2",
+   "usd": 1.946634,
+   "calls": {
+    "gpt-4o-mini": 2668,
+    "text-embedding-3-large": 4106
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     10912173,
+     352203
+    ],
+    "text-embedding-3-large": [
+     757586,
+     0
+    ]
+   },
+   "utc": "2026-12-17 22:50:44"
+  },
+  {
+   "run": "score_s1_seed2",
+   "usd": 0.50017,
+   "calls": {
+    "text-embedding-3-large": 492
+   },
+   "tokens": {
+    "text-embedding-3-large": [
+     3847463,
+     0
+    ]
+   },
+   "utc": "2026-12-18 00:12:06"
+  }
+ ],
+ "total_usd": 51.743298
+}

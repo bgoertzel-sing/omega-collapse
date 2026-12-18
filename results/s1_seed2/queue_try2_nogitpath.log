@@ -1,0 +1,6 @@
+07:21:21 START Dthin_s2 arm=D ledger=40.327698 inflight_budgets=0 cap_arg=44.327698 anon=4669104128 oom=0 maxpar=2
+07:22:11 END Dthin_s2 rc=1 ledger=40.327698
+{"run": "/hive/protomega/work/omega-collapse/s1_seed2/runs/Dthin_s2", "arm": "D", "ok": false, "bad": ["status=failed", "rounds_done=0", "D bounded_stimulus=None"], "start_commit": "4111691e04efbd3f569a852c0fbd542aebca2f34", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 0}
+07:22:11 CHECK FAILED Dthin_s2
+07:22:21 STOP: a run failed check; not starting B_s2
+07:22:21 QUEUE DONE ledger=40.327698
