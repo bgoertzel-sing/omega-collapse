@@ -1,0 +1,13 @@
+D2_s0 all -0.054 2384
+ by need {'closure': (-0.198, 596), 'coherence': (0.017, 596), 'novelty': (-0.099, 596), 'uptake': (-0.071, 596)}
+ by kind {'connect_clusters': (-0.013, 908), 'develop_neglected': (-0.108, 204), 'far_recall': (-0.284, 88), 'objection': (-0.025, 752), 'predict': (-0.024, 280), 'revive_stale': (-0.096, 152)}
+R_s0 all -0.024 2384
+ by need {'closure': (-0.105, 596), 'coherence': (-0.047, 596), 'novelty': (-0.038, 596), 'uptake': (0.028, 596)}
+ by kind {'connect_clusters': (0.046, 420), 'develop_neglected': (-0.018, 416), 'far_recall': (-0.038, 468), 'objection': (-0.111, 412), 'predict': (-0.049, 380), 'revive_stale': (-0.016, 288)}
+D2_s1 all 0.02 2384
+ by need {'closure': (-0.285, 596), 'coherence': (0.093, 596), 'novelty': (0.013, 596), 'uptake': (-0.034, 596)}
+ by kind {'connect_clusters': (0.04, 692), 'develop_neglected': (0.012, 940), 'far_recall': (-0.082, 108), 'objection': (-0.127, 248), 'predict': (-0.012, 292), 'revive_stale': (0.172, 104)}
+--- excluding closure; closure realised spread
+D2_s0 r_noclo -0.041 1788 clo realised mean -0.0016 sd 0.0204 zero 0.86; pred mean -0.0019 sd 0.0245
+R_s0 r_noclo -0.019 1788 clo realised mean -0.0023 sd 0.0164 zero 0.84; pred mean -0.0058 sd 0.0258
+D2_s1 r_noclo 0.036 1788 clo realised mean -0.0020 sd 0.0120 zero 0.91; pred mean -0.0035 sd 0.0228
