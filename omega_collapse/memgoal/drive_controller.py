@@ -270,10 +270,10 @@ class DriveD2:
 
     def _observe(self, utt, ex):
         """Vector source, then NeedSensors.observe_turn (once per turn, in order). atom_vecs: this turn's new
-        agenda atoms (None -> the sensors treat the whole turn as one atom); open_vecs: open proposals and
-        open questions on the agenda after this turn."""
+        agenda atoms (None -> the sensors treat the whole turn as one atom); open_vecs: the open atoms this
+        turn raises (its own questions and objections, DH.turn_open_texts; dev-round-3 Do 1)."""
         vec = self.scorer.vecs[-1]                     # the turn's embedding, already computed by score()
-        atom_vecs, open_vecs = DH.sensor_inputs(self.emb, ex, self.x.agenda)   # shared with arm R (DriveHook)
+        atom_vecs, open_vecs = DH.sensor_inputs(self.emb, ex, self.x.agenda, utt["text"])   # shared with arm R (DriveHook)
         o = self.sensors.observe_turn(utt["speaker"], vec, open_vecs=open_vecs, atom_vecs=atom_vecs)
         self.observed += 1
         self.log.extend(DH.observe_records(utt, o, len(open_vecs), self.thresholds))
