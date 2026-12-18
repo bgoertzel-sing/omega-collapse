@@ -8,7 +8,8 @@ Starts harness runs N at once (default 2) under three hard rules:
   * check: after each run, check_run(out, arm) must pass, else no further run starts (exit 4).
 No host paths in code: python = $GC_V2_PYTHON (or current), WMTM via $WMTM_PATH, ledger/key/out by args.
 Usage: python -m tools.launcher.launcher --jobs jobs.json --out-root R [--n 2] [--resume NAME ...]
-jobs.json: [{"name":..., "arm":..., "seed":..., "rounds":..., "topic":..., "budget_usd":..., "driver": "s1_run" (default; every arm via s1_run.py --arm X, no per-arm cases) | "s1_oa" (paid S1-OA seed runs)}]
+jobs.json: [{"name":..., "arm":..., "seed":..., "rounds":..., "topic":..., "budget_usd":..., "driver": "s1_run" (default; every arm via s1_run.py --arm X, no per-arm cases) | "s1_oa" (paid S1-OA seed runs), "mock": optional (v2_native|reference -> --mock, $0)}]
+The USD cap applies to every paid job (any driver; only "mock" jobs are free).
 """
 import argparse, json, os, subprocess, sys, time
 
@@ -64,6 +65,8 @@ def build_cmd(job, out, py, key_file, ledger, cap, resume):
            "--rounds", str(job["rounds"]), "--out", out]
     if job.get("topic"):
         cmd += ["--topic", job["topic"]]
+    if job.get("mock"):
+        cmd += ["--mock", job["mock"]]
     if drv == "s1_oa":
         cmd += ["--key-file", key_file, "--ledger", ledger, "--cap", str(cap), "--reserve", "0"]
     if resume:
@@ -84,10 +87,16 @@ def status_line(name, out, rounds, t0):
     return f"{time.strftime('%H:%M:%S', time.gmtime())} {name} round={rnd}/{rounds} elapsed={int(time.time()-t0)}s"
 
 
-def load_check_run():
+def load_check_run(path=None):
+    """check_run.py: --check-run PATH, else $CHECK_RUN, else tools/launcher/check_run.py in this repo."""
     here = os.path.dirname(os.path.abspath(__file__))
-    p = os.environ.get("CHECK_RUN", os.path.join(here, "..", "..", "results", "s1_seed2", "check_run.py"))
+    p = path or os.environ.get("CHECK_RUN") or os.path.join(here, "check_run.py")
     return [sys.executable, p]
+
+
+def is_paid(job):
+    """A run costs money unless it is a mock run: every paid driver (s1_run without mock, s1_oa) is capped."""
+    return not job.get("mock")
 
 
 def main(argv=None):
@@ -97,6 +106,7 @@ def main(argv=None):
     ap.add_argument("--ledger", default=None); ap.add_argument("--key-file", default=None)
     ap.add_argument("--cap-total", type=float, required=True); ap.add_argument("--score-reserve", type=float, default=0.0)
     ap.add_argument("--resume", nargs="*", default=[]); ap.add_argument("--no-check", action="store_true")
+    ap.add_argument("--check-run", default=None)
     ap.add_argument("--status-every", type=int, default=60)
     a = ap.parse_args(argv)
     py = os.environ.get("GC_V2_PYTHON", sys.executable)
@@ -113,7 +123,7 @@ def main(argv=None):
                 del running[name]
                 log(f"END {name} rc={p.returncode} ledger={ledger_total(a.ledger):.6f}")
                 if not a.no_check:
-                    c = subprocess.run(load_check_run() + [out, job["arm"], str(job["rounds"])], capture_output=True, text=True)
+                    c = subprocess.run(load_check_run(a.check_run) + [out, job["arm"], str(job["rounds"])], capture_output=True, text=True)
                     log(f"CHECK {name} {'ok' if c.returncode == 0 else 'FAILED'} {c.stdout.strip()[-200:]}")
                     if c.returncode != 0:
                         pending, rc_all = [], 4
@@ -130,7 +140,7 @@ def main(argv=None):
             if ok:
                 infl = sum(float(j.get("budget_usd", 0)) for _, j, _, _ in running.values())
                 led, b = ledger_total(a.ledger), float(job.get("budget_usd", 0))
-                if job.get("driver", "s1_run") == "s1_oa" and not may_start_usd(led, infl, b, a.cap_total, a.score_reserve):
+                if is_paid(job) and not may_start_usd(led, infl, b, a.cap_total, a.score_reserve):
                     log(f"BLOCK {name}: ledger {led:.4f} + inflight {infl} + budget {b} + reserve {a.score_reserve} > cap {a.cap_total}")
                     pending, rc_all = [], 3
                     continue

@@ -78,3 +78,69 @@ class CheckRunRoundsTest(unittest.TestCase):
             run = lambda *a: subprocess.run([sys.executable, cr, d, "B", *a], capture_output=True).returncode
             self.assertEqual(run("20"), 0)
             self.assertEqual(run(), 1)  # default 200 still refuses a 20r run
+
+
+class PaidCapAllDrivers(unittest.TestCase):
+    """Review fix (a): the USD cap applies to every driver whose endpoint is paid, not only s1_oa."""
+    def _run(self, job, cap_total=1.0, ledger_usd=0.9):
+        import io, contextlib
+        with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as d:
+            led = os.path.join(d, "ledger.json"); json.dump({"total_usd": ledger_usd}, open(led, "w"))
+            jf = os.path.join(d, "jobs.json"); json.dump([job], open(jf, "w"))
+            cg = os.path.join(d, "cg"); os.makedirs(cg)
+            open(os.path.join(cg, "memory.stat"), "w").write("anon 0\n")
+            open(os.path.join(cg, "memory.events"), "w").write("oom_kill 0\n")
+            started = []
+            old_cg, old_popen = L.CGROUP, L.subprocess.Popen
+            L.CGROUP = cg
+            L.subprocess.Popen = lambda *a, **k: started.append(a[0]) or (_ for _ in ()).throw(SystemExit("started"))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    try:
+                        rc = L.main(["--jobs", jf, "--out-root", os.path.join(d, "out"), "--ledger", led,
+                                     "--cap-total", str(cap_total), "--no-check", "--status-every", "100000"])
+                    except SystemExit:
+                        rc = "started"
+            finally:
+                L.CGROUP, L.subprocess.Popen = old_cg, old_popen
+            return rc, started
+
+    def test_paid_s1_run_over_cap_refused(self):
+        rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.5})
+        self.assertEqual(rc, 3); self.assertEqual(started, [])
+
+    def test_paid_s1_oa_over_cap_refused(self):
+        rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.5,
+                                 "driver": "s1_oa"})
+        self.assertEqual(rc, 3); self.assertEqual(started, [])
+
+    def test_paid_s1_run_under_cap_starts(self):
+        rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.05})
+        self.assertEqual(rc, "started")
+
+    def test_mock_job_is_free(self):
+        self.assertFalse(L.is_paid({"arm": "B", "mock": "v2_native"}))
+        self.assertTrue(L.is_paid({"arm": "B"})); self.assertTrue(L.is_paid({"arm": "B", "driver": "s1_oa"}))
+        rc, started = self._run({"name": "B_m", "arm": "B", "seed": 0, "rounds": 5, "budget_usd": 0.5,
+                                 "mock": "v2_native"})
+        self.assertEqual(rc, "started"); self.assertIn("--mock", started[0])
+
+
+class CheckRunLocation(unittest.TestCase):
+    """Review fix (b): check_run.py is found by a setting or a repo path, not under results/s1_seed2."""
+    def test_default_is_repo_tool_path(self):
+        p = L.load_check_run()[1]
+        self.assertTrue(os.path.isfile(p), p)
+        self.assertNotIn(os.path.join("results", "s1_seed2"), os.path.normpath(p))
+        self.assertEqual(os.path.normpath(p), os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(L.__file__)), "check_run.py")))
+
+    def test_setting_overrides(self):
+        old = os.environ.get("CHECK_RUN")
+        os.environ["CHECK_RUN"] = "/x/check_run.py"
+        try:
+            self.assertEqual(L.load_check_run()[1], "/x/check_run.py")
+        finally:
+            if old is None: os.environ.pop("CHECK_RUN", None)
+            else: os.environ["CHECK_RUN"] = old
+        self.assertEqual(L.load_check_run("/y/c.py")[1], "/y/c.py")

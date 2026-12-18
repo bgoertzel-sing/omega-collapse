@@ -12,7 +12,7 @@ The task was to run seed 2 of S1 on gpt-4o-mini for 200 rounds each, in the orde
 - A_s2: queue BLOCKED 18:38:37 (P_s2 still in flight: 47.104038+3.5+3.0+2.0>55.33). After P_s2 ended, relaunched A_s2 alone 18:56:03 via same seed2_queue.sh (QUEUE=A_s2:A:3.0); projection 49.296494+3.0+2.0=54.30<55.33; cap_arg 52.296494. END rc=0, check_run ok, ledger -> 51.243128.
 
 ## Launcher (tools/launcher/)
-Commits ef065d9 (s1_run --resume), 21c3105 (launcher + 11 tests), 2f4f52a (default driver s1_run for all arms, 12 tests), 2a8ebac (job rounds -> check_run), 2d01cd9 (test).
+Commits ef065d9 (s1_run --resume), 21c3105 (launcher + 11 tests), 2f4f52a (default driver s1_run for all arms, 12 tests), 2a8ebac (job rounds -> check_run), 2d01cd9 (test; tests/test_launcher.py has 13 tests at this head — corrected 2026-12-18, t-2026-12-18-omega-collapse-tron-runtime; 19 after its launcher fixes).
 
 ## DeepSeek test B
 See notes/records.md (3x20r, 2 at once, dsB_2 killed at r4 and resumed; all CHECK ok; $0).
