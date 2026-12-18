@@ -91,6 +91,7 @@ def install(cfg):
         "emb_mem": memory._get_embedding,
         "emb_ret": retrieval._get_embedding,
         "TOTAL_ROUND": runner.TOTAL_ROUND,
+        "LLM_MAX_TOKENS": agents.LLM_MAX_TOKENS,
         "CONTINUE": (runner.CONTINUE_MODE, runner.EXTRA_ROUNDS),
         "models": (runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL),
     })
@@ -126,6 +127,8 @@ def install(cfg):
     gate.install(cfg, agents, llm_clients, memory, retrieval)   # gate.json counters (INTERFACES.md s6)
     if cfg.total_rounds is not None:
         runner.TOTAL_ROUND = int(cfg.total_rounds)
+    if getattr(cfg, "max_tokens", None) is not None:   # agents.py reads its own LLM_MAX_TOKENS name at call time
+        agents.LLM_MAX_TOKENS = int(cfg.max_tokens)
     if getattr(cfg, "resume", False):
         last = last_round(runner.OUTPUT_LOG)
         if last <= 0 or cfg.total_rounds is None or int(cfg.total_rounds) <= last:
@@ -153,6 +156,7 @@ def uninstall():
     memory._get_embedding = _ORIG["emb_mem"]
     retrieval._get_embedding = _ORIG["emb_ret"]
     runner.TOTAL_ROUND = _ORIG["TOTAL_ROUND"]
+    agents.LLM_MAX_TOKENS = _ORIG["LLM_MAX_TOKENS"]
     runner.CONTINUE_MODE, runner.EXTRA_ROUNDS = _ORIG["CONTINUE"]
     runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL = _ORIG["models"]
     _ORIG.clear()

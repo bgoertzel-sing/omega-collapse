@@ -37,6 +37,7 @@ class RunConfig:
     overwrite: bool = False      # S1 fix 2a: True = delete an existing out_dir first; False = refuse
     agent_models: Optional[tuple] = None         # (A, B, C) model ids; None = vendored gpt-4o-mini x3
     referee_model: Optional[str] = None          # None = vendored gpt-4o-mini
+    max_tokens: Optional[int] = None             # reply cap for agent turns (main + reaction); None = vendored LLM_MAX_TOKENS (200)
     embed_fn: Optional[Callable] = None          # text -> list[float]; None = vendored text-embedding-3-large
     extra: dict = field(default_factory=dict)
 
