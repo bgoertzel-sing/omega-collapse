@@ -49,3 +49,21 @@ Mapping note: I could not reopen the order file in this environment; rows A1-A5 
 | U2 | mem tests | test_first_always/second_under/over_limit/oom_drops_to_one/cgroup_parse | ok |
 | U3 | resume/driver tests | test_resume_flag_and_driver, test_every_arm_goes_through_s1_run, test_expected_rounds_arg | ok |
 Standing: no C, no ablations, no S2 runs/topics; PREREG/controller.py/scores.py unedited; no key in repo; never pushed.
+
+## Revision 2 (review 1)
+F1 fixed. Commit 92932e9 adds the evidence, following the convention the prior task used:
+- runs/{A_s2,B_s2,Dthin_s2,P_s2}/: flags.json, gate.json, judge.json, omega_run.json, transcripts and agent logs (rag_database excluded).
+- logs/ (per-run logs, the refused Dthin init log and the A relaunch log); queue.log, queue_notes.log, queue.nohup, queue_try1_dirfail.log and queue_try2_nogitpath.log.
+- parked/Dthin_s2_refused_init_0722/ (the 07:22 attempt that was refused at init: 0 records, no spend).
+- judge/: run.sh, run_ab.sh, runs_bdp/judge_log.jsonl, runs_ab/, judge.out and judge_ab.out, plus copies of the raw B_s2 judge files (score/ has the same files).
+- ledger/spend_ledger_snapshot_20261218.json: total_usd 51.743298. That is the 40.327698 start plus Dthin 2.938889, B 3.837451, P 2.192456, A 1.946634 and scoring 0.50017.
+- dsB_test/: jobs.json, launcher.log, launcher_resume.log, relaunch_resume.sh, test_launcher_1404.log, and runs/dsB_1..3 with their logs plus the dsB_2 resume log.
+- SHA256SUMS covers every file under results/s1_seed2 except RESULT_draft.md and SHA256SUMS itself.
+
+Start commits (from each run's flags.json): Dthin_s2 4111691 (bounded_stimulus true), B_s2 4111691, P_s2 2f4f52a, A_s2 2d01cd9. Dthin_s2/flags.json lists its agent wmtm dirs by host path. Dthin_s0 and Dthin_s1 in the reviewed prior task do the same; this is run metadata, not launcher code.
+
+Review notes, acknowledged and disclosed:
+- The launcher's USD cap check (launcher.py:133) applies only to driver s1_oa. The default s1_run driver skips it: s1_run costs $0 on the hive endpoint and has no ledger. The order says the cap covers "the whole queue", so this is a gap. I did not change it in this revision. The seed-2 spend was capped by seed2_queue.sh in code.
+- s1_run --resume refuses arm D (LazyD store), so the launcher cannot resume a killed memory-arm run. When a run is killed, check_run fails and the batch stops with exit 4. The remaining jobs run on the next invocation, which is how dsB_3 ran in the resume launch.
+- The worktree base is not current main. I merged the prior task's reviewed but unmerged branch 945bedd (merge commit 4111691) to get the seeds 0-1 runs and judge settings, so the diff against 666d024 includes the whole prior task.
+- The raw B_s2 judge files are in score/ and in judge/.
