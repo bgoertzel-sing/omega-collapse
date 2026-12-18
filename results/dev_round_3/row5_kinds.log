@@ -1,0 +1,44 @@
+== D2_s0 pairs 2384
+  kind:connect_clusters    n= 464 r=-0.105 pred=0.004±0.0265 real=0.0023±0.0726
+  kind:develop_neglected   n= 760 r=-0.064 pred=0.0096±0.0185 real=0.0009±0.0753
+  kind:far_recall          n= 476 r=-0.004 pred=0.0008±0.0272 real=0.0006±0.0733
+  kind:objection           n= 220 r=-0.133 pred=0.0085±0.0334 real=-0.0004±0.078
+  kind:predict             n= 372 r=-0.047 pred=0.0011±0.0345 real=-0.0069±0.0739
+  kind:revive_stale        n=  92 r=-0.123 pred=-0.0036±0.0519 real=-0.005±0.0702
+  need:closure             n= 596 r=-0.063 pred=0.0054±0.0276 real=-0.0001±0.0824
+  need:coherence           n= 596 r=0.009 pred=0.0068±0.0297 real=-0.0009±0.0686
+  need:novelty             n= 596 r=-0.058 pred=0.004±0.026 real=-0.0005±0.0585
+  need:uptake              n= 596 r=-0.124 pred=0.003±0.0297 real=-0.0003±0.0847
+== R_s0 pairs 2384
+  kind:connect_clusters    n= 452 r=-0.058 pred=-0.005±0.0275 real=-0.0046±0.0704
+  kind:develop_neglected   n= 440 r=-0.123 pred=0.0052±0.0236 real=0.0034±0.0722
+  kind:far_recall          n= 520 r=0.021 pred=-0.0004±0.0256 real=0.0015±0.0711
+  kind:objection           n= 464 r=-0.063 pred=0.0025±0.0273 real=0.0083±0.0705
+  kind:predict             n= 424 r=-0.05 pred=-0.0052±0.0302 real=-0.0131±0.0688
+  kind:revive_stale        n=  84 r=-0.101 pred=0.0174±0.0558 real=-0.0005±0.0792
+  need:closure             n= 596 r=-0.101 pred=-0.0007±0.0283 real=-0.0004±0.0714
+  need:coherence           n= 596 r=0.048 pred=-0.0008±0.031 real=-0.001±0.0726
+  need:novelty             n= 596 r=-0.042 pred=0.0014±0.0263 real=-0.0003±0.0577
+  need:uptake              n= 596 r=-0.078 pred=0.0004±0.0296 real=-0.001±0.0814
+== D2_s1 pairs 2384
+  kind:connect_clusters    n= 660 r=-0.069 pred=0.013±0.0232 real=0.0043±0.0702
+  kind:develop_neglected   n= 424 r=-0.033 pred=0.0028±0.0256 real=0.0±0.0703
+  kind:far_recall          n= 760 r=0.026 pred=0.0039±0.0247 real=-0.0013±0.0782
+  kind:objection           n= 136 r=0.114 pred=-0.0072±0.0515 real=-0.0268±0.0723
+  kind:predict             n= 124 r=-0.187 pred=-0.0165±0.0537 real=-0.021±0.0757
+  kind:revive_stale        n= 280 r=-0.025 pred=0.0117±0.0317 real=0.0101±0.0779
+  need:closure             n= 596 r=0.006 pred=0.0079±0.0321 real=-0.001±0.0872
+  need:coherence           n= 596 r=0.081 pred=0.0039±0.0313 real=-0.0007±0.0697
+  need:novelty             n= 596 r=-0.0 pred=0.0048±0.0288 real=-0.0005±0.0602
+  need:uptake              n= 596 r=-0.061 pred=0.0053±0.0299 real=-0.0004±0.0791
+== R_s1 pairs 2384
+  kind:connect_clusters    n= 420 r=0.018 pred=0.0049±0.0343 real=0.0032±0.069
+  kind:develop_neglected   n= 456 r=-0.053 pred=-0.0049±0.031 real=-0.0057±0.0732
+  kind:far_recall          n= 456 r=0.072 pred=0.0185±0.0312 real=0.0056±0.0722
+  kind:objection           n= 456 r=-0.061 pred=-0.0139±0.0312 real=-0.0084±0.0743
+  kind:predict             n= 444 r=-0.09 pred=0.0026±0.0253 real=0.0031±0.0695
+  kind:revive_stale        n= 152 r=0.093 pred=0.0197±0.0498 real=0.0021±0.0823
+  need:closure             n= 596 r=-0.048 pred=0.001±0.0316 real=-0.0006±0.0693
+  need:coherence           n= 596 r=0.083 pred=0.0016±0.0369 real=-0.0003±0.0715
+  need:novelty             n= 596 r=0.008 pred=0.0044±0.0301 real=-0.0001±0.0611
+  need:uptake              n= 596 r=0.008 pred=0.0032±0.0376 real=-0.0004±0.0863

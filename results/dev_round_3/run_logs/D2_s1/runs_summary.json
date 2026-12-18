@@ -1,0 +1,36 @@
+{
+ "D2_s1": {
+  "elapsed_s": 18218.0,
+  "peak_rss_kb": 1160852,
+  "controller_log": "d2/controller_log.jsonl",
+  "rounds": 200,
+  "s_per_round": 91.1,
+  "retries": 0,
+  "empty": 0,
+  "length_cut": 644,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 4943032,
+  "completion_tokens": 182800,
+  "llm_calls": 1314,
+  "gate": "ok",
+  "rounds_end_events": 199,
+  "decide_s_n": 600,
+  "decide_s_p50": 2.564,
+  "decide_s_p95": 4.335,
+  "decide_s_max": 8.299,
+  "dispositions": {
+   "blocked": 1,
+   "propose": 346,
+   "escalate": 253
+  },
+  "kinds": {
+   "None": 1,
+   "objection": 34,
+   "connect_clusters": 166,
+   "predict": 31,
+   "develop_neglected": 107,
+   "far_recall": 191,
+   "revive_stale": 70
+  }
+ }
+}
