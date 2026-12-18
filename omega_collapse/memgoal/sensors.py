@@ -27,6 +27,12 @@ class SensorParams:
                                   # "share" = fraction of the turn's atoms that are new
     rel_window: int = 30          # sensor-fix Do 3: >0 makes Novelty/Coherence raw relative to the median of the
                                   # run's previous rel_window raw readings of that need (0 = off)
+    clo_relative: bool = False    # dev-round-3 Do 2: Closure raw = aged open mass minus the median of the run's
+                                  # previous rel_window masses (as Novelty/Coherence), so a run's base rate of opens
+                                  # (live turns open 2-3x more than B) does not peg Closure (False = off)
+    upt_relative: bool = False    # dev-round-3 Do 2: Uptake raw = mean build cosine minus the median of the run's
+                                  # previous rel_window raws (as Novelty/Coherence), so a run's base paraphrase
+                                  # level (live LLM-extracted atoms build ~.8-.9 vs B) does not peg Uptake (False = off)
     closure_cap: int = 6          # sensor-fix Do 4: >0 = one open atom weighs nothing after this many turns (0 = off)
     open_unify: float = 0.80      # sensor-fix Do 4b: >0 = a new open atom at cos >= this to an atom already open is
                                   # a restatement and is not added again (0 = off). The comparison is against every
@@ -150,6 +156,8 @@ class NeedSensors:
         new = np.stack(new_atoms)
         build = [float(np.max(np.stack(a) @ new.T)) if a else 0.0 for a in others]
         raw = float(np.mean(build))
+        if self.p.upt_relative:
+            raw = self._relative(2, raw)
         return _unit(raw, self.p.upt_lo, self.p.upt_hi)
 
     def _closure(self, idx: int) -> float:
@@ -159,6 +167,8 @@ class NeedSensors:
         live = [o for o in self.s.open_atoms if idx - o.born <= self.p.max_age
                 and (self.p.closure_cap <= 0 or idx - o.born <= self.p.closure_cap)]
         mass = sum(min(1.0, (idx - o.born) / self.p.age_scale) for o in live)
+        if self.p.clo_relative:
+            mass = self._relative(3, mass)
         return 1.0 - _unit(mass, self.p.clo_lo, self.p.clo_hi)
 
     def _resolve(self, speaker: str, v: np.ndarray, idx: int) -> None:

@@ -57,7 +57,8 @@ def fit_params(base, wide_runs):
     sat1 = np.concatenate([np.asarray(r["sat"]) for r in wide_runs])
     raw = sat1[:, :3] * (2 * WIDE) - WIDE
     win = raw[:, 2] > -WIDE + 1e-9       # Uptake defined: a previous own move and others' turns since
-    mass = (1.0 - sat1[:, 3]) * CLO_WIDE
+    clo_lo_w = -CLO_WIDE if base.clo_relative else 0.0   # dev-round-3: relative Closure mass can be negative
+    mass = clo_lo_w + (1.0 - sat1[:, 3]) * (CLO_WIDE - clo_lo_w)
     lo = [np.percentile(raw[:, 0], 5), np.percentile(raw[:, 1], 5), np.percentile(raw[win, 2], 5)]
     hi = [np.percentile(raw[:, 0], 95), np.percentile(raw[:, 1], 95), np.percentile(raw[win, 2], 95)]
     params = dataclasses.replace(base, nov_lo=float(lo[0]), nov_hi=float(hi[0]), coh_lo=float(lo[1]),
@@ -94,7 +95,7 @@ def main(argv):
     os.makedirs(out, exist_ok=True)
     base = dataclasses.replace(SensorParams(), **over)
     wide = dataclasses.replace(base, nov_lo=-WIDE, nov_hi=WIDE, coh_lo=-WIDE, coh_hi=WIDE, upt_lo=-WIDE, upt_hi=WIDE,
-                               clo_lo=0.0, clo_hi=CLO_WIDE)
+                               clo_lo=-CLO_WIDE if base.clo_relative else 0.0, clo_hi=CLO_WIDE)
     s1 = [replay_run(cache, r, wide) for r in u.RUNS]
     params = fit_params(base, [r for r in s1 if r["run"] in calib])
     s2 = [replay_run(cache, r, params) for r in u.RUNS]
