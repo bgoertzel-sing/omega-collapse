@@ -1,0 +1,36 @@
+{
+ "arm": "D2",
+ "embedder": {
+  "embedded_now": 0,
+  "from_cache": 2255,
+  "name": null,
+  "revision": null,
+  "texts": 2255
+ },
+ "fire_share": {
+  "closure": 0.928125,
+  "coherence": 0.571875,
+  "novelty": 0.54375,
+  "uptake": 0.70625
+ },
+ "n_records": 320,
+ "n_turns": 320,
+ "off_topic_share": 0.04375,
+ "omega_run_sha256": "14fab663d7454c638dc8eb39b443305c81b072d3bdf98da50890c5029e927450",
+ "record": "one per turn: the speaker's level before the turn (levels), fired = level >= threshold, off_topic = drive_hook.off_topic_call (Coherence satisfaction 0), sat, level_after",
+ "source": "../dev1_runs/D2_s0",
+ "thresholds": {
+  "fire_if": "level >= threshold",
+  "path": "results/sensor_calib/thresholds.json",
+  "sha256": "f448cf449e8107be9822ef4baba5e0ae54aa22457cbc310c31efd74736fcbd61",
+  "threshold": {
+   "closure": 0.4708384053555571,
+   "coherence": 0.6824959577904716,
+   "novelty": 0.6510644955836223,
+   "uptake": 0.6407724737950964
+  }
+ },
+ "tool": "tools/health/replay_b.py",
+ "topic": "How do migratory birds find their way?",
+ "transcript_sha256": "5eacbbd08a3a5a68bc9dee9e51ee7796e46e2a33d1340ec29acd85d8d2ee223d"
+}
