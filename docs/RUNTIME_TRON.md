@@ -42,3 +42,17 @@ README command (L225-227), run with the runtime's `.venv/bin/python`. Output wen
 - **USD cap for every paid job.** The cap is applied based on `is_paid` (the job's `mock` field), not on the driver name, so a paid `s1_run` job that would go over the cap is refused. Mock jobs remain uncapped.
 - **Finding check_run.py.** It is looked up in this order: `--check-run`, then `$CHECK_RUN`, then `tools/launcher/check_run.py` in the repository. It is no longer looked up next to the caller's cwd.
 - **Tests.** RESULT.md test count corrected. 6 new tests: before the fix 4 failed and 15 passed; after it, 19 passed (`rt_a4fb.log`).
+
+## Capacity (A3, commit 95538be, evidence in `results/runtime_tron/a3/`)
+Setup: N concurrent 200-round 3-agent mock runs (v2_native, StubSensors, seed 7). Container cgroup memory.max is 10240 MB and the host has 4 CPUs. Samples come from `tools/rt_tools/memsample_cg.sh`.
+
+| N | wall s per run | peak cgroup anon MB | min MemAvailable MB | peak sum runner RSS MB | max load1 | OOM kills | digests = ref |
+|---|---|---|---|---|---|---|---|
+| 1 | 1724 | 5688 | 6088 | 839 | 10.69 | 0 | 1/1 |
+| 2 | 2085 / 2089 | 6595 | 5395 | 1682 | 12.64 | 0 | 2/2 |
+| 3 | 2724 / 2735 / 2737 | 7816 | 4891 | 2523 | 13.95 | 0 | 3/3 |
+
+- Each run costs about 0.9-1.1 GB of cgroup anon and about 0.84 GB of runner RSS.
+- The cgroup baseline of about 4.6 GB is other residents, not the runs.
+- **D2 count with 25% headroom: 2 concurrent runs.** The line is peak anon <= 0.75 x 10240 = 7680 MB. N=3 peaks at 7816 MB, 136 MB over the line, even though no OOM occurred.
+- CPU limits throughput: per-run wall time grows 1.21x at N=2 and 1.58x at N=3.
