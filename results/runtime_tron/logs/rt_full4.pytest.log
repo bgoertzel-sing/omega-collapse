@@ -1,0 +1,188 @@
+F....................................................................... [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 63%]
+..........F.................................F...F......F....F........... [ 85%]
+...........................................s......                       [100%]
+=================================== FAILURES ===================================
+___________________ test_dthin_output_byte_identical_to_base ___________________
+
+    def test_dthin_output_byte_identical_to_base():
+        """Acceptance 1: D-thin's outputs hash exactly as at the base commit (golden written before any arm R change)."""
+        import subprocess
+        import sys
+        golden = json.loads(G.GOLDEN.read_text())
+        assert golden["code_dirty_at_write"] is False
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+>       r = subprocess.run([sys.executable, str(G.HERE / "dthin_golden.py")], capture_output=True, text=True, env=env,
+                           cwd=str(G.ROOT), timeout=600)
+
+tests/test_arm_r.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.11/subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:1207: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:2060: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/hive/protomega/work/omega-collapse/repo/.ven...>
+endtime = 215195.601231215, orig_timeout = 600, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/hive/protomega/work/omega-collapse/repo/.venv/bin/python', '/hive/protomega/work/omega-collapse/wt-tron-runtime/tests/dthin_golden.py']' timed out after 600 seconds
+
+/usr/lib/python3.11/subprocess.py:1251: TimeoutExpired
+_________ test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds _________
+
+tmp_path = PosixPath('/hive/protomega/work/omega-collapse/ptmp/rt_full4/test_r_mock_first_20_rounds_sa0')
+
+    @pytest.mark.skipif(not V2_OK, reason="GoalChainer v2 runtime not on this host")
+    def test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds(tmp_path):
+        digests = []
+        for hs in ("0", "1"):
+            out = tmp_path / f"hs{hs}" / "run"
+>           r = _cli(out, "R", rounds=20, core="v2_native", env={"PYTHONHASHSEED": hs})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_s1_run_arms.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_s1_run_arms.py:49: in _cli
+    return subprocess.run(cmd, cwd=str(ROOT), env=e, capture_output=True, text=True, timeout=900)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:1207: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:2059: in _communicate
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/selectors.py:415: in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+signum = 15
+frame = <frame at 0x7f05520af940, file '/usr/lib/python3.11/selectors.py', line 416, code select>
+
+    def _on_term(signum, frame):                # clean stop: still write gate.json + flags.json (chat_stats)
+>       raise Terminated(f"signal {signum}")
+E       omega_harness.s1_run.main.<locals>.Terminated: signal 15
+
+omega_harness/s1_run.py:316: Terminated
+___________________ test_sensor_params_are_the_files_params ____________________
+
+    def test_sensor_params_are_the_files_params():
+        p, ref = DC.sensor_params()
+        raw = json.load(open(THR))["params"]
+        assert p == _file_params()
+>       assert p != SensorParams()                       # the committed file is not the defaults
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) != SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3))
+E        +  where SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = SensorParams()
+
+tests/test_sensor_wiring.py:63: AssertionError
+_______________ test_make_sensors_default_uses_the_files_params ________________
+
+tmp_path = PosixPath('/hive/protomega/work/omega-collapse/ptmp/rt_full4/test_make_sensors_default_uses0')
+
+    def test_make_sensors_default_uses_the_files_params(tmp_path):
+        """Fails if NeedSensors is built with SensorParams() while a thresholds file is present."""
+        v = HashEmbedder().embed([TOPIC])[0]
+        s = DC.make_sensors(None, v)
+>       assert isinstance(s, NeedSensors) and s.p == _file_params() and s.p != SensorParams()
+E       AssertionError: assert (True and SensorParams(....3, 0.3, 0.3)) == SensorParams(....3, 0.3, 0.3))
+E        +  where True = isinstance(<omega_collapse.memgoal.sensors.NeedSensors object at 0x7f0552f9ac90>, NeedSensors)
+E          != SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)))
+E         Omitting 21 identical items, use -vv to show and SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3))
+E        +  and   SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f0552f9ac90>.p
+E        +  and   SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = SensorParams()
+
+tests/test_sensor_wiring.py:96: AssertionError
+___________ test_lazy_r_default_wires_calibrated_sensors_end_to_end ____________
+
+tmp_path = PosixPath('/hive/protomega/work/omega-collapse/ptmp/rt_full4/test_lazy_r_default_wires_cali0')
+
+    def test_lazy_r_default_wires_calibrated_sensors_end_to_end(tmp_path):
+        """A real-shaped R run (vendored scaffold, mock LLM, reference core): dthin.LazyR with no sensors argument logs
+        D2's sensor records, one per utterance, and its metadata names the params, the file sha256 and the mock embedder."""
+        from simulation import llm_clients
+        from omega_harness.dthin import LazyR, drive_arm_config
+        from omega_harness.run import run
+        G.install_cue_chat(llm_clients)
+        out = tmp_path / "R_run"
+        lazy = LazyR(out, "mock-model", llm_factory=lambda m: _MeterMock(), seed=3, embedder_factory=HashEmbedder,
+                     memory_factory=lambda d, n: G.RecencyMemory(n), drive_config={"core": "reference"})
+        cfg, lazy = drive_arm_config("R", seed=3, topic=TOPIC, total_rounds=4, out_dir=str(out), lazy=lazy)
+        try:
+            run(cfg)
+            flags = lazy.run_flags()
+        finally:
+            lazy.close()
+        assert lazy.topic == TOPIC and isinstance(lazy.hook.sensors, NeedSensors)
+>       assert lazy.hook.sensors.p == _file_params() and lazy.hook.sensors.p != SensorParams()
+E       AssertionError: assert (SensorParams(....3, 0.3, 0.3)) == SensorParams(....3, 0.3, 0.3))
+E         
+E         Omitting 21 identical items, use -vv to show and SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) != SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)))
+E        +  where SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f0550cc2410>.p
+E        +    where <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f0550cc2410> = <omega_harness.drive_hook.DriveHook object at 0x7f0550cc3e10>.sensors
+E        +      where <omega_harness.drive_hook.DriveHook object at 0x7f0550cc3e10> = <omega_harness.dthin.LazyR object at 0x7f05520d6790>.hook
+E        +  and   SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = SensorParams()
+
+tests/test_sensor_wiring.py:224: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Fresh mode: randomly created 3 Agents, running 4 rounds...
+____________________ test_d2_mock_run_uses_the_files_params ____________________
+
+tmp_path = PosixPath('/hive/protomega/work/omega-collapse/ptmp/rt_full4/test_d2_mock_run_uses_the_file0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0552f48ed0>
+
+    @pytest.mark.skipif(not os.path.isdir(WMTM), reason="pinned WMTM checkout not on this host")
+    def test_d2_mock_run_uses_the_files_params(tmp_path, monkeypatch):
+        """mock_run (the 200-round mock's code path): calibrated params, metadata sha256 + params, mock embedder named;
+        a different thresholds file changes the params and the sha256 the records carry."""
+        monkeypatch.setenv("WMTM_PATH", WMTM)
+        r = DC.mock_run(2, str(tmp_path / "a"), 3, core_config={"core": "reference"})
+>       assert r["hook"].sensors.p == _file_params() and r["hook"].sensors.p != SensorParams()
+E       AssertionError: assert (SensorParams(....3, 0.3, 0.3)) == SensorParams(....3, 0.3, 0.3))
+E         
+E         Omitting 21 identical items, use -vv to show and SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) != SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)))
+E        +  where SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f055353cc10>.p
+E        +    where <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f055353cc10> = <omega_collapse.memgoal.drive_controller.DriveD2 object at 0x7f0550cc3590>.sensors
+E        +  and   SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = SensorParams()
+
+tests/test_sensor_wiring.py:312: AssertionError
+=============================== warnings summary ===============================
+tests/test_guard.py: 63 warnings
+  /hive/protomega/work/omega-collapse/wt-tron-runtime/vendor/semantic-collapse-replication/simulation/memory.py:71: UserWarning: [MemoryStore] skip indexing due to zero embedding.
+    warnings.warn("[MemoryStore] skip indexing due to zero embedding.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 10 durations =============================
+10455.02s call     tests/test_arm_r.py::test_dthin_output_byte_identical_to_base
+527.70s call     tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds
+266.90s call     tests/test_shared_contract.py::test_jsonl_only_leaves_prompts_unchanged
+264.35s call     tests/test_noop.py::test_hooks_off_is_byte_identical
+245.03s call     tests/test_shared_contract.py::test_collapse_mode_passes_hide_round
+240.80s call     tests/test_shared_contract.py::test_doc_provider_and_hook_end_to_end
+213.41s call     tests/test_sensor_wiring.py::test_lazy_r_default_wires_calibrated_sensors_end_to_end
+194.34s call     tests/test_arm_r.py::test_arm_d2_end_to_end_same_hook
+188.65s call     tests/test_bge_smoke.py::TestRealBgeArmC::test_arm_c_real_bge_10_rounds
+181.08s call     tests/test_arm_r.py::test_arm_r_end_to_end_wmtm_memory
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_wmtm_memory.py:90: sentence-transformers present on this host
+6 failed, 331 passed, 1 skipped, 63 warnings in 15477.06s (4:17:57)

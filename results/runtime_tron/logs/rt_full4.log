@@ -1,0 +1,42 @@
+HEAD=2581842e79bc7c388b05059605233756f5985e44 START=10:08:10
+PYTEST_RC=124 END=14:26:18
+____________________ test_d2_mock_run_uses_the_files_params ____________________
+
+tmp_path = PosixPath('/hive/protomega/work/omega-collapse/ptmp/rt_full4/test_d2_mock_run_uses_the_file0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0552f48ed0>
+
+    @pytest.mark.skipif(not os.path.isdir(WMTM), reason="pinned WMTM checkout not on this host")
+    def test_d2_mock_run_uses_the_files_params(tmp_path, monkeypatch):
+        """mock_run (the 200-round mock's code path): calibrated params, metadata sha256 + params, mock embedder named;
+        a different thresholds file changes the params and the sha256 the records carry."""
+        monkeypatch.setenv("WMTM_PATH", WMTM)
+        r = DC.mock_run(2, str(tmp_path / "a"), 3, core_config={"core": "reference"})
+>       assert r["hook"].sensors.p == _file_params() and r["hook"].sensors.p != SensorParams()
+E       AssertionError: assert (SensorParams(....3, 0.3, 0.3)) == SensorParams(....3, 0.3, 0.3))
+E         
+E         Omitting 21 identical items, use -vv to show and SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) != SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)))
+E        +  where SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f055353cc10>.p
+E        +    where <omega_collapse.memgoal.sensors.NeedSensors object at 0x7f055353cc10> = <omega_collapse.memgoal.drive_controller.DriveD2 object at 0x7f0550cc3590>.sensors
+E        +  and   SensorParams(unify_cos=0.9, region_cos=0.85, novelty_window=3, novelty_atom='share', rel_window=30, closure_cap=6, ope...upt_hi=0.7761874650915463, clo_lo=0.0, clo_hi=1.3333333333333308, rate=(0.1, 0.1, 0.1, 0.1), gain=(0.3, 0.3, 0.3, 0.3)) = SensorParams()
+
+tests/test_sensor_wiring.py:312: AssertionError
+=============================== warnings summary ===============================
+tests/test_guard.py: 63 warnings
+  /hive/protomega/work/omega-collapse/wt-tron-runtime/vendor/semantic-collapse-replication/simulation/memory.py:71: UserWarning: [MemoryStore] skip indexing due to zero embedding.
+    warnings.warn("[MemoryStore] skip indexing due to zero embedding.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 10 durations =============================
+10455.02s call     tests/test_arm_r.py::test_dthin_output_byte_identical_to_base
+527.70s call     tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds
+266.90s call     tests/test_shared_contract.py::test_jsonl_only_leaves_prompts_unchanged
+264.35s call     tests/test_noop.py::test_hooks_off_is_byte_identical
+245.03s call     tests/test_shared_contract.py::test_collapse_mode_passes_hide_round
+240.80s call     tests/test_shared_contract.py::test_doc_provider_and_hook_end_to_end
+213.41s call     tests/test_sensor_wiring.py::test_lazy_r_default_wires_calibrated_sensors_end_to_end
+194.34s call     tests/test_arm_r.py::test_arm_d2_end_to_end_same_hook
+188.65s call     tests/test_bge_smoke.py::TestRealBgeArmC::test_arm_c_real_bge_10_rounds
+181.08s call     tests/test_arm_r.py::test_arm_r_end_to_end_wmtm_memory
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_wmtm_memory.py:90: sentence-transformers present on this host
+6 failed, 331 passed, 1 skipped, 63 warnings in 15477.06s (4:17:57)
