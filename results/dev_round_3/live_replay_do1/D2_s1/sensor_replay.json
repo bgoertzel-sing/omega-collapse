@@ -1,0 +1,31 @@
+{
+ "arm": "D2",
+ "embedder": {
+  "texts_embedded_now": 3664
+ },
+ "fire_share": {
+  "closure": 0.8371335504885994,
+  "coherence": 0.5309446254071661,
+  "novelty": 0.4771986970684039,
+  "uptake": 0.5895765472312704
+ },
+ "input_path": "drive_hook.sensor_inputs(emb, stand-in ex(new=units.atoms(text)), None, text)",
+ "n_turns": 614,
+ "off_topic_share": 0.029315960912052116,
+ "omega_run_sha256": "724322ccebc6176cf052702d8ab88492bd429265dcb4ac9aedf0204c58273877",
+ "source": "../dev2_runs/D2_s1",
+ "thresholds": {
+  "fire_if": "level >= threshold",
+  "path": "results/sensor_calib/thresholds.json",
+  "sha256": "f448cf449e8107be9822ef4baba5e0ae54aa22457cbc310c31efd74736fcbd61",
+  "threshold": {
+   "closure": 0.4708384053555571,
+   "coherence": 0.6824959577904716,
+   "novelty": 0.6510644955836223,
+   "uptake": 0.6407724737950964
+  }
+ },
+ "tool": "tools/health/replay_live.py",
+ "topic": "How do migratory birds find their way?",
+ "transcript_sha256": "253b61be773761418508d8926555a6f18bb2802a26f25327d64c5a6262d98056"
+}
