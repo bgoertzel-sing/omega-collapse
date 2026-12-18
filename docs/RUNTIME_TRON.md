@@ -1,6 +1,6 @@
 # GoalChainer v2 runtime in the ProtomegaTron container
 
-Task t-2026-12-18-omega-collapse-tron-runtime. Container: 4 CPUs, cgroup memory.max 10737418240 B (10 GiB set; the order budgets 8 GiB, so headroom below is computed against 8 GiB), **no swap**. The container has no `ps`, `free` or `/usr/bin/time`, so memory comes from /proc and the cgroup (`tools/rt_tools/memsample_cg.sh`). /tmp is noexec, so TMPDIR points to a work directory.
+Task t-2026-12-18-omega-collapse-tron-runtime. Container: 4 CPUs, cgroup memory.max 10737418240 B (10 GiB is set, but the order budgets 8 GiB. All headroom figures below use the order's 8 GiB = 8192 MB as the basis), **no swap**. The container has no `ps`, `free` or `/usr/bin/time`, so memory comes from /proc and the cgroup (`tools/rt_tools/memsample_cg.sh`). /tmp is noexec, so TMPDIR points to a work directory.
 
 ## Install (outside the repository)
 
@@ -20,7 +20,7 @@ Container-specific steps:
 
 Companion example (`examples/motivation/cycle.py companion`): COMPANION_RC=0. Dispositions (`goalchainer show`, rt_a1_disp.txt): 01 escalate, 03 propose guide_breath, 07 hold, 08 hold. These match docs/motivation.md. Wall time and RSS were not measured because `/usr/bin/time` is missing.
 
-Use: `GC_V2_PYTHON=$RT/src/.venv/bin/python`, `WMTM_PATH=/hive/protomega/work/omega-collapse/deps/wmtm`, and run pytest with `env -u PYTHONPATH` and `--basetemp` off /tmp.
+Use: `GC_V2_PYTHON=$RT/src/.venv/bin/python`, `WMTM_PATH=/hive/protomega/work/omega-collapse/deps/wmtm`, and run pytest with `env -u PYTHONPATH` and `--basetemp` off /tmp. The full suite is `pytest tests tools/gc_spike tools/health`. Run the tool dirs too, because tools/gc_spike/test_gc_spike.py::test_runner_round_trip_and_hold is the only test that skips when the runtime is missing. Here it ran and passed (logs/rt_tools_*.pytest.log).
 
 ## 200-round 3-agent mock run (v2 native core)
 
@@ -46,13 +46,15 @@ README command (L225-227), run with the runtime's `.venv/bin/python`. Output wen
 ## Capacity (A3, commit 95538be, evidence in `results/runtime_tron/a3/`)
 Setup: N concurrent 200-round 3-agent mock runs (v2_native, StubSensors, seed 7). Container cgroup memory.max is 10240 MB and the host has 4 CPUs. Samples come from `tools/rt_tools/memsample_cg.sh`.
 
-| N | wall s per run | peak cgroup anon MB | min MemAvailable MB | peak sum runner RSS MB | max load1 | OOM kills | digests = ref |
-|---|---|---|---|---|---|---|---|
-| 1 | 1724 | 5688 | 6088 | 839 | 10.69 | 0 | 1/1 |
-| 2 | 2085 / 2089 | 6595 | 5395 | 1682 | 12.64 | 0 | 2/2 |
-| 3 | 2724 / 2735 / 2737 | 7816 | 4891 | 2523 | 13.95 | 0 | 3/3 |
+| N | wall s per run | peak cgroup anon MB | peak cgroup memory.current MB | min MemAvailable MB | peak sum runner RSS MB | max load1 | OOM kills | digests = ref |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1724 | 5688 | 8605 | 6088 | 839 | 10.69 | 0 | 1/1 |
+| 2 | 2085 / 2089 | 6595 | 9074 | 5395 | 1682 | 12.64 | 0 | 2/2 |
+| 3 | 2724 / 2735 / 2737 | 7816 | 10186 | 4891 | 2523 | 13.95 | 0 | 3/3 |
 
 - Each run costs about 0.9-1.1 GB of cgroup anon and about 0.84 GB of runner RSS.
 - The cgroup baseline of about 4.6 GB is other residents, not the runs.
-- **D2 count with 25% headroom: 2 concurrent runs.** The line is peak anon <= 0.75 x 10240 = 7680 MB. N=3 peaks at 7816 MB, 136 MB over the line, even though no OOM occurred.
+- **D2 count with 25% headroom: 1 concurrent run.** The basis is the order's 8 GiB budget, so the line is peak anon <= 0.75 x 8192 = 6144 MB. N=1 peaks at 5688 MB, which is under the line. N=2 peaks at 6595 MB, which is 451 MB over it.
+- memory.current includes page cache. At N=3 it reached 10186 of the 10240 MB that is actually set, so N=3 ran at the reclaim edge even though anon stayed at 7816 MB and no OOM occurred.
+- For information only, not the stated number: on the 10 GiB limit that is actually set, the same rule (0.75 x 10240 = 7680 MB) would give 2.
 - CPU limits throughput: per-run wall time grows 1.21x at N=2 and 1.58x at N=3.

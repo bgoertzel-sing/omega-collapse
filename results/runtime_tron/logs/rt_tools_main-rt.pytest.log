@@ -1,0 +1,37 @@
+........................................................................ [ 72%]
+..........................F                                              [100%]
+=================================== FAILURES ===================================
+____________________ test_frozen_files_unchanged_from_base _____________________
+
+    def test_frozen_files_unchanged_from_base():
+        try:
+            subprocess.run(["git", "cat-file", "-e", BASE], cwd=ROOT, check=True, capture_output=True)
+        except Exception:
+            pytest.skip("base commit not in this checkout")
+        r = subprocess.run(["git", "diff", "--stat", BASE, "--", *FROZEN], cwd=ROOT, capture_output=True, text=True)
+>       assert r.returncode == 0 and r.stdout == ""
+E       AssertionError: assert (0 == 0 and ' omega_colla...eletions(-)\n' == ''
+E        +  where 0 = CompletedProcess(args=['git', 'diff', '--stat', '63e75eb', '--', 'omega_collapse/memgoal/controller.py', 'omega_collap...ools/sensor_replay/reproduce.py     |  57 +++++++\n 8 files changed, 326 insertions(+), 202 deletions(-)\n', stderr='').returncode
+E         
+E         +  omega_collapse/memgoal/sensors.py    |  59 +++++--
+E         +  results/sensor_calib/SHA256SUMS      |   5 +-
+E         +  results/sensor_calib/report.json     | 287 ++++++++++++++++-------------------
+E         +  results/sensor_calib/reproduce.out   |   7 +
+E         +  results/sensor_calib/thresholds.json |  31 ++--
+E         +  tools/sensor_replay/calibrate.py     |  49 ++++--...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tools/health/test_logging.py:355: AssertionError
+============================= slowest 10 durations =============================
+14.03s call     tools/gc_spike/test_gc_spike.py::test_runner_round_trip_and_hold
+0.79s call     tools/health/test_logging.py::test_d2_controller_logging_changes_no_decision
+0.41s call     tools/health/test_logging.py::test_d2_controller_mock_run_logs_sensor_records_and_names_thresholds
+0.19s call     tools/health/test_logging.py::test_frozen_files_unchanged_from_base
+0.10s call     tools/health/test_logging.py::test_replay_b_writes_reader_format_and_matches_the_calibration_replay
+0.05s call     tools/health/test_health.py::test_committed_arm_r_mock_run
+0.05s call     tools/health/test_logging.py::test_drive_hook_logs_one_sensor_record_per_sensor_call[R]
+0.04s call     tools/health/test_logging.py::test_drive_hook_sensor_records_read_by_the_health_reader
+0.04s call     tools/health/test_health.py::test_whole_table_passes_on_a_healthy_run_and_writes_json
+0.03s call     tools/health/test_health.py::test_whole_table_without_b_is_not_a_pass
+1 failed, 98 passed in 17.20s
