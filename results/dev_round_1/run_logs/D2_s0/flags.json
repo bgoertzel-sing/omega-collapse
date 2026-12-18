@@ -1,7 +1,7 @@
 {
  "arm": "D2",
  "arm_label": "D2 (GoalChainer v2)",
- "builder": "<text len=80 sha256:77173e2851ef>",
+ "builder": "omega_harness.config.arm_config + omega_collapse.memgoal.drive_controller.LazyD2",
  "seed": 0,
  "topic": "How do migratory birds find their way?",
  "agent_models": [
