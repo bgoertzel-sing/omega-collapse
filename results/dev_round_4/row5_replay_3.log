@@ -1,0 +1,11 @@
+pooled {"n": 4752, "r_round3": 0.0014, "r_mean": 0.0425, "r_linear": 0.5118, "r_level_only": 0.4755}
+D2_s0 {"n": 1188, "r_round3": -0.0233, "r_mean": 0.0648, "r_linear": 0.5247, "r_level_only": 0.4937}
+D2_s1 {"n": 1188, "r_round3": 0.0314, "r_mean": 0.0453, "r_linear": 0.5154, "r_level_only": 0.4751}
+R_s0 {"n": 1188, "r_round3": 0.0214, "r_mean": 0.0409, "r_linear": 0.5143, "r_level_only": 0.468}
+R_s1 {"n": 1188, "r_round3": -0.0255, "r_mean": 0.0221, "r_linear": 0.4941, "r_level_only": 0.4666}
+kind:connect_clusters {"n": 1064, "r_round3": -0.0287, "r_mean": -0.0209, "r_linear": 0.5029, "r_level_only": 0.4404}
+kind:develop_neglected {"n": 952, "r_round3": -0.0379, "r_mean": 0.0234, "r_linear": 0.5459, "r_level_only": 0.4985}
+kind:far_recall {"n": 1224, "r_round3": 0.0067, "r_mean": 0.0934, "r_linear": 0.4997, "r_level_only": 0.4852}
+kind:objection {"n": 628, "r_round3": -0.0136, "r_mean": 0.0338, "r_linear": 0.5187, "r_level_only": 0.4783}
+kind:predict {"n": 628, "r_round3": 0.0116, "r_mean": 0.0875, "r_linear": 0.5192, "r_level_only": 0.4727}
+kind:revive_stale {"n": 256, "r_round3": -0.0026, "r_mean": 0.0789, "r_linear": 0.5045, "r_level_only": 0.4983}
