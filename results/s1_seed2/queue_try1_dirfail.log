@@ -1,0 +1,8 @@
+07:19:11 START Dthin_s2 arm=D ledger=40.327698 inflight_budgets=0 cap_arg=44.327698 anon=4634808320 oom=0 maxpar=2
+07:19:11 END Dthin_s2 rc=2 ledger=40.327698
+Traceback (most recent call last):
+  File "/hive/protomega/work/omega-collapse/s1_seed2/../wt-third-seed/results/s1_seed2/check_run.py", line 4, in <module>
+    g = json.load(open(os.path.join(d, "gate.json"))); f = json.load(open(os.path.join(d, "flags.json")))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/hive/protomega/work/omega-collapse/s1_seed2/runs/Dthin_s2/gate.json'
+07:19:11 CHECK FAILED Dthin_s2

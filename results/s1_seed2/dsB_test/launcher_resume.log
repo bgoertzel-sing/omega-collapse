@@ -1,0 +1,21 @@
+14:07:18 SKIP dsB_1: out exists (no re-runs; use --resume dsB_1)
+14:07:18 START dsB_2 pid=1071356 resume=True anon=5949353984 oom=0 max_par=2
+14:07:23 START dsB_3 pid=1071380 resume=False anon=6100070400 oom=0 max_par=2
+14:12:18 dsB_2 round=7/20 elapsed=300s
+14:12:18 dsB_3 round=3/20 elapsed=295s
+14:17:18 dsB_2 round=9/20 elapsed=600s
+14:17:18 dsB_3 round=5/20 elapsed=595s
+14:22:18 dsB_2 round=12/20 elapsed=900s
+14:22:18 dsB_3 round=7/20 elapsed=895s
+14:27:18 dsB_2 round=15/20 elapsed=1200s
+14:27:18 dsB_3 round=10/20 elapsed=1195s
+14:32:18 dsB_2 round=17/20 elapsed=1500s
+14:32:18 dsB_3 round=13/20 elapsed=1495s
+14:37:18 dsB_2 round=20/20 elapsed=1800s
+14:37:18 dsB_3 round=15/20 elapsed=1795s
+14:39:13 END dsB_2 rc=0 ledger=43.266587
+14:39:13 CHECK dsB_2 ok a-collapse/dsB_test/runs/dsB_2", "arm": "B", "ok": true, "bad": [], "start_commit": "2f4f52a2c527d37459119656a18f51e692141619+dirty", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+14:42:18 dsB_3 round=19/20 elapsed=2095s
+14:44:28 END dsB_3 rc=0 ledger=43.266587
+14:44:28 CHECK dsB_3 ok a-collapse/dsB_test/runs/dsB_3", "arm": "B", "ok": true, "bad": [], "start_commit": "2f4f52a2c527d37459119656a18f51e692141619+dirty", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+14:44:33 DONE rc=0 ledger=43.266587

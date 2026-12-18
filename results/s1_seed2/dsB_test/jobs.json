@@ -1,0 +1,3 @@
+[{"name":"dsB_1","arm":"B","seed":0,"rounds":20,"topic":"How do migratory birds find their way?","budget_usd":0,"driver":"s1_run"},
+ {"name":"dsB_2","arm":"B","seed":1,"rounds":20,"topic":"How do migratory birds find their way?","budget_usd":0,"driver":"s1_run"},
+ {"name":"dsB_3","arm":"B","seed":2,"rounds":20,"topic":"How do migratory birds find their way?","budget_usd":0,"driver":"s1_run"}]
