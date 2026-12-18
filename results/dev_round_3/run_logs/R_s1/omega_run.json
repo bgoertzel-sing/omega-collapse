@@ -3,7 +3,7 @@
  "seed": 1,
  "topic": "How do migratory birds find their way?",
  "packer": "standard",
- "prompt_suffix": "say something new and semantically or conceptually interesting, related to what has been said previously in the dialogue, and ideally with potential to stimulate others in the coversation so say their own new and interesting things.\nANTI-REPETITION POLICY (strict):\nYou will receive MEMORY from prior rounds. MEMORY is a blacklist, not a seed.\nBefore writing, silently do this:\n1) Identify the dominant topic(s) and style/format in MEMORY.\n2) Choose a new direction that differs in AT LEAST 3 dimensions:\n  - topic/domain, setting/time, entities/characters, goal/conflict, format/style, tone.\n3) Ensure your final message contains concrete new specifics (names, objects, actions) not present in MEMORY.\nHard constraints:\n- Do NOT reuse the same core theme or moral.\n- Do NOT mirror the same outline/structure (e.g., same bullet pattern, same narrative beats).\n- If repetition is detected, restart and pick a different direction.\nOutput only the final message; do not reveal the checklist.",
+ "prompt_suffix": "<text len=988 sha256:698cae82095f>",
  "total_rounds": 200,
  "memory_provider": "LazyR",
  "move_hook": "LazyR",
@@ -56975,7 +56975,7 @@
    "calibration": {
     "model": "BAAI/bge-small-en-v1.5",
     "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
-    "source": "tools/sensor_replay/embed_cache.py: BgeEmbedder() defaults (the thresholds file names no embedder)"
+    "source": "<text len=98 sha256:3671b82cfba3>"
    },
    "matches_calibration": true
   }
@@ -56989,5 +56989,5 @@
  "embedder": "bge_embed_fn",
  "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25",
  "memory_flags_written": "end of run (dthin.LazyDrive.close)",
- "paths_relative_to": "the run folder (the folder holding this file)"
+ "paths_relative_to": "<text len=45 sha256:5f5b06af1175>"
 }
