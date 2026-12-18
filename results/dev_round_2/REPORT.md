@@ -22,7 +22,7 @@ RSS per run (peak, GNU time "Maximum resident set size" in each run log work/dev
 
 Latency (flags.json elapsed_s / 200 rounds; / LLM calls): D2_s0 15277 s = 76.4 s/round, 12.1 s/call; R_s0 14110 s = 70.6, 11.7; D2_s1 15095 s = 75.5, 12.3; R_s1 8408 s = 42.0, 6.5 (R_s1 ran mostly alone after 03:59).
 
-## Health table per run (tools.health.table, B replay b_replay_nr rebuilt with thresholds f448cf449e81; source dev2_runs/health.log)
+## Health table per run (tools.health.table, B replay b_replay_nr rebuilt with thresholds f448cf449e81; committed results/dev_round_2/health/*_health.json, B replay results/dev_round_2/b_replay)
 
 | row | criterion | D2_s0 | R_s0 | D2_s1 | R_s1 |
 |---|---|---|---|---|---|
@@ -89,15 +89,15 @@ Skips:
 - tests/test_sensor_wiring.py:288: local bge-small files not on this host
 - tests/test_wmtm_memory.py:90: sentence-transformers present on this host
 
-## Self-check (status as of 06:47; all 4 runs finished)
+## Self-check (updated 08:57 after review 1; all 4 runs finished)
 
 | item | order wording (short) | status | evidence |
 |---|---|---|---|
 | A1 | "Offline check: on the B replay, row 2 passes with the new Closure params (before any LLM run)." | MET | b_replay_nr: row 2 PASS on B_s0..s2 (pegged 5/1/3 rounds, closure 0) before the 23:45 launch; offline round-1 D2/R re-run live_bstyle_nr (committed results/dev_round_2/live_bstyle_nr, tools/health/replay_b.py) PASS on all 4. Caveat (review 1): this is MET only vacuously. B passes the same way under the old thresholds, and live_bstyle_nr feeds the round-1 live transcripts through the B-style input path (only the turn's own questions), not the live open-agenda path. So it could not predict the live row-2 failure. Next round: gate the LLM runs on a replay of live logs through the live input path |
-| A2 | "Four 200-round runs complete with flags.json naming the start commit and the new thresholds sha256; health tables committed, none MISSING." | MET | D2_s0, R_s0, D2_s1, R_s1: 200 rounds, exit 0; flags.json start_commit = end_commit bfc1f34, sensor_thresholds_sha256 f448cf449e81; health tables (*.health_table.json) have no MISSING row (D2_s0 4P2F, R_s0 4P2F, D2_s1 5P1F, R_s1 4P2F) |
+| A2 | "Four 200-round runs complete with flags.json naming the start commit and the new thresholds sha256; health tables committed, none MISSING." | MET | D2_s0, R_s0, D2_s1, R_s1: 200 rounds, exit 0; flags.json start_commit = end_commit bfc1f34, sensor_thresholds_sha256 f448cf449e81; health tables committed in results/dev_round_2/health/*_health.json (d1bbc1c) have no MISSING row (D2_s0 4P2F, R_s0 4P2F, D2_s1 5P1F, R_s1 4P2F) |
 | A3 | "Each still-failing row has a cause with log evidence and a next change." | MET | rows 2 and 5 in REPORT.md section 'Still-failing rows' (row 2: live open agenda vs B's own-turn opens; row 5 follows from row 2) |
 | A4 | "The 4 stale tests pass, the full suite passes (name skips), and the committed logs hold numbers and ids only (context_items redacted)"; amended by answer 1 (08:04): "the full suite passes, except tests that fail the same way on main at your start commit, each shown failing on main with its log" | MET (amended wording) | the 4 stale tests pass (sensor tests 35p/4s); logs redacted (context_items wholesale, bfc1f34); full suite at bfc1f34: 315 passed, 5 skipped, 1 failed (dev2_runs/suite_bfc1f34.log). Exception: tests/test_s1_run_arms.py::test_r_mock_first_20_rounds_same_digest_under_two_hash_seeds fails on main 0009005 the same way (digest c47102fd... vs ea9a4fb0..., log work/dev2_runs/main_rmock.log); the two fresh runs under PYTHONHASHSEED 0 and 1 agree. Not fixed here: next-round item (find why digest differs: host, runtime or later R-path change, then regenerate mock or scope the check) |
-| A5 | "Everything is committed, and the result posts code and base refs." | MET | report, tables, redacted run_logs and scripts committed on hive/t-2026-12-17-omega-collapse-dev-round-2 (commit sha in the result post); code commits up to bfc1f34; base f69e4a4 = round-1 branch (round 1 not merged; contains main 0009005) |
+| A5 | "Everything is committed, and the result posts code and base refs." | MET | report, tables, health JSONs, B replay, live_bstyle_nr, redacted run_logs (round-1 logs re-redacted from raw, 5bc15c7) and scripts committed on hive/t-2026-12-17-omega-collapse-dev-round-2 (commit sha in the result post); code commits up to bfc1f34; base f69e4a4 = round-1 branch (round 1 not merged; contains main 0009005) |
 
 | U1 | "a row passes because its threshold was moved to the observed value of these runs (thresholds come from B only)" | MET (not triggered) | thresholds.json sha f448cf449e81 calibrated on the B replay only (b_replay_nr); not touched after the live runs; rows 2 and 5 still FAIL and are reported as failing |
 | U2 | "evaluation metrics (Vendi, interval distance, judge) are computed or looked at" | MET (not triggered) | no Vendi, interval or judge code run; health table and r5.py/cb.py/v2k.py read sensor and controller logs only |
@@ -111,7 +111,7 @@ Skips:
 | credit given for code or data used | yes | B transcripts results/s1_ds/transcripts/B_s* (repo); bge-small from the oc-sensor venv cache; WMTM 007ca489; goalchainer-v2 runtime |
 | no note or chat text in a repository | yes | scan of every string field in run_logs/*: no JSONL string has 4+ words; in the .json files the only multi-word strings are the topic, the placeholder "<host path, not recorded>" and the label "end of run (dthin.LazyDrive.close)" |
 | full test suite run | yes, 1 failure (pre-existing on main 0009005) | suite_bfc1f34.log: 1 failed (it also fails at base), 315 passed, 5 skipped (REPORT.md section 'Full test suite') |
-| report numbers from the final runs only | yes | all run numbers come from the 4 runs at bfc1f34 (flags.json, chat_stats.json, health tables); RSS from the GNU time lines in the run logs; runner RSS is reported for D2 only (from flags) |
+| report numbers from the final runs only | yes | all run numbers come from the 4 runs at bfc1f34 (flags.json, chat_stats.json, health tables); RSS from the GNU time lines in the run logs; peak RSS reported for all 4 runs; D2 agent-runner RSS from flags |
 
 ## Review 1 follow-up
 - F1: the round-1 run logs were re-redacted from the RAW logs (5bc15c7). The only changes are the R_s0/R_s1 context_items (2 and 3 strings, now hashed) and the D2 builder field (now kept). All other fields are structurally unchanged.
