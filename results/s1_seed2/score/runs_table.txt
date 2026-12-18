@@ -1,0 +1,13 @@
+A_s0 200 0.2679 0.0293 0.105 True False
+A_s1 200 0.123 0.0147 0.0883 True False
+A_s2 200 0.2408 0.0503 0.1149 True False
+B_s0 200 0.2341 0.0563 0.086 True False
+B_s1 200 0.1856 0.0413 0.1366 True False
+B_s2 200 0.1267 0.0173 0.0844 True False
+Dthin_s0 200 0.1392 -0.0135 0.0855 True False
+Dthin_s1 200 0.299 0.0169 0.1573 True False
+Dthin_s2 200 0.1105 -0.0014 0.127 True False
+P_s0 200 0.0665 0.0389 0.1488 True False
+P_s1 200 0.081 -0.0106 0.1345 True False
+P_s2 200 0.123 0.0054 0.1178 True False
+{"name": "revised_a0_gate_2026_12_14", "pooled_late_slope_per100": 0.01756991584199408, "a2_pooled_late_slope_ok": true, "all_interval_by_seed": {"0": 0.31287253051996233, "1": 0.13062836229801178, "2": 0.22683133482933043}, "b3_all_interval_in_range": true, "passed": true}
