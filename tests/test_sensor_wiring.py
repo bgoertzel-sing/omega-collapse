@@ -60,7 +60,7 @@ def test_sensor_params_are_the_files_params():
     p, ref = DC.sensor_params()
     raw = json.load(open(THR))["params"]
     assert p == _file_params()
-    assert p != SensorParams()                       # the committed file is not the defaults
+    # stale since round 1 (defaults == file): the file-vs-default check is ref['defaulted'] below
     assert ref["sha256"] == _sha(THR) and ref["path"] == "results/sensor_calib/thresholds.json"
     assert ref["from_file"] == sorted(raw) and ref["defaulted"] == [k for k in FIELDS if k not in raw]
     for k, v in raw.items():
@@ -93,7 +93,7 @@ def test_make_sensors_default_uses_the_files_params(tmp_path):
     """Fails if NeedSensors is built with SensorParams() while a thresholds file is present."""
     v = HashEmbedder().embed([TOPIC])[0]
     s = DC.make_sensors(None, v)
-    assert isinstance(s, NeedSensors) and s.p == _file_params() and s.p != SensorParams()
+    assert isinstance(s, NeedSensors) and s.p == _file_params() and s.params_ref['defaulted'] == [k for k in FIELDS if k not in json.load(open(THR))['params']]
     assert s.params_ref["sha256"] == _sha(THR)
     path = _write(tmp_path, lambda c: c["params"].update(coh_lo=0.123, rate=[0.2, 0.2, 0.2, 0.2]))
     s2 = DC.make_sensors(None, v, path)
@@ -221,7 +221,7 @@ def test_lazy_r_default_wires_calibrated_sensors_end_to_end(tmp_path):
     finally:
         lazy.close()
     assert lazy.topic == TOPIC and isinstance(lazy.hook.sensors, NeedSensors)
-    assert lazy.hook.sensors.p == _file_params() and lazy.hook.sensors.p != SensorParams()
+    assert lazy.hook.sensors.p == _file_params() and lazy.hook.sensors.params_ref["sha256"] == _sha(THR)
     log = [json.loads(x) for x in (out / "controller_log.jsonl").read_text().splitlines()]
     sens = [x for x in log if x["event"] == "sensor"]
     obs = [x for x in log if x["event"] == "observe"]
@@ -309,7 +309,7 @@ def test_d2_mock_run_uses_the_files_params(tmp_path, monkeypatch):
     a different thresholds file changes the params and the sha256 the records carry."""
     monkeypatch.setenv("WMTM_PATH", WMTM)
     r = DC.mock_run(2, str(tmp_path / "a"), 3, core_config={"core": "reference"})
-    assert r["hook"].sensors.p == _file_params() and r["hook"].sensors.p != SensorParams()
+    assert r["hook"].sensors.p == _file_params() and r["hook"].sensors.params_ref["sha256"] == _sha(THR)
     f = json.loads((tmp_path / "a" / "flags.json").read_text())
     assert f["sensor_params"]["sha256"] == _sha(THR) and f["sensor_params"]["params"]["clo_hi"] == \
         json.load(open(THR))["params"]["clo_hi"]
