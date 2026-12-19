@@ -1,8 +1,14 @@
 ## Summary
-(DRAFT - written after R_s1 finishes)
+Round 4 asked for three things: per-kind need-reduction effects for row 5, less off-topic output from R and D2 for row 6, and 4x200-round DeepSeek runs with a health table. All are done, plus two gated D2 reruns. Rows 1-4 pass on all 6 runs.
+
+Row 6 (off-topic): passes once the topic gate actually runs. The first D2 runs were ungated, which was my miss; fixed in a278eef. The gated reruns score .035 and .040 against the B level of .050. R passes on seed 1 (.044) and fails on seed 0 (.060), driven by objection moves, which the gate does not cover. Next change: tie objection targets to the topic.
+
+Row 5 (predicted vs realised need reduction): fails, r is about 0 live. Cause: the runtime (motivation.metta) replaces the declared prior with a running mean after the first sample, so a level-aware model cannot be expressed in the repo. In replay on the held-out half, a level-aware model reaches r=.51. Making it live needs a runtime change or the stateless core. That is a decision for the goal owner before S2.
+
+As the COS note asked, I added absolute sensor levels, cap-hit share and tokens; there was no refit. DeepSeek cost was $0. Everything is committed and not pushed.
 
 ## Range
-start cefed81 (main, round 3 merged) .. head TBD
+start cefed81 (main, round 3 merged) .. head = the commit adding REPORT.md (see the hive result)
 
 ## Do4: runs
 All at 558f1de (thresholds 68bbfee20869, WMTM 007ca489), DeepSeek deepseek-v4-flash-0731 on the hive endpoint, pilot topic, bge, max_output_tokens 512 (flags.json), 3 at once (queue.sh -P3), 200 rounds. Output in work/dev4_runs/do3/<run>. No OpenAI calls and no results/s1_oa*.
@@ -66,8 +72,8 @@ Next change: a level-aware expectation needs a runtime change (outside the repo)
 - A2 done: R per-kind off-topic on all 4 round-3 logs e1c1336 (23:49), tercile 8619770, change ff04580/e3138ff (gate cut .45), impl replay 558f1de (00:49, 0 mismatches), all before 00:52.
 - A3 done: 4x200 at 558f1de (D2_s0, R_s0, D2_s1, R_s1) plus the gated D2 reruns D2g_s0/s1 at a278eef (200 rounds each). Every flags.json has start_commit, sensor_thresholds_sha256 68bbfee20869 and max_output_tokens 512. Health tables for all 6 runs: 6 rows each, 0 MISSING. runs_summary.json covers 6 runs with peak RSS (9f865fd + 4f7462a). The ungated D2_s0/s1 are kept and disclosed.
 - A4 done: rows 1-4 pass on all 6 runs. Row 5 fails on 5 of 6 (only D2_s0 is +.037, which is about 0). Cause: in v2_native, runtime motivation.metta replaces the prior with a running mean. Evidence: replay 3 (level-linear .51 held-out). Next: a runtime change or the stateless core; the goal owner decides. Row 6: ungated D2 FAIL .075/.051 and R_s0 FAIL .060; cause: the gate was not wired into DriveD2 (drive_controller.py:242). Fix a278eef; the gated D2g_s0/s1 PASS .035/.040 (gate check 66/66 and 154/154, 0 below). R_s1 PASS .044. R_s0 fails at .060, driven by objection (ungated, 16/113). Next change: topic-tie objection targets.
-- A5 done (re-run at head before posting): full suite 338 passed / 4 skipped (bge-small x4, named in log); R-mock 20-round digest test passes against committed results/arm_cli/r_mock_200_seed7, so no regen. Logs hold ids, numbers and hashes only (redacted run_logs).
-- A6 TODO: all committed; range cefed81..HEAD.
+- A5 done: full suite at d45c772 (suite_head_d45c772.log): 338 passed, 4 skipped. The skips are all bge-small not installed or not local (test_bge_smoke.py:27, test_sensor_wiring.py:264 x2, :288). The R-mock 20-round digest test passes against the committed results/arm_cli/r_mock_200_seed7. Logs give only run ids and hashes; run_logs are redacted, and the secret scan found nothing. After d45c772 only this report and the suite log changed.
+- A6 done: every cited artifact is committed. Range cefed81..HEAD, where HEAD is the commit that adds this report as REPORT.md (hash given in the hive result). Branch hive/t-2026-12-18-omega-collapse-dev-round-4, NOT pushed.
 - U1 done: no threshold or effect fit on round-4 runs (B-only thresholds; fits on round-3 learn half only).
 - U2 done: no Vendi/interval/judge metrics computed.
 - U3 done: pilot topic only (flags.json topic), DeepSeek only, no OpenAI, no s1_oa*.
