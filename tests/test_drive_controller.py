@@ -200,3 +200,23 @@ def test_bad_sensor_levels_give_counted_failed_turn(tmp_path):
     r = mock_run(2, str(tmp_path / "bad"), 3, core_config={"core": "reference"}, sensors=Bad())
     ada = [x for x in r["hook"].log if x["event"] == "move" and x["agent"] == "ada"]
     assert ada and all(x["disposition"] == "failed" and "shape" in x["error"] for x in ada)
+
+
+def test_d2_topic_gate_wired_like_drivehook():
+    """dev-round-4 Do5 fix: DriveD2 builds its own Drives, so it must set the same topic gate as DriveHook
+    (e3138ff wired it only there, and D2_s0/D2_s1 ran ungated). Gate only with a topic and the bge-small embedder."""
+    from omega_collapse.memgoal.drive_controller import DriveD2
+    from omega_collapse.memgoal.embed import HashEmbedder
+    from omega_harness.drive_hook import TOPIC_GATE_EMBEDDER
+
+    class FakeBge(HashEmbedder):
+        name = TOPIC_GATE_EMBEDDER
+    import types
+    x = types.SimpleNamespace(agenda=[])   # DriveD2 only snapshots extractor.agenda at init
+    agents = ["A", "B"]
+    d = DriveD2(agents, FakeBge(), x, core_config={"core": "reference"}, topic="living compass")
+    assert d.topic_gate and all(d.drives[a].targets.topic_sim is not None for a in agents)
+    sim = d.drives["A"].targets.topic_sim
+    assert abs(sim("living compass") - 1.0) < 1e-5
+    h = DriveD2(agents, HashEmbedder(), x, core_config={"core": "reference"}, topic="living compass")
+    assert not h.topic_gate and all(h.drives[a].targets.topic_sim is None for a in agents)
