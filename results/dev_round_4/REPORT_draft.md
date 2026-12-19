@@ -44,7 +44,26 @@ Dispositions: D2_s0 propose 361 / escalate 238 / blocked 1; D2_s1 propose 338 / 
 Kinds, whole run (controller_log, mk_summary; equal to health row-3 whole_run_counts; row 3 itself scores rounds 101-200 only, 300 moves): D2_s0 objection 199, develop_neglected 154, connect_clusters 106, far_recall 64, predict 43, revive_stale 33. D2_s1 develop_neglected 208, connect_clusters 123, predict 102, far_recall 76, objection 52, revive_stale 38. R_s0 far_recall 136, objection 111, connect_clusters 111, develop_neglected 109, predict 102, revive_stale 30.
 Latency: D2 decide_s p50/p95/max 1.65/2.71/8.60 s (s0), 1.64/2.76/8.31 s (s1); R has no decide_s (drive_controller only). s/round 92-98 with 3 at once.
 
-TODO: row 5 cause (runtime running mean, ANSWER 1 wording); Self-check A1-A6 U1-U3.
+### Row 5: predicted vs realised need reduction
+(a) Live r per run (health row 5, n=2384 each): D2_s0 +.037 PASS, R_s0 -.031, D2_s1 -.021, R_s1 -.009 FAIL. All four are close to 0.
+(b) Replays, all reported (held-out half; the fit used only the learning half, committed before fitting):
+- Replay 1 (9f56b2a, run split db88844): per-(kind,need) mean table, held-out r .0026 vs round-3 predictor .0106 (n=4768). No gain.
+- Replay 2 (f1449ce, same split): per-(kind,need) linear on need level at move time, r .4955; level alone .4758.
+- Replay 3 (401d8a6, split v2 e0be12b = rounds 1-100 learn / 101-200 held out in EACH log, per the order's wording; supersedes db88844): round-3 r .0014, kind mean .0425, kind-linear-on-level .5118, level alone .4755 (n=4752; per run .494-.525).
+Disclosure: almost all the replay gain comes from the need level at move time, not from the move kind (level alone .4755 of .5118). The kind-only mean table adds little (.0425). Replays 1-2 used the superseded per-run split; I list them because every replay is reported.
+(c) Cause of the live failure: D2 runs on the v2_native core. In the runtime's motivation.metta the per-need expectation becomes a running mean of samples after the first sample, replacing the declared prior (omega_d2.metta gc-need-expectation, lines 57-80). So a level-aware model cannot be carried in the priors, and the live prediction stays a level-blind mean (r ~0). The runtime sits outside this repo and is not editable under this order; cos ANSWER 1 (23:47) kept D2 on v2_native (no v2_stateless).
+Next change: a level-aware expectation needs a runtime change (outside the repo) or the stateless core; decision for the goal owner before S2.
+
+## Self-check (DRAFT; finalise after D2g_s0/s1)
+- A1 done: split committed db88844 (23:23), superseded by split v2 e0be12b (23:42) per the order's 'learning half of each log'; fits 9f56b2a/f1449ce/401d8a6 come after their split; held-out replay 3 401d8a6 (23:43) is before the first LLM run (pilot_R_s9, 00:52).
+- A2 done: R per-kind off-topic on all 4 round-3 logs e1c1336 (23:49), tercile 8619770, change ff04580/e3138ff (gate cut .45), impl replay 558f1de (00:49, 0 mismatches), all before 00:52.
+- A3 TODO: 4x200 at 558f1de done (flags.json start_commit, sensor_thresholds_sha256, max_output_tokens 512); health tables D2_s0,R_s0,D2_s1,R_s1: 6 rows each, 0 MISSING; runs_summary peak RSS 9f865fd. D2 ungated, disclosed; gated D2g reruns pending.
+- A4: rows 1-4 pass; row 5 fails on 3/4 (cause: v2_native running mean, next: runtime change or stateless core, goal-owner decision); row 6 fails on 3/4 (cause: D2 gate not wired, objection not gated; fix a278eef; D2g evidence pending).
+- A5 done (re-run at head before posting): full suite 338 passed / 4 skipped (bge-small x4, named in log); R-mock 20-round digest test passes against committed results/arm_cli/r_mock_200_seed7, so no regen. Logs hold ids, numbers and hashes only (redacted run_logs).
+- A6 TODO: all committed; range cefed81..HEAD.
+- U1 done: no threshold or effect fit on round-4 runs (B-only thresholds; fits on round-3 learn half only).
+- U2 done: no Vendi/interval/judge metrics computed.
+- U3 done: pilot topic only (flags.json topic), DeepSeek only, no OpenAI, no s1_oa*.
 
 ### Row 6 by move kind (do5_row6_by_kind.json; same attribution as round-3 row6_offtopic_by_kind.py: a reading goes to that agent's latest move)
 Totals equal health row 6: D2_s0 46/610, D2_s1 32/626, R_s0 37/612.
