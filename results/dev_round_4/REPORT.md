@@ -3,7 +3,7 @@ Round 4 asked for three things: per-kind need-reduction effects for row 5, less 
 
 Row 6 (off-topic): passes once the topic gate actually runs. The first D2 runs were ungated, which was my miss; fixed in a278eef. The gated reruns score .035 and .040 against the B level of .050. R passes on seed 1 (.044) and fails on seed 0 (.060), driven by objection moves, which the gate does not cover. Next change: tie objection targets to the topic.
 
-Row 5 (predicted vs realised need reduction): fails, r is about 0 live. Cause: the runtime (motivation.metta) replaces the declared prior with a running mean after the first sample, so a level-aware model cannot be expressed in the repo. In replay on the held-out half, a level-aware model reaches r=.51. Making it live needs a runtime change or the stateless core. That is a decision for the goal owner before S2.
+Row 5 (predicted vs realised need reduction): fails on 5 of 6 runs; the one pass (D2_s0, r=.037) is about 0, so live r is about 0 everywhere. Cause: the runtime (motivation.metta) replaces the declared prior with a running mean after the first sample, so a level-aware model cannot be expressed in the repo. In replay on the held-out half, a level-aware model reaches r=.51. Making it live needs a runtime change or the stateless core. That is a decision for the goal owner before S2.
 
 As the COS note asked, I added absolute sensor levels, cap-hit share and tokens; there was no refit. DeepSeek cost was $0. Everything is committed and not pushed.
 
