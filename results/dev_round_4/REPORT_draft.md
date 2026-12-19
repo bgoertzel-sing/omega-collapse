@@ -12,22 +12,22 @@ All at 558f1de (thresholds 68bbfee20869, WMTM 007ca489), DeepSeek deepseek-v4-fl
 | D2_s0 | 200 | 5:07:47 | 92.3 | 1417 MB | 1220 | 5120134 / 311718 | 225 (0.184) |
 | R_s0 | 200 | 5:12:12 | 93.7 | 1297 MB | 1224 | 5182078 / 302438 | 173 (0.141) |
 | D2_s1 | 200 | 5:24:51 | 97.5 | 1437 MB | 1252 | 5338629 / 336972 | 311 (0.248) |
-| R_s1 | running | | | | | | |
+| R_s1 | 200 | 3:54:33 | 70.4 | 1412 MB | 1322 | 5771096 / 343771 | 255 (0.193) |
 
 Peak RSS is from the GNU time line in each run log (kB/1024). All finished runs: exit 0, 0 retries, 0 empty replies, no tracebacks, start=end commit 558f1de. Cost $0 (S1-DS endpoint, s1_run.py:35). Tokens incl. extractor: D2_s0 6.39M, R_s0 6.45M, D2_s1 6.68M (do3/cap_tokens_3runs.json).
-Cap-hit (finish_reason=length) is a run total only: hive_endpoint.py:66 counts it in aggregate, no per-call record, so no split by round band. Round 3 at 200 tokens was ~49%; at 512 it is 14-25%.
+Cap-hit (finish_reason=length) is a run total only: hive_endpoint.py:66 counts it in aggregate, no per-call record, so no split by round band. Round 3 at 200 tokens was ~49%; at 512 it is 14-25% (R_s1 19%).
 
 ## Do5: 6 rows
 Health table at 68bbfee20869 vs B replay (B row 6: 137/2725 = .0503; B replay md5-identical to round 3).
 
 | row | D2_s0 | R_s0 | D2_s1 | R_s1 |
 |---|---|---|---|---|
-| 1 fire share 20-80% | PASS (.50 on B, trivial) | PASS | PASS | |
-| 2 pegged <=30 rounds | PASS (3) | PASS (1) | PASS (1) | |
-| 3 kind entropy >=1.5 bits | PASS 2.005 | PASS 2.530 | PASS 2.215 | |
-| 4 top target share <=10% | PASS .013 | PASS .013 | PASS .010 | |
-| 5 predicted vs realised r>0 | PASS .037 (n=2384) | FAIL -.031 | FAIL -.021 | |
-| 6 off-topic <= B (.050) | FAIL .075 (n=610) | FAIL .060 (612) | FAIL .051 (626) | |
+| 1 fire share 20-80% | PASS (.50 on B, trivial) | PASS | PASS | PASS |
+| 2 pegged <=30 rounds | PASS (3) | PASS (1) | PASS (1) | PASS (1) |
+| 3 kind entropy >=1.5 bits | PASS 2.005 | PASS 2.530 | PASS 2.215 | PASS 2.533 |
+| 4 top target share <=10% | PASS .013 | PASS .013 | PASS .010 | PASS .013 |
+| 5 predicted vs realised r>0 | PASS .037 (n=2384) | FAIL -.031 | FAIL -.021 | FAIL -.009 (n=2384) |
+| 6 off-topic <= B (.050) | FAIL .075 (n=610) | FAIL .060 (612) | FAIL .051 (626) | PASS .044 (n=661) |
 
 ### Absolute sensor levels (info only, beside rows 1-2; live controller_log, no refit)
 p10/p50/p90, then share >= old abs threshold vs share fired live:
@@ -36,6 +36,7 @@ p10/p50/p90, then share >= old abs threshold vs share fired live:
 | D2_s0 | .58/.65/.73 .49v.49 | .58/.69/.79 .53v.52 | .54/.65/.77 .53v.50 | .45/.57/.73 .85v.51 |
 | R_s0 | .58/.64/.71 .44v.44 | .59/.69/.79 .54v.52 | .54/.66/.77 .57v.53 | .46/.57/.73 .87v.50 |
 | D2_s1 | .59/.64/.70 .42v.42 | .61/.69/.78 .55v.54 | .53/.63/.74 .48v.43 | .45/.56/.74 .84v.49 |
+| R_s1 | .58/.64/.71 .42v.42 | .60/.69/.78 .55v.52 | .53/.63/.73 .43v.39 | .45/.57/.75 .81v.52 |
 Threshold shift live B-only minus old abs (abs/threshold_shift.json): closure +.098, uptake +.009, coherence +.004, novelty .000.
 
 
@@ -43,7 +44,7 @@ Dispositions: D2_s0 propose 361 / escalate 238 / blocked 1; D2_s1 propose 338 / 
 Kinds, whole run (controller_log, mk_summary; equal to health row-3 whole_run_counts; row 3 itself scores rounds 101-200 only, 300 moves): D2_s0 objection 199, develop_neglected 154, connect_clusters 106, far_recall 64, predict 43, revive_stale 33. D2_s1 develop_neglected 208, connect_clusters 123, predict 102, far_recall 76, objection 52, revive_stale 38. R_s0 far_recall 136, objection 111, connect_clusters 111, develop_neglected 109, predict 102, revive_stale 30.
 Latency: D2 decide_s p50/p95/max 1.65/2.71/8.60 s (s0), 1.64/2.76/8.31 s (s1); R has no decide_s (drive_controller only). s/round 92-98 with 3 at once.
 
-TODO: R_s1 column; row 5 cause (runtime running mean, ANSWER 1 wording); Self-check A1-A6 U1-U3.
+TODO: row 5 cause (runtime running mean, ANSWER 1 wording); Self-check A1-A6 U1-U3.
 
 ### Row 6 by move kind (do5_row6_by_kind.json; same attribution as round-3 row6_offtopic_by_kind.py: a reading goes to that agent's latest move)
 Totals equal health row 6: D2_s0 46/610, D2_s1 32/626, R_s0 37/612.
