@@ -1,0 +1,218 @@
+{
+ "terciles": [
+  0.45235095421473187,
+  0.546835422515869
+ ],
+ "cells": {
+  "D2|all|high": {
+   "off": 13,
+   "n": 482,
+   "rate": 0.027
+  },
+  "D2|all|low": {
+   "off": 26,
+   "n": 308,
+   "rate": 0.0844
+  },
+  "D2|all|mid": {
+   "off": 21,
+   "n": 408,
+   "rate": 0.0515
+  },
+  "D2|connect_clusters|high": {
+   "off": 1,
+   "n": 81,
+   "rate": 0.0123
+  },
+  "D2|connect_clusters|low": {
+   "off": 8,
+   "n": 44,
+   "rate": 0.1818
+  },
+  "D2|connect_clusters|mid": {
+   "off": 8,
+   "n": 159,
+   "rate": 0.0503
+  },
+  "D2|develop_neglected|high": {
+   "off": 0,
+   "n": 41,
+   "rate": 0.0
+  },
+  "D2|develop_neglected|low": {
+   "off": 11,
+   "n": 142,
+   "rate": 0.0775
+  },
+  "D2|develop_neglected|mid": {
+   "off": 5,
+   "n": 114,
+   "rate": 0.0439
+  },
+  "D2|far_recall|high": {
+   "off": 11,
+   "n": 300,
+   "rate": 0.0367
+  },
+  "D2|far_recall|low": {
+   "off": 0,
+   "n": 6,
+   "rate": 0.0
+  },
+  "D2|far_recall|mid": {
+   "off": 0,
+   "n": 5,
+   "rate": 0.0
+  },
+  "D2|objection|high": {
+   "off": 1,
+   "n": 11,
+   "rate": 0.0909
+  },
+  "D2|objection|low": {
+   "off": 1,
+   "n": 35,
+   "rate": 0.0286
+  },
+  "D2|objection|mid": {
+   "off": 3,
+   "n": 43,
+   "rate": 0.0698
+  },
+  "D2|predict|high": {
+   "off": 0,
+   "n": 14,
+   "rate": 0.0
+  },
+  "D2|predict|low": {
+   "off": 6,
+   "n": 67,
+   "rate": 0.0896
+  },
+  "D2|predict|mid": {
+   "off": 5,
+   "n": 43,
+   "rate": 0.1163
+  },
+  "D2|revive_stale|high": {
+   "off": 0,
+   "n": 35,
+   "rate": 0.0
+  },
+  "D2|revive_stale|low": {
+   "off": 0,
+   "n": 14,
+   "rate": 0.0
+  },
+  "D2|revive_stale|mid": {
+   "off": 0,
+   "n": 44,
+   "rate": 0.0
+  },
+  "R_|all|high": {
+   "off": 2,
+   "n": 317,
+   "rate": 0.0063
+  },
+  "R_|all|low": {
+   "off": 68,
+   "n": 491,
+   "rate": 0.1385
+  },
+  "R_|all|mid": {
+   "off": 21,
+   "n": 390,
+   "rate": 0.0538
+  },
+  "R_|connect_clusters|high": {
+   "off": 1,
+   "n": 55,
+   "rate": 0.0182
+  },
+  "R_|connect_clusters|low": {
+   "off": 12,
+   "n": 61,
+   "rate": 0.1967
+  },
+  "R_|connect_clusters|mid": {
+   "off": 5,
+   "n": 103,
+   "rate": 0.0485
+  },
+  "R_|develop_neglected|high": {
+   "off": 0,
+   "n": 23,
+   "rate": 0.0
+  },
+  "R_|develop_neglected|low": {
+   "off": 10,
+   "n": 133,
+   "rate": 0.0752
+  },
+  "R_|develop_neglected|mid": {
+   "off": 3,
+   "n": 70,
+   "rate": 0.0429
+  },
+  "R_|far_recall|high": {
+   "off": 1,
+   "n": 166,
+   "rate": 0.006
+  },
+  "R_|far_recall|low": {
+   "off": 0,
+   "n": 14,
+   "rate": 0.0
+  },
+  "R_|far_recall|mid": {
+   "off": 2,
+   "n": 66,
+   "rate": 0.0303
+  },
+  "R_|objection|high": {
+   "off": 0,
+   "n": 28,
+   "rate": 0.0
+  },
+  "R_|objection|low": {
+   "off": 16,
+   "n": 142,
+   "rate": 0.1127
+  },
+  "R_|objection|mid": {
+   "off": 3,
+   "n": 60,
+   "rate": 0.05
+  },
+  "R_|predict|high": {
+   "off": 0,
+   "n": 27,
+   "rate": 0.0
+  },
+  "R_|predict|low": {
+   "off": 27,
+   "n": 129,
+   "rate": 0.2093
+  },
+  "R_|predict|mid": {
+   "off": 4,
+   "n": 61,
+   "rate": 0.0656
+  },
+  "R_|revive_stale|high": {
+   "off": 0,
+   "n": 18,
+   "rate": 0.0
+  },
+  "R_|revive_stale|low": {
+   "off": 3,
+   "n": 12,
+   "rate": 0.25
+  },
+  "R_|revive_stale|mid": {
+   "off": 4,
+   "n": 30,
+   "rate": 0.1333
+  }
+ }
+}

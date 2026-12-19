@@ -1,0 +1,13 @@
+pooled {"n": 4768, "r_round3": 0.0106, "r_linear": 0.4955, "r_level_only": 0.4758}
+D2_s1 {"n": 2384, "r_round3": 0.0054, "r_linear": 0.4924, "r_level_only": 0.464}
+R_s1 {"n": 2384, "r_round3": 0.0157, "r_linear": 0.4988, "r_level_only": 0.4895}
+kind:connect_clusters {"n": 1080, "r_round3": -0.0253, "r_linear": 0.4958, "r_level_only": 0.4414}
+kind:develop_neglected {"n": 880, "r_round3": -0.0385, "r_linear": 0.5156, "r_level_only": 0.4753}
+kind:far_recall {"n": 1216, "r_round3": 0.0541, "r_linear": 0.4942, "r_level_only": 0.4845}
+kind:objection {"n": 592, "r_round3": -0.012, "r_linear": 0.4832, "r_level_only": 0.4452}
+kind:predict {"n": 568, "r_round3": -0.0853, "r_linear": 0.4827, "r_level_only": 0.4717}
+kind:revive_stale {"n": 432, "r_round3": 0.0255, "r_linear": 0.5379, "r_level_only": 0.5627}
+need:closure {"n": 1192, "r_round3": -0.0177, "r_linear": 0.4628, "r_level_only": 0.4662}
+need:coherence {"n": 1192, "r_round3": 0.0819, "r_linear": 0.4239, "r_level_only": 0.4807}
+need:novelty {"n": 1192, "r_round3": 0.0043, "r_linear": 0.5966, "r_level_only": 0.5918}
+need:uptake {"n": 1192, "r_round3": -0.0211, "r_linear": 0.5154, "r_level_only": 0.5178}

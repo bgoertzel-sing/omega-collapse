@@ -241,6 +241,19 @@ class DriveD2:
         self.core = core or DR.make_core(dict(core_config or {"core": "v2_native"}))
         self.drives = {a: DR.Drive(a, self.core, explore_rate=explore_rate, seed=seed, cooldown=cooldown)
                        for a in self.agents}
+        # dev-round-4 row 6 (Do5 fix): the same topic gate as DriveHook (drive_hook.py:265-280) for D2's own Drives;
+        # e3138ff wired it only into DriveHook, so D2 ran ungated. Only with a topic and the bge-small embedder.
+        self.topic_gate = (self.topic_vec is not None
+                           and getattr(embedder, "name", None) == DH.TOPIC_GATE_EMBEDDER)
+        if self.topic_gate:
+            tv = np.asarray(self.topic_vec, dtype=np.float32)
+            tv = tv / (np.linalg.norm(tv) or 1.0)
+
+            def topic_sim(text, _tv=tv, _emb=embedder):
+                v = np.asarray(_emb.embed([text])[0], dtype=np.float32)
+                return float(v @ _tv / (np.linalg.norm(v) or 1.0))
+            for d in self.drives.values():
+                d.targets.topic_sim = topic_sim
         self.cur_round = 0
         self.snapshot = copy.deepcopy(self.x.agenda)
         self.pending_move = {}

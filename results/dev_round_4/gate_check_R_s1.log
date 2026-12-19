@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 21992.69it/s]
+R_s1 {"cut": 0.45, "min_sim": 0.4505, "predict": {"ok": 110, "below": 0, "moves_no_items": 0}, "revive_stale": {"ok": 55, "below": 0, "moves_no_items": 0}}
+exit 0

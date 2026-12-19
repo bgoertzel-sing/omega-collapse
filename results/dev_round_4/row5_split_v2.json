@@ -1,0 +1,13 @@
+{
+  "purpose": "Do1 row 5, split v2 (supersedes db88844). Order wording: 'Only the learning half of each log may be used'. Split db88844 was by whole run, which does not match; replays 1-2 (9f56b2a, f1449ce) stay reported as made on that split.",
+  "unit": "rounds within each log",
+  "learn": "rounds 1-100 of every log",
+  "held_out": "rounds 101-200 of every log",
+  "logs": {
+    "round3": ["work/dev3_runs/do4/D2_s0", "work/dev3_runs/do4/D2_s1", "work/dev3_runs/do4/R_s0", "work/dev3_runs/do4/R_s1"],
+    "B": ["results/s1_ds/transcripts/B_s0", "results/s1_ds/transcripts/B_s1", "results/s1_ds/transcripts/B_s2"]
+  },
+  "sample_round": "round of the kinded move whose attempt id is <agent>-aN (the agent's Nth kinded move in controller_log)",
+  "B_role": "B has no move kinds; only its learning half (rounds 1-100) may be used, for the no-move level-change baseline per need.",
+  "disclosure": "Model families (per-kind mean; per-kind linear on level at move) were chosen after the db88844 replays, which fitted on all rounds of D2_s0/R_s0; those rounds' second halves are held-out here. The same two families are re-fitted unchanged, with no new tuning."
+}

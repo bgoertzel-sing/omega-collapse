@@ -53,9 +53,12 @@ import json
 import os
 import random
 import statistics
+import numpy as np
 
 from omega_collapse.memgoal.moves import make
 from . import drive as D
+
+TOPIC_GATE_EMBEDDER = "bge-small-en-v1.5"   # dev-round-4 row 6: the embedder the topic cut was chosen on
 
 THRESHOLDS_PATH = os.path.join(D._ROOT, "results", "sensor_calib", "thresholds.json")
 SENSOR_EXTRA_KEYS = ("off_topic", "sat")     # keys a sensor function may return besides the need levels
@@ -259,6 +262,22 @@ class DriveHook:
         self.drive_config = {**D2_DRIVE_DEFAULTS, **(drive_config or {}), "seed": seed}
         cls = ARM_DRIVES[arm]
         self.drives = {a: cls.from_config(a, self.drive_config, core=core) for a in self.agents}
+        # dev-round-4 row 6: gate predict / revive_stale targets on cos(target, run topic) (drive.TargetChooser).
+        # Only with push sensors that carry the topic (NeedSensors .s.topic) and the bge-small embedder: the cut is a
+        # bge cosine (chosen on bge vectors), so other embedders (HashEmbedder in mock runs) get no gate.
+        topic = getattr(getattr(sensors, "s", None), "topic", None) if self.push else None
+        self.topic_gate = (topic is not None and self.emb is not None
+                           and getattr(self.emb, "name", None) == TOPIC_GATE_EMBEDDER)
+        if self.topic_gate:
+            tv = np.asarray(topic, dtype=np.float32)
+            tv = tv / (np.linalg.norm(tv) or 1.0)
+            emb = self.emb
+
+            def topic_sim(text, _tv=tv, _emb=emb):
+                v = np.asarray(_emb.embed([text])[0], dtype=np.float32)
+                return float(v @ _tv / (np.linalg.norm(v) or 1.0))
+            for d in self.drives.values():
+                d.targets.topic_sim = topic_sim
         self._recall_rng = random.Random(f"{seed}:far_recall")
         self.cur_round = 0
         self.log = []

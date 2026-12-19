@@ -1,0 +1,146 @@
+{
+ "learn|R_|predict|0.4": {
+  "n": 110,
+  "kept": 76,
+  "off_all": 18,
+  "off_kept": 8
+ },
+ "learn|R_|predict|0.45": {
+  "n": 110,
+  "kept": 50,
+  "off_all": 18,
+  "off_kept": 4
+ },
+ "learn|R_|predict|0.5": {
+  "n": 110,
+  "kept": 35,
+  "off_all": 18,
+  "off_kept": 1
+ },
+ "learn|R_|revive_stale|0.4": {
+  "n": 42,
+  "kept": 42,
+  "off_all": 5,
+  "off_kept": 5
+ },
+ "learn|R_|revive_stale|0.45": {
+  "n": 42,
+  "kept": 36,
+  "off_all": 5,
+  "off_kept": 4
+ },
+ "learn|R_|revive_stale|0.5": {
+  "n": 42,
+  "kept": 24,
+  "off_all": 5,
+  "off_kept": 1
+ },
+ "learn|D2|predict|0.4": {
+  "n": 74,
+  "kept": 58,
+  "off_all": 7,
+  "off_kept": 5
+ },
+ "learn|D2|predict|0.45": {
+  "n": 74,
+  "kept": 40,
+  "off_all": 7,
+  "off_kept": 3
+ },
+ "learn|D2|predict|0.5": {
+  "n": 74,
+  "kept": 23,
+  "off_all": 7,
+  "off_kept": 1
+ },
+ "learn|D2|revive_stale|0.4": {
+  "n": 46,
+  "kept": 46,
+  "off_all": 0,
+  "off_kept": 0
+ },
+ "learn|D2|revive_stale|0.45": {
+  "n": 46,
+  "kept": 36,
+  "off_all": 0,
+  "off_kept": 0
+ },
+ "learn|D2|revive_stale|0.5": {
+  "n": 46,
+  "kept": 36,
+  "off_all": 0,
+  "off_kept": 0
+ },
+ "held|R_|predict|0.4": {
+  "n": 107,
+  "kept": 69,
+  "off_all": 13,
+  "off_kept": 5
+ },
+ "held|R_|predict|0.45": {
+  "n": 107,
+  "kept": 39,
+  "off_all": 13,
+  "off_kept": 0
+ },
+ "held|R_|predict|0.5": {
+  "n": 107,
+  "kept": 23,
+  "off_all": 13,
+  "off_kept": 0
+ },
+ "held|R_|revive_stale|0.4": {
+  "n": 18,
+  "kept": 12,
+  "off_all": 2,
+  "off_kept": 0
+ },
+ "held|R_|revive_stale|0.45": {
+  "n": 18,
+  "kept": 12,
+  "off_all": 2,
+  "off_kept": 0
+ },
+ "held|R_|revive_stale|0.5": {
+  "n": 18,
+  "kept": 10,
+  "off_all": 2,
+  "off_kept": 0
+ },
+ "held|D2|predict|0.4": {
+  "n": 50,
+  "kept": 35,
+  "off_all": 4,
+  "off_kept": 3
+ },
+ "held|D2|predict|0.45": {
+  "n": 50,
+  "kept": 20,
+  "off_all": 4,
+  "off_kept": 2
+ },
+ "held|D2|predict|0.5": {
+  "n": 50,
+  "kept": 13,
+  "off_all": 4,
+  "off_kept": 1
+ },
+ "held|D2|revive_stale|0.4": {
+  "n": 47,
+  "kept": 47,
+  "off_all": 0,
+  "off_kept": 0
+ },
+ "held|D2|revive_stale|0.45": {
+  "n": 47,
+  "kept": 43,
+  "off_all": 0,
+  "off_kept": 0
+ },
+ "held|D2|revive_stale|0.5": {
+  "n": 47,
+  "kept": 23,
+  "off_all": 0,
+  "off_kept": 0
+ }
+}

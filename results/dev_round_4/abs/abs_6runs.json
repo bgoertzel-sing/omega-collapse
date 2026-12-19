@@ -1,0 +1,202 @@
+{
+ "old_thresholds": {
+  "closure": 0.4708384053555571,
+  "coherence": 0.6824959577904716,
+  "novelty": 0.6510644955836223,
+  "uptake": 0.6407724737950964
+ },
+ "runs": {
+  "D2_s0": {
+   "closure": {
+    "p10": 0.4507,
+    "p50": 0.5737,
+    "p90": 0.7328,
+    "share_fired_live": 0.5131,
+    "share_ge_old_abs": 0.8508
+   },
+   "coherence": {
+    "p10": 0.5824,
+    "p50": 0.6901,
+    "p90": 0.7856,
+    "share_fired_live": 0.5213,
+    "share_ge_old_abs": 0.5328
+   },
+   "log": "D2_s0/d2/controller_log.jsonl",
+   "n": 610,
+   "novelty": {
+    "p10": 0.5819,
+    "p50": 0.6496,
+    "p90": 0.7308,
+    "share_fired_live": 0.4885,
+    "share_ge_old_abs": 0.4885
+   },
+   "uptake": {
+    "p10": 0.5409,
+    "p50": 0.6506,
+    "p90": 0.7662,
+    "share_fired_live": 0.5016,
+    "share_ge_old_abs": 0.5295
+   }
+  },
+  "D2_s1": {
+   "closure": {
+    "p10": 0.45,
+    "p50": 0.563,
+    "p90": 0.7371,
+    "share_fired_live": 0.4872,
+    "share_ge_old_abs": 0.8355
+   },
+   "coherence": {
+    "p10": 0.6099,
+    "p50": 0.6916,
+    "p90": 0.7833,
+    "share_fired_live": 0.5367,
+    "share_ge_old_abs": 0.5543
+   },
+   "log": "D2_s1/d2/controller_log.jsonl",
+   "n": 626,
+   "novelty": {
+    "p10": 0.5917,
+    "p50": 0.6387,
+    "p90": 0.6979,
+    "share_fired_live": 0.4249,
+    "share_ge_old_abs": 0.4249
+   },
+   "uptake": {
+    "p10": 0.5283,
+    "p50": 0.6317,
+    "p90": 0.7402,
+    "share_fired_live": 0.4313,
+    "share_ge_old_abs": 0.476
+   }
+  },
+  "D2g_s0": {
+   "closure": {
+    "p10": 0.4558,
+    "p50": 0.5615,
+    "p90": 0.73,
+    "share_fired_live": 0.4687,
+    "share_ge_old_abs": 0.8661
+   },
+   "coherence": {
+    "p10": 0.5904,
+    "p50": 0.678,
+    "p90": 0.772,
+    "share_fired_live": 0.4585,
+    "share_ge_old_abs": 0.476
+   },
+   "log": "D2g_s0/d2/controller_log.jsonl",
+   "n": 687,
+   "novelty": {
+    "p10": 0.5769,
+    "p50": 0.6427,
+    "p90": 0.7116,
+    "share_fired_live": 0.425,
+    "share_ge_old_abs": 0.425
+   },
+   "uptake": {
+    "p10": 0.5402,
+    "p50": 0.6544,
+    "p90": 0.7596,
+    "share_fired_live": 0.5182,
+    "share_ge_old_abs": 0.5546
+   }
+  },
+  "D2g_s1": {
+   "closure": {
+    "p10": 0.4412,
+    "p50": 0.5742,
+    "p90": 0.7476,
+    "share_fired_live": 0.5159,
+    "share_ge_old_abs": 0.7847
+   },
+   "coherence": {
+    "p10": 0.5927,
+    "p50": 0.6889,
+    "p90": 0.7824,
+    "share_fired_live": 0.5087,
+    "share_ge_old_abs": 0.5347
+   },
+   "log": "D2g_s1/d2/controller_log.jsonl",
+   "n": 692,
+   "novelty": {
+    "p10": 0.5782,
+    "p50": 0.6368,
+    "p90": 0.6962,
+    "share_fired_live": 0.3829,
+    "share_ge_old_abs": 0.3829
+   },
+   "uptake": {
+    "p10": 0.5266,
+    "p50": 0.6376,
+    "p90": 0.7492,
+    "share_fired_live": 0.4451,
+    "share_ge_old_abs": 0.4798
+   }
+  },
+  "R_s0": {
+   "closure": {
+    "p10": 0.4587,
+    "p50": 0.5685,
+    "p90": 0.7347,
+    "share_fired_live": 0.4984,
+    "share_ge_old_abs": 0.8676
+   },
+   "coherence": {
+    "p10": 0.5924,
+    "p50": 0.6923,
+    "p90": 0.7881,
+    "share_fired_live": 0.5229,
+    "share_ge_old_abs": 0.5376
+   },
+   "log": "R_s0/controller_log.jsonl",
+   "n": 612,
+   "novelty": {
+    "p10": 0.5829,
+    "p50": 0.6425,
+    "p90": 0.7062,
+    "share_fired_live": 0.4412,
+    "share_ge_old_abs": 0.4412
+   },
+   "uptake": {
+    "p10": 0.5381,
+    "p50": 0.6565,
+    "p90": 0.7725,
+    "share_fired_live": 0.5343,
+    "share_ge_old_abs": 0.5719
+   }
+  },
+  "R_s1": {
+   "closure": {
+    "p10": 0.4451,
+    "p50": 0.5748,
+    "p90": 0.745,
+    "share_fired_live": 0.5189,
+    "share_ge_old_abs": 0.8094
+   },
+   "coherence": {
+    "p10": 0.595,
+    "p50": 0.6887,
+    "p90": 0.7798,
+    "share_fired_live": 0.5189,
+    "share_ge_old_abs": 0.5522
+   },
+   "log": "R_s1/controller_log.jsonl",
+   "n": 661,
+   "novelty": {
+    "p10": 0.5802,
+    "p50": 0.6395,
+    "p90": 0.7092,
+    "share_fired_live": 0.4175,
+    "share_ge_old_abs": 0.4175
+   },
+   "uptake": {
+    "p10": 0.5287,
+    "p50": 0.6284,
+    "p90": 0.7347,
+    "share_fired_live": 0.3903,
+    "share_ge_old_abs": 0.4297
+   }
+  }
+ }
+}

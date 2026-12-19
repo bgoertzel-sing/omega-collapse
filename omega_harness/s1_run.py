@@ -262,6 +262,8 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--topic", default=None)
     ap.add_argument("--model", default=he.DS_MODEL)
+    ap.add_argument("--max-tokens", type=int, default=None,
+                    help="reply cap for agent turns (main + reaction); default = vendored 200 (round 4: 512)")
     ap.add_argument("--mock", nargs="?", const="v2_native", default=None, choices=("v2_native", "reference"),
                     help="offline mock run (tests/s1_mock.py; no network, $0) with this drive core for D2 and R")
     ap.add_argument("--mock-memory", default="recency", choices=("recency", "wmtm"),
@@ -290,6 +292,7 @@ def main(argv=None):
         import s1_mock as mock
         url = mock.install(memory=a.mock_memory)
         kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out)          # the vendored clients, faked
+        kw["max_tokens"] = a.max_tokens
     else:
         he.STATS_PATH = os.path.join(out, "chat_stats.json")
         if a.resume and os.path.exists(he.STATS_PATH):   # keep usage counts of the killed part across a resume
@@ -300,6 +303,7 @@ def main(argv=None):
         url = he.install_chat()
         kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out, agent_models=(a.model,) * 3,
                   referee_model=a.model, embed_fn=he.bge_embed_fn)
+        kw["max_tokens"] = a.max_tokens
         if a.resume:
             kw["resume"] = True
     cfg, lazy, builder = build(arm, a, out, kw, mock)
@@ -351,6 +355,7 @@ def main(argv=None):
              "referee_model": cfg.referee_model, "endpoint": url,
              "recall_embedder": mock.EMBEDDER if mock else "BAAI/bge-small-en-v1.5 (local, pinned)",
              "metric_embedder": "WhereIsAI/UAE-Large-V1",
+             "max_output_tokens": a.max_tokens if a.max_tokens is not None else 200,
              "start_commit": start_commit, "end_commit": _commit(), "rounds": a.rounds,
              "elapsed_s": round(time.time() - t0, 1),
              "chat_stats": None if mock else dict(he.STATS), "status": status, "error": err,

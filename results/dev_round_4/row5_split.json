@@ -1,0 +1,14 @@
+{
+  "purpose": "Do1 row 5: learn per-kind need-reduction effects on the learning half only; replay on the held-out half. Committed before any fitting.",
+  "unit": "whole run (no attempt from a held-out run is seen while fitting; avoids leakage through a shared conversation)",
+  "learn": {
+    "round3_runs": ["work/dev3_runs/do4/D2_s0", "work/dev3_runs/do4/R_s0"],
+    "B_runs": ["results/s1_ds/transcripts/B_s0", "results/s1_ds/transcripts/B_s1"]
+  },
+  "held_out": {
+    "round3_runs": ["work/dev3_runs/do4/D2_s1", "work/dev3_runs/do4/R_s1"],
+    "B_runs": ["results/s1_ds/transcripts/B_s2"]
+  },
+  "B_role": "B has no D2/R moves, so it carries no kind labels; it supplies only the no-move baseline level change per need (sensor_replay with B-only thresholds 68bbfee20869, work/dev3_runs/b_replay), which is subtracted from realised changes when fitting kind effects.",
+  "metric": "Pearson r of (predicted, realised) need reduction over (attempt, need) samples, tools.health.reader.prediction_pairs semantics; per kind and pooled; compare against the round-3 prior/running-mean predictor on the same held-out samples."
+}

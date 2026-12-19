@@ -1,0 +1,9 @@
+pooled {"n": 4768, "r_round3": 0.0106, "r_learned": 0.0026, "r_need_only": -0.0011}
+D2_s1 {"n": 2384, "r_round3": 0.0054, "r_learned": 0.0034, "r_need_only": -0.0013}
+R_s1 {"n": 2384, "r_round3": 0.0157, "r_learned": 0.0019, "r_need_only": -0.0009}
+kind:connect_clusters {"n": 1080, "r_round3": -0.0253, "r_learned": 0.0165, "r_need_only": 0.0151}
+kind:develop_neglected {"n": 880, "r_round3": -0.0385, "r_learned": 0.0169, "r_need_only": 0.031}
+kind:far_recall {"n": 1216, "r_round3": 0.0541, "r_learned": 0.032, "r_need_only": -0.0264}
+kind:objection {"n": 592, "r_round3": -0.012, "r_learned": 0.0636, "r_need_only": 0.0573}
+kind:predict {"n": 568, "r_round3": -0.0853, "r_learned": -0.0033, "r_need_only": 0.0086}
+kind:revive_stale {"n": 432, "r_round3": 0.0255, "r_learned": 0.0694, "r_need_only": -0.1142}

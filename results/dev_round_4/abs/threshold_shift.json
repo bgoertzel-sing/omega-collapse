@@ -1,0 +1,26 @@
+{
+ "live_sha256_12": "68bbfee20869",
+ "needs": {
+  "closure": {
+   "live_B_only": 0.5689,
+   "old_abs_f448": 0.4708,
+   "shift": 0.098
+  },
+  "coherence": {
+   "live_B_only": 0.686,
+   "old_abs_f448": 0.6825,
+   "shift": 0.0035
+  },
+  "novelty": {
+   "live_B_only": 0.6511,
+   "old_abs_f448": 0.6511,
+   "shift": -0.0
+  },
+  "uptake": {
+   "live_B_only": 0.6496,
+   "old_abs_f448": 0.6408,
+   "shift": 0.0088
+  }
+ },
+ "note": "info only, no refit"
+}

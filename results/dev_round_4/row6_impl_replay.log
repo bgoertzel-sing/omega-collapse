@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 20775.77it/s]
+D2|predict|held {'n': 50, 'off': 4, 'kept': 20, 'off_kept': 2}
+D2|predict|learn {'n': 74, 'off': 7, 'kept': 40, 'off_kept': 3}
+D2|revive_stale|held {'n': 47, 'off': 0, 'kept': 43, 'off_kept': 0}
+D2|revive_stale|learn {'n': 46, 'off': 0, 'kept': 36, 'off_kept': 0}
+R_|predict|held {'n': 107, 'off': 13, 'kept': 39, 'off_kept': 0}
+R_|predict|learn {'n': 110, 'off': 18, 'kept': 50, 'off_kept': 4}
+R_|revive_stale|held {'n': 18, 'off': 2, 'kept': 12, 'off_kept': 0}
+R_|revive_stale|learn {'n': 42, 'off': 5, 'kept': 36, 'off_kept': 4}
+mismatches 0 max |sim diff| 0.0 cut 0.45
