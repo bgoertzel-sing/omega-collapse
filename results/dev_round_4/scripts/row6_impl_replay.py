@@ -6,7 +6,7 @@ import json, types, numpy as np
 from omega_harness import drive as D
 from omega_harness import drive_hook as H
 from omega_collapse.memgoal.embed import BgeEmbedder
-rows = json.load(open("results/dev_round_4/row6_targets.json"))
+rows = json.load(open("/home/omegarunner/work/dev4_runs/row6_targets_fulltext.json"))  # needs full text; committed row6_targets.json has it hashed
 W = "/home/omegarunner/work/dev3_runs/do4/"
 emb = BgeEmbedder(); assert emb.name == H.TOPIC_GATE_EMBEDDER
 out, mism, maxdiff = {}, 0, 0.0
