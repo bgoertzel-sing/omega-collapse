@@ -8,7 +8,16 @@ Row 5 (predicted vs realised need reduction): fails on 5 of 6 runs; the one pass
 As the COS note asked, I added absolute sensor levels, cap-hit share and tokens; there was no refit. DeepSeek cost was $0. Everything is committed and not pushed.
 
 ## Range
-start cefed81 (main, round 3 merged) .. head = the commit adding REPORT.md (see the hive result)
+Base: cefed81 (main, PR #30 merge, round 3 merged). The base 7d9597c that I posted on the task was wrong: it is the start of round 3 (review 1, A6). Range cefed81..HEAD, where HEAD is the commit that adds review-1 fixes to this report (hash given in the hive result).
+
+## Files edited outside the allowed list (order: name each with its reason)
+- 0354cbb: omega_harness/config.py, omega_harness/patch.py, omega_harness/s1_run.py. These set the 512 max-output-token cap for all D2 and R runs and write it to flags.json, as the COS note (andy 1442) asks. None of the allowed files reach the LLM call.
+- a278eef: omega_collapse/memgoal/drive_controller.py. The topic gate from e3138ff was wired only into drive_hook.py (the R path), so D2 (DriveD2) ran without it. This commit sets the gate in DriveD2 and adds a test. Without it the gated D2 reruns D2g_s0/s1 would not use the gate.
+- Frozen controller.py and scores.py are unchanged in the range, and so is thresholds.json (no refit).
+
+## Limits of the gate and the tests (disclosure)
+- The topic gate (TargetChooser.topic_sim) switches on only when the embedder is bge-small. Mock runs and the R-mock 200-round digest test never exercise it, so the digest holds by construction and does not test the gate. The gate itself is covered by the two new gate tests and by the bge implementation replay (row6_impl_replay.json, 0 mismatches).
+- The R-mock digest test (tests/test_s1_run_arms.py:220) needs the GoalChainer v2 runtime. It ran and passed on vm3, where the runtime is installed. A host without the runtime skips it (the reviewer saw 333 passed and 7 skipped).
 
 ## Do4: runs
 All at 558f1de (thresholds 68bbfee20869, WMTM 007ca489), DeepSeek deepseek-v4-flash-0731 on the hive endpoint, pilot topic, bge, max_output_tokens 512 (flags.json), 3 at once (queue.sh -P3), 200 rounds. Output in work/dev4_runs/do3/<run>. No OpenAI calls and no results/s1_oa*.
@@ -70,10 +79,10 @@ Next change: a level-aware expectation needs a runtime change (outside the repo)
 ## Self-check
 - A1 done: split committed db88844 (23:23), superseded by split v2 e0be12b (23:42) per the order's 'learning half of each log'; fits 9f56b2a/f1449ce/401d8a6 come after their split; held-out replay 3 401d8a6 (23:43) is before the first LLM run (pilot_R_s9, 00:52).
 - A2 done: R per-kind off-topic on all 4 round-3 logs e1c1336 (23:49), tercile 8619770, change ff04580/e3138ff (gate cut .45), impl replay 558f1de (00:49, 0 mismatches), all before 00:52.
-- A3 done: 4x200 at 558f1de (D2_s0, R_s0, D2_s1, R_s1) plus the gated D2 reruns D2g_s0/s1 at a278eef (200 rounds each). Every flags.json has start_commit, sensor_thresholds_sha256 68bbfee20869 and max_output_tokens 512. Health tables for all 6 runs: 6 rows each, 0 MISSING. runs_summary.json covers 6 runs with peak RSS (9f865fd + 4f7462a). The ungated D2_s0/s1 are kept and disclosed.
+- A3 done: 4x200 at 558f1de (D2_s0, R_s0, D2_s1, R_s1) plus the gated D2 reruns D2g_s0/s1 at a278eef (200 rounds each). Every flags.json has start_commit, sensor_thresholds_sha256 68bbfee20869 and max_output_tokens 512. Health tables for all 6 runs (6 rows each, 0 MISSING) are committed as results/dev_round_4/<run>.health_table.json. D2_s0, R_s0 and D2_s1 were missing in review 1; they were added in 261681b. runs_summary.json covers 6 runs with peak RSS (9f865fd + 4f7462a). The ungated D2_s0/s1 runs are kept and disclosed.
 - A4 done: rows 1-4 pass on all 6 runs. Row 5 fails on 5 of 6 (only D2_s0 is +.037, which is about 0). Cause: in v2_native, runtime motivation.metta replaces the prior with a running mean. Evidence: replay 3 (level-linear .51 held-out). Next: a runtime change or the stateless core; the goal owner decides. Row 6: ungated D2 FAIL .075/.051 and R_s0 FAIL .060; cause: the gate was not wired into DriveD2 (drive_controller.py:242). Fix a278eef; the gated D2g_s0/s1 PASS .035/.040 (gate check 66/66 and 154/154, 0 below). R_s1 PASS .044. R_s0 fails at .060, driven by objection (ungated, 16/113). Next change: topic-tie objection targets.
-- A5 done: full suite at d45c772 (suite_head_d45c772.log): 338 passed, 4 skipped. The skips are all bge-small not installed or not local (test_bge_smoke.py:27, test_sensor_wiring.py:264 x2, :288). The R-mock 20-round digest test passes against the committed results/arm_cli/r_mock_200_seed7. Logs give only run ids and hashes; run_logs are redacted, and the secret scan found nothing. After d45c772 only this report and the suite log changed.
-- A6 done: every cited artifact is committed. Range cefed81..HEAD, where HEAD is the commit that adds this report as REPORT.md (hash given in the hive result). Branch hive/t-2026-12-18-omega-collapse-dev-round-4, NOT pushed.
+- A5 done: full suite at the review-1 head (suite log suite_review1_<head>.log; counts are in the hive result). Skips are bge-small only on vm3. The R-mock digest test runs here because the runtime is installed; see the disclosure above. Committed files carry only numbers, ids and hashes. Run_logs are redacted. The text column of row6_targets.json is now hashed in the redact_run_logs.py format <text len sha256> (c7e992e; review 1 finding 2). No other column changed. The scripts keep the full text outside the repo, in work/dev4_runs/row6_targets_fulltext.json. The secret scan found nothing.
+- A6 done: every cited artifact is committed. Base cefed81 (corrected from the posted 7d9597c). Range cefed81..HEAD. Branch hive/t-2026-12-18-omega-collapse-dev-round-4, NOT pushed.
 - U1 done: no threshold or effect fit on round-4 runs (B-only thresholds; fits on round-3 learn half only).
 - U2 done: no Vendi/interval/judge metrics computed.
 - U3 done: pilot topic only (flags.json topic), DeepSeek only, no OpenAI, no s1_oa*.
