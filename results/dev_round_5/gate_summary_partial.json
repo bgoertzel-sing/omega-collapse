@@ -1,0 +1,60 @@
+{
+ "D2g_s0": {
+  "objection": {
+   "below": 0,
+   "min_sim": 0.4505,
+   "n": 182
+  },
+  "predict": {
+   "below": 0,
+   "min_sim": 0.4524,
+   "n": 108
+  },
+  "revive_stale": {
+   "below": 0,
+   "min_sim": 0.4632,
+   "n": 33
+  }
+ },
+ "R_s0": {
+  "objection": {
+   "below": 0,
+   "min_sim": 0.4506,
+   "n": 111
+  },
+  "predict": {
+   "below": 0,
+   "min_sim": 0.4505,
+   "n": 101
+  },
+  "revive_stale": {
+   "below": 0,
+   "min_sim": 0.4652,
+   "n": 54
+  }
+ },
+ "pilot_D2_s9": {
+  "objection": {
+   "below": 0,
+   "min_sim": 0.5809,
+   "n": 4
+  },
+  "predict": {
+   "below": 0,
+   "min_sim": 0.5911,
+   "n": 2
+  }
+ },
+ "pilot_R_s9": {
+  "objection": {
+   "below": 0,
+   "min_sim": 0.5257,
+   "n": 2
+  },
+  "predict": {
+   "below": 0,
+   "min_sim": 0.4672,
+   "n": 1
+  }
+ }
+}
