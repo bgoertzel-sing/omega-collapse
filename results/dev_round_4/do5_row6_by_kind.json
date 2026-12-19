@@ -129,5 +129,47 @@
    "n": 30,
    "rate": 0.0333
   }
+ },
+ "R_s1": {
+  "total": {
+   "off": 29,
+   "n": 661,
+   "rate": 0.0439
+  },
+  "connect_clusters": {
+   "off": 4,
+   "n": 107,
+   "rate": 0.0374
+  },
+  "develop_neglected": {
+   "off": 2,
+   "n": 115,
+   "rate": 0.0174
+  },
+  "far_recall": {
+   "off": 5,
+   "n": 137,
+   "rate": 0.0365
+  },
+  "none": {
+   "off": 0,
+   "n": 1,
+   "rate": 0.0
+  },
+  "objection": {
+   "off": 8,
+   "n": 117,
+   "rate": 0.0684
+  },
+  "predict": {
+   "off": 6,
+   "n": 127,
+   "rate": 0.0472
+  },
+  "revive_stale": {
+   "off": 4,
+   "n": 57,
+   "rate": 0.0702
+  }
  }
 }
