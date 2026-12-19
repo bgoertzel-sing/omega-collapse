@@ -431,6 +431,9 @@ def make_core(config: dict):
 
 
 # ---------------------------------------------------------------- target choice (plan s2: Python)
+TOPIC_CUT = 0.45            # dev-round-4 row 6: min cos(target, topic) for predict / revive_stale targets
+
+
 class TargetChooser:
     """Agenda-STI target sampling with a refractory cooldown (plan section 2, "Target choice").
 
@@ -457,6 +460,19 @@ class TargetChooser:
         self._rnd = None            # round of the current decide (for the revive cooldown)
         self._rng = random.Random(f"{seed}:{agent}:target")
         self.last_used: dict = {}   # target id -> round this agent last used it
+        # dev-round-4 row 6: predict and revive_stale targets must be on topic. topic_sim: text -> cosine to the run
+        # topic (set by DriveHook from the sensors' topic vector and the embedder); None = no gate (tests, mock runs).
+        # The cut 0.45 was chosen on rounds 1-100 of the round-3 logs (results/dev_round_4/row6_cut_choice.md).
+        self.topic_sim = None
+        self.topic_cut = TOPIC_CUT
+        self._sim_cache: dict = {}  # atom id -> cosine to the topic
+
+    def on_topic(self, atom) -> bool:
+        if self.topic_sim is None:
+            return True
+        if atom.id not in self._sim_cache:
+            self._sim_cache[atom.id] = float(self.topic_sim(atom.text))
+        return self._sim_cache[atom.id] >= self.topic_cut
 
     def eligible(self, kind: str, agenda) -> list:
         k = kind_id(kind)
@@ -466,12 +482,13 @@ class TargetChooser:
             return props
         if k == "predict":
             done = {a.target for a in agenda.of("Prediction")}
-            return [p for p in props if p.id not in done]
+            return [p for p in props if p.id not in done and self.on_topic(p)]
         if k == "objection":
             done = {a.target for a in agenda.of("Objection")}
             return [p for p in props if p.speaker != self.agent and p.id not in done]
         if k == "revive_stale":
-            return [q for q in agenda.of("OpenQuestion", "stale") if q.id not in dead and self._revivable(q.id)]
+            return [q for q in agenda.of("OpenQuestion", "stale") if q.id not in dead and self._revivable(q.id)
+                    and self.on_topic(q)]
         return []  # far_recall
 
     def dead_kinds(self, agenda, recall_available: bool = True) -> list:

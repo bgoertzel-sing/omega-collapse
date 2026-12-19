@@ -364,3 +364,25 @@ def test_revive_stale_per_target_cooldown_and_cap():
     assert "revive_stale" in tc.dead_kinds(ag)
     tc.record(["q1"], 100, "develop_neglected")      # other kinds don't count toward the cap
     assert tc.revived["q1"][0] == 2
+
+
+def test_topic_gate_predict_and_revive_stale():
+    """dev-round-4 row 6: with topic_sim set, predict and revive_stale targets need cos(target, topic) >= TOPIC_CUT;
+    other kinds are not gated; with none left the kind is dead; topic_sim None = no gate."""
+    ag = _agenda([1.0, 1.0], stale_q=1)
+    tc = drive.TargetChooser("a0", seed=0)
+    assert [p.id for p in tc.eligible("predict", ag)] == ["P1", "P2"]          # no gate by default
+    sims = {"p0": 0.9, "p1": 0.1, "q0": 0.2}
+    calls = []
+    tc.topic_sim = lambda t: (calls.append(t), sims[t])[1]
+    assert drive.TOPIC_CUT == 0.45
+    assert [p.id for p in tc.eligible("predict", ag)] == ["P1"]
+    assert [p.id for p in tc.eligible("develop_neglected", ag)] == ["P1", "P2"]
+    assert len(tc.eligible("connect_clusters", ag)) == 2
+    tc._rnd = 1
+    assert tc.eligible("revive_stale", ag) == []
+    dead = tc.dead_kinds(ag)
+    assert "revive_stale" in dead and "predict" not in dead
+    for r in range(5):
+        assert tc.choose("predict", ag, r) == ["P1"]
+    assert sorted(set(calls)) == ["p0", "p1", "q0"] and len(calls) == 3     # cached per atom id
