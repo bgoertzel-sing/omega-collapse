@@ -386,3 +386,20 @@ def test_topic_gate_predict_and_revive_stale():
     for r in range(5):
         assert tc.choose("predict", ag, r) == ["P1"]
     assert sorted(set(calls)) == ["p0", "p1", "q0"] and len(calls) == 3     # cached per atom id
+
+
+def test_topic_gate_objection():
+    """dev-round-5 row 6: objection targets pass the same topic gate (cut TOPIC_CUT) as predict/revive_stale, on top
+    of the other-speaker and not-yet-objected rules; with none left objection is dead; topic_sim None = no gate."""
+    ag = _agenda([1.0, 1.0, 1.0])                       # speaker "b", proposals P1..P3 with texts p0..p2
+    tc = drive.TargetChooser("a0", seed=0)
+    assert [p.id for p in tc.eligible("objection", ag)] == ["P1", "P2", "P3"]   # no gate by default
+    tc.topic_sim = {"p0": 0.9, "p1": 0.44, "p2": 0.45}.get
+    assert [p.id for p in tc.eligible("Objection", ag)] == ["P1", "P3"]          # 0.45 kept, 0.44 dropped
+    assert {tc.choose("objection", ag, r)[0] for r in range(20)} <= {"P1", "P3"}
+    assert "objection" not in tc.dead_kinds(ag)
+    tc.topic_sim = {"p0": 0.1, "p1": 0.1, "p2": 0.1}.get
+    tc._sim_cache.clear()
+    assert tc.eligible("objection", ag) == [] and "objection" in tc.dead_kinds(ag)
+    own = drive.TargetChooser("b", seed=0); own.topic_sim = lambda t: 0.9   # own proposals still excluded
+    assert own.eligible("objection", ag) == []
