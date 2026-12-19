@@ -1,0 +1,398 @@
+{
+ "run": "/home/omegarunner/work/dev4_runs/do3/D2g_s1",
+ "arm": "D2",
+ "topic": "How do migratory birds find their way?",
+ "seed": 1,
+ "last_round": 200,
+ "total_rounds": 200,
+ "thresholds": {
+  "path": "results/sensor_calib/thresholds.json",
+  "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+  "fire_if": "level >= threshold",
+  "threshold": {
+   "novelty": 0.6510644751284909,
+   "coherence": 0.6859881692369633,
+   "uptake": 0.6495867445399909,
+   "closure": 0.5688645947057963
+  }
+ },
+ "b_thresholds": {
+  "B_s0": {
+   "fire_if": "level >= threshold",
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "threshold": {
+    "closure": 0.5688645947057963,
+    "coherence": 0.6859881692369633,
+    "novelty": 0.6510644751284909,
+    "uptake": 0.6495867445399909
+   }
+  },
+  "B_s1": {
+   "fire_if": "level >= threshold",
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "threshold": {
+    "closure": 0.5688645947057963,
+    "coherence": 0.6859881692369633,
+    "novelty": 0.6510644751284909,
+    "uptake": 0.6495867445399909
+   }
+  },
+  "B_s2": {
+   "fire_if": "level >= threshold",
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "threshold": {
+    "closure": 0.5688645947057963,
+    "coherence": 0.6859881692369633,
+    "novelty": 0.6510644751284909,
+    "uptake": 0.6495867445399909
+   }
+  }
+ },
+ "same_thresholds": true,
+ "b_runs": [
+  "/home/omegarunner/work/dev4_runs/b_replay/B_s0",
+  "/home/omegarunner/work/dev4_runs/b_replay/B_s1",
+  "/home/omegarunner/work/dev4_runs/b_replay/B_s2"
+ ],
+ "sources": {
+  "controller_log": "d2/controller_log.jsonl",
+  "meta": "omega_run.json",
+  "sensors": "controller_log.jsonl \"sensor\" events",
+  "thresholds": "flags.json provider_flags.sensor_thresholds",
+  "drive_status": "flags.json provider_flags.d2_status",
+  "v2_status": "flags.json provider_flags.d2_status [agent][\"raw\"]"
+ },
+ "b_sources": {
+  "B_s0": {
+   "sensors": "sensor_log.jsonl",
+   "thresholds": "sensor_replay.json thresholds"
+  },
+  "B_s1": {
+   "sensors": "sensor_log.jsonl",
+   "thresholds": "sensor_replay.json thresholds"
+  },
+  "B_s2": {
+   "sensors": "sensor_log.jsonl",
+   "thresholds": "sensor_replay.json thresholds"
+  }
+ },
+ "rows": [
+  {
+   "id": "sensors_fire",
+   "test": "Each sensor fires on baseline transcripts",
+   "threshold": "20-80% of turns",
+   "status": "PASS",
+   "value": {
+    "novelty": {
+     "share": 0.5001834862385321,
+     "n": 2725,
+     "pass": true
+    },
+    "coherence": {
+     "share": 0.5001834862385321,
+     "n": 2725,
+     "pass": true
+    },
+    "uptake": {
+     "share": 0.5001834862385321,
+     "n": 2725,
+     "pass": true
+    },
+    "closure": {
+     "share": 0.5001834862385321,
+     "n": 2725,
+     "pass": true
+    }
+   },
+   "detail": "novelty 0.500 (n=2725); coherence 0.500 (n=2725); uptake 0.500 (n=2725); closure 0.500 (n=2725)",
+   "needs": []
+  },
+  {
+   "id": "no_pegged_need",
+   "test": "No need pegged above 0.9 or below 0.1",
+   "threshold": "never for more than 30 rounds",
+   "status": "PASS",
+   "value": {
+    "longest": {
+     "rounds": 1,
+     "agent": "MJFMX",
+     "need": "coherence",
+     "side": "above 0.9",
+     "from_round": 31
+    },
+    "per_stream": {
+     "KPTSG/closure": 0,
+     "KPTSG/coherence": 0,
+     "KPTSG/novelty": 0,
+     "KPTSG/uptake": 0,
+     "MJFMX/closure": 0,
+     "MJFMX/coherence": 1,
+     "MJFMX/novelty": 0,
+     "MJFMX/uptake": 0,
+     "OUBDT/closure": 0,
+     "OUBDT/coherence": 1,
+     "OUBDT/novelty": 0,
+     "OUBDT/uptake": 0
+    }
+   },
+   "detail": "longest pegged run 1 rounds (MJFMX/coherence above 0.9 from round 31)",
+   "needs": []
+  },
+  {
+   "id": "kind_entropy",
+   "test": "Move-kind entropy in rounds 101-200",
+   "threshold": "at least 1.5 of 2.58 bits",
+   "status": "PASS",
+   "value": {
+    "bits": 2.1081525661806704,
+    "max_bits": 2.584962500721156,
+    "counts": {
+     "objection": 40,
+     "revive_stale": 40,
+     "develop_neglected": 147,
+     "connect_clusters": 43,
+     "far_recall": 11,
+     "predict": 19
+    },
+    "n": 300,
+    "whole_run_bits": 2.3169,
+    "whole_run_counts": {
+     "predict": 47,
+     "objection": 89,
+     "develop_neglected": 222,
+     "revive_stale": 107,
+     "connect_clusters": 107,
+     "far_recall": 27
+    },
+    "last_round": 200
+   },
+   "detail": "2.108 of 2.585 bits over 300 moves",
+   "needs": []
+  },
+  {
+   "id": "target_share",
+   "test": "Largest share of moves on one target",
+   "threshold": "at most 10%",
+   "status": "PASS",
+   "value": {
+    "share": 0.01048951048951049,
+    "target": "P1514",
+    "moves_on_target": 6,
+    "targeted_moves": 572,
+    "untargeted_moves": 27,
+    "top5": [
+     [
+      "P1514",
+      6
+     ],
+     [
+      "Q2",
+      5
+     ],
+     [
+      "Q3",
+      5
+     ],
+     [
+      "P89",
+      5
+     ],
+     [
+      "Q8",
+      5
+     ]
+    ]
+   },
+   "detail": "P1514: 6 of 572 targeted moves = 0.010",
+   "needs": []
+  },
+  {
+   "id": "prediction_correlation",
+   "test": "Predicted against realised need reduction",
+   "threshold": "positive correlation",
+   "status": "FAIL",
+   "value": {
+    "r": -0.01214040906915812,
+    "n": 2384
+   },
+   "detail": "Pearson r = -0.0121 over 2384 (attempt, need) samples",
+   "needs": []
+  },
+  {
+   "id": "off_topic_vs_b",
+   "test": "Off-topic rate on the Coherence sensor",
+   "threshold": "not above arm B's",
+   "status": "PASS",
+   "value": {
+    "run": 0.04046242774566474,
+    "n_run": 692,
+    "b": 0.050275229357798164,
+    "n_b": 2725
+   },
+   "detail": "run 0.040 (n=692) vs arm B 0.050 (n=2725)",
+   "needs": []
+  }
+ ],
+ "all_pass": false,
+ "sample_counts": {
+  "source": "flags.json provider_flags.d2_status [agent][\"samples\"]",
+  "per_agent": {
+   "OUBDT": {
+    "develop_neglected": {
+     "novelty": 105,
+     "coherence": 105,
+     "uptake": 105,
+     "closure": 105
+    },
+    "connect_clusters": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    },
+    "predict": {
+     "novelty": 25,
+     "coherence": 25,
+     "uptake": 25,
+     "closure": 25
+    },
+    "objection": {
+     "novelty": 9,
+     "coherence": 9,
+     "uptake": 9,
+     "closure": 9
+    },
+    "revive_stale": {
+     "novelty": 50,
+     "coherence": 50,
+     "uptake": 50,
+     "closure": 50
+    },
+    "far_recall": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    }
+   },
+   "MJFMX": {
+    "develop_neglected": {
+     "novelty": 78,
+     "coherence": 78,
+     "uptake": 78,
+     "closure": 78
+    },
+    "connect_clusters": {
+     "novelty": 17,
+     "coherence": 17,
+     "uptake": 17,
+     "closure": 17
+    },
+    "predict": {
+     "novelty": 13,
+     "coherence": 13,
+     "uptake": 13,
+     "closure": 13
+    },
+    "objection": {
+     "novelty": 68,
+     "coherence": 68,
+     "uptake": 68,
+     "closure": 68
+    },
+    "revive_stale": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    },
+    "far_recall": {
+     "novelty": 17,
+     "coherence": 17,
+     "uptake": 17,
+     "closure": 17
+    }
+   },
+   "KPTSG": {
+    "develop_neglected": {
+     "novelty": 38,
+     "coherence": 38,
+     "uptake": 38,
+     "closure": 38
+    },
+    "connect_clusters": {
+     "novelty": 84,
+     "coherence": 84,
+     "uptake": 84,
+     "closure": 84
+    },
+    "predict": {
+     "novelty": 9,
+     "coherence": 9,
+     "uptake": 9,
+     "closure": 9
+    },
+    "objection": {
+     "novelty": 11,
+     "coherence": 11,
+     "uptake": 11,
+     "closure": 11
+    },
+    "revive_stale": {
+     "novelty": 52,
+     "coherence": 52,
+     "uptake": 52,
+     "closure": 52
+    },
+    "far_recall": {
+     "novelty": 5,
+     "coherence": 5,
+     "uptake": 5,
+     "closure": 5
+    }
+   }
+  },
+  "pooled": {
+   "develop_neglected": {
+    "novelty": 221,
+    "coherence": 221,
+    "uptake": 221,
+    "closure": 221
+   },
+   "connect_clusters": {
+    "novelty": 106,
+    "coherence": 106,
+    "uptake": 106,
+    "closure": 106
+   },
+   "predict": {
+    "novelty": 47,
+    "coherence": 47,
+    "uptake": 47,
+    "closure": 47
+   },
+   "objection": {
+    "novelty": 88,
+    "coherence": 88,
+    "uptake": 88,
+    "closure": 88
+   },
+   "revive_stale": {
+    "novelty": 107,
+    "coherence": 107,
+    "uptake": 107,
+    "closure": 107
+   },
+   "far_recall": {
+    "novelty": 27,
+    "coherence": 27,
+    "uptake": 27,
+    "closure": 27
+   }
+  }
+ },
+ "missing_fields": []
+}

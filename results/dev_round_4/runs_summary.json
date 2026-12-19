@@ -152,5 +152,83 @@
    "connect_clusters": 97,
    "revive_stale": 55
   }
+ },
+ "D2g_s0": {
+  "elapsed_s": 18460.0,
+  "peak_rss_kb": 1407556,
+  "controller_log": "d2/controller_log.jsonl",
+  "rounds": 200,
+  "s_per_round": 92.3,
+  "retries": 0,
+  "empty": 0,
+  "length_cut": 156,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 6088732,
+  "completion_tokens": 334286,
+  "llm_calls": 1374,
+  "cap_hit_share": 0.1135,
+  "total_tokens": 6423018,
+  "cost_usd": 0.0,
+  "cost_note": "S1-DS hive endpoint is $0 (omega_harness/s1_run.py:35)",
+  "max_output_tokens": 512,
+  "gate": "ok",
+  "rounds_end_events": 199,
+  "decide_s_n": 600,
+  "decide_s_p50": 1.766,
+  "decide_s_p95": 3.298,
+  "decide_s_max": 8.688,
+  "dispositions": {
+   "blocked": 1,
+   "propose": 301,
+   "escalate": 298
+  },
+  "kinds": {
+   "None": 1,
+   "connect_clusters": 176,
+   "predict": 38,
+   "develop_neglected": 182,
+   "objection": 129,
+   "far_recall": 46,
+   "revive_stale": 28
+  }
+ },
+ "D2g_s1": {
+  "elapsed_s": 18998.0,
+  "peak_rss_kb": 2084600,
+  "controller_log": "d2/controller_log.jsonl",
+  "rounds": 200,
+  "s_per_round": 95.0,
+  "retries": 0,
+  "empty": 0,
+  "length_cut": 335,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 6298809,
+  "completion_tokens": 366819,
+  "llm_calls": 1384,
+  "cap_hit_share": 0.2421,
+  "total_tokens": 6665628,
+  "cost_usd": 0.0,
+  "cost_note": "S1-DS hive endpoint is $0 (omega_harness/s1_run.py:35)",
+  "max_output_tokens": 512,
+  "gate": "ok",
+  "rounds_end_events": 199,
+  "decide_s_n": 600,
+  "decide_s_p50": 1.731,
+  "decide_s_p95": 3.261,
+  "decide_s_max": 8.632,
+  "dispositions": {
+   "blocked": 1,
+   "escalate": 263,
+   "propose": 336
+  },
+  "kinds": {
+   "None": 1,
+   "predict": 47,
+   "objection": 89,
+   "develop_neglected": 222,
+   "revive_stale": 107,
+   "connect_clusters": 107,
+   "far_recall": 27
+  }
  }
 }

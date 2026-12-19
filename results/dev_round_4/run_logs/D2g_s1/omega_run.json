@@ -1,0 +1,20 @@
+{
+ "arm": "D2",
+ "seed": 1,
+ "topic": "How do migratory birds find their way?",
+ "packer": "standard",
+ "prompt_suffix": "<text len=988 sha256:698cae82095f>",
+ "total_rounds": 200,
+ "memory_provider": "LazyD2",
+ "move_hook": "LazyD2",
+ "memory_flags": {},
+ "agent_models": [
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731"
+ ],
+ "referee_model": "deepseek/deepseek-v4-flash-0731",
+ "embedder": "bge_embed_fn",
+ "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25",
+ "paths_relative_to": "<text len=45 sha256:5f5b06af1175>"
+}
