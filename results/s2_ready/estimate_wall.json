@@ -1,0 +1,62 @@
+{
+ "hours_per_run": {
+  "B": [
+   4.3,
+   5.3
+  ],
+  "P": [
+   4.8,
+   5.8
+  ],
+  "C": [
+   8.6,
+   11.0
+  ],
+  "R": [
+   3.9,
+   7.0
+  ],
+  "D2": [
+   3.9,
+   6.3
+  ]
+ },
+ "split": {
+  "vm3": [
+   "B",
+   "P",
+   "C",
+   "R"
+  ],
+  "tron": [
+   "D2"
+  ]
+ },
+ "runs_per_arm": 9,
+ "plans": {
+  "low_vm3x2": {
+   "vm3_h": 98.9,
+   "tron_h": 35.1,
+   "total_h": 98.9,
+   "total_days": 4.12
+  },
+  "low_vm3x3": {
+   "vm3_h": 64.8,
+   "tron_h": 35.1,
+   "total_h": 64.8,
+   "total_days": 2.7
+  },
+  "high_vm3x2": {
+   "vm3_h": 132.7,
+   "tron_h": 56.7,
+   "total_h": 132.7,
+   "total_days": 5.53
+  },
+  "high_vm3x3": {
+   "vm3_h": 87.3,
+   "tron_h": 56.7,
+   "total_h": 87.3,
+   "total_days": 3.64
+  }
+ }
+}
