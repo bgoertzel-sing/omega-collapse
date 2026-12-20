@@ -5,7 +5,7 @@ Open: row 6 is not met in D2g_s1. A possible next change (not done; outside this
 
 ## Range
 Base: d8b7a7b (main, PR #31 merge = round 4 merged; the order's start commit). Range d8b7a7b..HEAD on branch hive/t-2026-12-19-omega-collapse-dev-round-5, NOT pushed.
-Commits: 644ea5c gate+test, ed21070 Do2 replay, e27bc3a suite log, 08e8b8b gate_check/summary scripts (+ later Do4 commits).
+Commits: 644ea5c gate+test, ed21070 Do2 replay, e27bc3a suite log, 08e8b8b gate_check/summary scripts, e2e02de R_s0+D2g_s0 logs/health, 2e84721 R_s1 logs/health, 7221652 D2g_s1 logs/health + row6_by_kind + runs_summary + REPORT, then this Range fix.
 
 ## Files edited outside the allowed list
 Code: only omega_harness/drive.py (allowed: R/D2 move+target code; TargetChooser.eligible) and tests/test_drive.py (outside the list; reason: the order asks for the change 'with test'). Everything else is under results/dev_round_5/ (replay, gate check and summary scripts, logs, tables). controller.py, scores.py, drive_hook.py and sensors.py are unchanged.
