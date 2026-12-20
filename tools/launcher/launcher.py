@@ -82,13 +82,16 @@ class Refuse(SystemExit):
     """Pre-flight refusal: nothing was started."""
 
 
-def read_topic(path):
+def read_topics(path):
+    """Topic file: one topic per line (blank lines and '#' comments ignored); at least one, no duplicates."""
     if not path or not os.path.isfile(path):
         raise Refuse(f"REFUSE: topic file missing: {path!r}")
     lines = [ln.strip() for ln in open(path) if ln.strip() and not ln.lstrip().startswith("#")]
-    if len(lines) != 1:
-        raise Refuse(f"REFUSE: topic file {path} must hold exactly one topic line, has {len(lines)}")
-    return lines[0]
+    if not lines:
+        raise Refuse(f"REFUSE: topic file {path} holds no topic line")
+    if len(set(lines)) != len(lines):
+        raise Refuse(f"REFUSE: topic file {path} repeats a topic")
+    return lines
 
 
 def check_manifest(path, build=None):
@@ -109,17 +112,20 @@ def plan_jobs(topic, seeds, arms, rounds, cap_run, machine, driver="s1_oa", mock
     bad = [x for x in arms if x not in ARMS5]
     if bad:
         raise Refuse(f"REFUSE: unknown arms {bad}; allowed {ARMS5}")
+    topics = [topic] if isinstance(topic, str) else list(topic)
     jobs = []
-    for s in seeds:
-        for arm in arms:
-            m = "tron" if arm in tron_arms else "vm3"
-            if machine not in (m, "all"):
-                continue
-            j = {"name": f"{arm}_s{s}", "arm": arm, "seed": s, "rounds": rounds, "topic": topic,
-                 "driver": driver, "budget_usd": float(cap_run or 0), "machine": m}
-            if mock:
-                j["mock"] = mock
-            jobs.append(j)
+    for ti, top in enumerate(topics):
+        for s in seeds:
+            for arm in arms:
+                m = "tron" if arm in tron_arms else "vm3"
+                if machine not in (m, "all"):
+                    continue
+                name = f"{arm}_s{s}" if len(topics) == 1 else f"{arm}_t{ti}_s{s}"
+                j = {"name": name, "arm": arm, "seed": s, "rounds": rounds, "topic": top, "topic_index": ti,
+                     "driver": driver, "budget_usd": float(cap_run or 0), "machine": m}
+                if mock:
+                    j["mock"] = mock
+                jobs.append(j)
     return jobs
 
 
@@ -183,7 +189,7 @@ def main(argv=None):
     if a.jobs:                     # legacy explicit job list (S1 batches)
         jobs, msha, scommit = json.load(open(a.jobs)), None, None
     else:                          # S2 path: all refusals happen before anything starts
-        topic = read_topic(a.topic_file)
+        topic = read_topics(a.topic_file)
         msha, scommit = check_manifest(a.manifest)
         seeds = [int(x) for x in a.seeds.split(",") if x.strip()]
         arms = [x.strip() for x in a.arms.split(",") if x.strip()]

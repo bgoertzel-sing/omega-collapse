@@ -27,11 +27,20 @@ def test_refuses_missing_topic_file(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
-def test_refuses_multi_or_empty_topic(tmp_path):
-    with pytest.raises(L.Refuse, match="exactly one"):
-        L.read_topic(_topic(tmp_path, "a\nb\n"))
-    with pytest.raises(L.Refuse, match="exactly one"):
-        L.read_topic(_topic(tmp_path, "# only a comment\n"))
+def test_topic_list_format(tmp_path):
+    assert L.read_topics(_topic(tmp_path, "# S2 topics\na\n\n  b  \n")) == ["a", "b"]
+    with pytest.raises(L.Refuse, match="no topic line"):
+        L.read_topics(_topic(tmp_path, "# only a comment\n"))
+    with pytest.raises(L.Refuse, match="repeats a topic"):
+        L.read_topics(_topic(tmp_path, "a\na\n"))
+
+
+def test_plan_topics_x_seeds_x_arms():
+    j = L.plan_jobs(["t0", "t1", "t2"], [0, 1, 2], list(L.ARMS5), 200, 1.5, "all")
+    assert len(j) == 45 and len({x["name"] for x in j}) == 45
+    assert {x["topic"] for x in j if x["name"].startswith("D2_t1_")} == {"t1"}
+    one = L.plan_jobs(["t"], [0], ["B"], 20, 1.0, "all")
+    assert one[0]["name"] == "B_s0"
 
 
 def test_refuses_manifest_mismatch(tmp_path):
