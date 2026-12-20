@@ -59,6 +59,55 @@ def run_cap(ledger, budget, cap_total, inflight_budgets, score_reserve):
     return round(min(ledger + budget, cap_total - inflight_budgets - score_reserve), 6)
 
 
+ARMS5 = ("B", "P", "C", "R", "D2")
+TRON_ARMS = ("D2",)          # default machine split: Tron runs D2 (1 at a time), vm3 the rest (2-3 at a time)
+
+
+class Refuse(SystemExit):
+    """Pre-flight refusal: nothing was started."""
+
+
+def read_topic(path):
+    if not path or not os.path.isfile(path):
+        raise Refuse(f"REFUSE: topic file missing: {path!r}")
+    lines = [ln.strip() for ln in open(path) if ln.strip() and not ln.lstrip().startswith("#")]
+    if len(lines) != 1:
+        raise Refuse(f"REFUSE: topic file {path} must hold exactly one topic line, has {len(lines)}")
+    return lines[0]
+
+
+def check_manifest(path, build=None):
+    """(manifest_sha, start_commit) of the tree; refuses if it differs from the frozen manifest file."""
+    if not path or not os.path.isfile(path):
+        raise Refuse(f"REFUSE: manifest file missing: {path!r}")
+    if build is None:
+        from tools.manifest.manifest import build
+    want, now = json.load(open(path))["manifest_sha"], build()
+    if now["manifest_sha"] != want:
+        raise Refuse(f"REFUSE: manifest mismatch: tree {now['manifest_sha']} != frozen {want} ({path})")
+    return now["manifest_sha"], now["start_commit"]
+
+
+def plan_jobs(topic, seeds, arms, rounds, cap_run, machine, driver="s1_oa", mock=None, tron_arms=TRON_ARMS):
+    if driver == "s1_oa" and not mock and (cap_run is None or cap_run <= 0):
+        raise Refuse("REFUSE: paid driver needs a per-run USD cap (--cap-run > 0)")
+    bad = [x for x in arms if x not in ARMS5]
+    if bad:
+        raise Refuse(f"REFUSE: unknown arms {bad}; allowed {ARMS5}")
+    jobs = []
+    for s in seeds:
+        for arm in arms:
+            m = "tron" if arm in tron_arms else "vm3"
+            if machine not in (m, "all"):
+                continue
+            j = {"name": f"{arm}_s{s}", "arm": arm, "seed": s, "rounds": rounds, "topic": topic,
+                 "driver": driver, "budget_usd": float(cap_run or 0), "machine": m}
+            if mock:
+                j["mock"] = mock
+            jobs.append(j)
+    return jobs
+
+
 def build_cmd(job, out, py, key_file, ledger, cap, resume):
     drv = job.get("driver", "s1_run")
     cmd = [py, "-m", f"omega_harness.{drv}", "--arm", job["arm"], "--seed", str(job["seed"]),
@@ -101,7 +150,12 @@ def is_paid(job):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", required=True); ap.add_argument("--out-root", required=True)
+    ap.add_argument("--jobs", default=None); ap.add_argument("--out-root", required=True)
+    ap.add_argument("--topic-file", default=None); ap.add_argument("--seeds", default="0,1")
+    ap.add_argument("--arms", default=",".join(ARMS5)); ap.add_argument("--rounds", type=int, default=200)
+    ap.add_argument("--cap-run", type=float, default=None); ap.add_argument("--manifest", default=None)
+    ap.add_argument("--machine", choices=("vm3", "tron", "all"), default="all")
+    ap.add_argument("--driver", default="s1_oa"); ap.add_argument("--mock", default=None)
     ap.add_argument("--n", type=int, default=2); ap.add_argument("--mem-limit", type=int, default=MEM_LIMIT)
     ap.add_argument("--ledger", default=None); ap.add_argument("--key-file", default=None)
     ap.add_argument("--cap-total", type=float, required=True); ap.add_argument("--score-reserve", type=float, default=0.0)
@@ -110,12 +164,22 @@ def main(argv=None):
     ap.add_argument("--status-every", type=int, default=60)
     a = ap.parse_args(argv)
     py = os.environ.get("GC_V2_PYTHON", sys.executable)
-    jobs = json.load(open(a.jobs))
+    if a.jobs:                     # legacy explicit job list (S1 batches)
+        jobs, msha, scommit = json.load(open(a.jobs)), None, None
+    else:                          # S2 path: all refusals happen before anything starts
+        topic = read_topic(a.topic_file)
+        msha, scommit = check_manifest(a.manifest)
+        seeds = [int(x) for x in a.seeds.split(",") if x.strip()]
+        arms = [x.strip() for x in a.arms.split(",") if x.strip()]
+        jobs = plan_jobs(topic, seeds, arms, a.rounds, a.cap_run, a.machine, a.driver, a.mock)
+        if not a.mock and a.cap_run * len(jobs) > a.cap_total + 1e-9:
+            print(f"NOTE: {len(jobs)} runs x cap-run {a.cap_run} > cap-total {a.cap_total}; the batch stops at the cap")
     os.makedirs(a.out_root, exist_ok=True)
     env = dict(os.environ); env.pop("PYTHONPATH", None)
     oom0, max_par, running, rc_all = oom_kills(), max(1, a.n), {}, 0
     last_status = 0
     log = lambda m: print(f"{time.strftime('%H:%M:%S', time.gmtime())} {m}", flush=True)
+    log(f"BATCH start_commit={scommit} manifest_sha={msha} jobs={[j['name'] for j in jobs]} cap_total={a.cap_total}")
     pending = list(jobs)
     while pending or running:
         for name, (p, job, out, t0) in list(running.items()):
@@ -146,6 +210,7 @@ def main(argv=None):
                     continue
                 cap = run_cap(led, b, a.cap_total, infl, a.score_reserve)
                 lf = open(os.path.join(a.out_root, name + (".resume" if resume else "") + ".log"), "a")
+                lf.write(f"LAUNCH {name} start_commit={scommit} manifest_sha={msha} cap={cap}\n"); lf.flush()
                 p = subprocess.Popen(build_cmd(job, out, py, a.key_file, a.ledger, cap, resume),
                                      stdout=lf, stderr=subprocess.STDOUT, env=env, start_new_session=True)
                 running[name] = (p, job, out, time.time()); pending.pop(0)
