@@ -1,0 +1,218 @@
+{
+ "R_s0": {
+  "by_kind": {
+   "none": [
+    0,
+    2
+   ],
+   "predict": [
+    3,
+    106
+   ],
+   "objection": [
+    0,
+    117
+   ],
+   "develop_neglected": [
+    2,
+    122
+   ],
+   "connect_clusters": [
+    2,
+    117
+   ],
+   "far_recall": [
+    1,
+    122
+   ],
+   "revive_stale": [
+    4,
+    59
+   ]
+  },
+  "by_half": {
+   "1-100": [
+    7,
+    321
+   ],
+   "101-200": [
+    5,
+    324
+   ]
+  },
+  "gated": [
+   7,
+   282
+  ],
+  "ungated": [
+   5,
+   363
+  ],
+  "total": [
+   12,
+   645
+  ]
+ },
+ "D2g_s0": {
+  "by_kind": {
+   "none": [
+    0,
+    1
+   ],
+   "predict": [
+    5,
+    122
+   ],
+   "connect_clusters": [
+    5,
+    74
+   ],
+   "objection": [
+    7,
+    201
+   ],
+   "develop_neglected": [
+    8,
+    180
+   ],
+   "far_recall": [
+    3,
+    54
+   ],
+   "revive_stale": [
+    0,
+    37
+   ]
+  },
+  "by_half": {
+   "1-100": [
+    21,
+    353
+   ],
+   "101-200": [
+    7,
+    316
+   ]
+  },
+  "gated": [
+   12,
+   360
+  ],
+  "ungated": [
+   16,
+   309
+  ],
+  "total": [
+   28,
+   669
+  ]
+ },
+ "R_s1": {
+  "by_kind": {
+   "none": [
+    0,
+    1
+   ],
+   "objection": [
+    3,
+    137
+   ],
+   "predict": [
+    5,
+    144
+   ],
+   "connect_clusters": [
+    4,
+    131
+   ],
+   "develop_neglected": [
+    1,
+    138
+   ],
+   "revive_stale": [
+    5,
+    121
+   ],
+   "far_recall": [
+    8,
+    142
+   ]
+  },
+  "by_half": {
+   "1-100": [
+    10,
+    439
+   ],
+   "101-200": [
+    16,
+    375
+   ]
+  },
+  "gated": [
+   13,
+   402
+  ],
+  "ungated": [
+   13,
+   412
+  ],
+  "total": [
+   26,
+   814
+  ]
+ },
+ "D2g_s1": {
+  "by_kind": {
+   "none": [
+    0,
+    2
+   ],
+   "predict": [
+    7,
+    149
+   ],
+   "objection": [
+    3,
+    97
+   ],
+   "develop_neglected": [
+    4,
+    52
+   ],
+   "connect_clusters": [
+    15,
+    266
+   ],
+   "revive_stale": [
+    7,
+    115
+   ],
+   "far_recall": [
+    9,
+    66
+   ]
+  },
+  "by_half": {
+   "1-100": [
+    20,
+    408
+   ],
+   "101-200": [
+    25,
+    339
+   ]
+  },
+  "gated": [
+   17,
+   361
+  ],
+  "ungated": [
+   28,
+   386
+  ],
+  "total": [
+   45,
+   747
+  ]
+ }
+}
