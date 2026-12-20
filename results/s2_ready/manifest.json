@@ -1,4 +1,5 @@
 {
+ "built_at_commit": "77ec39c1560bf4050d62e6ae4363c8775995bbca",
  "frozen": {
   "embedder": {
    "model": "BAAI/bge-small-en-v1.5",
@@ -11,6 +12,7 @@
    "omega_collapse/memgoal/drive_controller.py": "8efa48a32de0763badf2962109703763f3f029b6d85eee49cceaf02deb852e76",
    "omega_collapse/memgoal/embed.py": "eb828ea02d3ed91fd14c0ac0c769a587161543ad621bbff9aea21f99fe77064d",
    "omega_collapse/memgoal/extractor.py": "30e14964571f5cc473016f3eb0044e67022d3f3b493e3dc82778b8ee774bdb07",
+   "omega_collapse/memgoal/gc_domain/omega_d2.metta": "d241f6bbc958ec250247d311f5a5d01145ac5d712f4104d93aa81ca6bcf3ba57",
    "omega_collapse/memgoal/gc_domain/probe.py": "65ee4334cddc1ed56d8bdbe03ef22e4beee27232af57e5b16103265f3a514836",
    "omega_collapse/memgoal/moves.py": "e06f53f1be765138f416553d3a496f828a2b0e4fd605cff228d295ee640058e3",
    "omega_collapse/memgoal/scores.py": "8b6783be06e73824b8e5c4d8cbe03a287f0160fae6795aae6f2779d8c4cd500f",
@@ -29,13 +31,27 @@
    "omega_harness/guard.py": "b68eb156b5e5248bf75830abbc62f392e9c39ece2e947806f6e34388aa71afb6",
    "omega_harness/hive_endpoint.py": "52f1ea5a311b2c4bf82ed881d476a4d26e87f1e23a6fe090a58eaa3059cf7b13",
    "omega_harness/patch.py": "a0ca31c384639a64ddb69a9e5c0eba5975e0e95a83a8ab517eaf515c43f5e5c3",
+   "omega_harness/prompts/ben_goal.txt": "73ffb88c3678f8f16bcb89178f6106ab434497ba0dd2b7325709b4f571dcfc6e",
+   "omega_harness/prompts/diversified.txt": "1b39a9aeef5f2ab94bbceca0174aeebfd1e2f0250546ec438b8145ac86fcb5b6",
    "omega_harness/run.py": "d2d248f581f75f31d4411b014c9a0abcdd1e99563cb6153a0282928246a8dc19",
    "omega_harness/runmeta.py": "f8beadc8f9f991d295e6e058045f7cd52e8b38d44da4ffce1efa498ba4b7e5d7",
    "omega_harness/s1_oa.py": "59f6e52e1fa2758b6eabc381dc13c794405fc06441f41572a852e1bebb509794",
    "omega_harness/s1_oa_score.py": "8cd29495ecc2aae9c67ca3a2a6942d77248ec4d60f7ebb6c0d77771c74c90238",
    "omega_harness/s1_run.py": "5b282dda444c61bf5c657cba72ece9b3a580e94256601a61d49264dfcc572404",
    "omega_harness/s2_eval.py": "e88103166b50d8adee7ee0bab168596d8ce907e22ba2cb56e1aca34c96118497",
-   "omega_harness/shared.py": "1a97b33d75f7d8024c57339eb1f721751637da764e2548f09af70eda1109ab8f"
+   "omega_harness/shared.py": "1a97b33d75f7d8024c57339eb1f721751637da764e2548f09af70eda1109ab8f",
+   "results/sensor_calib/thresholds.json": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "vendor/semantic-collapse-replication/simulation/__init__.py": "140731c2753fef23bf04a6864ab288a7ad771e9b0cbc68a783b7d0f0fc7579d1",
+   "vendor/semantic-collapse-replication/simulation/agents.py": "128480a98c1edc69412ca3629b4d23baa927f266fbaf3b15b25bdb61a02fbf36",
+   "vendor/semantic-collapse-replication/simulation/config.py": "2f837f1cd6ef8211bec68fb027f541f65d7f521992b1b9f005fe02275250dd61",
+   "vendor/semantic-collapse-replication/simulation/environment.py": "3365edd43911dc63618cfddd5c7712450e2190466138081a2be5b23130446a3e",
+   "vendor/semantic-collapse-replication/simulation/llm_clients.py": "620c93c2f962458293b229392b4c6d483e42239c13976bd9c8709a3317dc5e0f",
+   "vendor/semantic-collapse-replication/simulation/memory.py": "abc6bf48e27bf1bc93b28f67eb16fe2a2bd222c7f44f49fff3bcd4da58eb9452",
+   "vendor/semantic-collapse-replication/simulation/referee.py": "0ab9fcf5dea4ca3b14f1f9e49f14251539e10113c1edef962608bfeaacea3311",
+   "vendor/semantic-collapse-replication/simulation/retrieval.py": "3ca3192b8e7531a93e21225ded94f43c09c83ade0e14e030a7d8540e82b09a89",
+   "vendor/semantic-collapse-replication/simulation/runner.py": "0313bc24b347f71ceaa2acb7ca46c3ab4b7f3819147aa285673a87abe59ecfbe",
+   "vendor/semantic-collapse-replication/simulation/standard_simulation_runner.py": "921abda32a15269490b00bfafa1e1e0641b6d8984a0e7a56ca034334962f6df7",
+   "vendor/semantic-collapse-replication/simulation/token_utils.py": "e22ab721720e57f2bfbb0d3ccb06268b970b34cbac18d3c46d007ccbd71a2940"
   },
   "goalchainer": {
    "omegaclaw-goalchainer": "0.1.0",
@@ -46,6 +62,7 @@
    "commit": "007ca489991dc2ef4f18c72dd803383178a177cb"
   }
  },
- "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e",
- "start_commit": "bb635c5a0d2cce008bfa991a03e340e37039d7c0"
+ "manifest_sha": "91e70716ed378cac3f7d5941c547a50c8ea47fee286b180aceee04c4b88980c6",
+ "scope": "taken at built_at_commit (the head when built); valid for any commit whose covered files and pinned deps hash to manifest_sha; the launcher checks this before every batch",
+ "start_commit": "77ec39c1560bf4050d62e6ae4363c8775995bbca"
 }
