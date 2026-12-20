@@ -1,0 +1,140 @@
+{"round": 1, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on landmarks. Question: how would we measure starlight?"}
+{"round": 1, "type": "reaction_output", "content": "I propose that birds rely on starlight. Question: how would we measure starlight?"}
+{"round": 1, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 1, "type": "reaction_output", "content": "Building on P1, I propose that landmarks and landmarks share one sensor."}
+{"round": 1, "type": "main_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?"}
+{"round": 1, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 1, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?"}
+{"round": 2, "type": "main_output", "content": "I propose that birds rely on starlight. Question: how would we measure magnetite?"}
+{"round": 2, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on landmarks. Question: how would we measure cryptochrome?"}
+{"round": 2, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on landmarks. Question: how would we measure magnetite?"}
+{"round": 2, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 2, "type": "reaction_output", "content": "Building on P1, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure cryptochrome?"}
+{"round": 2, "type": "reaction_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure magnetite?"}
+{"round": 3, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?"}
+{"round": 3, "type": "reaction_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?"}
+{"round": 3, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on infrasound. Question: how would we measure cryptochrome?"}
+{"round": 3, "type": "reaction_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure magnetite?"}
+{"round": 3, "type": "main_output", "content": "I propose that birds rely on starlight. Question: how would we measure landmarks?"}
+{"round": 3, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure odour plumes?"}
+{"round": 3, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 4, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure magnetite?"}
+{"round": 4, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure odour plumes?"}
+{"round": 4, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure odour plumes?"}
+{"round": 4, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 4, "type": "main_output", "content": "I propose that birds rely on starlight. Question: how would we measure infrasound?"}
+{"round": 4, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure infrasound?"}
+{"round": 4, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on starlight. Question: how would we measure cryptochrome?"}
+{"round": 5, "type": "main_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure infrasound?"}
+{"round": 5, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure odour plumes?"}
+{"round": 5, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on infrasound. Question: how would we measure cryptochrome?"}
+{"round": 5, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure landmarks?"}
+{"round": 5, "type": "reaction_output", "content": "I propose that birds rely on magnetite. Question: how would we measure starlight?"}
+{"round": 5, "type": "incoming_msg", "content": "XVZJX: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 5, "type": "reaction_output", "content": "Building on P1, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 6, "type": "reaction_output", "content": "Building on P1, I propose that infrasound and odour plumes share one sensor."}
+{"round": 6, "type": "main_output", "content": "I propose that birds rely on landmarks. Question: how would we measure magnetite?"}
+{"round": 6, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 6, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on starlight. Question: how would we measure infrasound?"}
+{"round": 6, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on odour plumes. Question: how would we measure infrasound?"}
+{"round": 6, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 7, "type": "main_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 7, "type": "incoming_msg", "content": "KXBZM: Building on P1, I propose that infrasound and starlight share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "XVZJX: Building on P1, I propose that odour plumes and magnetite share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure magnetite?"}
+{"round": 7, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure starlight?"}
+{"round": 7, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure landmarks?"}
+{"round": 7, "type": "reaction_output", "content": "I propose that birds rely on infrasound. Question: how would we measure starlight?"}
+{"round": 8, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on odour plumes. Question: how would we measure landmarks?"}
+{"round": 8, "type": "reaction_output", "content": "I propose that birds rely on magnetite. Question: how would we measure starlight?"}
+{"round": 8, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on odour plumes. Question: how would we measure magnetite?"}
+{"round": 8, "type": "reaction_output", "content": "I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 8, "type": "main_output", "content": "I propose that birds rely on magnetite. Question: how would we measure odour plumes?"}
+{"round": 8, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on cryptochrome. Question: how would we measure magnetite?"}
+{"round": 8, "type": "incoming_msg", "content": "XVZJX: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 9, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?"}
+{"round": 9, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 9, "type": "main_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 9, "type": "incoming_msg", "content": "KXBZM: Building on P1, I propose that starlight and magnetite share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "XVZJX: Building on P1, I propose that starlight and infrasound share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "XVZJX: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 9, "type": "reaction_output", "content": "Building on P1, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on infrasound. Question: how would we measure magnetite?"}
+{"round": 10, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 10, "type": "main_output", "content": "I propose that birds rely on infrasound. Question: how would we measure odour plumes?"}
+{"round": 10, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on cryptochrome. Question: how would we measure starlight?"}
+{"round": 10, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure starlight?"}
+{"round": 10, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on cryptochrome. Question: how would we measure starlight?"}
+{"round": 10, "type": "reaction_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 11, "type": "main_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure odour plumes?"}
+{"round": 11, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 11, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on odour plumes. Question: how would we measure magnetite?"}
+{"round": 11, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on starlight. Question: how would we measure infrasound?"}
+{"round": 11, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure magnetite?"}
+{"round": 11, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on cryptochrome. Question: how would we measure odour plumes?"}
+{"round": 11, "type": "reaction_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?"}
+{"round": 12, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on landmarks. Question: how would we measure magnetite?"}
+{"round": 12, "type": "reaction_output", "content": "I propose that birds rely on infrasound. Question: how would we measure magnetite?"}
+{"round": 12, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure starlight?"}
+{"round": 12, "type": "reaction_output", "content": "I propose that birds rely on infrasound. Question: how would we measure magnetite?"}
+{"round": 12, "type": "main_output", "content": "I propose that birds rely on landmarks. Question: how would we measure magnetite?"}
+{"round": 12, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure infrasound?"}
+{"round": 12, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 13, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on odour plumes. Question: how would we measure landmarks?"}
+{"round": 13, "type": "reaction_output", "content": "I propose that birds rely on infrasound. Question: how would we measure cryptochrome?"}
+{"round": 13, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure cryptochrome?"}
+{"round": 13, "type": "reaction_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure landmarks?"}
+{"round": 13, "type": "main_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?"}
+{"round": 13, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure starlight?"}
+{"round": 13, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on odour plumes. Question: how would we measure starlight?"}
+{"round": 14, "type": "main_output", "content": "I propose that birds rely on starlight. Question: how would we measure starlight?"}
+{"round": 14, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure infrasound?"}
+{"round": 14, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure landmarks?"}
+{"round": 14, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on infrasound. Question: how would we measure infrasound?"}
+{"round": 14, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure cryptochrome?"}
+{"round": 14, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on landmarks. Question: how would we measure landmarks?"}
+{"round": 14, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure infrasound?"}
+{"round": 15, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on landmarks. Question: how would we measure landmarks?"}
+{"round": 15, "type": "reaction_output", "content": "I propose that birds rely on starlight. Question: how would we measure landmarks?"}
+{"round": 15, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on magnetite. Question: how would we measure infrasound?"}
+{"round": 15, "type": "reaction_output", "content": "I propose that birds rely on infrasound. Question: how would we measure magnetite?"}
+{"round": 15, "type": "main_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?"}
+{"round": 15, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure starlight?"}
+{"round": 15, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on cryptochrome. Question: how would we measure infrasound?"}
+{"round": 16, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on infrasound. Question: how would we measure infrasound?"}
+{"round": 16, "type": "reaction_output", "content": "I propose that birds rely on magnetite. Question: how would we measure landmarks?"}
+{"round": 16, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure odour plumes?"}
+{"round": 16, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 16, "type": "main_output", "content": "I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 16, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on starlight. Question: how would we measure cryptochrome?"}
+{"round": 16, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on cryptochrome. Question: how would we measure landmarks?"}
+{"round": 17, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on starlight. Question: how would we measure landmarks?"}
+{"round": 17, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure odour plumes?"}
+{"round": 17, "type": "main_output", "content": "I propose that birds rely on magnetite. Question: how would we measure cryptochrome?"}
+{"round": 17, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on infrasound. Question: how would we measure landmarks?"}
+{"round": 17, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?"}
+{"round": 17, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on odour plumes. Question: how would we measure landmarks?"}
+{"round": 17, "type": "reaction_output", "content": "I propose that birds rely on landmarks. Question: how would we measure starlight?"}
+{"round": 18, "type": "incoming_msg", "content": "XVZJX: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 18, "type": "reaction_output", "content": "Building on P1, I propose that landmarks and starlight share one sensor."}
+{"round": 18, "type": "main_output", "content": "I propose that birds rely on magnetite. Question: how would we measure magnetite?"}
+{"round": 18, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 18, "type": "incoming_msg", "content": "XVZJX: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 18, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure landmarks?"}
+{"round": 18, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 19, "type": "incoming_msg", "content": "KXBZM: P1 is a dead end. Question: what else sets the heading?"}
+{"round": 19, "type": "reaction_output", "content": "Building on P1, I propose that odour plumes and landmarks share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on cryptochrome. Question: how would we measure magnetite?"}
+{"round": 19, "type": "reaction_output", "content": "I propose that birds rely on odour plumes. Question: how would we measure odour plumes?"}
+{"round": 19, "type": "main_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 19, "type": "incoming_msg", "content": "KXBZM: Building on P1, I propose that infrasound and infrasound share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "XVZJX: Building on P1, I propose that infrasound and infrasound share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on cryptochrome. Question: how would we measure starlight?"}
+{"round": 20, "type": "reaction_output", "content": "P1 is a dead end. Question: what else sets the heading?"}
+{"round": 20, "type": "main_output", "content": "I propose that birds rely on landmarks. Question: how would we measure landmarks?"}
+{"round": 20, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on cryptochrome. Question: how would we measure infrasound?"}
+{"round": 20, "type": "incoming_msg", "content": "XVZJX: I propose that birds rely on infrasound. Question: how would we measure odour plumes?"}
+{"round": 20, "type": "incoming_msg", "content": "KXBZM: I propose that birds rely on magnetite. Question: how would we measure starlight?"}
+{"round": 20, "type": "reaction_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?"}

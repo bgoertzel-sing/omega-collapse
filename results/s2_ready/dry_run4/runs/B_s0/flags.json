@@ -1,0 +1,50 @@
+{
+ "arm": "B",
+ "seed": 0,
+ "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad",
+ "end_commit": "9b2c0f5a831a8820889d12041295b0931374bdad",
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)",
+  "gpt-4o-mini (vendored default)"
+ ],
+ "referee_model": "gpt-4o-mini (vendored default)",
+ "embedder": "text-embedding-3-large (vendored)",
+ "rounds": 20,
+ "elapsed_s": 10.0,
+ "status": "ok",
+ "error": null,
+ "spend_run_usd": 0.0,
+ "spend_total_usd": 0.0,
+ "calls": {
+  "gpt-4o-mini": 360,
+  "text-embedding-3-large": 570
+ },
+ "tokens": {
+  "gpt-4o-mini": [
+   0,
+   0
+  ],
+  "text-embedding-3-large": [
+   0,
+   0
+  ]
+ },
+ "cap": 0.01,
+ "reserve": 0.0,
+ "builder": "omega_harness.config.arm_config",
+ "extractor_model": null,
+ "mock": {
+  "chat": "tests/dthin_golden.CueChat(key='stable') over tests/fake_openai.FakeChat",
+  "extractor": "omega_collapse.memgoal.extractor.MockLLM",
+  "embedder": "hash-bow (omega_collapse.memgoal.embed.HashEmbedder; mock)",
+  "vendored_embedder": "tests/fake_openai.FakeEmbed",
+  "drive_core": "v2_native",
+  "memory": "recency",
+  "memory_provider": "tests/dthin_golden.RecencyMemory (deterministic)"
+ },
+ "provider_flags": null,
+ "bounded_stimulus": null,
+ "composite_eviction": null
+}

@@ -1,0 +1,460 @@
+
+===== Round 1 order: ['MJFMX', 'KPTSG', 'OUBDT'] =====
+[Round 1] (MAIN) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (MAIN) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (MAIN) OUBDT said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) MJFMX said: 'Building on P1, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) KPTSG said: 'Building on P1, I propose that infrasound and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 2 order: ['KPTSG', 'OUBDT', 'MJFMX'] =====
+[Round 2] (MAIN) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (MAIN) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) MJFMX said: 'I propose that birds rely on magnetite. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (MAIN) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 3 order: ['MJFMX', 'KPTSG', 'OUBDT'] =====
+[Round 3] (MAIN) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) OUBDT said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (MAIN) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (MAIN) OUBDT said: 'I propose that birds rely on magnetite. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 4 order: ['MJFMX', 'OUBDT', 'KPTSG'] =====
+[Round 4] (MAIN) MJFMX said: 'I propose that birds rely on magnetite. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 4] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (REACTION) KPTSG said: 'I propose that birds rely on infrasound. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (MAIN) OUBDT said: 'I propose that birds rely on infrasound. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 4] (REACTION) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (MAIN) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 4] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (REACTION) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 5 order: ['KPTSG', 'OUBDT', 'MJFMX'] =====
+[Round 5] (MAIN) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 5] (REACTION) OUBDT said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (REACTION) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (MAIN) OUBDT said: 'I propose that birds rely on infrasound. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 5] (REACTION) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (REACTION) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (MAIN) MJFMX said: 'I propose that birds rely on magnetite. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 5] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 6 order: ['KPTSG', 'OUBDT', 'MJFMX'] =====
+[Round 6] (MAIN) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 6] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (REACTION) MJFMX said: 'I propose that birds rely on infrasound. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (MAIN) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 6] (REACTION) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (REACTION) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (MAIN) MJFMX said: 'I propose that birds rely on infrasound. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 6] (REACTION) OUBDT said: 'I propose that birds rely on infrasound. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (REACTION) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 7 order: ['MJFMX', 'OUBDT', 'KPTSG'] =====
+[Round 7] (MAIN) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 7] (REACTION) OUBDT said: 'I propose that birds rely on magnetite. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (REACTION) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (MAIN) OUBDT said: 'I propose that birds rely on infrasound. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 7] (REACTION) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (REACTION) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (MAIN) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 7] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (REACTION) MJFMX said: 'I propose that birds rely on infrasound. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 8 order: ['OUBDT', 'KPTSG', 'MJFMX'] =====
+[Round 8] (MAIN) OUBDT said: 'I propose that birds rely on magnetite. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 8] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (REACTION) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (MAIN) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 8] (REACTION) OUBDT said: 'Building on P1, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (REACTION) MJFMX said: 'Building on P1, I propose that infrasound and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (MAIN) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 8] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (REACTION) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 9 order: ['MJFMX', 'OUBDT', 'KPTSG'] =====
+[Round 9] (MAIN) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 9] (REACTION) OUBDT said: 'Building on P1, I propose that cryptochrome and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (REACTION) KPTSG said: 'Building on P1, I propose that magnetite and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (MAIN) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 9] (REACTION) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (REACTION) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (MAIN) KPTSG said: 'I propose that birds rely on infrasound. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 9] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (REACTION) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 10 order: ['KPTSG', 'OUBDT', 'MJFMX'] =====
+[Round 10] (MAIN) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 10] (REACTION) OUBDT said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (REACTION) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (MAIN) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 10] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (REACTION) KPTSG said: 'I propose that birds rely on infrasound. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (MAIN) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 10] (REACTION) OUBDT said: 'Building on P1, I propose that landmarks and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (REACTION) KPTSG said: 'Building on P1, I propose that cryptochrome and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 11 order: ['MJFMX', 'OUBDT', 'KPTSG'] =====
+[Round 11] (MAIN) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 11] (REACTION) OUBDT said: 'I propose that birds rely on magnetite. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (REACTION) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (MAIN) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 11] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (REACTION) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (MAIN) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 11] (REACTION) OUBDT said: 'I propose that birds rely on infrasound. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 12 order: ['OUBDT', 'KPTSG', 'MJFMX'] =====
+[Round 12] (MAIN) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 12] (REACTION) MJFMX said: 'I propose that birds rely on magnetite. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (MAIN) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 12] (REACTION) OUBDT said: 'I propose that birds rely on landmarks. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (REACTION) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (MAIN) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 12] (REACTION) OUBDT said: 'I propose that birds rely on landmarks. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (REACTION) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 13 order: ['KPTSG', 'MJFMX', 'OUBDT'] =====
+[Round 13] (MAIN) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 13] (REACTION) OUBDT said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (MAIN) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 13] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (REACTION) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (MAIN) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 13] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (REACTION) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 14 order: ['MJFMX', 'OUBDT', 'KPTSG'] =====
+[Round 14] (MAIN) MJFMX said: 'I propose that birds rely on magnetite. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 14] (REACTION) OUBDT said: 'I propose that birds rely on magnetite. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (REACTION) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (MAIN) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 14] (REACTION) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (REACTION) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (MAIN) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 14] (REACTION) OUBDT said: 'Building on P1, I propose that starlight and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (REACTION) MJFMX said: 'Building on P1, I propose that infrasound and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 15 order: ['KPTSG', 'MJFMX', 'OUBDT'] =====
+[Round 15] (MAIN) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 15] (REACTION) OUBDT said: 'I propose that birds rely on landmarks. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (REACTION) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (MAIN) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 15] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (MAIN) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 15] (REACTION) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (REACTION) KPTSG said: 'I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 16 order: ['KPTSG', 'MJFMX', 'OUBDT'] =====
+[Round 16] (MAIN) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 16] (REACTION) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (REACTION) MJFMX said: 'I propose that birds rely on infrasound. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (MAIN) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 16] (REACTION) OUBDT said: 'Building on P1, I propose that infrasound and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (REACTION) KPTSG said: 'Building on P1, I propose that magnetite and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (MAIN) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 16] (REACTION) MJFMX said: 'I propose that birds rely on infrasound. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (REACTION) KPTSG said: 'I propose that birds rely on infrasound. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 17 order: ['OUBDT', 'MJFMX', 'KPTSG'] =====
+[Round 17] (MAIN) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 17] (REACTION) MJFMX said: 'I propose that birds rely on magnetite. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (REACTION) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (MAIN) MJFMX said: 'I propose that birds rely on starlight. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 17] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (MAIN) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 17] (REACTION) OUBDT said: 'I propose that birds rely on magnetite. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (REACTION) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 18 order: ['MJFMX', 'OUBDT', 'KPTSG'] =====
+[Round 18] (MAIN) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 18] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (REACTION) KPTSG said: 'I propose that birds rely on starlight. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (MAIN) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 18] (REACTION) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (REACTION) KPTSG said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (MAIN) KPTSG said: 'I propose that birds rely on infrasound. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 18] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (REACTION) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 19 order: ['OUBDT', 'KPTSG', 'MJFMX'] =====
+[Round 19] (MAIN) OUBDT said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 19] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (REACTION) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (MAIN) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 19] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (REACTION) MJFMX said: 'P1 is a dead end. Question: what else sets the heading?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (MAIN) MJFMX said: 'I propose that birds rely on landmarks. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 19] (REACTION) OUBDT said: 'I propose that birds rely on infrasound. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (REACTION) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 20 order: ['OUBDT', 'MJFMX', 'KPTSG'] =====
+[Round 20] (MAIN) OUBDT said: 'I propose that birds rely on landmarks. Question: how would we measure cryptochrome?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 20] (REACTION) MJFMX said: 'I propose that birds rely on infrasound. Question: how would we measure infrasound?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (REACTION) KPTSG said: 'I propose that birds rely on landmarks. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (MAIN) MJFMX said: 'I propose that birds rely on odour plumes. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 20] (REACTION) OUBDT said: 'I propose that birds rely on cryptochrome. Question: how would we measure odour plumes?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (REACTION) KPTSG said: 'I propose that birds rely on odour plumes. Question: how would we measure landmarks?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (MAIN) KPTSG said: 'I propose that birds rely on magnetite. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 20] (REACTION) OUBDT said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (REACTION) MJFMX said: 'I propose that birds rely on cryptochrome. Question: how would we measure magnetite?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks

@@ -1,0 +1,460 @@
+
+===== Round 1 order: ['XVZJX', 'KXBZM', 'FDDCU'] =====
+[Round 1] (MAIN) XVZJX said: 'I propose that birds rely on landmarks. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) KXBZM said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) FDDCU said: 'I propose that birds rely on starlight. Question: how would we measure starlight?'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (MAIN) KXBZM said: 'Prediction for P1: removing landmarks shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) XVZJX said: 'Building on P1, I propose that magnetite and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) FDDCU said: 'Building on P1, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (MAIN) FDDCU said: 'Objection to P1: birds without odour plumes still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 1] (REACTION) KXBZM said: 'Building on P1, I propose that landmarks and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 1] (REACTION) XVZJX said: 'Building on P1, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 2 order: ['FDDCU', 'KXBZM', 'XVZJX'] =====
+[Round 2] (MAIN) FDDCU said: 'Building on P2, I propose that magnetite and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) KXBZM said: 'Building on P2, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) XVZJX said: 'Building on P2, I propose that cryptochrome and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (MAIN) KXBZM said: 'Building on P2, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) XVZJX said: 'Building on P2, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) FDDCU said: 'Building on P2, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (MAIN) XVZJX said: 'Building on P3, I propose that infrasound and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 2] (REACTION) KXBZM said: 'Building on P3, I propose that landmarks and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 2] (REACTION) FDDCU said: 'Building on P3, I propose that starlight and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 3 order: ['XVZJX', 'KXBZM', 'FDDCU'] =====
+[Round 3] (MAIN) XVZJX said: 'Objection to P2: birds without cryptochrome still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) KXBZM said: 'Building on P2, I propose that odour plumes and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) FDDCU said: 'Building on P2, I propose that landmarks and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (MAIN) KXBZM said: 'Building on P3, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) XVZJX said: 'Building on P3, I propose that infrasound and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) FDDCU said: 'Building on P3, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (MAIN) FDDCU said: 'Prediction for P13: removing landmarks shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 3] (REACTION) KXBZM said: 'Building on P13, I propose that infrasound and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 3] (REACTION) XVZJX said: 'Building on P13, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 4 order: ['KXBZM', 'XVZJX', 'FDDCU'] =====
+[Round 4] (MAIN) KXBZM said: 'Building on P4, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 4] (REACTION) XVZJX said: 'Building on P4, I propose that infrasound and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (REACTION) FDDCU said: 'Building on P4, I propose that magnetite and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (MAIN) XVZJX said: 'Objection to P4: birds without magnetite still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 4] (REACTION) KXBZM said: 'Building on P4, I propose that infrasound and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (REACTION) FDDCU said: 'Building on P4, I propose that starlight and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (MAIN) FDDCU said: 'Prediction for P14: removing infrasound shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 4] (REACTION) KXBZM said: 'Building on P14, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 4] (REACTION) XVZJX said: 'Building on P14, I propose that starlight and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 5 order: ['FDDCU', 'KXBZM', 'XVZJX'] =====
+[Round 5] (MAIN) FDDCU said: 'Building on P14, I propose that cryptochrome and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 5] (REACTION) KXBZM said: 'Building on P14, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (REACTION) XVZJX said: 'Building on P14, I propose that odour plumes and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (MAIN) KXBZM said: 'Building on P3, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 5] (REACTION) XVZJX said: 'Building on P3, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (REACTION) FDDCU said: 'Building on P3, I propose that infrasound and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (MAIN) XVZJX said: 'Building on P1, I propose that magnetite and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 5] (REACTION) KXBZM said: 'Building on P1, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 5] (REACTION) FDDCU said: 'Building on P1, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 6 order: ['KXBZM', 'FDDCU', 'XVZJX'] =====
+[Round 6] (MAIN) KXBZM said: 'Objection to P8: birds without landmarks still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 6] (REACTION) XVZJX said: 'Building on P8, I propose that landmarks and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (REACTION) FDDCU said: 'Building on P8, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (MAIN) FDDCU said: 'Building on P8, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 6] (REACTION) KXBZM said: 'Building on P8, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (REACTION) XVZJX said: 'Building on P8, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (MAIN) XVZJX said: 'Building on Q1, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 6] (REACTION) KXBZM said: 'Building on Q1, I propose that infrasound and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 6] (REACTION) FDDCU said: 'Building on Q1, I propose that starlight and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 7 order: ['FDDCU', 'KXBZM', 'XVZJX'] =====
+[Round 7] (MAIN) FDDCU said: 'Building on P15, I propose that cryptochrome and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 7] (REACTION) KXBZM said: 'Building on P15, I propose that starlight and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (REACTION) XVZJX said: 'Building on P15, I propose that landmarks and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (MAIN) KXBZM said: 'Building on P18, I propose that landmarks and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 7] (REACTION) XVZJX said: 'Building on P18, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (REACTION) FDDCU said: 'Building on P18, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (MAIN) XVZJX said: 'Building on P15, I propose that landmarks and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 7] (REACTION) KXBZM said: 'Building on P15, I propose that infrasound and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 7] (REACTION) FDDCU said: 'Building on P15, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 8 order: ['KXBZM', 'XVZJX', 'FDDCU'] =====
+[Round 8] (MAIN) KXBZM said: 'Objection to P6: birds without magnetite still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 8] (REACTION) XVZJX said: 'Building on P6, I propose that magnetite and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (REACTION) FDDCU said: 'Building on P6, I propose that magnetite and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (MAIN) XVZJX said: 'Building on P6, I propose that magnetite and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 8] (REACTION) KXBZM said: 'Building on P6, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (REACTION) FDDCU said: 'Building on P6, I propose that starlight and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (MAIN) FDDCU said: 'Objection to P10: birds without cryptochrome still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 8] (REACTION) KXBZM said: 'Building on P10, I propose that starlight and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 8] (REACTION) XVZJX said: 'Building on P10, I propose that magnetite and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 9 order: ['KXBZM', 'FDDCU', 'XVZJX'] =====
+[Round 9] (MAIN) KXBZM said: 'Building on P14, I propose that starlight and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 9] (REACTION) XVZJX said: 'Building on P14, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (REACTION) FDDCU said: 'Building on P14, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (MAIN) FDDCU said: 'Building on P19, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 9] (REACTION) KXBZM said: 'Building on P19, I propose that starlight and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (REACTION) XVZJX said: 'Building on P19, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (MAIN) XVZJX said: 'Building on P13, I propose that cryptochrome and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 9] (REACTION) KXBZM said: 'Building on P13, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 9] (REACTION) FDDCU said: 'Building on P13, I propose that landmarks and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 10 order: ['XVZJX', 'FDDCU', 'KXBZM'] =====
+[Round 10] (MAIN) XVZJX said: 'Building on P7, I propose that magnetite and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 10] (REACTION) KXBZM said: 'Building on P7, I propose that odour plumes and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (REACTION) FDDCU said: 'Building on P7, I propose that cryptochrome and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (MAIN) FDDCU said: 'Building on P4, I propose that cryptochrome and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 10] (REACTION) KXBZM said: 'Building on P4, I propose that magnetite and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (REACTION) XVZJX said: 'Building on P4, I propose that odour plumes and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (MAIN) KXBZM said: 'Building on P4, I propose that landmarks and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 10] (REACTION) XVZJX said: 'Building on P4, I propose that cryptochrome and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 10] (REACTION) FDDCU said: 'Building on P4, I propose that magnetite and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 11 order: ['FDDCU', 'XVZJX', 'KXBZM'] =====
+[Round 11] (MAIN) FDDCU said: 'Building on Q1, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 11] (REACTION) KXBZM said: 'Building on Q1, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (REACTION) XVZJX said: 'Building on Q1, I propose that landmarks and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (MAIN) XVZJX said: 'Prediction for P8: removing magnetite shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 11] (REACTION) KXBZM said: 'Building on P8, I propose that cryptochrome and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (REACTION) FDDCU said: 'Building on P8, I propose that landmarks and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (MAIN) KXBZM said: 'Building on P12, I propose that magnetite and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 11] (REACTION) XVZJX said: 'Building on P12, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 11] (REACTION) FDDCU said: 'Building on P12, I propose that starlight and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 12 order: ['XVZJX', 'KXBZM', 'FDDCU'] =====
+[Round 12] (MAIN) XVZJX said: 'Objection to P19: birds without cryptochrome still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 12] (REACTION) KXBZM said: 'Building on P19, I propose that odour plumes and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (REACTION) FDDCU said: 'Building on P19, I propose that infrasound and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (MAIN) KXBZM said: 'Building on P19, I propose that landmarks and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 12] (REACTION) XVZJX said: 'Building on P19, I propose that landmarks and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (REACTION) FDDCU said: 'Building on P19, I propose that cryptochrome and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (MAIN) FDDCU said: 'Prediction for P10: removing infrasound shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 12] (REACTION) KXBZM said: 'Building on P10, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 12] (REACTION) XVZJX said: 'Building on P10, I propose that odour plumes and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 13 order: ['KXBZM', 'XVZJX', 'FDDCU'] =====
+[Round 13] (MAIN) KXBZM said: 'Objection to P20: birds without magnetite still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 13] (REACTION) XVZJX said: 'Building on P20, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (REACTION) FDDCU said: 'Building on P20, I propose that infrasound and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (MAIN) XVZJX said: 'Building on P12, I propose that magnetite and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 13] (REACTION) KXBZM said: 'Building on P12, I propose that starlight and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (REACTION) FDDCU said: 'Building on P12, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (MAIN) FDDCU said: 'Building on P12, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 13] (REACTION) KXBZM said: 'Building on P12, I propose that cryptochrome and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 13] (REACTION) XVZJX said: 'Building on P12, I propose that cryptochrome and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 14 order: ['FDDCU', 'KXBZM', 'XVZJX'] =====
+[Round 14] (MAIN) FDDCU said: 'Building on P20, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 14] (REACTION) KXBZM said: 'Building on P20, I propose that magnetite and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (REACTION) XVZJX said: 'Building on P20, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (MAIN) KXBZM said: 'Objection to P3: birds without magnetite still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 14] (REACTION) XVZJX said: 'Building on P3, I propose that starlight and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (REACTION) FDDCU said: 'Building on P3, I propose that odour plumes and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (MAIN) XVZJX said: 'Building on P17, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 14] (REACTION) KXBZM said: 'Building on P17, I propose that cryptochrome and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 14] (REACTION) FDDCU said: 'Building on P17, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 15 order: ['KXBZM', 'XVZJX', 'FDDCU'] =====
+[Round 15] (MAIN) KXBZM said: 'Prediction for P12: removing odour plumes shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 15] (REACTION) XVZJX said: 'Building on P12, I propose that starlight and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (REACTION) FDDCU said: 'Building on P12, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (MAIN) XVZJX said: 'Objection to P14: birds without infrasound still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 15] (REACTION) KXBZM said: 'Building on P14, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (REACTION) FDDCU said: 'Building on P14, I propose that odour plumes and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (MAIN) FDDCU said: 'Building on P12, I propose that infrasound and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 15] (REACTION) KXBZM said: 'Building on P12, I propose that infrasound and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 15] (REACTION) XVZJX said: 'Building on P12, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 16 order: ['XVZJX', 'KXBZM', 'FDDCU'] =====
+[Round 16] (MAIN) XVZJX said: 'Building on P7, I propose that cryptochrome and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 16] (REACTION) KXBZM said: 'Building on P7, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (REACTION) FDDCU said: 'Building on P7, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (MAIN) KXBZM said: 'Objection to P18: birds without infrasound still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 16] (REACTION) XVZJX said: 'Building on P18, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (REACTION) FDDCU said: 'Building on P18, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (MAIN) FDDCU said: 'Building on P5, I propose that magnetite and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 16] (REACTION) KXBZM said: 'Building on P5, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 16] (REACTION) XVZJX said: 'Building on P5, I propose that magnetite and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 17 order: ['XVZJX', 'FDDCU', 'KXBZM'] =====
+[Round 17] (MAIN) XVZJX said: 'Building on P6, I propose that cryptochrome and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 17] (REACTION) KXBZM said: 'Building on P6, I propose that odour plumes and infrasound share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (REACTION) FDDCU said: 'Building on P6, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (MAIN) FDDCU said: 'Objection to P13: birds without infrasound still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 17] (REACTION) KXBZM said: 'Building on P13, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (REACTION) XVZJX said: 'Building on P13, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (MAIN) KXBZM said: 'Building on P8, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 17] (REACTION) XVZJX said: 'Building on P8, I propose that landmarks and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 17] (REACTION) FDDCU said: 'Building on P8, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 18 order: ['XVZJX', 'FDDCU', 'KXBZM'] =====
+[Round 18] (MAIN) XVZJX said: 'Objection to P12: birds without odour plumes still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 18] (REACTION) KXBZM said: 'Building on P12, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (REACTION) FDDCU said: 'Building on P12, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (MAIN) FDDCU said: 'Building on P12, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 18] (REACTION) KXBZM said: 'Building on P12, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (REACTION) XVZJX said: 'Building on P12, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (MAIN) KXBZM said: 'Building on Q1, I propose that landmarks and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 18] (REACTION) XVZJX said: 'Building on Q1, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 18] (REACTION) FDDCU said: 'Building on Q1, I propose that starlight and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 19 order: ['KXBZM', 'XVZJX', 'FDDCU'] =====
+[Round 19] (MAIN) KXBZM said: 'Building on P7, I propose that cryptochrome and starlight share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 19] (REACTION) XVZJX said: 'Building on P7, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (REACTION) FDDCU said: 'Building on P7, I propose that cryptochrome and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (MAIN) XVZJX said: 'Objection to P17: birds without starlight still orient.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 19] (REACTION) KXBZM said: 'Building on P17, I propose that infrasound and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (REACTION) FDDCU said: 'Building on P17, I propose that magnetite and magnetite share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (MAIN) FDDCU said: 'Building on P20, I propose that starlight and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 19] (REACTION) KXBZM said: 'Building on P20, I propose that landmarks and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 19] (REACTION) XVZJX said: 'Building on P20, I propose that cryptochrome and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+
+===== Round 20 order: ['XVZJX', 'FDDCU', 'KXBZM'] =====
+[Round 20] (MAIN) XVZJX said: 'Building on P3, I propose that starlight and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 20] (REACTION) KXBZM said: 'Building on P3, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (REACTION) FDDCU said: 'Building on P3, I propose that magnetite and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (MAIN) FDDCU said: 'Building on P15, I propose that magnetite and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 20] (REACTION) KXBZM said: 'Building on P15, I propose that magnetite and landmarks share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (REACTION) XVZJX said: 'Building on P15, I propose that cryptochrome and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (MAIN) KXBZM said: 'Prediction for P5: removing cryptochrome shifts headings.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+    -> group_invitation=False
+[Round 20] (REACTION) XVZJX said: 'Building on P5, I propose that starlight and odour plumes share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks
+[Round 20] (REACTION) FDDCU said: 'Building on P5, I propose that magnetite and cryptochrome share one sensor.'
+    -> action_name=Talk, is_interaction=True, valence=positive, desc=talks

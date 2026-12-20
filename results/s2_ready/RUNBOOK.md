@@ -4,7 +4,10 @@ Status: readiness only. Nothing here has been run with paid calls. Every paid ba
 that names the topics, the seeds, the cap and the machines. Never raise or bypass the cap.
 
 ## 0. Freeze
-- The frozen tree is the commit whose manifest is in `results/s2_ready/manifest.json`, sha `d3ad2a5d...`, 31 files.
+- Frozen manifest: `results/s2_ready/manifest.json`, sha `91e70716...`, 46 files plus pinned WMTM, GoalChainer and
+  embedder versions. It was taken at commit `77ec39c` (`built_at_commit`, the branch head when built), not at the
+  task base `5862850`. Later commits on this branch change only results/docs, so the frozen commit for S2 is the
+  reviewed branch head named in the result report; any commit that passes the check below runs the same frozen code.
 - Check before every batch: `python -m tools.manifest.manifest --check results/s2_ready/manifest.json`.
   The launcher runs the same check itself and refuses on a mismatch (`REFUSE: manifest mismatch`).
 - Any change to a manifest file (harness, controller, sensors, drive, scores, gc_runner, configs, thresholds)
@@ -18,13 +21,15 @@ that names the topics, the seeds, the cap and the machines. Never raise or bypas
 ## 2. Gate before paying (canary, per-run check, pilot; this repo has no EXPERIMENT_SANITY_GATE.md)
 1. Run the full test suite at the frozen commit with WMTM_PATH and GC_V2_PYTHON set; it must have 0 failures.
 2. Mock dry run through the exact production path, at $0:
-   `python -m tools.launcher.launcher --python <venv python> --out-root /dev/shm/s2_dry/runs
+   `python -m tools.launcher.launcher --python <wrapper: exec /usr/bin/time -v <venv python> "$@"> --out-root /dev/shm/s2_dry/runs
     --topic-file results/s2_ready/pilot_topic.txt --manifest results/s2_ready/manifest.json --seeds 0,1
     --arms B,P,C,R,D2 --rounds 20 --mock v2_native --cap-total 1 --cap-run 0.01 --n 3 --machine all
     --key-file <dummy file> --ledger /dev/shm/s2_dry/ledger.json`
-   (This is the exact command used for the reference run in results/s2_ready/dry_run/launcher.log.)
+   (The wrapper puts wall time and peak RSS into each run log; summarise with
+   `python -m tools.estimate.dry_summary /dev/shm/s2_dry/runs --json OUT`. Reference run:
+   results/s2_ready/dry_run4/, at manifest sha 91e70716.)
    It must exit 0, give `CHECK <run> ok` for every run, show the ledger at 0, and every log must carry
-   `start_commit` and `manifest_sha`. Reference result: 10/10 ok, 2:15 wall, 244 MB peak RSS.
+   `start_commit` and `manifest_sha`. Reference result (dry_run4): 10/10 ok, ledger 0, 2:21 batch wall, peak RSS 239 MB per run.
 3. Paid pilot: before the long batch, run one short paid run per arm (with the cap the order sets) and check it.
 
 ## 3. Paid batch
