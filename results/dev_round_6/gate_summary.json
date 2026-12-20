@@ -1,0 +1,130 @@
+{
+ "cut": 0.45,
+ "source": "dev6_runs/do3/<run>.gate_check.log (scripts/gate_check.py)",
+ "runs": {
+  "R_s0": {
+   "targets": 710,
+   "ok": 710,
+   "below_cut": 0,
+   "by_kind": {
+    "predict": {
+     "n": 102,
+     "ok": 102
+    },
+    "objection": {
+     "n": 112,
+     "ok": 112
+    },
+    "connect_clusters": {
+     "n": 222,
+     "ok": 222
+    },
+    "develop_neglected": {
+     "n": 108,
+     "ok": 108
+    },
+    "far_recall": {
+     "n": 122,
+     "ok": 122
+    },
+    "revive_stale": {
+     "n": 44,
+     "ok": 44
+    }
+   }
+  },
+  "R_s1": {
+   "targets": 692,
+   "ok": 692,
+   "below_cut": 0,
+   "by_kind": {
+    "objection": {
+     "n": 103,
+     "ok": 103
+    },
+    "far_recall": {
+     "n": 107,
+     "ok": 107
+    },
+    "predict": {
+     "n": 106,
+     "ok": 106
+    },
+    "develop_neglected": {
+     "n": 102,
+     "ok": 102
+    },
+    "connect_clusters": {
+     "n": 186,
+     "ok": 186
+    },
+    "revive_stale": {
+     "n": 88,
+     "ok": 88
+    }
+   }
+  },
+  "D2g_s0": {
+   "targets": 717,
+   "ok": 717,
+   "below_cut": 0,
+   "by_kind": {
+    "connect_clusters": {
+     "n": 236,
+     "ok": 236
+    },
+    "objection": {
+     "n": 79,
+     "ok": 79
+    },
+    "develop_neglected": {
+     "n": 25,
+     "ok": 25
+    },
+    "predict": {
+     "n": 206,
+     "ok": 206
+    },
+    "revive_stale": {
+     "n": 69,
+     "ok": 69
+    },
+    "far_recall": {
+     "n": 102,
+     "ok": 102
+    }
+   }
+  },
+  "D2g_s1": {
+   "targets": 753,
+   "ok": 753,
+   "below_cut": 0,
+   "by_kind": {
+    "predict": {
+     "n": 82,
+     "ok": 82
+    },
+    "objection": {
+     "n": 152,
+     "ok": 152
+    },
+    "connect_clusters": {
+     "n": 308,
+     "ok": 308
+    },
+    "develop_neglected": {
+     "n": 60,
+     "ok": 60
+    },
+    "revive_stale": {
+     "n": 92,
+     "ok": 92
+    },
+    "far_recall": {
+     "n": 59,
+     "ok": 59
+    }
+   }
+  }
+ }
+}
