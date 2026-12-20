@@ -28,7 +28,11 @@ that names the topics, the seeds, the cap and the machines. Never raise or bypas
 3. Paid pilot: before the long batch, run one short paid run per arm (with the cap the order sets) and check it.
 
 ## 3. Paid batch
-`python -m tools.launcher.launcher --out-root <R> --topic-file <one topic per file> --seeds <S>
+Topic file (andy supplies it at launch; it is never committed before S2): plain UTF-8, one topic per line.
+Blank lines and lines starting with `#` are ignored; it needs at least one topic, with no topic repeated. Line i
+is topic index i (0-based), and runs are named `ARM_tI_sS` (a one-topic file gives `ARM_sS`). Use the same file,
+in the same line order, on both machines.
+`python -m tools.launcher.launcher --out-root <R> --topic-file s2_topics.txt --seeds 0,1,2
  --arms B,P,C,R,D2 --rounds 200 --cap-run <order> --cap-total <order> --ledger <shared ledger>
  --key-file <F> --manifest results/s2_ready/manifest.json --machine vm3|tron --n <lanes>
  --python <venv python>`
@@ -41,7 +45,15 @@ that names the topics, the seeds, the cap and the machines. Never raise or bypas
 - During the batch it stops instead of overspending: exit 3 if ledger + budgets in flight + the next run's
   budget + the score reserve would go over `--cap-total`; exit 4 if a run fails its check. Memory: a new run
   starts only if cgroup anon is at or below 7.5 GB and there have been no new OOM kills; after an OOM it drops to 1 run at a time.
-- Resume an interrupted run with `--resume <name>`. Never delete a ledger entry.
+- Resume a failed or interrupted run by rerunning the same command with `--resume <name> [<name> ...]`. That
+  run continues from its own transcript up to `--rounds`. Without `--resume`, a run whose out dir is not
+  empty is skipped (`SKIP ...: out exists`) and never overwritten. Never delete or edit a ledger entry.
+- Ledger check: each machine has its own `--ledger` JSON (`total_usd` plus a `runs` list with run, usd,
+  calls, tokens and utc per model). Split `--cap-total` between the machines so that the two caps sum to the
+  order's total. Before each start, the launcher reads `total_usd`. After the batch, check that `total_usd`
+  equals the sum of `runs[].usd`, that every planned run name appears (a resumed run
+  has one entry per attempt; its cost is the sum of those entries), and that `total_usd` is under the cap:
+  `python -c "import json;L=json.load(open('<ledger>'));s=sum(r['usd'] for r in L['runs']);print(L['total_usd'],s)"`
 
 ## 4. Estimates (45 runs = 5 arms x 9)
 - Cost (`tools/estimate/s2_estimate.py`, `estimate_cost.json`): about $130 mean, $159 at the per-arm maximum, at
