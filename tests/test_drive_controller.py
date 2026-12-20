@@ -220,3 +220,39 @@ def test_d2_topic_gate_wired_like_drivehook():
     assert abs(sim("living compass") - 1.0) < 1e-5
     h = DriveD2(agents, HashEmbedder(), x, core_config={"core": "reference"}, topic="living compass")
     assert not h.topic_gate and all(h.drives[a].targets.topic_sim is None for a in agents)
+
+
+def test_d2_far_recall_topic_gate_production_path():
+    """dev-round-6 review 2: D2 picks its far_recall text in DriveD2._recall_text (not DriveHook), so the topic
+    gate must apply there too: off-topic memory items are never recalled; none on topic -> recall unavailable."""
+    import types
+    from omega_collapse.memgoal.agenda import Agenda, Atom
+    from omega_collapse.memgoal.drive_controller import DriveD2
+    from omega_collapse.memgoal.embed import HashEmbedder
+    from omega_harness.drive_hook import TOPIC_GATE_EMBEDDER
+
+    class FakeBge(HashEmbedder):
+        name = TOPIC_GATE_EMBEDDER
+
+    class Mem:
+        def __init__(self, items):
+            self._items = items
+
+        def items(self, agent):
+            return list(self._items)
+
+    ag = Agenda()
+    ag.add(Atom("Proposal", ag.new_id("Proposal"), text="p0", speaker="B", sti=1.0))
+    x = types.SimpleNamespace(agenda=ag)
+    sims = {"m_on": 0.45, "m_off": 0.44, "m_off2": 0.10}
+    mem = Mem([("m_on", 0.5), ("m_off", 1.0), ("m_off2", 1.0)])
+    d = DriveD2(["A", "B"], FakeBge(), x, core_config={"core": "reference"}, topic="living compass", memory=mem)
+    assert d.topic_gate
+    for a in d.drives:
+        d.drives[a].targets.topic_sim = lambda t: sims[t]
+    assert d._recall_text("A", ag) == "m_on"           # the only on-topic item, though below the off ones' utility
+    mem._items = [("m_off", 1.0), ("m_off2", 1.0)]
+    assert d._recall_text("A", ag) is None             # none on topic -> far_recall unavailable this round
+    for a in d.drives:
+        d.drives[a].targets.topic_sim = None           # no gate (non-bge / no topic): unchanged behaviour
+    assert d._recall_text("A", ag) in ("m_off", "m_off2")

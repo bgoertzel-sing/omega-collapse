@@ -299,6 +299,10 @@ class DriveD2:
         if self.memory is None:
             return None
         items = self.memory.items(agent)
+        # dev-round-6 row 6 (review 2): far_recall memory texts pass the same topic gate as in arm R (DriveHook);
+        # with no on-topic memory item recall is unavailable this round, so far_recall is dead-ended.
+        tg = self.drives[agent].targets
+        items = [(t, u) for t, u in items if tg.on_topic_text(t)]
         props = [p for p in agenda.of("Proposal") if p.id not in agenda.dead_targets()]
         if not items or not props:
             return None
