@@ -375,3 +375,34 @@ def test_arm_r_same_prompt_preset_as_d():
     for c in (cfg, d2):
         assert (c.prompt_suffix, c.packer, c.topic, c.seed) == (d.prompt_suffix, d.packer, d.topic, d.seed)
     assert cfg.move_hook is lazy and cfg.memory_provider is lazy
+
+
+def test_r_far_recall_topic_gate_production_path():
+    """dev-round-6 review 2: arm R picks far_recall text in DriveHook.choose_move; the topic gate filters memory
+    items there (off-topic items never recalled; none on topic -> recall unavailable to decide)."""
+    sims = {"earlier point one": 0.10, "earlier point two": 0.20, "earlier point three": 0.45}
+    h = _hook("R")
+    seen = []
+    for a, drv in h.drives.items():
+        drv.targets.topic_sim = lambda t: sims.get(t, 0.9)
+        orig = drv.decide
+
+        def spy(ag, rnd, _o=orig, **kw):
+            seen.append(kw.get("recall_available"))
+            return _o(ag, rnd, **kw)
+        drv.decide = spy
+    calls = []
+    real = h._recall_text
+    h._recall_text = lambda items: (calls.append(list(items)), real(items))[1]
+    moves = _drive(h)
+    assert seen and all(seen)                                  # one on-topic item -> recall available
+    assert all(items == [("earlier point three", 0.5)] for items in calls)
+    fr = [r for r in h.log if r.get("event") == "move" and r.get("kind") == "far_recall" and r.get("move")]
+    assert all(r["move"]["context_items"] == ["earlier point three"] for r in fr)
+    for drv in h.drives.values():
+        drv.targets._sim_cache.clear()
+    sims["earlier point three"] = 0.44                         # none on topic -> recall unavailable
+    seen.clear()
+    h2_moves = [h.choose_move(a, 99) for a in ("a", "b", "c")]
+    assert seen and not any(seen)
+    assert not any(r.get("kind") == "far_recall" for r in h.log[-3:])

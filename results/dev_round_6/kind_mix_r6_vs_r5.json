@@ -1,0 +1,146 @@
+{
+ "D2g_s0": {
+  "n_r5": 599,
+  "n_r6": 599,
+  "kinds": {
+   "connect_clusters": {
+    "r5": 0.11,
+    "r6": 0.197,
+    "delta": 0.087
+   },
+   "develop_neglected": {
+    "r5": 0.275,
+    "r6": 0.042,
+    "delta": -0.233
+   },
+   "far_recall": {
+    "r5": 0.075,
+    "r6": 0.17,
+    "delta": 0.095
+   },
+   "objection": {
+    "r5": 0.304,
+    "r6": 0.132,
+    "delta": -0.172
+   },
+   "predict": {
+    "r5": 0.18,
+    "r6": 0.344,
+    "delta": 0.164
+   },
+   "revive_stale": {
+    "r5": 0.055,
+    "r6": 0.115,
+    "delta": 0.06
+   }
+  }
+ },
+ "D2g_s1": {
+  "n_r5": 599,
+  "n_r6": 599,
+  "kinds": {
+   "connect_clusters": {
+    "r5": 0.349,
+    "r6": 0.257,
+    "delta": -0.092
+   },
+   "develop_neglected": {
+    "r5": 0.065,
+    "r6": 0.1,
+    "delta": 0.035
+   },
+   "far_recall": {
+    "r5": 0.085,
+    "r6": 0.098,
+    "delta": 0.013
+   },
+   "objection": {
+    "r5": 0.129,
+    "r6": 0.254,
+    "delta": 0.125
+   },
+   "predict": {
+    "r5": 0.214,
+    "r6": 0.137,
+    "delta": -0.077
+   },
+   "revive_stale": {
+    "r5": 0.159,
+    "r6": 0.154,
+    "delta": -0.005
+   }
+  }
+ },
+ "R_s0": {
+  "n_r5": 599,
+  "n_r6": 599,
+  "kinds": {
+   "connect_clusters": {
+    "r5": 0.182,
+    "r6": 0.185,
+    "delta": 0.003
+   },
+   "develop_neglected": {
+    "r5": 0.182,
+    "r6": 0.18,
+    "delta": -0.002
+   },
+   "far_recall": {
+    "r5": 0.192,
+    "r6": 0.204,
+    "delta": 0.012
+   },
+   "objection": {
+    "r5": 0.185,
+    "r6": 0.187,
+    "delta": 0.002
+   },
+   "predict": {
+    "r5": 0.169,
+    "r6": 0.17,
+    "delta": 0.001
+   },
+   "revive_stale": {
+    "r5": 0.09,
+    "r6": 0.073,
+    "delta": -0.017
+   }
+  }
+ },
+ "R_s1": {
+  "n_r5": 599,
+  "n_r6": 599,
+  "kinds": {
+   "connect_clusters": {
+    "r5": 0.159,
+    "r6": 0.155,
+    "delta": -0.004
+   },
+   "develop_neglected": {
+    "r5": 0.172,
+    "r6": 0.17,
+    "delta": -0.002
+   },
+   "far_recall": {
+    "r5": 0.172,
+    "r6": 0.179,
+    "delta": 0.007
+   },
+   "objection": {
+    "r5": 0.172,
+    "r6": 0.172,
+    "delta": 0.0
+   },
+   "predict": {
+    "r5": 0.177,
+    "r6": 0.177,
+    "delta": 0.0
+   },
+   "revive_stale": {
+    "r5": 0.149,
+    "r6": 0.147,
+    "delta": -0.002
+   }
+  }
+ }
+}

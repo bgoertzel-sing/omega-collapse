@@ -367,8 +367,8 @@ def test_revive_stale_per_target_cooldown_and_cap():
 
 
 def test_topic_gate_predict_and_revive_stale():
-    """dev-round-4 row 6: with topic_sim set, predict and revive_stale targets need cos(target, topic) >= TOPIC_CUT;
-    other kinds are not gated; with none left the kind is dead; topic_sim None = no gate."""
+    """dev-round-4 row 6: with topic_sim set, predict and revive_stale targets need cos(target, topic) >= TOPIC_CUT
+    (dev-round-6: develop_neglected and connect_clusters too); with none left the kind is dead; topic_sim None = no gate."""
     ag = _agenda([1.0, 1.0], stale_q=1)
     tc = drive.TargetChooser("a0", seed=0)
     assert [p.id for p in tc.eligible("predict", ag)] == ["P1", "P2"]          # no gate by default
@@ -377,8 +377,8 @@ def test_topic_gate_predict_and_revive_stale():
     tc.topic_sim = lambda t: (calls.append(t), sims[t])[1]
     assert drive.TOPIC_CUT == 0.45
     assert [p.id for p in tc.eligible("predict", ag)] == ["P1"]
-    assert [p.id for p in tc.eligible("develop_neglected", ag)] == ["P1", "P2"]
-    assert len(tc.eligible("connect_clusters", ag)) == 2
+    assert [p.id for p in tc.eligible("develop_neglected", ag)] == ["P1"]       # dev-round-6: gated too
+    assert [p.id for p in tc.eligible("connect_clusters", ag)] == ["P1"]        # (was: ungated, both proposals)
     tc._rnd = 1
     assert tc.eligible("revive_stale", ag) == []
     dead = tc.dead_kinds(ag)
@@ -403,3 +403,49 @@ def test_topic_gate_objection():
     assert tc.eligible("objection", ag) == [] and "objection" in tc.dead_kinds(ag)
     own = drive.TargetChooser("b", seed=0); own.topic_sim = lambda t: 0.9   # own proposals still excluded
     assert own.eligible("objection", ag) == []
+
+
+def test_topic_gate_develop_neglected():
+    """dev-round-6 row 6: develop_neglected targets pass the topic gate (cut TOPIC_CUT); none left = dead end."""
+    ag = _agenda([1.0, 1.0, 1.0])
+    tc = drive.TargetChooser("a0", seed=0)
+    assert [p.id for p in tc.eligible("develop_neglected", ag)] == ["P1", "P2", "P3"]   # no gate by default
+    tc.topic_sim = {"p0": 0.9, "p1": 0.44, "p2": 0.45}.get
+    assert [p.id for p in tc.eligible("DevelopNeglected", ag)] == ["P1", "P3"]
+    assert {tc.choose("develop_neglected", ag, r)[0] for r in range(20)} <= {"P1", "P3"}
+    assert "develop_neglected" not in tc.dead_kinds(ag)
+    tc.topic_sim = {"p0": 0.1, "p1": 0.1, "p2": 0.1}.get
+    tc._sim_cache.clear()
+    assert tc.eligible("develop_neglected", ag) == [] and "develop_neglected" in tc.dead_kinds(ag)
+
+
+def test_topic_gate_connect_clusters():
+    """dev-round-6 row 6: both connect_clusters targets must be on topic; fewer than two on-topic = dead end."""
+    ag = _agenda([1.0, 1.0, 1.0])
+    tc = drive.TargetChooser("a0", seed=0)
+    tc.topic_sim = {"p0": 0.9, "p1": 0.2, "p2": 0.5}.get
+    assert [p.id for p in tc.eligible("connect_clusters", ag)] == ["P1", "P3"]
+    for r in range(10):
+        assert sorted(tc.choose("connect_clusters", ag, r)) == ["P1", "P3"]
+    assert "connect_clusters" not in tc.dead_kinds(ag)
+    tc.topic_sim = {"p0": 0.9, "p1": 0.2, "p2": 0.2}.get
+    tc._sim_cache.clear()
+    assert "connect_clusters" in tc.dead_kinds(ag)            # one on-topic proposal is not enough
+
+
+def test_topic_gate_far_recall_text():
+    """dev-round-6 row 6: far_recall memory texts pass the gate via on_topic_text (DriveHook filters memory items);
+    with no on-topic item recall is unavailable and far_recall is dead-ended; topic_sim None = no gate."""
+    ag = _agenda([1.0, 1.0])
+    tc = drive.TargetChooser("a0", seed=0)
+    assert tc.on_topic_text("anything")                       # no gate by default
+    calls = []
+    sims = {"m_on": 0.45, "m_off": 0.44, "p0": 0.9, "p1": 0.9}
+    tc.topic_sim = lambda t: (calls.append(t), sims[t])[1]
+    assert tc.on_topic_text("m_on") and not tc.on_topic_text("m_off")
+    assert tc.on_topic_text("m_on") and calls.count("m_on") == 1   # cached per text
+    mem = [(t, 1.0) for t in ("m_on", "m_off") if tc.on_topic_text(t)]
+    assert mem == [("m_on", 1.0)]
+    assert "far_recall" not in tc.dead_kinds(ag, recall_available=bool(mem))
+    mem = [(t, 1.0) for t in ("m_off",) if tc.on_topic_text(t)]
+    assert "far_recall" in tc.dead_kinds(ag, recall_available=bool(mem))

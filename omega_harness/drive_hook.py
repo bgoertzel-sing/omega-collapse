@@ -353,6 +353,9 @@ class DriveHook:
         try:
             mem = self._memory_items(agent)
             drv = self.drives[agent]
+            # dev-round-6 row 6: far_recall texts pass the same topic gate (cut drive.TOPIC_CUT) as agenda targets; with
+            # no on-topic memory item recall is unavailable, so far_recall is dead-ended like any gated kind.
+            mem = [(t, u) for t, u in mem if drv.targets.on_topic_text(t)]
             if self.push:                              # as DriveD2.choose_move: current levels, then decide
                 lv = self.levels(agent)
                 rec["levels"] = lv

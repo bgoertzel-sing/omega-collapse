@@ -1,0 +1,26 @@
+rows 2396
+('D2g_s0', 'connect_clusters', 2) 66
+('D2g_s0', 'develop_neglected', 1) 165
+('D2g_s0', 'far_recall', 1) 45
+('D2g_s0', 'objection', 1) 182
+('D2g_s0', 'predict', 1) 108
+('D2g_s0', 'revive_stale', 1) 33
+('D2g_s1', 'connect_clusters', 2) 209
+('D2g_s1', 'develop_neglected', 1) 39
+('D2g_s1', 'far_recall', 1) 51
+('D2g_s1', 'objection', 1) 77
+('D2g_s1', 'predict', 1) 128
+('D2g_s1', 'revive_stale', 1) 95
+('R_s0', 'connect_clusters', 2) 109
+('R_s0', 'develop_neglected', 1) 109
+('R_s0', 'far_recall', 1) 115
+('R_s0', 'objection', 1) 111
+('R_s0', 'predict', 1) 101
+('R_s0', 'revive_stale', 1) 54
+('R_s1', 'connect_clusters', 2) 95
+('R_s1', 'develop_neglected', 1) 103
+('R_s1', 'far_recall', 1) 103
+('R_s1', 'objection', 1) 103
+('R_s1', 'predict', 1) 106
+('R_s1', 'revive_stale', 1) 89
+EXIT 0

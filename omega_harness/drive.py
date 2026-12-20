@@ -460,7 +460,8 @@ class TargetChooser:
         self._rnd = None            # round of the current decide (for the revive cooldown)
         self._rng = random.Random(f"{seed}:{agent}:target")
         self.last_used: dict = {}   # target id -> round this agent last used it
-        # dev-round-4 row 6: predict and revive_stale targets must be on topic. topic_sim: text -> cosine to the run
+        # dev-round-4 row 6: predict and revive_stale targets must be on topic (dev-round-5: objection; dev-round-6:
+        # develop_neglected, connect_clusters, and far_recall memory texts via on_topic_text, used by DriveHook). topic_sim: text -> cosine to the run
         # topic (set by DriveHook from the sensors' topic vector and the embedder); None = no gate (tests, mock runs).
         # The cut 0.45 was chosen on rounds 1-100 of the round-3 logs (results/dev_round_4/row6_cut_choice.md).
         self.topic_sim = None
@@ -474,12 +475,22 @@ class TargetChooser:
             self._sim_cache[atom.id] = float(self.topic_sim(atom.text))
         return self._sim_cache[atom.id] >= self.topic_cut
 
+    def on_topic_text(self, text) -> bool:
+        """Topic gate for a bare text (far_recall memory items, which have no agenda atom id); cached by text."""
+        if self.topic_sim is None:
+            return True
+        key = ("text", text)
+        if key not in self._sim_cache:
+            self._sim_cache[key] = float(self.topic_sim(text))
+        return self._sim_cache[key] >= self.topic_cut
+
     def eligible(self, kind: str, agenda) -> list:
         k = kind_id(kind)
         dead = agenda.dead_targets()
         props = [p for p in agenda.of("Proposal") if p.id not in dead]
         if k in ("develop_neglected", "connect_clusters"):
-            return props
+            # dev-round-6 row 6: develop_neglected and connect_clusters targets pass the same topic gate (cut TOPIC_CUT).
+            return [p for p in props if self.on_topic(p)]
         if k == "predict":
             done = {a.target for a in agenda.of("Prediction")}
             return [p for p in props if p.id not in done and self.on_topic(p)]

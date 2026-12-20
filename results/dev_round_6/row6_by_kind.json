@@ -1,0 +1,154 @@
+{
+ "R_s0": {
+  "n": 599,
+  "off": 23,
+  "row6": 0.0384,
+  "unpaired_at_end": 0,
+  "by_kind": {
+   "connect_clusters": {
+    "n": 111,
+    "off": 2,
+    "rate": 0.018
+   },
+   "develop_neglected": {
+    "n": 108,
+    "off": 5,
+    "rate": 0.0463
+   },
+   "far_recall": {
+    "n": 122,
+    "off": 4,
+    "rate": 0.0328
+   },
+   "objection": {
+    "n": 112,
+    "off": 4,
+    "rate": 0.0357
+   },
+   "predict": {
+    "n": 102,
+    "off": 7,
+    "rate": 0.0686
+   },
+   "revive_stale": {
+    "n": 44,
+    "off": 1,
+    "rate": 0.0227
+   }
+  }
+ },
+ "R_s1": {
+  "n": 599,
+  "off": 21,
+  "row6": 0.0351,
+  "unpaired_at_end": 0,
+  "by_kind": {
+   "connect_clusters": {
+    "n": 93,
+    "off": 2,
+    "rate": 0.0215
+   },
+   "develop_neglected": {
+    "n": 102,
+    "off": 1,
+    "rate": 0.0098
+   },
+   "far_recall": {
+    "n": 107,
+    "off": 4,
+    "rate": 0.0374
+   },
+   "objection": {
+    "n": 103,
+    "off": 2,
+    "rate": 0.0194
+   },
+   "predict": {
+    "n": 106,
+    "off": 8,
+    "rate": 0.0755
+   },
+   "revive_stale": {
+    "n": 88,
+    "off": 4,
+    "rate": 0.0455
+   }
+  }
+ },
+ "D2g_s0": {
+  "n": 599,
+  "off": 24,
+  "row6": 0.0401,
+  "unpaired_at_end": 0,
+  "by_kind": {
+   "connect_clusters": {
+    "n": 118,
+    "off": 3,
+    "rate": 0.0254
+   },
+   "develop_neglected": {
+    "n": 25,
+    "off": 0,
+    "rate": 0.0
+   },
+   "far_recall": {
+    "n": 102,
+    "off": 2,
+    "rate": 0.0196
+   },
+   "objection": {
+    "n": 79,
+    "off": 3,
+    "rate": 0.038
+   },
+   "predict": {
+    "n": 206,
+    "off": 14,
+    "rate": 0.068
+   },
+   "revive_stale": {
+    "n": 69,
+    "off": 2,
+    "rate": 0.029
+   }
+  }
+ },
+ "D2g_s1": {
+  "n": 599,
+  "off": 8,
+  "row6": 0.0134,
+  "unpaired_at_end": 0,
+  "by_kind": {
+   "connect_clusters": {
+    "n": 154,
+    "off": 4,
+    "rate": 0.026
+   },
+   "develop_neglected": {
+    "n": 60,
+    "off": 1,
+    "rate": 0.0167
+   },
+   "far_recall": {
+    "n": 59,
+    "off": 0,
+    "rate": 0.0
+   },
+   "objection": {
+    "n": 152,
+    "off": 3,
+    "rate": 0.0197
+   },
+   "predict": {
+    "n": 82,
+    "off": 0,
+    "rate": 0.0
+   },
+   "revive_stale": {
+    "n": 92,
+    "off": 0,
+    "rate": 0.0
+   }
+  }
+ }
+}
