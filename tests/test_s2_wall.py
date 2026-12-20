@@ -16,3 +16,10 @@ def test_more_lanes_never_slower():
     p = w.plan(9)["plans"]
     assert p["low_vm3x3"]["vm3_h"] <= p["low_vm3x2"]["vm3_h"]
     assert p["high_vm3x3"]["total_h"] >= p["low_vm3x3"]["total_h"]
+
+
+def test_balanced_never_worse_than_fixed_split():
+    p = w.plan(9)["plans"]
+    for case in ("low", "high"):
+        for n in (2, 3):
+            assert p[f"{case}_balanced_vm3x{n}"]["total_h"] <= p[f"{case}_vm3x{n}"]["total_h"]

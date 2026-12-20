@@ -17,6 +17,20 @@ def makespan(durs, lanes):
     return max(h)
 
 
+def balanced(k, i, n):
+    """Soonest split: Tron always runs D2 and also takes whole-arm C runs moved off vm3 while that lowers the
+    overall makespan (C is the longest run, so moving it gains most per run)."""
+    best = None
+    for moved in range(k + 1):
+        vm3 = [HOURS[a][i] for a in ("B", "P", "R") for _ in range(k)] + [HOURS["C"][i]] * (k - moved)
+        tron = [HOURS["D2"][i]] * k + [HOURS["C"][i]] * moved
+        v, t = makespan(vm3, n), makespan(tron, 1)
+        if best is None or max(v, t) < best["total_h"]:
+            best = {"c_runs_on_tron": moved, "vm3_h": round(v, 1), "tron_h": round(t, 1), "total_h": round(max(v, t), 1),
+                    "total_days": round(max(v, t) / 24, 2)}
+    return best
+
+
 def plan(k=9, vm3_lanes=(2, 3), tron_lanes=1):
     out = {}
     for case, i in (("low", 0), ("high", 1)):
@@ -26,6 +40,9 @@ def plan(k=9, vm3_lanes=(2, 3), tron_lanes=1):
             v, t = makespan(vm3, n), makespan(tron, tron_lanes)
             out[f"{case}_vm3x{n}"] = {"vm3_h": round(v, 1), "tron_h": round(t, 1), "total_h": round(max(v, t), 1),
                                      "total_days": round(max(v, t) / 24, 2)}
+    for case, i in (("low", 0), ("high", 1)):
+        for n in vm3_lanes:
+            out[f"{case}_balanced_vm3x{n}"] = balanced(k, i, n)
     return {"hours_per_run": HOURS, "split": SPLIT, "runs_per_arm": k, "plans": out}
 
 

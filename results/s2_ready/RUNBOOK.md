@@ -61,7 +61,11 @@ in the same line order, on both machines.
   R and D2 come from dev rounds 4-6 DeepSeek tokens, scaled by the B OpenAI/DeepSeek token ratio (prompt 2.61, completion 1.78).
   R and D2 have never run paid, so treat their figures as the least certain.
 - Wall clock (`tools/estimate/s2_wall.py`, `estimate_wall.json`): vm3 is the bottleneck. With 3 lanes the batch
-  takes 2.7-3.6 days; with 2 lanes, 4.1-5.5 days. Tron's D2 runs alone take 1.5-2.4 days. Peak RSS per 200-round
+  takes 2.7-3.6 days; with 2 lanes, 4.1-5.5 days. Tron's D2 runs alone take 1.5-2.4 days.
+  Soonest split (`balanced` rows): Tron also takes 2 of the 9 C runs. That gives 2.5-3.4 days with vm3 at 3 lanes,
+  or 3.3-4.6 days if Tron takes 4-5 C runs and vm3 runs 2 lanes. To do this, start a second
+  launcher on Tron with `--machine all --arms C --seeds <S>`, give it the same topic file, and on vm3 run C as its
+  own `--arms C` launch over the remaining seeds, so no C run is planned twice. Without that, `--machine tron` selects only D2 (the default split is by arm). This choice is the operator's. Peak RSS per 200-round
   R/D2 run was 1.3-1.9 GB (dev rounds), so 3 lanes fit in 15 GB.
 
 ## 5. After each run
