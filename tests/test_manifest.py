@@ -40,3 +40,29 @@ def test_check_refuses_mismatch(tmp_path, capsys):
     assert "MANIFEST MISMATCH" in capsys.readouterr().out
     good = tmp_path / "g.json"; good.write_text(json.dumps(M.build()))
     assert M.main(["--check", str(good)]) == 0
+
+
+RUNTIME_DATA = ("results/sensor_calib/thresholds.json",                   # D2/R sensor thresholds
+                "omega_collapse/memgoal/gc_domain/omega_d2.metta",        # D2/R GoalChainer domain
+                "omega_harness/prompts/ben_goal.txt", "omega_harness/prompts/diversified.txt",   # arm prompts
+                "vendor/semantic-collapse-replication/simulation/runner.py",
+                "vendor/semantic-collapse-replication/simulation/config.py")
+
+
+def test_covers_runtime_data_and_vendor():
+    fs = M.covered_files(ROOT)
+    for f in RUNTIME_DATA:
+        assert f in fs, f
+    assert fs == sorted(set(fs)) and not any("__pycache__" in f for f in fs)
+
+
+def test_changed_runtime_data_changes_sha(tmp_path):
+    """Review 1, finding 1: changing thresholds, the D2 domain, a prompt or vendored code must change the sha."""
+    root = _copy_tree(tmp_path)
+    a = M.build(str(root), deps=False)["manifest_sha"]
+    for f in RUNTIME_DATA:
+        p = root / f; orig = p.read_bytes()
+        p.write_bytes(orig + b"\n ")
+        assert M.build(str(root), deps=False)["manifest_sha"] != a, f
+        p.write_bytes(orig)
+        assert M.build(str(root), deps=False)["manifest_sha"] == a, f

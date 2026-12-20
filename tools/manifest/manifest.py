@@ -2,7 +2,8 @@
 
 Hashes everything that decides what a run does: the harness (omega_harness/*.py: drive, drive_hook, gc_runner,
 config, arms, drivers), the controller package (omega_collapse/memgoal/*.py: controller, drive_controller, sensors,
-scores, embed; thresholds/cuts live in these files), plus the WMTM commit, the GoalChainer runtime versions and
+scores, embed), the sensor thresholds file, the D2/R GoalChainer domain (.metta), the arm prompts, the vendored
+simulation package, plus the WMTM commit, the GoalChainer runtime versions and
 the embedder pin. manifest_sha = sha256 of the canonical JSON of the "frozen" part only, so a changed covered file
 or dependency changes it, and a docs/results-only commit does not.
 usage: python -m tools.manifest.manifest [--out results/s2_ready/manifest.json] [--check FILE]
@@ -11,7 +12,12 @@ usage: python -m tools.manifest.manifest [--out results/s2_ready/manifest.json] 
 import argparse, glob, hashlib, json, os, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-COVERED = ("omega_harness/*.py", "omega_harness/**/*.py", "omega_collapse/memgoal/*.py", "omega_collapse/memgoal/**/*.py")
+COVERED = ("omega_harness/*.py", "omega_harness/**/*.py", "omega_collapse/memgoal/*.py", "omega_collapse/memgoal/**/*.py",
+           # run-time data and vendored code the S2 arms load (review 1, finding 1):
+           "results/sensor_calib/thresholds.json",          # D2/R sensor thresholds (drive_hook.THRESHOLDS_PATH)
+           "omega_collapse/memgoal/gc_domain/*.metta",      # GoalChainer domain of D2/R (drive.DOMAIN_PATH)
+           "omega_harness/prompts/*.txt",                   # arm prompt suffixes (config.py)
+           "vendor/semantic-collapse-replication/simulation/*.py")   # imported by run.py, patch.py, s1_oa.py
 EMBEDDER = {"model": "BAAI/bge-small-en-v1.5"}
 
 
@@ -80,6 +86,11 @@ def main(argv=None):
             print(f"MANIFEST MISMATCH: tree {m['manifest_sha']} != {a.check} {want}"); return 2
         print(f"manifest ok {want}"); return 0
     if a.out:
+        # Review 1, finding 2: say plainly which commit the manifest was taken at (the branch head when built,
+        # not the task base) and what it is valid for.
+        m["built_at_commit"] = m["start_commit"]
+        m["scope"] = ("taken at built_at_commit (the head when built); valid for any commit whose covered files "
+                      "and pinned deps hash to manifest_sha; the launcher checks this before every batch")
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         json.dump(m, open(a.out, "w"), indent=1, sort_keys=True)
     print(m["manifest_sha"]); return 0
