@@ -485,7 +485,8 @@ class TargetChooser:
             return [p for p in props if p.id not in done and self.on_topic(p)]
         if k == "objection":
             done = {a.target for a in agenda.of("Objection")}
-            return [p for p in props if p.speaker != self.agent and p.id not in done]
+            # dev-round-5 row 6: objection targets must be on topic too (same gate and cut as predict/revive_stale).
+            return [p for p in props if p.speaker != self.agent and p.id not in done and self.on_topic(p)]
         if k == "revive_stale":
             return [q for q in agenda.of("OpenQuestion", "stale") if q.id not in dead and self._revivable(q.id)
                     and self.on_topic(q)]
