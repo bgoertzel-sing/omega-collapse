@@ -188,6 +188,9 @@ def main(argv=None):
     py = a.python or os.environ.get("GC_V2_PYTHON", sys.executable)   # s1_oa needs a python with openai
     if a.jobs:                     # legacy explicit job list (S1 batches)
         jobs, msha, scommit = json.load(open(a.jobs)), None, None
+        if any(j.get("driver") == "s1_oa" and not j.get("mock") for j in jobs):
+            # paid OpenAI jobs (S2) never start from a checkout that differs from the frozen manifest
+            msha, scommit = check_manifest(a.manifest)
     else:                          # S2 path: all refusals happen before anything starts
         topic = read_topics(a.topic_file)
         msha, scommit = check_manifest(a.manifest)
