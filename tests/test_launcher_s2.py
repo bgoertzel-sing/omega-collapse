@@ -81,3 +81,13 @@ def test_plan_five_arms_and_split():
 def test_mock_plan_needs_no_cap():
     j = L.plan_jobs("t", [0], ["B"], 20, None, "all", mock="m")
     assert j[0]["mock"] == "m" and not L.is_paid(j[0])
+
+
+def test_own_cgroup_uses_service_cgroup(tmp_path, monkeypatch):
+    monkeypatch.delenv("LAUNCHER_CGROUP", raising=False)
+    svc = tmp_path / "system.slice" / "x.service"; svc.mkdir(parents=True)
+    (svc / "memory.events").write_text("oom_kill 0\n")
+    proc = tmp_path / "cg"; proc.write_text("0::/system.slice/x.service\n")
+    assert L.own_cgroup(str(proc), str(tmp_path)) == str(svc)
+    proc.write_text("0::/elsewhere\n")
+    assert L.own_cgroup(str(proc), str(tmp_path)) == str(tmp_path)

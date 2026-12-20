@@ -14,7 +14,22 @@ The USD cap applies to every paid job (any driver; only "mock" jobs are free).
 import argparse, json, os, subprocess, sys, time
 
 MEM_LIMIT = int(7.5e9)
-CGROUP = os.environ.get("LAUNCHER_CGROUP", "/sys/fs/cgroup")
+def own_cgroup(proc="/proc/self/cgroup", root="/sys/fs/cgroup"):
+    """$LAUNCHER_CGROUP, else this process's cgroup-v2 dir if it has memory.events (vm3: a systemd service), else root."""
+    if os.environ.get("LAUNCHER_CGROUP"):
+        return os.environ["LAUNCHER_CGROUP"]
+    try:
+        for ln in open(proc):
+            if ln.startswith("0::"):
+                d = os.path.join(root, ln.strip()[3:].lstrip("/"))
+                if os.path.exists(os.path.join(d, "memory.events")):
+                    return d
+    except OSError:
+        pass
+    return root
+
+
+CGROUP = own_cgroup()
 
 
 def anon_bytes(cg=None):
