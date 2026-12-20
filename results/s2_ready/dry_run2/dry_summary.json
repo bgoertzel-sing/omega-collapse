@@ -1,0 +1,97 @@
+{
+ "all_logs_ok": true,
+ "per_arm": {
+  "B": {
+   "runs": 2,
+   "wall_s_max": 12.87,
+   "wall_s_mean": 11.6,
+   "peak_rss_mb_max": 233.7
+  },
+  "C": {
+   "runs": 2,
+   "wall_s_max": 10.85,
+   "wall_s_mean": 10.6,
+   "peak_rss_mb_max": 233.0
+  },
+  "D2": {
+   "runs": 2,
+   "wall_s_max": 53.84,
+   "wall_s_mean": 52.1,
+   "peak_rss_mb_max": 238.9
+  },
+  "P": {
+   "runs": 2,
+   "wall_s_max": 36.82,
+   "wall_s_mean": 36.8,
+   "peak_rss_mb_max": 236.6
+  },
+  "R": {
+   "runs": 2,
+   "wall_s_max": 53.07,
+   "wall_s_mean": 51.7,
+   "peak_rss_mb_max": 237.8
+  }
+ },
+ "runs": {
+  "B_s0": {
+   "wall_s": 10.4,
+   "peak_rss_kb": 239320,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "B_s1": {
+   "wall_s": 12.87,
+   "peak_rss_kb": 238764,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "C_s0": {
+   "wall_s": 10.32,
+   "peak_rss_kb": 236332,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "C_s1": {
+   "wall_s": 10.85,
+   "peak_rss_kb": 238544,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "D2_s0": {
+   "wall_s": 53.84,
+   "peak_rss_kb": 243196,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "D2_s1": {
+   "wall_s": 50.41,
+   "peak_rss_kb": 244588,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "P_s0": {
+   "wall_s": 36.68,
+   "peak_rss_kb": 241488,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "P_s1": {
+   "wall_s": 36.82,
+   "peak_rss_kb": 242252,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "R_s0": {
+   "wall_s": 53.07,
+   "peak_rss_kb": 243524,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  },
+  "R_s1": {
+   "wall_s": 50.39,
+   "peak_rss_kb": 243472,
+   "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55",
+   "manifest_sha": "d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e"
+  }
+ }
+}
