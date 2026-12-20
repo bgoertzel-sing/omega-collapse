@@ -1,0 +1,195 @@
+{
+ "runs": [
+  {
+   "run": "B_s0",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:36:09"
+  },
+  {
+   "run": "C_s0",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:36:17"
+  },
+  {
+   "run": "P_s0",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:36:37"
+  },
+  {
+   "run": "B_s1",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:36:50"
+  },
+  {
+   "run": "R_s0",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:37:03"
+  },
+  {
+   "run": "D2_s0",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:37:08"
+  },
+  {
+   "run": "C_s1",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:37:18"
+  },
+  {
+   "run": "P_s1",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:37:28"
+  },
+  {
+   "run": "R_s1",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:38:02"
+  },
+  {
+   "run": "D2_s1",
+   "usd": 0.0,
+   "calls": {
+    "gpt-4o-mini": 360,
+    "text-embedding-3-large": 570
+   },
+   "tokens": {
+    "gpt-4o-mini": [
+     0,
+     0
+    ],
+    "text-embedding-3-large": [
+     0,
+     0
+    ]
+   },
+   "utc": "2026-12-20 21:38:07"
+  }
+ ],
+ "total_usd": 0.0
+}
