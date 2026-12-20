@@ -171,6 +171,7 @@ def main(argv=None):
     ap.add_argument("--cap-run", type=float, default=None); ap.add_argument("--manifest", default=None)
     ap.add_argument("--machine", choices=("vm3", "tron", "all"), default="all")
     ap.add_argument("--driver", default="s1_oa"); ap.add_argument("--mock", default=None)
+    ap.add_argument("--python", default=None, help="interpreter for runs (default $GC_V2_PYTHON, else this one)")
     ap.add_argument("--n", type=int, default=2); ap.add_argument("--mem-limit", type=int, default=MEM_LIMIT)
     ap.add_argument("--ledger", default=None); ap.add_argument("--key-file", default=None)
     ap.add_argument("--cap-total", type=float, required=True); ap.add_argument("--score-reserve", type=float, default=0.0)
@@ -178,7 +179,7 @@ def main(argv=None):
     ap.add_argument("--check-run", default=None)
     ap.add_argument("--status-every", type=int, default=60)
     a = ap.parse_args(argv)
-    py = os.environ.get("GC_V2_PYTHON", sys.executable)
+    py = a.python or os.environ.get("GC_V2_PYTHON", sys.executable)   # s1_oa needs a python with openai
     if a.jobs:                     # legacy explicit job list (S1 batches)
         jobs, msha, scommit = json.load(open(a.jobs)), None, None
     else:                          # S2 path: all refusals happen before anything starts
