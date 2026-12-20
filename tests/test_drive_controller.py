@@ -172,8 +172,9 @@ def test_lazyd2_has_sensors_injection_point(tmp_path):
 
 
 def test_s1_run_passes_topic_to_lazyd2():
-    src = open(os.path.join(os.path.dirname(__file__), "..", "omega_harness", "s1_run.py")).read()
-    assert "LazyD2(out, a.model, seed=a.seed, topic=a.topic)" in src
+    """The D2 builder moved from s1_run.py to the side-effect-free omega_harness/arms.py (shared by s1_run and s1_oa)."""
+    src = open(os.path.join(os.path.dirname(__file__), "..", "omega_harness", "arms.py")).read()
+    assert "LazyD2(out, a.model, seed=a.seed, topic=a.topic" in src
 
 
 def test_default_sensors_are_the_sensors_module(tmp_path):
