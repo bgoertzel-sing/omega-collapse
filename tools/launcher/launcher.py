@@ -104,7 +104,7 @@ def check_manifest(path, build=None):
 
 
 def plan_jobs(topic, seeds, arms, rounds, cap_run, machine, driver="s1_oa", mock=None, tron_arms=TRON_ARMS):
-    if driver == "s1_oa" and not mock and (cap_run is None or cap_run <= 0):
+    if driver == "s1_oa" and (cap_run is None or cap_run <= 0):   # s1_oa's Meter enforces the cap even in --mock
         raise Refuse("REFUSE: paid driver needs a per-run USD cap (--cap-run > 0)")
     bad = [x for x in arms if x not in ARMS5]
     if bad:

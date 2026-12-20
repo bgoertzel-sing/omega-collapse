@@ -79,8 +79,10 @@ def test_plan_five_arms_and_split():
 
 
 def test_mock_plan_needs_no_cap():
-    j = L.plan_jobs("t", [0], ["B"], 20, None, "all", mock="m")
+    j = L.plan_jobs("t", [0], ["B"], 20, None, "all", driver="s1_run", mock="m")
     assert j[0]["mock"] == "m" and not L.is_paid(j[0])
+    with pytest.raises(L.Refuse, match="per-run USD cap"):     # s1_oa mock still needs a cap (Meter)
+        L.plan_jobs("t", [0], ["B"], 20, None, "all", mock="m")
 
 
 def test_own_cgroup_uses_service_cgroup(tmp_path, monkeypatch):
