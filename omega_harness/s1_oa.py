@@ -10,6 +10,9 @@ ledger_total + this_run >= cap - reserve and stops with SpendCapReached (status 
 import argparse, json, os, subprocess, sys, time
 
 from . import runmeta
+from . import arms   # side-effect-free arm builders shared with s1_run (no env keys set at import)
+
+EXTRACTOR_MODEL = "gpt-4o-mini"   # extractor/drive LLM of C, D, D2, R on the paid path (cos answer 1, 2026-12-20)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -78,8 +81,12 @@ def main(argv=None):
     ap.add_argument("--ledger", required=True); ap.add_argument("--cap", type=float, default=40.0)
     ap.add_argument("--reserve", type=float, default=2.0)
     ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
+    ap.add_argument("--mock", nargs="?", const="v2_native", default=None, choices=("v2_native", "reference"),
+                    help="offline mock run (tests/s1_mock.py fakes the vendored clients and the extractor; no network, $0)")
     a = ap.parse_args(argv)
     arm, out = a.arm.upper(), os.path.abspath(a.out)
+    if arm not in arms.ARMS:
+        raise SystemExit(f"refusing: unknown arm {a.arm!r}: s1_oa builds {', '.join(arms.ARMS)}")
     if a.resume:
         if not (os.path.isdir(out) and os.path.exists(os.path.join(out, "transcript.txt"))):
             raise SystemExit(f"refusing --resume: {out} has no transcript.txt to continue")
@@ -92,33 +99,40 @@ def main(argv=None):
     os.makedirs(out, exist_ok=True)
     from . import patch as _patch  # noqa: F401  (vendored scaffold on sys.path)
     from simulation import llm_clients as lc
+    mock = None
+    if a.mock:                         # offline: fake OpenAI clients + mock memory/extractor, same builders
+        tests_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tests")
+        if tests_dir not in sys.path:
+            sys.path.insert(0, tests_dir)
+        import s1_mock as mock
+        mock.install()                 # before meter.wrap: the fake clients are metered too
     meter.wrap(lc.GPT_CLIENT.chat.completions, "chat")
     meter.wrap(lc.client_embed.embeddings, "embed")
-    from .config import arm_config
     from . import run as hrun
     kw = dict(seed=a.seed, topic=None if arm == "A0" else a.topic, total_rounds=a.rounds,
               out_dir=out, write_jsonl=True, resume=a.resume)
-    lazy = None
-    if arm == "D":   # D-thin: extractor = the agent model (gpt-4o-mini) on api.openai.com, metered
-        from .dthin import LazyD, HiveChatLLM
+    from .dthin import HiveChatLLM
 
-        def metered_llm(model):
-            llm = HiveChatLLM(model, base_url="https://api.openai.com/v1", key_env="OPENAI_API_KEY",
-                              no_reasoning=False)
-            orig = llm.complete
+    def metered_llm(model):
+        """Extractor/drive LLM of C, D, D2, R: the agent model (gpt-4o-mini) on api.openai.com, metered and capped."""
+        llm = HiveChatLLM(model, base_url="https://api.openai.com/v1", key_env="OPENAI_API_KEY",
+                          no_reasoning=False)
+        orig = llm.complete
 
-            def complete(prompt, **k):
-                meter.check()
-                before = dict(llm.usage)
-                r = orig(prompt, **k)
-                meter.add(model, llm.usage["prompt_tokens"] - before["prompt_tokens"],
-                          llm.usage["completion_tokens"] - before["completion_tokens"])
-                return r
-            llm.complete = complete
-            return llm
-        lazy = LazyD(out, "gpt-4o-mini", llm_factory=metered_llm)
-        kw.update(memory_provider=lazy, move_hook=lazy)
-    cfg = arm_config(arm, **kw)
+        def complete(prompt, **k):
+            meter.check()
+            before = dict(llm.usage)
+            r = orig(prompt, **k)
+            meter.add(model, llm.usage["prompt_tokens"] - before["prompt_tokens"],
+                      llm.usage["completion_tokens"] - before["completion_tokens"])
+            return r
+        llm.complete = complete
+        return llm
+    # same arm construction as s1_run (omega_harness.arms), only the LLM client differs
+    a.model, a.llm_factory = EXTRACTOR_MODEL, metered_llm
+    kw.pop("topic")                    # the builders take the topic from a (A0: none)
+    a.topic = None if arm == "A0" else a.topic
+    cfg, lazy, builder = arms.build(arm, a, out, kw, mock)
     start_commit = _commit()          # the code this run starts with (before any round)
     t0, status, err, zero = time.time(), "ok", None, 0
     _stdout = sys.stdout   # vendored runner swaps sys.stdout and does not restore it on an exception
@@ -143,7 +157,9 @@ def main(argv=None):
              "referee_model": cfg.referee_model or "gpt-4o-mini (vendored default)", "embedder": "text-embedding-3-large (vendored)",
              "rounds": a.rounds, "elapsed_s": round(time.time() - t0, 1), "status": status, "error": err,
              "spend_run_usd": round(meter.usd, 6), "spend_total_usd": total, "calls": meter.calls,
-             "tokens": meter.tok, "cap": a.cap, "reserve": a.reserve}
+             "tokens": meter.tok, "cap": a.cap, "reserve": a.reserve, "builder": builder,
+             "extractor_model": EXTRACTOR_MODEL if hasattr(lazy, "llm_factory") else None,  # C: no LLM
+             "mock": mock.describe(a.mock) if mock else None}
     flags.update(memory_flags_for(lazy))   # order 2026-12-14 Do 2: bounded_stimulus recorded in the run's flags.json
     json.dump(flags, open(os.path.join(out, "flags.json"), "w"), indent=1, default=str)
     print(json.dumps({"out": out, "status": status, "rounds_done": rounds_done, "run_usd": round(meter.usd, 4),

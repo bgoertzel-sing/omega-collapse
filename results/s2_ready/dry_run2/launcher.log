@@ -1,0 +1,57 @@
+22:04:27 BATCH start_commit=ae9fd1038ed6723aabd5d721991842b6e8f7aa55 manifest_sha=d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e jobs=['B_s0', 'P_s0', 'C_s0', 'R_s0', 'D2_s0', 'B_s1', 'P_s1', 'C_s1', 'R_s1', 'D2_s1'] cap_total=1.0
+22:04:27 START B_s0 pid=1796661 resume=False anon=175890432 oom=0 max_par=3
+22:04:32 START P_s0 pid=1796714 resume=False anon=289538048 oom=0 max_par=3
+22:04:37 START C_s0 pid=1796762 resume=False anon=479997952 oom=0 max_par=3
+22:04:42 END B_s0 rc=0 ledger=0.000000
+22:04:42 CHECK B_s0 ok {"run": "/dev/shm/s2r_dry2/runs/B_s0", "arm": "B", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:04:42 START R_s0 pid=1796801 resume=False anon=407973888 oom=0 max_par=3
+22:04:52 END C_s0 rc=0 ledger=0.000000
+22:04:52 CHECK C_s0 ok {"run": "/dev/shm/s2r_dry2/runs/C_s0", "arm": "C", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:04:52 START D2_s0 pid=1796903 resume=False anon=690933760 oom=0 max_par=3
+22:05:12 END P_s0 rc=0 ledger=0.000000
+22:05:12 CHECK P_s0 ok {"run": "/dev/shm/s2r_dry2/runs/P_s0", "arm": "P", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:05:12 START B_s1 pid=1797053 resume=False anon=1129345024 oom=0 max_par=3
+22:05:27 END B_s1 rc=0 ledger=0.000000
+22:05:27 CHECK B_s1 ok {"run": "/dev/shm/s2r_dry2/runs/B_s1", "arm": "B", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:05:27 START P_s1 pid=1797153 resume=False anon=1239687168 oom=0 max_par=3
+22:05:37 END R_s0 rc=0 ledger=0.000000
+22:05:37 CHECK R_s0 ok {"run": "/dev/shm/s2r_dry2/runs/R_s0", "arm": "R", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:05:37 START C_s1 pid=1797257 resume=False anon=850669568 oom=0 max_par=3
+22:05:47 END D2_s0 rc=0 ledger=0.000000
+22:05:47 CHECK D2_s0 ok run": "/dev/shm/s2r_dry2/runs/D2_s0", "arm": "D2", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:05:47 START R_s1 pid=1797345 resume=False anon=541999104 oom=0 max_par=3
+22:05:52 END C_s1 rc=0 ledger=0.000000
+22:05:52 CHECK C_s1 ok {"run": "/dev/shm/s2r_dry2/runs/C_s1", "arm": "C", "ok": true, "bad": [], "start_commit": "d95999377f5d89310c2b968decb2786c183154db", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:05:52 START D2_s1 pid=1797393 resume=False anon=567541760 oom=0 max_par=3
+22:06:07 END P_s1 rc=0 ledger=0.000000
+22:06:07 CHECK P_s1 ok {"run": "/dev/shm/s2r_dry2/runs/P_s1", "arm": "P", "ok": true, "bad": [], "start_commit": "ae9fd1038ed6723aabd5d721991842b6e8f7aa55", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:06:27 R_s1 round=15/20 elapsed=40s
+22:06:27 D2_s1 round=12/20 elapsed=35s
+22:06:42 END R_s1 rc=0 ledger=0.000000
+22:06:42 CHECK R_s1 ok {"run": "/dev/shm/s2r_dry2/runs/R_s1", "arm": "R", "ok": true, "bad": [], "start_commit": "d95999377f5d89310c2b968decb2786c183154db", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:06:47 END D2_s1 rc=0 ledger=0.000000
+22:06:47 CHECK D2_s1 ok run": "/dev/shm/s2r_dry2/runs/D2_s1", "arm": "D2", "ok": true, "bad": [], "start_commit": "d95999377f5d89310c2b968decb2786c183154db", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+22:06:52 DONE rc=0 ledger=0.000000
+	Command being timed: "../oc-smoke/venv/bin/python -m tools.launcher.launcher --python /dev/shm/timed_py.sh --out-root /dev/shm/s2r_dry2/runs --topic-file results/s2_ready/pilot_topic.txt --manifest results/s2_ready/manifest.json --seeds 0,1 --arms B,P,C,R,D2 --rounds 20 --mock v2_native --cap-total 1 --cap-run 0.01 --n 3 --machine all --key-file /dev/shm/s2r_dry2/mock.key --ledger /dev/shm/s2r_dry2/ledger.json --status-every 120"
+	User time (seconds): 121.98
+	System time (seconds): 33.57
+	Percent of CPU this job got: 106%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:25.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 244588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 814051
+	Voluntary context switches: 4820737
+	Involuntary context switches: 2618190
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1760
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

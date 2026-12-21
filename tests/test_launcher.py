@@ -110,9 +110,28 @@ class PaidCapAllDrivers(unittest.TestCase):
         self.assertEqual(rc, 3); self.assertEqual(started, [])
 
     def test_paid_s1_oa_over_cap_refused(self):
-        rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.5,
-                                 "driver": "s1_oa"})
+        old = L.check_manifest
+        L.check_manifest = lambda path, build=None: ("m" * 64, "c" * 40)   # manifest ok; the cap must still refuse
+        try:
+            rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.5,
+                                     "driver": "s1_oa"})
+        finally:
+            L.check_manifest = old
         self.assertEqual(rc, 3); self.assertEqual(started, [])
+
+    def test_jobs_path_paid_s1_oa_needs_frozen_manifest(self):
+        """U2: the legacy --jobs path cannot start a paid OpenAI job without the manifest check."""
+        seen = []
+        old = L.check_manifest
+        def refuse(path, build=None):
+            seen.append(path); raise L.Refuse("REFUSE: manifest mismatch (test)")
+        L.check_manifest = refuse
+        try:
+            rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.05,
+                                     "driver": "s1_oa"}, ledger_usd=0.0)
+        finally:
+            L.check_manifest = old
+        self.assertEqual(seen, [None]); self.assertEqual(started, [])
 
     def test_paid_s1_run_under_cap_starts(self):
         rc, started = self._run({"name": "B_s0", "arm": "B", "seed": 0, "rounds": 200, "budget_usd": 0.05})

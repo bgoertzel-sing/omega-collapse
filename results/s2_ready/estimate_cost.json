@@ -1,0 +1,51 @@
+{
+ "per_arm": {
+  "B": {
+   "basis": "S1 metered B runs",
+   "n": 3,
+   "usd_mean": 2.8826003333333334,
+   "usd_max": 3.076182
+  },
+  "P": {
+   "basis": "S1 metered P runs",
+   "n": 3,
+   "usd_mean": 2.2775326666666666,
+   "usd_max": 2.368821
+  },
+  "C": {
+   "basis": "S1 metered Dthin runs",
+   "n": 3,
+   "usd_mean": 3.395823,
+   "usd_max": 3.837451
+  },
+  "R": {
+   "basis": "dev r4-6 DS chat tokens x B OA/DS ratio (prompt 2.61, completion 1.78; 3 OA vs 3 DS B runs) x gpt-4o-mini price + S1 B embed $0.137",
+   "n": 6,
+   "usd_mean": 2.840569975411364,
+   "usd_max": 3.729038717582031,
+   "usd_mean_uncalibrated": 1.2378151633333332
+  },
+  "D2": {
+   "basis": "dev r4-6 DS chat tokens x B OA/DS ratio (prompt 2.61, completion 1.78; 3 OA vs 3 DS B runs) x gpt-4o-mini price + S1 B embed $0.137",
+   "n": 8,
+   "usd_mean": 3.090064440338923,
+   "usd_max": 4.6687551185043255,
+   "usd_mean_uncalibrated": 1.3381403758333332
+  }
+ },
+ "total": {
+  "runs": 45,
+  "usd_mean": 130.37931374175258,
+  "usd_max": 159.1222305247772
+ },
+ "prices_per_1M": {
+  "gpt-4o-mini": [
+   0.15,
+   0.6
+  ],
+  "text-embedding-3-large": [
+   0.13,
+   0.0
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+23:32:04 BATCH start_commit=9b2c0f5a831a8820889d12041295b0931374bdad manifest_sha=91e70716ed378cac3f7d5941c547a50c8ea47fee286b180aceee04c4b88980c6 jobs=['B_s0', 'P_s0', 'C_s0', 'R_s0', 'D2_s0', 'B_s1', 'P_s1', 'C_s1', 'R_s1', 'D2_s1'] cap_total=1.0
+23:32:04 START B_s0 pid=1810909 resume=False anon=112291840 oom=0 max_par=3
+23:32:09 START P_s0 pid=1810954 resume=False anon=280354816 oom=0 max_par=3
+23:32:14 START C_s0 pid=1811008 resume=False anon=503029760 oom=0 max_par=3
+23:32:19 END B_s0 rc=0 ledger=0.000000
+23:32:19 CHECK B_s0 ok {"run": "/dev/shm/s2r_dry4/runs/B_s0", "arm": "B", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:32:19 START R_s0 pid=1811051 resume=False anon=463839232 oom=0 max_par=3
+23:32:24 END C_s0 rc=0 ledger=0.000000
+23:32:24 CHECK C_s0 ok {"run": "/dev/shm/s2r_dry4/runs/C_s0", "arm": "C", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:32:24 START D2_s0 pid=1811105 resume=False anon=555376640 oom=0 max_par=3
+23:32:44 END P_s0 rc=0 ledger=0.000000
+23:32:44 CHECK P_s0 ok {"run": "/dev/shm/s2r_dry4/runs/P_s0", "arm": "P", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:32:44 START B_s1 pid=1811231 resume=False anon=1143029760 oom=0 max_par=3
+23:32:59 END B_s1 rc=0 ledger=0.000000
+23:32:59 CHECK B_s1 ok {"run": "/dev/shm/s2r_dry4/runs/B_s1", "arm": "B", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:32:59 START P_s1 pid=1811313 resume=False anon=1212379136 oom=0 max_par=3
+23:33:14 END R_s0 rc=0 ledger=0.000000
+23:33:14 CHECK R_s0 ok {"run": "/dev/shm/s2r_dry4/runs/R_s0", "arm": "R", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:33:14 START C_s1 pid=1811386 resume=False anon=812670976 oom=0 max_par=3
+23:33:19 END D2_s0 rc=0 ledger=0.000000
+23:33:19 CHECK D2_s0 ok run": "/dev/shm/s2r_dry4/runs/D2_s0", "arm": "D2", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:33:20 START R_s1 pid=1811419 resume=False anon=425488384 oom=0 max_par=3
+23:33:25 END C_s1 rc=0 ledger=0.000000
+23:33:25 CHECK C_s1 ok {"run": "/dev/shm/s2r_dry4/runs/C_s1", "arm": "C", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:33:25 START D2_s1 pid=1811485 resume=False anon=529170432 oom=0 max_par=3
+23:33:40 END P_s1 rc=0 ledger=0.000000
+23:33:40 CHECK P_s1 ok {"run": "/dev/shm/s2r_dry4/runs/P_s1", "arm": "P", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:34:05 R_s1 round=18/20 elapsed=45s
+23:34:05 D2_s1 round=15/20 elapsed=40s
+23:34:15 END R_s1 rc=0 ledger=0.000000
+23:34:15 CHECK R_s1 ok {"run": "/dev/shm/s2r_dry4/runs/R_s1", "arm": "R", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:34:20 END D2_s1 rc=0 ledger=0.000000
+23:34:20 CHECK D2_s1 ok run": "/dev/shm/s2r_dry4/runs/D2_s1", "arm": "D2", "ok": true, "bad": [], "start_commit": "9b2c0f5a831a8820889d12041295b0931374bdad", "bounded_stimulus": null, "zero_embeddings": 0, "rounds_done": 20}
+23:34:25 DONE rc=0 ledger=0.000000

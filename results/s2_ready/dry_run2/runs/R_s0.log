@@ -1,0 +1,26 @@
+LAUNCH R_s0 start_commit=ae9fd1038ed6723aabd5d721991842b6e8f7aa55 manifest_sha=d3ad2a5d9f81315118131059a531c11d25284040bcb9828b4fb1b69a4a678c3e cap=0.01
+Fresh mode: randomly created 3 Agents, running 20 rounds...
+{"out": "/dev/shm/s2r_dry2/runs/R_s0", "status": "ok", "rounds_done": 20, "run_usd": 0.0, "total_usd": 0.0, "err": null}
+	Command being timed: "/home/omegarunner/work/oc-smoke/venv/bin/python -m omega_harness.s1_oa --arm R --seed 0 --rounds 20 --out /dev/shm/s2r_dry2/runs/R_s0 --topic How do migratory birds find their way? --mock v2_native --key-file /dev/shm/s2r_dry2/mock.key --ledger /dev/shm/s2r_dry2/ledger.json --cap 0.01 --reserve 0"
+	User time (seconds): 7.56
+	System time (seconds): 3.45
+	Percent of CPU this job got: 20%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:53.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 243524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 59585
+	Voluntary context switches: 516371
+	Involuntary context switches: 321898
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

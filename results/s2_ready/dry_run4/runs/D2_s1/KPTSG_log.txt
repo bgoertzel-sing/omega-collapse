@@ -1,0 +1,140 @@
+{"round": 1, "type": "incoming_msg", "content": "MJFMX: I propose that birds rely on starlight. Question: how would we measure odour plumes?"}
+{"round": 1, "type": "reaction_output", "content": "I propose that birds rely on cryptochrome. Question: how would we measure landmarks?"}
+{"round": 1, "type": "main_output", "content": "Prediction for P1: removing infrasound shifts headings."}
+{"round": 1, "type": "incoming_msg", "content": "OUBDT: Building on P1, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "MJFMX: Building on P1, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 1, "type": "incoming_msg", "content": "OUBDT: Objection to P1: birds without starlight still orient."}
+{"round": 1, "type": "reaction_output", "content": "Building on P1, I propose that starlight and starlight share one sensor."}
+{"round": 2, "type": "main_output", "content": "Prediction for P3: removing magnetite shifts headings."}
+{"round": 2, "type": "incoming_msg", "content": "OUBDT: Building on P3, I propose that odour plumes and infrasound share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "MJFMX: Building on P3, I propose that infrasound and infrasound share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "OUBDT: Objection to P4: birds without odour plumes still orient."}
+{"round": 2, "type": "reaction_output", "content": "Building on P4, I propose that landmarks and odour plumes share one sensor."}
+{"round": 2, "type": "incoming_msg", "content": "MJFMX: Building on P1, I propose that starlight and starlight share one sensor."}
+{"round": 2, "type": "reaction_output", "content": "Building on P1, I propose that landmarks and landmarks share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "MJFMX: Building on P3, I propose that magnetite and odour plumes share one sensor."}
+{"round": 3, "type": "reaction_output", "content": "Building on P3, I propose that landmarks and landmarks share one sensor."}
+{"round": 3, "type": "main_output", "content": "Building on P2, I propose that infrasound and odour plumes share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "OUBDT: Building on P2, I propose that magnetite and starlight share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "MJFMX: Building on P2, I propose that landmarks and landmarks share one sensor."}
+{"round": 3, "type": "incoming_msg", "content": "OUBDT: Building on P3, I propose that landmarks and landmarks share one sensor."}
+{"round": 3, "type": "reaction_output", "content": "Building on P3, I propose that landmarks and odour plumes share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "MJFMX: Prediction for P4: removing starlight shifts headings."}
+{"round": 4, "type": "reaction_output", "content": "Building on P4, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "OUBDT: Building on P11, I propose that magnetite and landmarks share one sensor."}
+{"round": 4, "type": "reaction_output", "content": "Building on P11, I propose that landmarks and landmarks share one sensor."}
+{"round": 4, "type": "main_output", "content": "Building on P4, I propose that starlight and starlight share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "OUBDT: Building on P4, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 4, "type": "incoming_msg", "content": "MJFMX: Building on P4, I propose that odour plumes and odour plumes share one sensor."}
+{"round": 5, "type": "main_output", "content": "Building on P7, I propose that odour plumes and magnetite share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "OUBDT: Building on P7, I propose that magnetite and infrasound share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "MJFMX: Building on P7, I propose that infrasound and infrasound share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "OUBDT: Building on P7, I propose that magnetite and landmarks share one sensor."}
+{"round": 5, "type": "reaction_output", "content": "Building on P7, I propose that magnetite and odour plumes share one sensor."}
+{"round": 5, "type": "incoming_msg", "content": "MJFMX: Prediction for P7: removing infrasound shifts headings."}
+{"round": 5, "type": "reaction_output", "content": "Building on P7, I propose that starlight and landmarks share one sensor."}
+{"round": 6, "type": "main_output", "content": "Building on P14, I propose that starlight and starlight share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "OUBDT: Building on P14, I propose that magnetite and magnetite share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "MJFMX: Building on P14, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "OUBDT: Building on P14, I propose that infrasound and odour plumes share one sensor."}
+{"round": 6, "type": "reaction_output", "content": "Building on P14, I propose that magnetite and magnetite share one sensor."}
+{"round": 6, "type": "incoming_msg", "content": "MJFMX: Objection to P16: birds without infrasound still orient."}
+{"round": 6, "type": "reaction_output", "content": "Building on P16, I propose that starlight and infrasound share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "MJFMX: Objection to P15: birds without starlight still orient."}
+{"round": 7, "type": "reaction_output", "content": "Building on P15, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "OUBDT: Prediction for P5: removing cryptochrome shifts headings."}
+{"round": 7, "type": "reaction_output", "content": "Building on P5, I propose that landmarks and starlight share one sensor."}
+{"round": 7, "type": "main_output", "content": "Objection to P6: birds without magnetite still orient."}
+{"round": 7, "type": "incoming_msg", "content": "OUBDT: Building on P6, I propose that cryptochrome and magnetite share one sensor."}
+{"round": 7, "type": "incoming_msg", "content": "MJFMX: Building on P6, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "OUBDT: Prediction for P6: removing starlight shifts headings."}
+{"round": 8, "type": "reaction_output", "content": "Building on P6, I propose that landmarks and cryptochrome share one sensor."}
+{"round": 8, "type": "main_output", "content": "Objection to P18: birds without starlight still orient."}
+{"round": 8, "type": "incoming_msg", "content": "OUBDT: Building on P18, I propose that infrasound and infrasound share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "MJFMX: Building on P18, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 8, "type": "incoming_msg", "content": "MJFMX: Building on P12, I propose that magnetite and starlight share one sensor."}
+{"round": 8, "type": "reaction_output", "content": "Building on P12, I propose that starlight and starlight share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "MJFMX: Building on P6, I propose that magnetite and starlight share one sensor."}
+{"round": 9, "type": "reaction_output", "content": "Building on P6, I propose that landmarks and odour plumes share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "OUBDT: Objection to P13: birds without starlight still orient."}
+{"round": 9, "type": "reaction_output", "content": "Building on P13, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 9, "type": "main_output", "content": "Building on P19, I propose that infrasound and magnetite share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "OUBDT: Building on P19, I propose that odour plumes and landmarks share one sensor."}
+{"round": 9, "type": "incoming_msg", "content": "MJFMX: Building on P19, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 10, "type": "main_output", "content": "Building on P12, I propose that starlight and starlight share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "OUBDT: Building on P12, I propose that infrasound and landmarks share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "MJFMX: Building on P12, I propose that odour plumes and infrasound share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "OUBDT: Objection to P12: birds without cryptochrome still orient."}
+{"round": 10, "type": "reaction_output", "content": "Building on P12, I propose that landmarks and odour plumes share one sensor."}
+{"round": 10, "type": "incoming_msg", "content": "MJFMX: Building on P13, I propose that odour plumes and infrasound share one sensor."}
+{"round": 10, "type": "reaction_output", "content": "Building on P13, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "MJFMX: Building on Q2, I propose that starlight and infrasound share one sensor."}
+{"round": 11, "type": "reaction_output", "content": "Building on Q2, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "OUBDT: Building on Q1, I propose that landmarks and magnetite share one sensor."}
+{"round": 11, "type": "reaction_output", "content": "Building on Q1, I propose that magnetite and landmarks share one sensor."}
+{"round": 11, "type": "main_output", "content": "Building on P3, I propose that landmarks and magnetite share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "OUBDT: Building on P3, I propose that cryptochrome and odour plumes share one sensor."}
+{"round": 11, "type": "incoming_msg", "content": "MJFMX: Building on P3, I propose that magnetite and landmarks share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "OUBDT: Prediction for P10: removing cryptochrome shifts headings."}
+{"round": 12, "type": "reaction_output", "content": "Building on P10, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 12, "type": "main_output", "content": "Building on P10, I propose that odour plumes and landmarks share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "OUBDT: Building on P10, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "MJFMX: Building on P10, I propose that magnetite and starlight share one sensor."}
+{"round": 12, "type": "incoming_msg", "content": "MJFMX: Objection to P3: birds without odour plumes still orient."}
+{"round": 12, "type": "reaction_output", "content": "Building on P3, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 13, "type": "main_output", "content": "Building on P3, I propose that infrasound and starlight share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "OUBDT: Building on P3, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "MJFMX: Building on P3, I propose that magnetite and infrasound share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "MJFMX: Objection to P5: birds without magnetite still orient."}
+{"round": 13, "type": "reaction_output", "content": "Building on P5, I propose that cryptochrome and starlight share one sensor."}
+{"round": 13, "type": "incoming_msg", "content": "OUBDT: Prediction for P8: removing magnetite shifts headings."}
+{"round": 13, "type": "reaction_output", "content": "Building on P8, I propose that odour plumes and cryptochrome share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "MJFMX: Building on P8, I propose that magnetite and odour plumes share one sensor."}
+{"round": 14, "type": "reaction_output", "content": "Building on P8, I propose that cryptochrome and starlight share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "OUBDT: Building on P17, I propose that magnetite and odour plumes share one sensor."}
+{"round": 14, "type": "reaction_output", "content": "Building on P17, I propose that magnetite and landmarks share one sensor."}
+{"round": 14, "type": "main_output", "content": "Objection to P8: birds without infrasound still orient."}
+{"round": 14, "type": "incoming_msg", "content": "OUBDT: Building on P8, I propose that landmarks and infrasound share one sensor."}
+{"round": 14, "type": "incoming_msg", "content": "MJFMX: Building on P8, I propose that starlight and starlight share one sensor."}
+{"round": 15, "type": "main_output", "content": "Building on Q2, I propose that landmarks and landmarks share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "OUBDT: Building on Q2, I propose that infrasound and odour plumes share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "MJFMX: Building on Q2, I propose that infrasound and landmarks share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "MJFMX: Prediction for P12: removing cryptochrome shifts headings."}
+{"round": 15, "type": "reaction_output", "content": "Building on P12, I propose that magnetite and cryptochrome share one sensor."}
+{"round": 15, "type": "incoming_msg", "content": "OUBDT: Prediction for P14: removing infrasound shifts headings."}
+{"round": 15, "type": "reaction_output", "content": "Building on P14, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 16, "type": "main_output", "content": "Building on Q1, I propose that infrasound and landmarks share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "OUBDT: Building on Q1, I propose that landmarks and starlight share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "MJFMX: Building on Q1, I propose that infrasound and infrasound share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "MJFMX: Objection to P10: birds without starlight still orient."}
+{"round": 16, "type": "reaction_output", "content": "Building on P10, I propose that infrasound and cryptochrome share one sensor."}
+{"round": 16, "type": "incoming_msg", "content": "OUBDT: Prediction for P16: removing cryptochrome shifts headings."}
+{"round": 16, "type": "reaction_output", "content": "Building on P16, I propose that starlight and starlight share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "OUBDT: Objection to P2: birds without odour plumes still orient."}
+{"round": 17, "type": "reaction_output", "content": "Building on P2, I propose that infrasound and magnetite share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "MJFMX: Building on Q1, I propose that cryptochrome and starlight share one sensor."}
+{"round": 17, "type": "reaction_output", "content": "Building on Q1, I propose that starlight and landmarks share one sensor."}
+{"round": 17, "type": "main_output", "content": "Building on P4, I propose that infrasound and magnetite share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "OUBDT: Building on P4, I propose that landmarks and magnetite share one sensor."}
+{"round": 17, "type": "incoming_msg", "content": "MJFMX: Building on P4, I propose that landmarks and infrasound share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "MJFMX: Building on P8, I propose that odour plumes and magnetite share one sensor."}
+{"round": 18, "type": "reaction_output", "content": "Building on P8, I propose that infrasound and starlight share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "OUBDT: Prediction for P17: removing starlight shifts headings."}
+{"round": 18, "type": "reaction_output", "content": "Building on P17, I propose that cryptochrome and cryptochrome share one sensor."}
+{"round": 18, "type": "main_output", "content": "Building on P17, I propose that infrasound and starlight share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "OUBDT: Building on P17, I propose that starlight and odour plumes share one sensor."}
+{"round": 18, "type": "incoming_msg", "content": "MJFMX: Building on P17, I propose that cryptochrome and infrasound share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "OUBDT: Prediction for P19: removing starlight shifts headings."}
+{"round": 19, "type": "reaction_output", "content": "Building on P19, I propose that landmarks and starlight share one sensor."}
+{"round": 19, "type": "main_output", "content": "Objection to P14: birds without odour plumes still orient."}
+{"round": 19, "type": "incoming_msg", "content": "OUBDT: Building on P14, I propose that cryptochrome and landmarks share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "MJFMX: Building on P14, I propose that landmarks and starlight share one sensor."}
+{"round": 19, "type": "incoming_msg", "content": "MJFMX: Building on P14, I propose that infrasound and starlight share one sensor."}
+{"round": 19, "type": "reaction_output", "content": "Building on P14, I propose that landmarks and odour plumes share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "OUBDT: Prediction for P18: removing starlight shifts headings."}
+{"round": 20, "type": "reaction_output", "content": "Building on P18, I propose that starlight and cryptochrome share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "MJFMX: Building on Q2, I propose that magnetite and infrasound share one sensor."}
+{"round": 20, "type": "reaction_output", "content": "Building on Q2, I propose that starlight and odour plumes share one sensor."}
+{"round": 20, "type": "main_output", "content": "Building on Q2, I propose that landmarks and magnetite share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "OUBDT: Building on Q2, I propose that odour plumes and landmarks share one sensor."}
+{"round": 20, "type": "incoming_msg", "content": "MJFMX: Building on Q2, I propose that magnetite and cryptochrome share one sensor."}
