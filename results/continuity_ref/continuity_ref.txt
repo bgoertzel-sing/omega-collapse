@@ -1,0 +1,35 @@
+Continuity (pre-registered: window 9, late rounds 101-200, jump null = other valid runs of the same arm and topic) on results/s1_oa_arms/runs; embedder WhereIsAI/UAE-Large-V1
+
+[full]
+  run        arm    n_late  C_run   J_run   jumps  mean_n_late  null_runs
+  A_s0       A         781  0.9018  0.0000      0  0.6873       ['A_s1']
+  A_s1       A         704  0.9182  0.0000      0  0.6958       ['A_s0']
+  B_s0       B         900  0.9355  0.0011      1  0.7047       ['B_s1']
+  B_s1       B         833  0.8806  0.0000      0  0.6771       ['B_s0']
+  Dthin_s0   D         684  0.9174  0.0029      2  0.6327       ['Dthin_s1']
+  Dthin_s1   D         706  0.8326  0.0071      5  0.5925       ['Dthin_s0']
+  P_s0       P         889  0.8713  0.0000      0  0.6608       ['P_s1']
+  P_s1       P         881  0.8787  0.0000      0  0.6640       ['P_s0']
+  arm    n_runs  C       J
+  A           2  0.9100  0.0000
+  B           2  0.9080  0.0006
+  D           2  0.8750  0.0050
+  P           2  0.8750  0.0000
+  validity mode: gate_vendi
+
+[equal_utterance] k per interval [34, 37, 42, 51, 54, 55, 56, 58, 60, 62, 64, 66, 68, 72, 74]
+  run        arm    n_late  C_run   J_run   jumps  mean_n_late  null_runs
+  A_s0       A         648  0.9051  0.0000      0  0.6903       ['A_s1']
+  A_s1       A         648  0.9184  0.0000      0  0.6971       ['A_s0']
+  B_s0       B         648  0.9373  0.0000      0  0.7059       ['B_s1']
+  B_s1       B         648  0.8818  0.0000      0  0.6763       ['B_s0']
+  Dthin_s0   D         648  0.9190  0.0062      4  0.6312       ['Dthin_s1']
+  Dthin_s1   D         648  0.8305  0.0062      4  0.5908       ['Dthin_s0']
+  P_s0       P         648  0.8725  0.0000      0  0.6643       ['P_s1']
+  P_s1       P         648  0.8786  0.0000      0  0.6654       ['P_s0']
+  arm    n_runs  C       J
+  A           2  0.9117  0.0000
+  B           2  0.9096  0.0000
+  D           2  0.8748  0.0062
+  P           2  0.8755  0.0000
+  validity mode: gate_vendi

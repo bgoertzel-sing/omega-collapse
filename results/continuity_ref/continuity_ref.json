@@ -1,0 +1,518 @@
+{
+ "code_sha256": {
+  "omega_collapse/eval/continuity_eval.py": "d8b7b9054daff60d6ff5bd73c4729f50d814d723628fd5b09f3b64aee495f5b2",
+  "omega_collapse/eval/pipeline.py": "96d80ae83db41476157ffdef43a0bd80387cbb57a7569119d2caa6afb8295889",
+  "omega_collapse/metrics/continuity.py": "80297daf82555f35488c0f0cdd710b513cf4a8729719a1fa05e1c0725be10012",
+  "omega_collapse/metrics/embed.py": "19d16369b421bb008890ef2f7c97110266539656de77d79b2e3672367bb0ecb9",
+  "omega_collapse/metrics/utterances.py": "30d2312cd8ecf4ecd2ac7602b5562113d78587b29f44e52cc568222d0041050d",
+  "omega_harness/s2_eval.py": "e88103166b50d8adee7ee0bab168596d8ce907e22ba2cb56e1aca34c96118497",
+  "tools/s2_eval/local_embed.py": "291c73fc03dc84e6d53bc387e74ef3d074621fc7120773e2144e8356d0d92981"
+ },
+ "embedding": {
+  "api_calls": 0,
+  "cache_hits": 45840
+ },
+ "equal_utterance": {
+  "arms": {
+   "A": {
+    "C": 0.9117490166346621,
+    "J": 0.0,
+    "n_runs": 2,
+    "runs": [
+     "A_s0",
+     "A_s1"
+    ]
+   },
+   "B": {
+    "C": 0.90955689701049,
+    "J": 0.0,
+    "n_runs": 2,
+    "runs": [
+     "B_s0",
+     "B_s1"
+    ]
+   },
+   "D": {
+    "C": 0.8747613429098893,
+    "J": 0.006172839506172839,
+    "n_runs": 2,
+    "runs": [
+     "Dthin_s0",
+     "Dthin_s1"
+    ]
+   },
+   "P": {
+    "C": 0.8755201238914789,
+    "J": 0.0,
+    "n_runs": 2,
+    "runs": [
+     "P_s0",
+     "P_s1"
+    ]
+   }
+  },
+  "equalized_transcripts_sha256": {
+   "A_s0": "d00c221d018310f056da0fd48a8fa5379488208f1d91859b23384f05ecff5198",
+   "A_s1": "58f4111be0832eabf532b721efac70e1a2f24277b2a4fdca6c76e15b185adaa3",
+   "B_s0": "04a8353f4f173703b2b3ed536075a2bcc7113e4b626f1025672913ae0d99d9be",
+   "B_s1": "35f2139b6ac6e27e4e635d400616981587cc0c17130b158742c5dc05e1e8251e",
+   "Dthin_s0": "c3ea284531dd4dbd4aedc1b3c40ebac22cd8f93b16b434f1544566be5a02b388",
+   "Dthin_s1": "e6c233b976c9ca285ca9681aad031a98f14a363f406d1b137f861be83a40beff",
+   "P_s0": "8b02214ba487c0c4a20024004ac36d3b98db3c0b9b0cb5eafe0381eeefaa0cf9",
+   "P_s1": "e9a2828560ef90594b118707d9d72b4a9542fb7c360420f11d0cef1553580793"
+  },
+  "excluded": {},
+  "k_per_interval": {
+   "1": 37,
+   "10": 72,
+   "11": 64,
+   "12": 56,
+   "13": 68,
+   "14": 62,
+   "15": 60,
+   "16": 68,
+   "17": 68,
+   "18": 62,
+   "19": 66,
+   "2": 34,
+   "20": 74,
+   "3": 54,
+   "4": 55,
+   "5": 56,
+   "6": 42,
+   "7": 51,
+   "8": 55,
+   "9": 58
+  },
+  "late": [
+   101,
+   200
+  ],
+  "runs": {
+   "A_s0": {
+    "C_run": 0.9050518434811139,
+    "J_run": 0.0,
+    "arm": "A",
+    "mean_n_late": 0.6902926378227296,
+    "n_jumps": 0,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "A_s1"
+    ],
+    "run_id": "A_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "A_s1": {
+    "C_run": 0.9184461897882104,
+    "J_run": 0.0,
+    "arm": "A",
+    "mean_n_late": 0.6971287498497447,
+    "n_jumps": 0,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "A_s0"
+    ],
+    "run_id": "A_s1",
+    "topic": "How do migratory birds find their way?"
+   },
+   "B_s0": {
+    "C_run": 0.9373239640336262,
+    "J_run": 0.0,
+    "arm": "B",
+    "mean_n_late": 0.7058637660577896,
+    "n_jumps": 0,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "B_s1"
+    ],
+    "run_id": "B_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "B_s1": {
+    "C_run": 0.8817898299873539,
+    "J_run": 0.0,
+    "arm": "B",
+    "mean_n_late": 0.6763499803888369,
+    "n_jumps": 0,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "B_s0"
+    ],
+    "run_id": "B_s1",
+    "topic": "How do migratory birds find their way?"
+   },
+   "Dthin_s0": {
+    "C_run": 0.9190109202603667,
+    "J_run": 0.006172839506172839,
+    "arm": "D",
+    "mean_n_late": 0.6312235646315866,
+    "n_jumps": 4,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "Dthin_s1"
+    ],
+    "run_id": "Dthin_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "Dthin_s1": {
+    "C_run": 0.830511765559412,
+    "J_run": 0.006172839506172839,
+    "arm": "D",
+    "mean_n_late": 0.5908308232589732,
+    "n_jumps": 4,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "Dthin_s0"
+    ],
+    "run_id": "Dthin_s1",
+    "topic": "How do migratory birds find their way?"
+   },
+   "P_s0": {
+    "C_run": 0.8724632143245169,
+    "J_run": 0.0,
+    "arm": "P",
+    "mean_n_late": 0.6642550863737436,
+    "n_jumps": 0,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "P_s1"
+    ],
+    "run_id": "P_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "P_s1": {
+    "C_run": 0.878577033458441,
+    "J_run": 0.0,
+    "arm": "P",
+    "mean_n_late": 0.6654424640023797,
+    "n_jumps": 0,
+    "n_late": 648,
+    "n_utterances": 1162,
+    "null_runs": [
+     "P_s0"
+    ],
+    "run_id": "P_s1",
+    "topic": "How do migratory birds find their way?"
+   }
+  },
+  "validity": {
+   "A_s0": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "A_s1": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "B_s0": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "B_s1": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "Dthin_s0": {
+    "engine_note": "controller arm D without a failed-turn count (controller_log.jsonl / flags.json)",
+    "reasons": [],
+    "s2_valid": false,
+    "valid": true
+   },
+   "Dthin_s1": {
+    "engine_note": "controller arm D without a failed-turn count (controller_log.jsonl / flags.json)",
+    "reasons": [],
+    "s2_valid": false,
+    "valid": true
+   },
+   "P_s0": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "P_s1": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   }
+  },
+  "validity_mode": "gate_vendi",
+  "window": 9
+ },
+ "full": {
+  "arms": {
+   "A": {
+    "C": 0.9100079780775621,
+    "J": 0.0,
+    "n_runs": 2,
+    "runs": [
+     "A_s0",
+     "A_s1"
+    ]
+   },
+   "B": {
+    "C": 0.9080386299935268,
+    "J": 0.0005555555555555556,
+    "n_runs": 2,
+    "runs": [
+     "B_s0",
+     "B_s1"
+    ]
+   },
+   "D": {
+    "C": 0.8749834803954062,
+    "J": 0.005003064791345692,
+    "n_runs": 2,
+    "runs": [
+     "Dthin_s0",
+     "Dthin_s1"
+    ]
+   },
+   "P": {
+    "C": 0.8749769547232493,
+    "J": 0.0,
+    "n_runs": 2,
+    "runs": [
+     "P_s0",
+     "P_s1"
+    ]
+   }
+  },
+  "excluded": {},
+  "late": [
+   101,
+   200
+  ],
+  "runs": {
+   "A_s0": {
+    "C_run": 0.901815771177205,
+    "J_run": 0.0,
+    "arm": "A",
+    "mean_n_late": 0.6873493824172198,
+    "n_jumps": 0,
+    "n_late": 781,
+    "n_utterances": 1393,
+    "null_runs": [
+     "A_s1"
+    ],
+    "run_id": "A_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "A_s1": {
+    "C_run": 0.9182001849779191,
+    "J_run": 0.0,
+    "arm": "A",
+    "mean_n_late": 0.6957838665226224,
+    "n_jumps": 0,
+    "n_late": 704,
+    "n_utterances": 1476,
+    "null_runs": [
+     "A_s0"
+    ],
+    "run_id": "A_s1",
+    "topic": "How do migratory birds find their way?"
+   },
+   "B_s0": {
+    "C_run": 0.9354883897609197,
+    "J_run": 0.0011111111111111111,
+    "arm": "B",
+    "mean_n_late": 0.7046501419244595,
+    "n_jumps": 1,
+    "n_late": 900,
+    "n_utterances": 1795,
+    "null_runs": [
+     "B_s1"
+    ],
+    "run_id": "B_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "B_s1": {
+    "C_run": 0.8805888702261339,
+    "J_run": 0.0,
+    "arm": "B",
+    "mean_n_late": 0.6771470254746748,
+    "n_jumps": 0,
+    "n_late": 833,
+    "n_utterances": 1623,
+    "null_runs": [
+     "B_s0"
+    ],
+    "run_id": "B_s1",
+    "topic": "How do migratory birds find their way?"
+   },
+   "Dthin_s0": {
+    "C_run": 0.9173975299958165,
+    "J_run": 0.0029239766081871343,
+    "arm": "D",
+    "mean_n_late": 0.6326678877751336,
+    "n_jumps": 2,
+    "n_late": 684,
+    "n_utterances": 1334,
+    "null_runs": [
+     "Dthin_s1"
+    ],
+    "run_id": "Dthin_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "Dthin_s1": {
+    "C_run": 0.8325694307949959,
+    "J_run": 0.007082152974504249,
+    "arm": "D",
+    "mean_n_late": 0.5925466104821849,
+    "n_jumps": 5,
+    "n_late": 706,
+    "n_utterances": 1377,
+    "null_runs": [
+     "Dthin_s0"
+    ],
+    "run_id": "Dthin_s1",
+    "topic": "How do migratory birds find their way?"
+   },
+   "P_s0": {
+    "C_run": 0.8712676222783745,
+    "J_run": 0.0,
+    "arm": "P",
+    "mean_n_late": 0.6608096773735398,
+    "n_jumps": 0,
+    "n_late": 889,
+    "n_utterances": 1783,
+    "null_runs": [
+     "P_s1"
+    ],
+    "run_id": "P_s0",
+    "topic": "How do migratory birds find their way?"
+   },
+   "P_s1": {
+    "C_run": 0.8786862871681242,
+    "J_run": 0.0,
+    "arm": "P",
+    "mean_n_late": 0.6639545739121883,
+    "n_jumps": 0,
+    "n_late": 881,
+    "n_utterances": 1756,
+    "null_runs": [
+     "P_s0"
+    ],
+    "run_id": "P_s1",
+    "topic": "How do migratory birds find their way?"
+   }
+  },
+  "validity": {
+   "A_s0": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "A_s1": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "B_s0": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "B_s1": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "Dthin_s0": {
+    "engine_note": "controller arm D without a failed-turn count (controller_log.jsonl / flags.json)",
+    "reasons": [],
+    "s2_valid": false,
+    "valid": true
+   },
+   "Dthin_s1": {
+    "engine_note": "controller arm D without a failed-turn count (controller_log.jsonl / flags.json)",
+    "reasons": [],
+    "s2_valid": false,
+    "valid": true
+   },
+   "P_s0": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   },
+   "P_s1": {
+    "engine_note": "no controller",
+    "reasons": [],
+    "s2_valid": true,
+    "valid": true
+   }
+  },
+  "validity_mode": "gate_vendi",
+  "window": 9
+ },
+ "inputs_sha256": {
+  "A_s0/flags.json": "3fac1c521e1824ea0b59550e62d9c14c4249c71ee1776576f34036bd766b8dce",
+  "A_s0/gate.json": "84d2236e4b84b3b61c05d2118c268b5169730c6d639911ebb3b5f635cb6ba5ff",
+  "A_s0/omega_run.json": "1d24115c4290f55eeef490c5264c83e3fb8e5f89222e2bdb92c38d3fb4c9f8f6",
+  "A_s0/transcript.jsonl": "042f00b374613cba18a67fe73daba367f17f29f46c7f738c7a487341b8eed892",
+  "A_s1/flags.json": "a7af75ea25ba9120e48e4cedba5df2f24cf9864f97e678d603d33c0d091f001e",
+  "A_s1/gate.json": "1ae591fd79eb6f5989bc25dbd5dea835dc6057f49ecb16c270bffcb0c814aaee",
+  "A_s1/omega_run.json": "7203cfc8d82567f123ab78a7d8846fbc126dbaaea5cc65e2d5f96eb89d734499",
+  "A_s1/transcript.jsonl": "f53077fb0ea5624d6bbb815885bcce3b7aa86d850198540b6f11855d8d3ea8d4",
+  "B_s0/flags.json": "adb157b3d70c72ba09554ac27afb7714725b94f5b8690cfbad97889a497b61f8",
+  "B_s0/gate.json": "2b67c8b426d83d6c9416127a85c1bb81a2600d6707bb6ab942ebf8e1cd57c941",
+  "B_s0/omega_run.json": "d493cb5ef6e1677154a5d870c6ac2994a5a8c2405c9eeac922162eb170a44afd",
+  "B_s0/transcript.jsonl": "912abf1aa28b3fadbc49e960e5be8c93ca420c1cfd7b9699c75ea8e7556e0c5b",
+  "B_s1/flags.json": "1fc99619233eaa01ddb274a974cdac5225936717f8cdc8f9f6daccda93f5a94d",
+  "B_s1/gate.json": "4a58d54799313ee05e5fec313ec8c688a17f203dca8fe51819ecd7e9d9642739",
+  "B_s1/omega_run.json": "158be774f30b1cb022fba0c42497b09bf44bbb12ec1d1fc5aff16946068cc0b1",
+  "B_s1/transcript.jsonl": "7ae16828a4869b0fb23e3e043a2f80f814b833abef831b96d43c3e3cedd5f3b0",
+  "Dthin_s0/flags.json": "9a55d60fafef2ae742c4b2f9079cbdaa114228b43227dee1de544f76e1a369bf",
+  "Dthin_s0/gate.json": "28a16a625c8c05627650e280b965141bcdbe2d3c4c07d95aba789a8bc8d1b449",
+  "Dthin_s0/omega_run.json": "5ffc000e999449767aae3ede10bdc2b130f44649199f555bc88fda17d76a2623",
+  "Dthin_s0/transcript.jsonl": "3997886432385bb7925ca9980eebdd7a90a01f54d4d92c8eef4d68678fb5e37d",
+  "Dthin_s1/flags.json": "e4b39fc3694d61db8563e3869df044ccda97152ade9262746fdb49b878599631",
+  "Dthin_s1/gate.json": "2c6b81422c880765b790895a6259d7fe9c4e94ed915bf11d669f5d640e8b947b",
+  "Dthin_s1/omega_run.json": "d7d016f4f115f72c9910fc549bd33f9117cb11ee6231885136ac1e8d4f284bca",
+  "Dthin_s1/transcript.jsonl": "d4cd45a6896db1ec14179022ffcd54da796b7854fc9a05a1597e7ab7e04550ce",
+  "P_s0/flags.json": "a239196b1d5b505de8bd5b146af0fc7d6428461817e4fe6d79578b70f91f1403",
+  "P_s0/gate.json": "cb74e00d10e4dd2a3ebbd71ea90e5c4419ab92ab8de57768cb5c13af12bf5815",
+  "P_s0/omega_run.json": "633017566cd850784a3087f174d5a45f9f4b9b5258c21d5a12a7d05906b4fca3",
+  "P_s0/transcript.jsonl": "3064bcdd89ee45574482e91457c14e5575d9782b23a668607d580c078eb2207b",
+  "P_s1/flags.json": "870530239db307a54dd182f68b62ad24731c5687241efef2e780c06ccc4214db",
+  "P_s1/gate.json": "1a865d78c35fb80ddc8d3cc8fb96e5042daca16c99c78944c5b16624ade791ed",
+  "P_s1/omega_run.json": "b67d409878310b2f039ddc84011e25dc7abe8381d32ff1144567ee84e77be8a5",
+  "P_s1/transcript.jsonl": "e250d39c39fa0efbee8558585f7a9aaf5d614c662b7645ce5c6960e386ca4164"
+ },
+ "model": {
+  "base_url": "https://llm.a.singularitycompute.com/v1",
+  "served_model": "WhereIsAI/UAE-Large-V1"
+ },
+ "results": "results/s1_oa_arms/runs",
+ "run_dirs": [
+  "A_s0",
+  "A_s1",
+  "B_s0",
+  "B_s1",
+  "Dthin_s0",
+  "Dthin_s1",
+  "P_s0",
+  "P_s1"
+ ]
+}

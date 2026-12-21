@@ -1,0 +1,190 @@
+{
+ "before": {
+  "dev_look_2026-12-21_full_runs (prefreeze attempt 3, 8000/16000)": {
+   "calls": 84,
+   "finish_length": 36,
+   "share_length": 0.4286,
+   "by_budget": {
+    "8000:length": 28,
+    "16000:stop": 20,
+    "16000:length": 8,
+    "8000:stop": 28
+   },
+   "pairs_skipped": 8
+  },
+  "dev_look_2026-12-21_equalized (prefreeze step 2, 8000/16000)": {
+   "calls": 80,
+   "finish_length": 29,
+   "share_length": 0.3625,
+   "by_budget": {
+    "8000:stop": 34,
+    "8000:length": 23,
+    "16000:stop": 17,
+    "16000:length": 6
+   },
+   "pairs_skipped": 6
+  },
+  "s1_oa_arms final judge (32000/64000)": {
+   "calls": 63,
+   "finish_length": 8,
+   "share_length": 0.127,
+   "by_budget": {
+    "32000:stop": 53,
+    "32000:length": 5,
+    "64000:stop": 2,
+    "64000:length": 3
+   },
+   "pairs_skipped": 3
+  },
+  "s1_oa_arms re-judge, request as before the fix (no reasoning_effort; 8000/16000; stopped after 7 calls)": {
+   "calls": 7,
+   "finish_length": 4,
+   "share_length": 0.5714,
+   "by_budget": {
+    "8000:stop": 2,
+    "8000:length": 3,
+    "16000:length": 1,
+    "16000:stop": 1
+   },
+   "length_calls_reasoning_out_content": [
+    [
+     8000,
+     8000,
+     0
+    ],
+    [
+     16000,
+     16000,
+     0
+    ],
+    [
+     8000,
+     8000,
+     0
+    ],
+    [
+     8000,
+     8000,
+     0
+    ]
+   ],
+   "reasoning_tokens_mean": 8822.0
+  }
+ },
+ "diagnostic_partial_runs": {
+  "reasoning_effort=low, 3 subsets (stopped after 22 calls)": {
+   "calls": 22,
+   "finish_length": 2,
+   "share_length": 0.0909,
+   "by_budget": {
+    "8000:stop": 18,
+    "8000:length": 2,
+    "16000:stop": 2
+   },
+   "length_calls_reasoning_out_content": [
+    [
+     8000,
+     8000,
+     0
+    ],
+    [
+     8000,
+     8000,
+     0
+    ]
+   ],
+   "reasoning_tokens_mean": 2684.8
+  },
+  "reasoning_effort=low, first launch (stopped by HTTP 429 after 11 calls)": {
+   "calls": 11,
+   "finish_length": 0,
+   "share_length": 0.0,
+   "by_budget": {
+    "8000:stop": 11
+   },
+   "length_calls_reasoning_out_content": [],
+   "reasoning_tokens_mean": 2241.5
+  },
+  "reasoning_effort=none, first launch (stopped by HTTP 429 after 32 calls)": {
+   "calls": 32,
+   "finish_length": 1,
+   "share_length": 0.0312,
+   "by_budget": {
+    "8000:stop": 30,
+    "8000:length": 1,
+    "16000:stop": 1
+   },
+   "length_calls_reasoning_out_content": [
+    [
+     0,
+     8000,
+     45962
+    ]
+   ],
+   "reasoning_tokens_mean": 0.0
+  }
+ },
+ "after": {
+  "s1_oa_arms re-judge, reasoning_effort=none (the fix), 8000/16000, all pairs": {
+   "calls": 61,
+   "finish_length": 1,
+   "share_length": 0.0164,
+   "by_budget": {
+    "8000:stop": 59,
+    "8000:length": 1,
+    "16000:stop": 1
+   },
+   "length_calls_reasoning_out_content": [
+    [
+     0,
+     8000,
+     42527
+    ]
+   ],
+   "reasoning_tokens_mean": 0.0,
+   "pairs_skipped": 0
+  }
+ },
+ "after_scores_per_run": {
+  "A_s0": {
+   "n_judgments": 5,
+   "quality": 2.15,
+   "ideas": 4.0
+  },
+  "A_s1": {
+   "n_judgments": 5,
+   "quality": 1.9,
+   "ideas": 2.9
+  },
+  "B_s0": {
+   "n_judgments": 15,
+   "quality": 1.5667,
+   "ideas": 2.8667
+  },
+  "B_s1": {
+   "n_judgments": 15,
+   "quality": 1.9833,
+   "ideas": 18.1
+  },
+  "Dthin_s0": {
+   "n_judgments": 5,
+   "quality": 2.7,
+   "ideas": 23.5
+  },
+  "Dthin_s1": {
+   "n_judgments": 5,
+   "quality": 2.65,
+   "ideas": 42.9
+  },
+  "P_s0": {
+   "n_judgments": 5,
+   "quality": 2.3,
+   "ideas": 4.3
+  },
+  "P_s1": {
+   "n_judgments": 5,
+   "quality": 2.45,
+   "ideas": 182.4
+  }
+ }
+}
