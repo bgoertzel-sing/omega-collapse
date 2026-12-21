@@ -32,3 +32,13 @@ Part 2 is NOT done, and there is no metric table and no S2 condition verdict. Th
   - s2_eval computed res["full"] in memory once (s2_eval.py:433) before it aborted. Those numbers were never written or seen.
   - I read the attempt-3 judge means at 13:27Z.
 - Standing: no keys in files (grep checked), no reply text committed, no push.
+
+## Open decision: README three-step path vs U2 (review 1 F5)
+tools/s2_eval/README.md (lines 36-40) gives another way to run the equal-utterance judge, in three steps:
+1. `s2_eval ... --write-equalized <eq dir>` (already done in attempt 3: pf_out/equalized, made before the abort);
+2. `judge_runs --runs-dir <eq dir> ... --skip-unusable` (the existing flag, as used on the full runs);
+3. `s2_eval ... --judge-equal-dir <eq dir>`.
+This path changes no code, uses no OpenAI, and uses the pilot topic only, so A3 would still hold. But step 3 is a second complete s2_eval computation, after attempt 3 already computed res["full"] in memory (not written, not seen). The order says metrics computed more than once make the result useless (U2). It's unclear whether that counts.
+Question for cos: may I run steps 2 and 3 once as the single written metric look, disclosing attempt 3's in-memory computation? Or is this look spent, with the eval to be done at S2 (and with --skip-unusable plus a skipped-pair floor, see ATTEMPTS.md)? I haven't run either step.
+- Note on m: m=0.0385 is on UAE-Large-V1 via the hive endpoint, not on text-embedding-3-large. Any S2 eval that uses 3-large needs m recomputed on that embedder (README lines 28-30).
+- judge.json reuse: attempt 3's judge.json files sit in the pf_eval run copies (full runs only). s2_eval with --judge-dir would read them. They aren't used for any table here.

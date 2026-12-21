@@ -1,0 +1,26 @@
+[
+ {
+  "a": "D2g_s0",
+  "b": "B_s0",
+  "window": 17,
+  "error": "judge reply truncated twice (max_tokens 8000, then 16000)"
+ },
+ {
+  "a": "D2g_s0",
+  "b": "B_s0",
+  "window": 11,
+  "error": "judge reply truncated twice (max_tokens 8000, then 16000)"
+ },
+ {
+  "a": "P_s0",
+  "b": "B_s0",
+  "window": 20,
+  "error": "judge reply truncated twice (max_tokens 8000, then 16000)"
+ },
+ {
+  "a": "R_s1",
+  "b": "B_s1",
+  "window": 11,
+  "error": "judge reply truncated twice (max_tokens 8000, then 16000)"
+ }
+]
