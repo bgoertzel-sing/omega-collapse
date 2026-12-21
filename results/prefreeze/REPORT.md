@@ -18,7 +18,7 @@ Part 2 is NOT done, and there is no metric table and no S2 condition verdict. Th
 - Attempts: see ATTEMPTS.md and attempt3/. In attempt 3, judge_runs --skip-unusable finished (rc 0, judge means in attempt3/judge_full.json). s2_eval then aborted in judge_equalized and wrote nothing.
 
 ## A3 frozen code / no OpenAI / pilot only
-- manifest --check results/s2_ready/manifest.json at b0940f5: ok 91e70716. The diff from 6384300 touches only results/prefreeze/.
+- manifest --check results/s2_ready/manifest.json at b0940f5 and again at 37117e7: ok 91e70716. The diff from 6384300 touches only results/prefreeze/ (checked with git diff --name-only).
 - Every LLM and embedding call went to the hive endpoint. No OpenAI call was made.
 
 ## Self-check
