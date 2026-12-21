@@ -1,9 +1,11 @@
-# omega-collapse pre-freeze (t-2026-12-21-omega-collapse-prefreeze): INCOMPLETE
+# omega-collapse pre-freeze (t-2026-12-21-omega-collapse-prefreeze): DONE (DEV LOOK)
 
 ## Summary
-The order asked for two things. First, the on-topic margin m from the S1-OpenAI A/B runs, committed before any C/R/D2 metric. Second, one look at the S2 eval metrics on DeepSeek, pilot topic, for B,P,R,D2g seeds 0 and 1. Part 1 is done: m = 2*sd(B) = 0.0385 (UAE-Large-V1), committed in c4016a8/5e5f537 before any metric.
+The order asked for two things. The first was the on-topic margin m from the S1-OpenAI A/B runs, committed before any C/R/D2 metric. The second was one look at the S2 eval metrics on DeepSeek, pilot topic, for B, P, R and D2g, seeds 0 and 1. m = 2*sd(B) = 0.0385 (UAE-Large-V1). It was committed in c4016a8/5e5f537, before any metric was computed.
 
-Part 2 is NOT done, and there is no metric table and no S2 condition verdict. The DeepSeek judge often runs out of tokens on this input: 36 of 84 calls were truncated at least once, and 8 of 30 pairs failed even at 16000 tokens. The frozen s2_eval re-runs the judge on the equal-length copies of the runs. That step has no option to skip a failed pair, so it aborted on the 3rd call. I made 3 attempts in total and stopped without changing code or settings. Decision needed from cos: whether I may run the existing README three-step path once (no code change, see "Open decision" below), or whether this look is spent under U2 and the eval moves to S2. Whichever is chosen, the remaining metrics still have to be computed once, under the new rules.
+The DEV LOOK verdict is TIER Null. D2 does not beat B, P or R by the 0.03 margin on the primary metric (re-anchored late within-run diversity), in either the full or the equal-utterance view. On that metric D2 is below R (full: diff -0.0468) and close to B and P. All six secondary conditions pass for D2: cross-run diversity, Vendi, judge, ideas, on-topic and no lexical plateau. R scores highest on the primary metric (0.1445 against D2's 0.0977).
+
+Open for the reviewer is the U2 reading. Step 3 ran twice. The first run (rc=3, PENDING_RERUN) printed R/D2 values because the B/P copies lacked gate.json. The rerun was made after cos approved it (ANSWER4) with no code change, and its R/D2g values are identical to the first run's: 204 of 204 values, 0 differences.
 
 ## A1 on-topic margin m
 - Inputs: results/s1_oa_arms/runs/{A,B}_s{0,1}; sha256 in m_inputs.sha256; code sha in m_code.sha256.
@@ -12,33 +14,30 @@ Part 2 is NOT done, and there is no metric table and no S2 condition verdict. Th
 - Disclosure: the first commit, 0066588, used max(max(0,meanA-meanB),2sd_B) = 0.0528. c4016a8 and 5e5f537 corrected it to 2sd_B. All three commits come before any C/R/D2 metric.
 
 ## A2 runs and eval (DEV LOOK)
-- New DS runs: B,P seeds 0,1, 200 rounds, pilot topic, deepseek-v4-flash-0731, canaries first. All four exited 0.
-- R_s0/s1 and D2g_s0/s1 are copies of the dev6 runs (sha in dev6_sources.sha256). The D2g controller_log was copied from d2/ to the run root unchanged.
+- New DS runs: B and P, seeds 0 and 1, 200 rounds, pilot topic, deepseek-v4-flash-0731. Canaries ran first. All four runs exited 0.
+- R_s0/s1 and D2g_s0/s1 are copies of the dev6 runs (sha in dev6_sources.sha256).
 - The judge is deepseek-v4-flash on the hive endpoint, the same model family as the agents (disclosed).
-- Attempts: see ATTEMPTS.md and attempt3/. In attempt 3, judge_runs --skip-unusable finished (rc 0, judge means in attempt3/judge_full.json). s2_eval then aborted in judge_equalized and wrote nothing.
+- Path used (README three-step, cos ANSWER3). (1) Equalized copies from attempt 3 (pf_out/equalized). (2) judge_runs --skip-unusable on them: rc 0, 80 calls, 29 of them ended at the token limit (finish=length), 23 calls at max_tokens 16000, 6 pairs skipped (final/step2_step3_attempt1/step2_*). (3) s2_eval once with --judge-dir pf_eval --judge-equal-dir pf_out/equalized.
+- Step 3, attempt 1: rc=3, TIER PENDING_RERUN. The B/P copies in pf_eval lacked gate.json, so B/P were marked invalid. R/D2 values were computed and printed, and I saw them. cos ANSWER4: I copied gate.json (sha ok) and ran step 3 once more (step3b), with frozen code and identical settings. Result: rc=0, TIER Null. All 204 R/D2g values in the JSON are identical to attempt 1.
+- launch0 at 14:38 was killed by the 5 s shell timeout before any call (final/launch0_killed/NOTE.txt).
+- Skipped pairs (each counts against both runs). Full runs (attempt 3): 8 pairs, B_s0 6, D2g_s0 3, R_s0 2, B_s1 2, R_s1 1, P_s0 1, P_s1 1. Equal-utterance: 6 pairs, B_s0 4, D2g_s0 2, R_s1 2, B_s1 2, P_s0 1, R_s0 1.
+- Judged pairs per run (floor 3). Full: B_s0 9, B_s1 13, P_s0 4, P_s1 4, R_s0 3, R_s1 4, D2g_s0 **2**, D2g_s1 5. Equal-utterance: every run has 3 or more. Full D2g_s0 is below the floor, so its full judge score (4.625) is NOT evaluable. The equal-utterance judge condition rests on runs that meet the floor and also passes.
+- Per-run table: final/TABLE.md. Arm means, primary tests and conditions: final/step3b/s2_eval.txt (verbatim). JSON: final/step3b/s2_eval.
+
+## DEV LOOK S2 conditions (full | equal-utterance)
+- Primary D2-B: +0.0113 | -0.0154 fail. D2-P: -0.0081 | -0.0276 fail. D2-R: -0.0468 | -0.0352 fail.
+- cross_run, vendi, judge (see the floor note), ideas, on_topic (m=0.0385), no_lexical_plateau: PASS | PASS.
+- Range: n=2 seeds per arm, pilot topic only, same-family judge. This is a development look, not an S2 result.
 
 ## A3 frozen code / no OpenAI / pilot only
-- manifest --check results/s2_ready/manifest.json at b0940f5 and again at 37117e7: ok 91e70716. The diff from 6384300 touches only results/prefreeze/ (checked with git diff --name-only).
+- manifest --check results/s2_ready/manifest.json: ok 91e70716 (re-run at head, below). The diff from 6384300 touches only results/prefreeze/.
 - Every LLM and embedding call went to the hive endpoint. No OpenAI call was made.
 
 ## Self-check
-- A1 met: m comes from S1 A/B only, with files, sha, formula and commit, and it was committed before any C/R/D2 metric. The first value (0.0528) was corrected (disclosed above).
-- A2 NOT met: the runs are done, but there is no metric table or conditions.
-- A3 met: manifest ok, no OpenAI, pilot topic only.
-- A4 partly met: everything that exists is committed (base 6384300, head in result) and not pushed. There is no range of results to state.
+- A1 met: m is computed from S1 A/B only, with the files, sha, formula and commit recorded. It was committed before any C/R/D2 metric. The first value, 0.0528, was corrected (disclosed above).
+- A2 met with caveats: B, P, R and D2g seeds 0 and 1 were evaluated with frozen code on the pilot topic, labelled DEV LOOK. Full D2g_s0 judge is below the 3-pair floor (2 pairs), so it is not evaluable.
+- A3 met: manifest ok 91e70716, no OpenAI, pilot topic only. No file outside results/prefreeze/ changed since 6384300.
+- A4 met: everything cited is committed under results/prefreeze/ (final/SHA256SUMS). Base is 6384300 and the head is in the result. The range is stated above. Not pushed.
 - U1 met: m was fixed before any C/R/D2 number.
-- U2 at risk, disclosed:
-  - The judge on the full runs was attempted 3 times. Attempts 1 and 2 aborted with no output written.
-  - s2_eval computed res["full"] in memory once (s2_eval.py:433) before it aborted. Those numbers were never written or seen.
-  - I read the attempt-3 judge means at 13:27Z.
-- Standing: no keys in files (grep checked), no reply text committed, no push.
-
-## Open decision: README three-step path vs U2 (review 1 F5)
-tools/s2_eval/README.md (lines 36-40) gives another way to run the equal-utterance judge, in three steps:
-1. `s2_eval ... --write-equalized <eq dir>` (already done in attempt 3: pf_out/equalized, made before the abort);
-2. `judge_runs --runs-dir <eq dir> ... --skip-unusable` (the existing flag, as used on the full runs);
-3. `s2_eval ... --judge-equal-dir <eq dir>`.
-This path changes no code, uses no OpenAI, and uses the pilot topic only, so A3 would still hold. But step 3 is a second complete s2_eval computation, after attempt 3 already computed res["full"] in memory (not written, not seen). The order says metrics computed more than once make the result useless (U2). It's unclear whether that counts.
-Question for cos: may I run steps 2 and 3 once as the single written metric look, disclosing attempt 3's in-memory computation? Or is this look spent, with the eval to be done at S2 (and with --skip-unusable plus a skipped-pair floor, see ATTEMPTS.md)? I haven't run either step.
-- Note on m: m=0.0385 is on UAE-Large-V1 via the hive endpoint, not on text-embedding-3-large. Any S2 eval that uses 3-large needs m recomputed on that embedder (README lines 28-30).
-- judge.json reuse: attempt 3's judge.json files sit in the pf_eval run copies (full runs only). s2_eval with --judge-dir would read them. They aren't used for any table here.
+- U2 is for the reviewer to judge. These are the facts. (a) Full-run judge: attempts 1 and 2 aborted with nothing written. In attempt 3, s2_eval computed res["full"] in memory and it was never seen. (b) Step 3 attempt 1 printed R/D2 values (B/P invalid: no gate.json). Step3b was run with cos approval (ANSWER4), with no code or setting change, and all 204 of its R/D2g values are identical to attempt 1. No code changed after any metric was seen.
+- Standing: grep found no keys in the files, no LLM reply text was committed (logs hold token counts only), no push.

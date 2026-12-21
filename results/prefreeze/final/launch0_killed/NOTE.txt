@@ -1,0 +1,1 @@
+launch 14:38:45Z killed by agent shell-tool 5s timeout (nohup child in tool process group). 0 judge calls: no equalized/judge_log.jsonl, empty err/json. Nothing computed.
