@@ -18,7 +18,7 @@ Open for the reviewer is the U2 reading. Step 3 ran twice. The first run (rc=3, 
 - R_s0/s1 and D2g_s0/s1 are copies of the dev6 runs (sha in dev6_sources.sha256).
 - The judge is deepseek-v4-flash on the hive endpoint, the same model family as the agents (disclosed).
 - Path used (README three-step, cos ANSWER3). (1) Equalized copies from attempt 3 (pf_out/equalized). (2) judge_runs --skip-unusable on them: rc 0, 80 calls, 29 of them ended at the token limit (finish=length), 23 calls at max_tokens 16000, 6 pairs skipped (final/step2_step3_attempt1/step2_*). (3) s2_eval once with --judge-dir pf_eval --judge-equal-dir pf_out/equalized.
-- Step 3, attempt 1: rc=3, TIER PENDING_RERUN. The B/P copies in pf_eval lacked gate.json, so B/P were marked invalid. R/D2 values were computed and printed, and I saw them. cos ANSWER4: I copied gate.json (sha ok) and ran step 3 once more (step3b), with frozen code and identical settings. Result: rc=0, TIER Null. All 204 R/D2g values in the JSON are identical to attempt 1.
+- Step 3, attempt 1: rc=3, TIER PENDING_RERUN. The B/P copies in pf_eval lacked gate.json, so B/P were marked invalid. R/D2 values were computed and printed, and I saw them. cos ANSWER4: I copied gate.json (sha256 prefixes: B_s0 4fce02663f552826, B_s1 222beae9b75108e9, P_s0 c4f6e5c7126926c7, P_s1 a182a7956e8d53c5; they match the committed run_logs) and ran step 3 once more (step3b), with frozen code and identical settings. Result: rc=0, TIER Null. All 204 R/D2g values in the JSON are identical to attempt 1.
 - launch0 at 14:38 was killed by the 5 s shell timeout before any call (final/launch0_killed/NOTE.txt).
 - Skipped pairs (each counts against both runs). Full runs (attempt 3): 8 pairs, B_s0 6, D2g_s0 3, R_s0 2, B_s1 2, R_s1 1, P_s0 1, P_s1 1. Equal-utterance: 6 pairs, B_s0 4, D2g_s0 2, R_s1 2, B_s1 2, P_s0 1, R_s0 1.
 - Judged pairs per run (floor 3). Full: B_s0 9, B_s1 13, P_s0 4, P_s1 4, R_s0 3, R_s1 4, D2g_s0 **2**, D2g_s1 5. Equal-utterance: every run has 3 or more. Full D2g_s0 is below the floor, so its full judge score (4.625) is NOT evaluable. The equal-utterance judge condition rests on runs that meet the floor and also passes.
@@ -26,7 +26,8 @@ Open for the reviewer is the U2 reading. Step 3 ran twice. The first run (rc=3, 
 
 ## DEV LOOK S2 conditions (full | equal-utterance)
 - Primary D2-B: +0.0113 | -0.0154 fail. D2-P: -0.0081 | -0.0276 fail. D2-R: -0.0468 | -0.0352 fail.
-- cross_run, vendi, judge (see the floor note), ideas, on_topic (m=0.0385), no_lexical_plateau: PASS | PASS.
+- judge: full view not evaluable for D2g_s0 (frozen code prints PASS on a mean that includes it); equal-utterance PASS.
+- cross_run, vendi, judge (equal-utterance), ideas, on_topic (m=0.0385), no_lexical_plateau: PASS | PASS.
 - Range: n=2 seeds per arm, pilot topic only, same-family judge. This is a development look, not an S2 result.
 
 ## A3 frozen code / no OpenAI / pilot only
@@ -41,3 +42,6 @@ Open for the reviewer is the U2 reading. Step 3 ran twice. The first run (rc=3, 
 - U1 met: m was fixed before any C/R/D2 number.
 - U2 is for the reviewer to judge. These are the facts. (a) Full-run judge: attempts 1 and 2 aborted with nothing written. In attempt 3, s2_eval computed res["full"] in memory and it was never seen. (b) Step 3 attempt 1 printed R/D2 values (B/P invalid: no gate.json). Step3b was run with cos approval (ANSWER4), with no code or setting change, and all 204 of its R/D2g values are identical to attempt 1. No code changed after any metric was seen.
 - Standing: grep found no keys in the files, no LLM reply text was committed (logs hold token counts only), no push.
+
+## Correction (review 3 N2)
+- In question 4 I said step-3 attempt 1 computed no B/P metric. That was wrong. Attempt 1 computed and wrote per-run metrics for B_s0, B_s1, P_s0 and P_s1, because the frozen code scores gate-invalid runs and only leaves them out of arm means. Only the B/P arm means, the comparisons and the conditions were not computed. Those per-run values are identical in step3b; the only differences between the two files are gate_ok, valid and invalid_reasons on those four runs.
