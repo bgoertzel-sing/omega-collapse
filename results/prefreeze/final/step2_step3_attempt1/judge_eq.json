@@ -1,0 +1,114 @@
+{
+ "D2g_s0": {
+  "quality": 4.583333333333333,
+  "ideas": 25.666666666666668,
+  "coherence": 4.166666666666667,
+  "interesting": 5.0,
+  "n_judgments": 3,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s0": {
+  "quality": 2.5454545454545454,
+  "ideas": 0.045454545454545456,
+  "coherence": 3.0454545454545454,
+  "interesting": 2.0454545454545454,
+  "n_judgments": 11,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "P_s0": {
+  "quality": 2.1875,
+  "ideas": 0.0,
+  "coherence": 2.625,
+  "interesting": 1.75,
+  "n_judgments": 4,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "P_s1": {
+  "quality": 2.25,
+  "ideas": 0.6,
+  "coherence": 2.4,
+  "interesting": 2.1,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s1": {
+  "quality": 2.673076923076923,
+  "ideas": 0.15384615384615385,
+  "coherence": 3.269230769230769,
+  "interesting": 2.076923076923077,
+  "n_judgments": 13,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "D2g_s1": {
+  "quality": 4.65,
+  "ideas": 21.2,
+  "coherence": 4.3,
+  "interesting": 5.0,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "R_s1": {
+  "quality": 4.333333333333333,
+  "ideas": 25.0,
+  "coherence": 3.6666666666666665,
+  "interesting": 5.0,
+  "n_judgments": 3,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "R_s0": {
+  "quality": 4.5,
+  "ideas": 28.625,
+  "coherence": 4.0,
+  "interesting": 5.0,
+  "n_judgments": 4,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ }
+}

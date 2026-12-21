@@ -1,0 +1,37 @@
+{
+ "arm": "B",
+ "arm_label": "B",
+ "builder": "omega_harness.config.arm_config",
+ "seed": 0,
+ "topic": "How do migratory birds find their way?",
+ "agent_models": [
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731"
+ ],
+ "referee_model": "deepseek/deepseek-v4-flash-0731",
+ "endpoint": "https://llm.a.singularitycompute.com/v1",
+ "recall_embedder": "BAAI/bge-small-en-v1.5 (local, pinned)",
+ "metric_embedder": "WhereIsAI/UAE-Large-V1",
+ "max_output_tokens": 512,
+ "start_commit": "c4016a8ed3399eddbc66d96e42788105ea47ebf4",
+ "end_commit": "5e5f5370e44e90760a492dffbbcc2c5f787b66cb",
+ "rounds": 200,
+ "elapsed_s": 24368.4,
+ "chat_stats": {
+  "calls": 2340,
+  "retries": 0,
+  "empty": 0,
+  "length_cut": 1017,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 13643301,
+  "completion_tokens": 689652
+ },
+ "status": "ok",
+ "error": null,
+ "bounded_stimulus": null,
+ "sensor_thresholds_sha256": null,
+ "provider_flags": null,
+ "mock": null,
+ "absolute_paths_outside_run": []
+}

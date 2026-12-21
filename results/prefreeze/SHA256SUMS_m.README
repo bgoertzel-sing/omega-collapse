@@ -1,0 +1,1 @@
+# Check from results/prefreeze/: sha256sum -c SHA256SUMS_m. m_s1_oa.log is a byte copy of m_s1_oa.json.
