@@ -34,3 +34,4 @@ The replay tools read none of these:
 - `armr/` or `d2/` agent state (WMTM journal, state and embedding cache; `v2/*.sqlite3`; empty stderr files): state written during the run. A replay builds its own memory state from the transcript.
 - `3agents_models.txt`: the model list, already in `flags.json`.
 - `rag_database/` (13-23 MB per run): the run's retrieval database.
+- Files beside the run folders: `<run>.log` and `<run>.gate_check.log` (console output of the run and of the gate check), `<run>.commit` (the harness commit, given above). `<run>.health_table.json` is already in the repository, one folder up.
