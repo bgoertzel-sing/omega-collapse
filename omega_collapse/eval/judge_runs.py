@@ -20,7 +20,7 @@ import random
 import re
 import urllib.request
 from pathlib import Path
-from typing import Callable, Dict, List
+from typing import Callable, Dict, List, Optional
 
 from ..metrics.utterances import read_transcript_jsonl
 from .judge import Excerpt, blind_excerpt, judge_pair, plan_pairs, repeatability
@@ -87,25 +87,42 @@ PILOT_JUDGE_MODEL = "deepseek/deepseek-v4-flash-0731"   # cos decision (S0d): no
                                                         # endpoint, repeatability measured in S0c (exact 0.94, wkappa 0.985)
 
 
+# T0 judge truncation fix (t-2026-12-22-omega-collapse-t0-continuity-judge). deepseek-v4-flash on the hive endpoint
+# reasons before it answers, and the hidden reasoning counts against max_tokens: replies that hit the limit had spent
+# the whole budget on reasoning and returned no JSON (results/judge_trunc/README.md). "low" still ran away (8000 of
+# 8000 tokens reasoning) and the endpoint ignores a reasoning token cap, so the request now carries
+# reasoning_effort "none" (the setting the agents already use, omega_harness/hive_endpoint.py); the prompt, rubric
+# and parsing are unchanged. None (the Python value) omits the field: the request body from before the fix.
+JUDGE_REASONING_EFFORT = "none"
+
+
 def openai_compatible_llm(base_url: str, model: str, key_env: str, log: Path,
-                          max_tokens: int = 8000) -> Callable[[str], str]:
+                          max_tokens: int = 8000,
+                          reasoning_effort: Optional[str] = JUDGE_REASONING_EFFORT) -> Callable[[str], str]:
     """Stdlib client for any OpenAI-compatible /chat/completions endpoint
-    (no `openai` package needed). temperature 0; usage and finish_reason logged per call.
+    (no `openai` package needed). temperature 0; usage, reasoning tokens and finish_reason logged per call.
+    reasoning_effort is sent when not None (see JUDGE_REASONING_EFFORT).
     A reply cut off at max_tokens (finish_reason "length"; reasoning models think first) is retried ONCE with
     twice the budget; a second truncation raises RuntimeError instead of passing a cut-off reply on."""
     url = (base_url or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
     key = os.environ[key_env]
 
     def once(prompt: str, budget: int):
-        body = json.dumps({"model": model, "temperature": 0, "max_tokens": budget,
-                           "messages": [{"role": "user", "content": prompt}]}).encode()
+        req_body = {"model": model, "temperature": 0, "max_tokens": budget,
+                    "messages": [{"role": "user", "content": prompt}]}
+        if reasoning_effort is not None:
+            req_body["reasoning_effort"] = reasoning_effort
+        body = json.dumps(req_body).encode()
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
                                                               "Authorization": "Bearer " + key})
         with urllib.request.urlopen(req, timeout=180) as r:
             d = json.load(r)
         u, ch = d.get("usage") or {}, d["choices"][0]
+        reasoning = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
         with open(log, "a") as fh:
             fh.write(json.dumps({"model": model, "in": u.get("prompt_tokens"), "out": u.get("completion_tokens"),
+                                 "reasoning": reasoning, "content_chars": len(ch["message"].get("content") or ""),
+                                 "reasoning_effort": reasoning_effort,
                                  "max_tokens": budget, "finish": ch.get("finish_reason")}) + "\n")
         return ch.get("finish_reason"), ch["message"].get("content") or ""
 
@@ -137,6 +154,9 @@ def main(argv=None) -> int:
     ap.add_argument("--runs-dir", type=Path, required=True)
     ap.add_argument("--model", default=PILOT_JUDGE_MODEL)
     ap.add_argument("--max-tokens", type=int, default=8000)
+    ap.add_argument("--reasoning-effort", default=JUDGE_REASONING_EFFORT,
+                    help=f"sent as reasoning_effort (default {JUDGE_REASONING_EFFORT!r}); 'omit' leaves the field out "
+                         "(the request body before the T0 fix)")
     ap.add_argument("--base-url", default="")
     ap.add_argument("--key-env", default="JUDGE_API_KEY")
     ap.add_argument("--ref-arm", default="B")
@@ -150,7 +170,7 @@ def main(argv=None) -> int:
         raise SystemExit(f"judge {a.model!r} is OpenAI family, like the agents (gpt-4o-mini); "
                          "the design requires a different family")
     llm = openai_compatible_llm(a.base_url, a.model, a.key_env, a.runs_dir / "judge_log.jsonl",
-                                a.max_tokens)
+                                a.max_tokens, None if a.reasoning_effort == "omit" else a.reasoning_effort)
     if a.repeat_check:
         r = repeat_check(a.runs_dir, llm, a.repeat_check, a.repeats, a.ref_arm)
         print(json.dumps({k: v for k, v in r.items() if k != "items"}, indent=1))

@@ -1,0 +1,4 @@
+{"model": "deepseek/deepseek-v4-flash-0731", "in": 35098, "out": 8000, "reasoning": 8000, "content_chars": 0, "reasoning_effort": "low", "max_tokens": 8000, "finish": "length"}
+{"model": "deepseek/deepseek-v4-flash-0731", "in": 35098, "out": 2768, "reasoning": 2585, "content_chars": 881, "reasoning_effort": "low", "max_tokens": 16000, "finish": "stop"}
+{"model": "deepseek/deepseek-v4-flash-0731", "in": 35098, "out": 6079, "reasoning": 5795, "content_chars": 1464, "reasoning_effort": "low", "max_tokens": 8000, "finish": "stop"}
+{"model": "deepseek/deepseek-v4-flash-0731", "in": 36530, "out": 2864, "reasoning": 2797, "content_chars": 173, "reasoning_effort": "low", "max_tokens": 8000, "finish": "stop"}

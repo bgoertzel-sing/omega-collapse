@@ -1,0 +1,58 @@
+{
+ "P_s1": {
+  "quality": 2.45,
+  "ideas": 182.4,
+  "coherence": 2.9,
+  "interesting": 2.0,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s1": {
+  "quality": 2.0,
+  "ideas": 44.5,
+  "coherence": 2.6,
+  "interesting": 1.4,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "P_s0": {
+  "quality": 2.3,
+  "ideas": 4.3,
+  "coherence": 2.8,
+  "interesting": 1.8,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ },
+ "B_s0": {
+  "quality": 1.55,
+  "ideas": 0.0,
+  "coherence": 2.1,
+  "interesting": 1.0,
+  "n_judgments": 5,
+  "windows": [
+   11,
+   13,
+   15,
+   17,
+   20
+  ]
+ }
+}

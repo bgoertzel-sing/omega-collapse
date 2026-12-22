@@ -1,0 +1,12 @@
+{"probe": "p0_default.json", "pair": ["A_s0", "B_s0", 17], "extra": {}, "max_tokens": 8000, "finish": "stop", "out": 6118, "reasoning": 5834, "content_chars": 1407}
+{"probe": "p1_default.json", "pair": ["P_s0", "B_s0", 11], "extra": {}, "max_tokens": 8000, "finish": "stop", "out": 4717, "reasoning": 4551, "content_chars": 769}
+{"probe": "p1_low.json", "pair": ["P_s0", "B_s0", 11], "extra": {"reasoning_effort": "low"}, "max_tokens": 8000, "finish": "stop", "out": 1498, "reasoning": 1431, "content_chars": 173}
+{"probe": "p1_none.json", "pair": ["P_s0", "B_s0", 11], "extra": {"reasoning_effort": "none"}, "max_tokens": 8000, "finish": "stop", "out": 67, "reasoning": 0, "content_chars": 175}
+{"probe": "p1_rbudget.json", "pair": ["P_s0", "B_s0", 11], "extra": {"reasoning": {"max_tokens": 3000}}, "max_tokens": 8000, "finish": "stop", "out": 3364, "reasoning": 3195, "content_chars": 750}
+{"probe": "p2_low1.json", "pair": ["B_s1", "P_s1", 15], "extra": {"reasoning_effort": "low"}, "max_tokens": 8000, "finish": "stop", "out": 2419, "reasoning": 2306, "content_chars": 443}
+{"probe": "p2_low2.json", "pair": ["B_s1", "P_s1", 15], "extra": {"reasoning_effort": "low"}, "max_tokens": 8000, "finish": "stop", "out": 3189, "reasoning": 2978, "content_chars": 974}
+{"probe": "p2_lowcap.json", "pair": ["B_s1", "P_s1", 15], "extra": {"reasoning_effort": "low", "reasoning": {"max_tokens": 2000}}, "max_tokens": 8000, "finish": "stop", "out": 4060, "reasoning": 3858, "content_chars": 826}
+{"probe": "p2_none1.json", "pair": ["B_s1", "P_s1", 15], "extra": {"reasoning_effort": "none"}, "max_tokens": 8000, "finish": "stop", "out": 781, "reasoning": 0, "content_chars": 3825}
+{"probe": "p3_a.json", "pair": ["B_s1", "P_s1", 11], "extra": {"reasoning_effort": "none"}, "max_tokens": 8000, "finish": "stop", "out": 1528, "reasoning": null, "content_chars": 7798, "note": "reasoning tokens not recorded by this probe"}
+{"probe": "p3_b.json", "pair": ["B_s1", "P_s1", 11], "extra": {"reasoning_effort": "none"}, "max_tokens": 8000, "finish": "stop", "out": 1972, "reasoning": null, "content_chars": 10334, "note": "reasoning tokens not recorded by this probe"}
+{"probe": "p3_c.json", "pair": ["B_s1", "P_s1", 11], "extra": {"reasoning_effort": "none"}, "max_tokens": 8000, "finish": "stop", "out": 1714, "reasoning": null, "content_chars": 8768, "note": "reasoning tokens not recorded by this probe"}
