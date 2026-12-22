@@ -1,0 +1,47 @@
+{
+ "resident dormant item, high LTI, boosted above the median": {
+  "before": 0.7,
+  "after": 0.3,
+  "change": -0.4
+ },
+ "resident dormant item, same LTI as the rest, boosted above the median": {
+  "before": 0.5,
+  "after": 0.5,
+  "change": 0.0
+ },
+ "resident dormant item, low LTI, boosted above the median": {
+  "before": 0.3,
+  "after": 0.7,
+  "change": 0.4
+ },
+ "resident dormant item, high LTI, boost too small to cross the median": {
+  "before": 0.7,
+  "after": 0.7,
+  "change": 0.0
+ },
+ "resident item already above the median, boosted": {
+  "before": 0.7,
+  "after": 0.7,
+  "change": 0.0
+ },
+ "non-resident item enters at the lower quartile (T2 flag on), LTI 0": {
+  "before": 0.5,
+  "after": 0.3333,
+  "change": -0.1667
+ },
+ "non-resident item enters at the lower quartile (T2 flag on), LTI 5": {
+  "before": 0.5,
+  "after": 0.6364,
+  "change": 0.1364
+ },
+ "non-resident item enters at the resident maximum, LTI 5": {
+  "before": 0.5,
+  "after": 0.2727,
+  "change": -0.2273
+ },
+ "only a new reply enters at the resident maximum, LTI 0 (any move kind)": {
+  "before": 0.5,
+  "after": 0.5,
+  "change": 0.0
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "real effect": {
+  "effect 0.03, runs 6, deff 1": 0.3650261,
+  "effect 0.03, runs 6, deff 1.5": 0.1523195,
+  "effect 0.03, runs 6, deff 2": 0.0701402,
+  "effect 0.03, runs 6, deff 3": 0.0196215,
+  "effect 0.03, runs 12, deff 1": 0.8330095,
+  "effect 0.03, runs 12, deff 1.5": 0.5687596,
+  "effect 0.03, runs 12, deff 2": 0.3650261,
+  "effect 0.03, runs 12, deff 3": 0.1523195,
+  "effect 0.03, runs 18, deff 1": 0.9672947,
+  "effect 0.03, runs 18, deff 1.5": 0.8330095,
+  "effect 0.03, runs 18, deff 2": 0.6542325,
+  "effect 0.03, runs 18, deff 3": 0.3650261,
+  "effect 0.03, runs 24, deff 1": 0.9943997,
+  "effect 0.03, runs 24, deff 1.5": 0.9426235,
+  "effect 0.03, runs 24, deff 2": 0.8330095,
+  "effect 0.03, runs 24, deff 3": 0.5687596,
+  "effect 0.05, runs 6, deff 1": 0.9523891,
+  "effect 0.05, runs 6, deff 1.5": 0.7908763,
+  "effect 0.05, runs 6, deff 2": 0.5994126,
+  "effect 0.05, runs 6, deff 3": 0.3153807,
+  "effect 0.05, runs 12, deff 1": 0.999686,
+  "effect 0.05, runs 12, deff 1.5": 0.9904542,
+  "effect 0.05, runs 12, deff 2": 0.9523891,
+  "effect 0.05, runs 12, deff 3": 0.7908763,
+  "effect 0.05, runs 18, deff 1": 0.9999986,
+  "effect 0.05, runs 18, deff 1.5": 0.999686,
+  "effect 0.05, runs 18, deff 2": 0.9958544,
+  "effect 0.05, runs 18, deff 3": 0.9523891,
+  "effect 0.05, runs 24, deff 1": 1.0,
+  "effect 0.05, runs 24, deff 1.5": 0.9999912,
+  "effect 0.05, runs 24, deff 2": 0.999686,
+  "effect 0.05, runs 24, deff 3": 0.9904542,
+  "effect 0.1, runs 6, deff 1": 1.0,
+  "effect 0.1, runs 6, deff 1.5": 0.9999912,
+  "effect 0.1, runs 6, deff 2": 0.999686,
+  "effect 0.1, runs 6, deff 3": 0.9904542,
+  "effect 0.1, runs 12, deff 1": 1.0,
+  "effect 0.1, runs 12, deff 1.5": 1.0,
+  "effect 0.1, runs 12, deff 2": 1.0,
+  "effect 0.1, runs 12, deff 3": 0.9999912,
+  "effect 0.1, runs 18, deff 1": 1.0,
+  "effect 0.1, runs 18, deff 1.5": 1.0,
+  "effect 0.1, runs 18, deff 2": 1.0,
+  "effect 0.1, runs 18, deff 3": 1.0,
+  "effect 0.1, runs 24, deff 1": 1.0,
+  "effect 0.1, runs 24, deff 1.5": 1.0,
+  "effect 0.1, runs 24, deff 2": 1.0,
+  "effect 0.1, runs 24, deff 3": 1.0
+ },
+ "no effect": 1e-07,
+ "memory ignores the kind, all needs fall by": {
+  "0.05": 5e-07,
+  "0.1": 5e-07,
+  "0.2": 5e-07
+ },
+ "one engine need unregulated (Predict), effect .10 else": 0.0138644,
+ "row 1: effect needed for eta2 .10 if only the mapped kinds act": {
+  "novelty": 0.234,
+  "relatedness": 0.254,
+  "uptake": 0.122,
+  "closure": 0.176
+ },
+ "row 1: expected eta2 at a given effect": {
+  "0.05": {
+   "novelty": 0.005,
+   "relatedness": 0.004,
+   "uptake": 0.018,
+   "closure": 0.009
+  },
+  "0.1": {
+   "novelty": 0.02,
+   "relatedness": 0.017,
+   "uptake": 0.07,
+   "closure": 0.034
+  },
+  "0.15": {
+   "novelty": 0.044,
+   "relatedness": 0.037,
+   "uptake": 0.145,
+   "closure": 0.074
+  },
+  "0.2": {
+   "novelty": 0.075,
+   "relatedness": 0.064,
+   "uptake": 0.231,
+   "closure": 0.125
+  },
+  "0.25": {
+   "novelty": 0.112,
+   "relatedness": 0.097,
+   "uptake": 0.32,
+   "closure": 0.182
+  }
+ }
+}
