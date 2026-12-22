@@ -11,7 +11,8 @@ before anyone looks at the sealed conversations. It runs once: a fail stops the 
 must have at least one move that clearly lowers it, and lowers it clearly more than the other moves do. Why four of
 four: a need that no move lowers is a need the engine can't steer. Why the comparison: without it, a memory where every
 need falls whatever the move would pass. By our estimate, 12 runs give about a 98% chance of passing row 2 if the real
-effects are 0.05 on the 0-1 need scale (93% or 75% if moves within a run are more alike than assumed).
+effects are 0.05 on the 0-1 need scale (93% or 75% if moves within a run are more alike than assumed). "Clearly" means
+by at least 2 standard errors; a single such test passes by luck about 3.5% of the time, but row 2 needs eight of them.
 
 **The main risk is row 1, not row 2.** Its mark is unchanged, but it needs large effects: roughly 0.12 to 0.25,
 depending on the need. At 0.15, the size the engine's own file assumes, we expect only uptake of the four engine needs
@@ -84,6 +85,8 @@ rise in novelty after FarRecall would fail Novelty, and so row 2. G1b showed suc
 same need of the comparison moves. The unit is the run; SE is the SD over runs divided by the square root of the runs.
 - A move passes if its mean change is at or below -2 SE, and its mean difference from the comparison moves is also at or
   below -2 SE of that difference.
+- With 12 runs, one such test passes by luck about 3.5% of the time, not 2.3%, because the SE is itself estimated from
+  the 12 runs. The simulated chances below include this.
 - Comparison moves are all moves not mapped to the need. For Novelty, FarRecall is left out too: it brings back old
   content by design, and keeping it could only make DevelopNeglected's comparison easier.
 - Row 2 passes if each of novelty, relatedness, uptake and closure has a passing move, and none fails under section 3.
@@ -145,6 +148,7 @@ may then not be used to choose FarRecall, but row 2 doesn't fail, for the reason
 - Rows 1 and 3 are pooled as the present analysis code does it: over all moves, and over all agents (section 5).
 - A sealed run that ends before round 200 is replaced by a new run of the same mix, before any score is computed.
 - 6 runs are too few. 18 would raise the chance from 0.75 to 0.94 in the "alike 3" case, at half as much again in runs.
+- The approved gate is committed before anything sealed is opened, M4 included.
 - Row 2's new rule needs new analysis code, written, tested and committed before any sealed run is replayed.
 
 ## 5. Rows 1 and 3
@@ -219,8 +223,13 @@ This share doesn't grow with the number of runs. Effects of unmapped moves can r
 
 ## 6. Disclosure
 
-This is andy's second declared exception to decision 5. The first was G1b, the one sensor redesign after G1 failed.
-Both were made after the results were seen. I ran G1 and G1b, and had seen all the results below when drafting.
+Decision 5 (2026-12-21) made G1 a hard stop after one sensor redesign. G1b was that allowed redesign, not an exception.
+andy has since declared two exceptions, both on 2026-12-22 and after G1 and G1b had failed:
+1. One rerun of the G1b gate on the fixed memory, with the turnover flag on (task G1c). The flag-on rerun has not been
+   run: andy put it on hold. G1c delivered the replay driver fix and G1b's rescore with corrected text.
+2. This final gate, made after the corrected rescore was seen as well.
+
+I ran G1 and G1b, and had seen all the results below when drafting.
 
 | R runs | G1 | G1b | G1b corrected |
 |---|---|---|---|
@@ -235,7 +244,10 @@ Both were made after the results were seen. I ran G1 and G1b, and had seen all t
 | Objection, closure | +0.0011 (0.0011) | +0.0233 (0.0154) | +0.0233 (0.0154) |
 | ReviveStale, closure | +0.0024 (0.0010) | +0.0076 (0.0228) | +0.0152 (0.0215) |
 | FarRecall, novelty | +0.0068 (0.0036) | +0.2639 (0.0249) | +0.2676 (0.0250) |
-| Row 3, items of 60 | 1.89 | 2.42 | 2.42 |
+| Row 3, mean items from the last 20 rounds | 1.5 | 1.5 | 1.5 |
+
+Row 3 is the mean over the 6 agents of the two R runs. Working memory held 60 items in R_s0 and 25 in R_s1. The result
+files give 1.89 (G1) and 2.42 (G1b, both scorings) because they also average in the D2g runs.
 
 All rows failed each time. In G1b only DevelopNeglected passed its row 2 test.
 
