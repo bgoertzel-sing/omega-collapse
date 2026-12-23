@@ -2,6 +2,14 @@
 
 usage: python tools/memgen/launch.py RUNS.json --root DIR [--jobs N] [--log DIR/launch_log.jsonl] [--python PY]
 
+Endpoint load (the hive key is one key shared by several agents): at most --jobs runs at once, default 2, never more
+than MAX_JOBS (4). Each run's endpoint calls wait after an HTTP 429, and the wait grows with each 429
+(omega_harness/hive_endpoint.py wait_429; tests/test_endpoint_backoff.py checks it with a mocked endpoint).
+Endpoint variables: EMBEDDING_BASE_URL and EMBEDDING_API_KEY come from the launcher's environment only (the runs
+inherit it). A run list with a run that is not --mock is refused when either is unset, and any run list whose
+arguments contain the key's value is refused. The launcher never prints or logs either variable, nor names which
+argument held the key.
+
 RUNS.json: [{"id": "<run id>", "args": ["--arm", "R", "--seed", "0", "--rounds", "200", "--agents", "2",
              "--topic", "...", "--plan", "/sealed/plans/x.json", "--length", "short"]}, ...]
 Each run goes to DIR/<id> (s1_run --out). Run ids must not name or hint at a topic: they are the only run-specific
@@ -18,7 +26,7 @@ Privacy: the run list holds topics and plan paths, and the runs write conversati
 launcher's screen output or its log: each run's console output goes to DIR/<id>.console.log (inside DIR, next to
 the run), and the log holds per run only: id, event, time, wall_s, exit code, status, rounds_done, records and the
 usage counters of the run's chat_stats.json (calls, retries, empty, length_cut, prompt_tokens, completion_tokens,
-reasoning_tokens; null in mock runs, which make no endpoint call). No error string (it could quote text), no
+reasoning_tokens, rate_limited; null in mock runs, which make no endpoint call). No error string (it could quote text), no
 argument, no topic, no path from the run list.
 """
 from __future__ import annotations
@@ -34,7 +42,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-USAGE = ("calls", "retries", "empty", "length_cut", "prompt_tokens", "completion_tokens", "reasoning_tokens")
+USAGE = ("calls", "retries", "empty", "length_cut", "prompt_tokens", "completion_tokens", "reasoning_tokens",
+         "rate_limited")
+DEFAULT_JOBS = 2
+MAX_JOBS = 4
+ENDPOINT_VARS = ("EMBEDDING_BASE_URL", "EMBEDDING_API_KEY")
 _LOCK = threading.Lock()
 
 
@@ -86,6 +98,19 @@ def check_ids(runs):
             raise SystemExit(f"refused: run {r['id']}: --out and --resume are set by the launcher")
 
 
+def check_endpoint_env(runs, env=None):
+    """Runs that call the endpoint need its variables in the environment; the key never goes on a command line."""
+    env = os.environ if env is None else env
+    key = env.get("EMBEDDING_API_KEY") or ""
+    if key and any(key in str(x) for r in runs for x in r.get("args", [])):
+        raise SystemExit("refused: a run argument holds the endpoint key; it is read from the environment only")
+    live = [r["id"] for r in runs if "--mock" not in r.get("args", [])]
+    missing = [v for v in ENDPOINT_VARS if not env.get(v)]
+    if live and missing:
+        raise SystemExit(f"refused: {len(live)} run(s) call the endpoint but {', '.join(missing)} is not set "
+                         "(set -a; . <the env file>; set +a in the shell that starts the launcher)")
+
+
 def move_aside(root, rid):
     k = 1
     while os.path.lexists(os.path.join(root, f"{rid}.killed-{k}")):
@@ -132,13 +157,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("runs")
     ap.add_argument("--root", required=True)
-    ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--jobs", type=int, default=DEFAULT_JOBS)
     ap.add_argument("--log", default=None)
     ap.add_argument("--python", default=sys.executable)
     a = ap.parse_args(argv)
     with open(a.runs, encoding="utf-8") as f:
         runs = json.load(f)
+    if not 1 <= a.jobs <= MAX_JOBS:
+        raise SystemExit(f"refused: --jobs must be 1 to {MAX_JOBS} (the endpoint key is shared)")
     check_ids(runs)
+    check_endpoint_env(runs)
     root = os.path.abspath(a.root)
     os.makedirs(root, exist_ok=True)
     log_path = a.log or os.path.join(root, "launch_log.jsonl")
@@ -146,7 +174,7 @@ def main(argv=None):
     try:
         emit(log_path, {"event": "launch", "t": _now(), "runs": len(runs), "jobs": a.jobs})
         t0 = time.monotonic()
-        with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        with ThreadPoolExecutor(max_workers=a.jobs) as ex:
             list(ex.map(lambda r: run_one(r, root, a.python, log_path), runs))
         emit(log_path, {"event": "end", "t": _now(), "wall_s": round(time.monotonic() - t0, 1)})
     finally:

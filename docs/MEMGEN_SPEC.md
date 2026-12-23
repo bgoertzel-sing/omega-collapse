@@ -239,8 +239,13 @@ failed with "length check: ...", and flags.json memgen.length_check records the 
 into DIR/<id>. A run with flags.json is finished and never started again; a folder without it (a killed run) is moved
 to DIR/<id>.killed-<k> and the run starts again from round 0 (a plan's state is not resumable). Its log
 (DIR/launch_log.jsonl, also printed) holds per run only the id, event, time, wall seconds, exit code, status, rounds,
-records and the chat_stats.json counters (calls, tokens); each run's console output goes to DIR/<id>.console.log. Run
-ids must not name a topic.
+records and the chat_stats.json counters (calls, tokens, rate_limited); each run's console output goes to
+DIR/<id>.console.log. Run ids must not name a topic.
+Shared endpoint key: --jobs defaults to 2 and is refused above 4. After an HTTP 429 a run waits 2, 4, 8, ... s (at most
+120 s, longer if Retry-After asks), growing with each 429 and halved after a successful call
+(omega_harness/hive_endpoint.py wait_429; tested with a mocked endpoint in tests/test_endpoint_backoff.py).
+EMBEDDING_BASE_URL and EMBEDDING_API_KEY are read from the environment only: a run list with a non --mock run is
+refused when either is unset, a run list whose arguments contain the key is refused, and neither reaches the log.
 With none of these options s1_run gives the same output as before on the mock (results/memgen/harness/a1).
 The overlay plants of sections 3 and 9 are unchanged and still used on finished transcripts.
 wmtm tools/g1b_replay.py (main 6d984f7, the same file as 65cb77a) takes every speaker of transcript.jsonl as an agent,

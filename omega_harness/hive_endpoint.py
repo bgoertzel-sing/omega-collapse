@@ -2,7 +2,7 @@
 
 Chat: the vendored llm_clients routes model ids starting with "deepseek" to DEEP_CLIENT (api.deepseek.com).
 install_chat() replaces DEEP_CLIENT with an OpenAI client on the hive endpoint (EMBEDDING_BASE_URL /
-EMBEDDING_API_KEY from the environment, never written to disk), with backoff on HTTP 429/5xx/timeouts.
+EMBEDDING_API_KEY from the environment, never written to disk), with backoff on HTTP 429/5xx/timeouts (429: a wait that grows after each 429, see wait_429).
 Request bodies keep the vendored temperature 0.9 and max_tokens 200, plus reasoning_effort="none":
 deepseek-v4-flash on this endpoint otherwise spends 50-110 of the 200 tokens on hidden reasoning and
 returns empty or cut-off turns (S1 smoke 13:36, probe 13:38: "none" -> 0 reasoning tokens, full replies).
@@ -16,7 +16,13 @@ import time
 
 DS_MODEL = "deepseek/deepseek-v4-flash-0731"
 STATS = {"calls": 0, "retries": 0, "empty": 0, "length_cut": 0, "reasoning_tokens": 0,
-         "prompt_tokens": 0, "completion_tokens": 0}
+         "prompt_tokens": 0, "completion_tokens": 0, "rate_limited": 0}
+# HTTP 429 wait (the hive key is shared with other agents): the wait grows after each 429 (2, 4, 8, ... s, at most
+# WAIT_429_MAX; longer if the server's Retry-After asks for it) and is halved after each successful call, so a process
+# that keeps meeting 429s keeps slowing down instead of starting again at 2 s on every new call.
+WAIT_429_BASE = 2.0
+WAIT_429_MAX = 120.0
+BACKOFF = {"wait": 0.0}
 EMPTY_RETRIES = 3
 STATS_PATH = None   # if set (s1_run), STATS is dumped here after every call so killed runs keep usage counts
 
@@ -34,6 +40,27 @@ NO_REASONING = {"reasoning_effort": "none"}
 
 class EmptyReply(RuntimeError):
     pass
+
+
+def _retry_after(e):
+    """Seconds from a Retry-After header of a 429 response, or None (no header, not a number)."""
+    try:
+        v = e.response.headers.get("retry-after")
+        return float(v) if v is not None else None
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+
+def wait_429(e):
+    """Sleep after a 429; the wait grows with each 429 (see BACKOFF). Returns the seconds slept."""
+    w = WAIT_429_BASE if BACKOFF["wait"] <= 0 else min(BACKOFF["wait"] * 2, WAIT_429_MAX)
+    ra = _retry_after(e)
+    if ra is not None:
+        w = max(w, min(ra, WAIT_429_MAX))
+    BACKOFF["wait"] = w
+    STATS["rate_limited"] += 1
+    time.sleep(w)
+    return w
 
 
 class _RetryCompletions:
@@ -56,6 +83,7 @@ class _RetryCompletions:
         for i in range(self.tries):
             try:
                 r = self.inner.create(**kw)
+                BACKOFF["wait"] = BACKOFF["wait"] / 2 if BACKOFF["wait"] > WAIT_429_BASE else 0.0
                 STATS["calls"] += 1
                 u = getattr(r, "usage", None)
                 if u is not None:
@@ -69,8 +97,12 @@ class _RetryCompletions:
                     STATS["empty"] += 1
                 _dump_stats()
                 return r
-            except (openai.RateLimitError, openai.APITimeoutError, openai.APIConnectionError,
-                    openai.InternalServerError) as e:
+            except openai.RateLimitError as e:
+                if i == self.tries - 1:
+                    raise
+                STATS["retries"] += 1
+                wait_429(e)
+            except (openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError):
                 if i == self.tries - 1:
                     raise
                 STATS["retries"] += 1
