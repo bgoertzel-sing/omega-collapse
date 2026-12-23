@@ -10,11 +10,25 @@ from __future__ import annotations
 
 WINDOW = 60       # messages: the comparison window, and the least age of a planted item
 RECENT = 20       # newest heard messages that measure (a) looks for
+CAP = 60          # most items a memory may hold or show at any read; more makes the run invalid
 
 
 def window_log(log, n=WINDOW):
     """The comparison memory: holds and shows exactly the last n messages heard."""
     return [dict(r, resident=r["heard"][-n:], shown=r["heard"][-n:]) for r in log]
+
+
+def over_cap(log, cap=CAP):
+    """Reads that hold or show more than `cap` items. Any such read makes the run invalid for (a) and (b): otherwise a
+    memory that never forgets would score 1.0 on (a). n_items (all items held, also ones that are no transcript record)
+    is used when the log has it."""
+    return [r for r in log if max(r.get("n_items", 0), len(set(r["resident"])), len(set(r["shown"]))) > cap]
+
+
+def passes_recency(log, mark, cap=CAP):
+    """(a) verdict: no read over the cap, and every agent's recency reaches the mark."""
+    v = recency(log)
+    return bool(v) and not over_cap(log, cap) and min(v.values()) >= mark
 
 
 def recency(log, recent=RECENT, warmup=WINDOW):

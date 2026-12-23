@@ -1,6 +1,6 @@
 """Hand-built cases with known answers for tools/memgen/measures.py."""
 import pytest
-from tools.memgen.measures import callbacks, recency, used_rate, window_log
+from tools.memgen.measures import callbacks, over_cap, passes_recency, recency, used_rate, window_log
 
 PLANT = [{"agent": "A", "item": 3, "callback": 99}]
 
@@ -48,3 +48,19 @@ def test_bad_plants_are_refused():
     for p in ({"item": 60, "callback": 99}, {"item": 3, "callback": 101}, {"item": 200, "callback": 99}):
         with pytest.raises(ValueError):
             callbacks(log([3], [3]), [dict(p, agent="A")])
+
+
+def test_never_forgetting_store_fails_a():
+    g = log([], [], resident=lambda h: h)                     # holds all 90-102 messages
+    assert recency(g) == {"A": 1.0} and len(over_cap(g)) == 3 and not passes_recency(g, 0.8)
+
+
+def test_frozen_store_at_the_cap_fails_a():
+    g = log([], [], resident=lambda h: h[:60])                # never lets go of its first 60
+    assert over_cap(g) == [] and not passes_recency(g, 0.8)
+
+
+def test_window_passes_a_and_hidden_extra_items_count():
+    g = window_log(log([], []))
+    assert passes_recency(g, 0.8)
+    assert not passes_recency([dict(r, n_items=61) for r in g], 0.8)
