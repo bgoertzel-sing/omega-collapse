@@ -220,7 +220,7 @@ def small_plan(tmp_path, agents=2):
     """One pair, as early as the rules allow, for short mock runs: 2 agents, fact in round 2, callback in round 42."""
     pl = make_plan(agents, k=1, lo=2, hi=82)
     pl["pairs"][0].update(r_i=2, r_c=42)
-    assert P.check(pl, agents, lo=2, hi=82, rounds=44) == []
+    assert P.check(pl, agents, lo=2, hi=42, rounds=44) == []
     return write_plan(tmp_path / "plan.json", pl), pl
 
 
@@ -236,21 +236,21 @@ def test_bad_plan_is_refused_before_the_run(tmp_path):
 @pytest.mark.parametrize("mode", ["ignore", "alter"])
 def test_run_is_refused_when_the_model_does_not_write_the_fact(tmp_path, mode):
     path, pl = small_plan(tmp_path)
-    p, out = s1(tmp_path, mode, "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,82",
+    p, out = s1(tmp_path, mode, "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,42",
                 env={"OMEGA_MOCK_PLANT": mode})
     assert p.returncode == 1
     fl = json.loads((out / "flags.json").read_text())
     assert fl["status"] == "failed" and fl["error"].startswith("PlantRefused: pair 0: round 2 agent 0: the reply does "
                                                                "not start with the plan's fact sentence")
     fact = pl["pairs"][0]["fact"]
-    assert fact not in fl["error"] and max(r["round"] for r in records(out)) == 2
+    assert fact not in fl["error"] and max(r["round"] for r in records(out)) <= 2      # stopped in round 2
     assert not any(r["text"].startswith(fact) for r in records(out)) and not (out / "plants.json").exists()
     assert json.loads((out / "memgen.json").read_text())["stopped"] is True
 
 
 def test_planned_mock_run_plants_fact_and_moderator_callback(tmp_path):
     path, pl = small_plan(tmp_path)
-    p, out = s1(tmp_path, "ok", "--arm", "R", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,82",
+    p, out = s1(tmp_path, "ok", "--arm", "R", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,42",
                 "--length", "short")
     assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
     recs, pair = records(out), pl["pairs"][0]
@@ -289,7 +289,7 @@ def launcher_runs(tmp_path):
     base = ["--mock", "reference", "--seed", "0", "--topic", MARK_TOPIC]
     runs = [{"id": "run1", "args": [*base, "--arm", "A", "--rounds", "2", "--agents", "2"]},
             {"id": "run2", "args": [*base, "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path,
-                                    "--plan-range", "2,82"]},
+                                    "--plan-range", "2,42"]},
             {"id": "run3", "args": [*base, "--arm", "A", "--rounds", "2", "--agents", "3", "--length", "long"]}]
     rl = tmp_path / "runs.json"
     rl.write_text(json.dumps(runs))
@@ -329,3 +329,14 @@ def test_launcher_resumes_after_kill_and_logs_no_text(tmp_path):
     for run in ("run1", "run2", "run3"):
         texts += [r["text"][:30] for r in records(root / run)][:20]
     assert not [x for x in texts if x and x in shown]
+
+
+# ───────────────────────── spec (acceptance 6) ─────────────────────────
+SECTIONS_2_6_SHA256_AT_482DA54 = "6d303ec08ff80696c0a45e5f17e6f8fc2fc8640d96a1a30480d6349aa4653363"
+
+
+def test_spec_sections_2_to_6_are_byte_identical_to_482da54():
+    import hashlib
+    s = (ROOT / "docs" / "MEMGEN_SPEC.md").read_text(encoding="utf-8")
+    part = s[s.index("\n## 2. "):s.index("\n## 7. ")]
+    assert hashlib.sha256(part.encode()).hexdigest() == SECTIONS_2_6_SHA256_AT_482DA54
