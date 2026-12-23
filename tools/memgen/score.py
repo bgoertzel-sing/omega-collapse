@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from tools.memgen.measures import callbacks, over_cap, recency, used_rate, window_log
+from tools.memgen.measures import callbacks, listeners, over_cap, recency, used_rate, window_log
 
 
 def score(log, plants):
@@ -32,7 +32,7 @@ def main(paths):
     out = {}
     for p in paths:
         d = json.loads(Path(p).read_text())
-        log, plants = d["reads"], d.get("plants") or []
+        log, plants = listeners(d["reads"]), listeners(d.get("plants") or [])     # MODERATOR: heard only
         mem, win = score(log, plants), score(window_log(log), plants)
         mem["valid"], win["valid"] = verdict_valid(d["valid"], mem), verdict_valid(d["valid"], win)
         out[Path(p).name] = {"replay_valid": d["valid"], "budget_trips": d["budget_trips"], "n_records": d["n_records"],

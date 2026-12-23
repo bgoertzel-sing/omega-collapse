@@ -14,7 +14,14 @@ for the models and the embedder, the same parts each arm's own mock uses:
   run is not byte-reproducible (two 20-round R mock runs with the same code diverged at round 20, a FarRecall item;
   results/arm_cli/README.md). The reproducible mock runs (the R mock's digest) therefore use "recency", as the D-thin
   golden does (dthin_golden.py);
-- drive core (D2, R): the one named by --mock (v2_native = GoalChainer v2, as the real runs; or reference).
+- drive core (D2, R): the one named by --mock (v2_native = GoalChainer v2, as the real runs; or reference);
+- M1 options (omega_harness/memgen.py): PlanChat wraps the cue-phrase agent and acts only when a request carries an
+  M1 instruction, so a mock run without --plan/--length is byte for byte as before. It plays a model that follows
+  them: a main turn whose last line is "Begin your message with this exact sentence: <fact>" gets a reply that starts
+  with <fact> followed by the cue-phrase reply; a request whose system prompt holds the long length line gets the
+  cue-phrase reply repeated to LONG_WORDS words. The harness only adds the instructions and checks the reply; the
+  text is the (mock) model's. OMEGA_MOCK_PLANT=ignore (reply without the fact) or alter (the fact sentence changed)
+  plays a model that does not follow the instruction (tests of the refusal).
 D-thin: dthin.LazyD with LazyD._build's WMTM memory and ThinD, the embedder and extractor swapped as above.
 D2: memgoal LazyD2 with LazyD2._build's WMTM memory and DriveD2 (calibrated NeedSensors on the run topic), the
 embedder, extractor and core swapped as in drive_controller.mock_run.
@@ -50,7 +57,40 @@ def install(key=None, memory="recency"):
     from simulation import llm_clients
     import dthin_golden as G
     CHAT, _ = G.install_cue_chat(llm_clients, key=key or CHAT_KEY)
+    from types import SimpleNamespace
+    llm_clients.GPT_CLIENT = SimpleNamespace(chat=SimpleNamespace(completions=PlanChat(CHAT)))
     return f"mock: tests/fake_openai + tests/dthin_golden.CueChat(key={CHAT.key!r})"
+
+
+LONG_WORDS = 290
+
+
+class PlanChat:
+    """The cue-phrase agent, following M1's fact and length instructions when a request has them (see above)."""
+
+    def __init__(self, cue):
+        self.cue = cue
+
+    def create(self, *a, **kw):
+        r = self.cue.create(*a, **kw)
+        text = self.cue.inner.calls[-1]
+        if text.startswith("You are Referee") or ("Begin your message with" not in text and "Length: write" not in text):
+            return r
+        from omega_harness.memgen import FACT_INSTRUCTION, LENGTHS
+        out = r.choices[0].message.content
+        if LENGTHS["long"]["instruction"] in text:
+            words = out.split()
+            out = " ".join((words * (LONG_WORDS // len(words) + 1))[:LONG_WORDS])
+        last = text.rsplit("\n", 1)[-1]
+        if last.startswith(FACT_INSTRUCTION):
+            fact = last[len(FACT_INSTRUCTION):]
+            mode = os.environ.get("OMEGA_MOCK_PLANT", "comply")
+            if mode == "comply":
+                out = fact + " " + out
+            elif mode == "alter":
+                out = fact[:-1] + " today. " + out
+        r.choices[0].message.content = out
+        return r
 
 
 def describe(core):

@@ -5,12 +5,21 @@ A memory is scored only from its READ LOG: one row per main turn of an agent, ta
 t is the transcript turn about to be produced. The three lists hold transcript turn numbers: records the agent could
 have heard by then, those held in memory, and those in the context text it is given. No embedder is used here.
 A callback is known by construction: {"agent": A, "item": i, "callback": c}. Record c refers to the older record i.
+MODERATOR (the speaker of generated callbacks, MEMGEN_SPEC.md s7) is heard only: its records count in heard lists like
+any record, but a read row or a plant with agent MODERATOR is ignored (replay.py writes none), so it never gets a
+recency or a callback row.
 """
 from __future__ import annotations
 
 WINDOW = 60       # messages: the comparison window, and the least age of a planted item
 RECENT = 20       # newest heard messages that measure (a) looks for
 CAP = 60          # most items a memory may hold or show at any read; more makes the run invalid
+MODERATOR = "MODERATOR"
+
+
+def listeners(rows):
+    """Rows (reads or plants) of agents only: MODERATOR is heard, never scored."""
+    return [r for r in rows if r.get("agent") != MODERATOR]
 
 
 def window_log(log, n=WINDOW):
@@ -39,7 +48,7 @@ def recency(log, recent=RECENT, warmup=WINDOW):
     """(a): per agent, the mean over its reads of |newest `recent` heard messages that are resident| / recent.
     Reads with fewer than `warmup` heard messages are skipped: there a memory of 60 can simply hold everything."""
     out = {}
-    for r in log:
+    for r in listeners(log):
         if len(r["heard"]) >= warmup:
             new = r["heard"][-recent:]
             out.setdefault(r["agent"], []).append(len(set(new) & set(r["resident"])) / recent)
@@ -50,10 +59,10 @@ def callbacks(log, plants, min_age=WINDOW):
     """(b): one row per planted callback. t1 = the agent's first read that has heard the callback; t2 = its next read.
     recalled = item shown at t1; used = item shown at t1 AND at t2. Raises if a plant breaks the construction."""
     by = {}
-    for r in sorted(log, key=lambda r: r["turn"]):
+    for r in sorted(listeners(log), key=lambda r: r["turn"]):
         by.setdefault(r["agent"], []).append(r)
     rows = []
-    for p in plants:
+    for p in listeners(plants):
         reads = by.get(p["agent"], [])
         k = next((i for i, r in enumerate(reads) if p["callback"] in r["heard"]), None)
         if k is None or k + 1 >= len(reads):

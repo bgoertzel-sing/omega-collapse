@@ -1,0 +1,104 @@
+{
+ "n2_short": {
+  "speakers": [
+   "KXBZM",
+   "XVZJX"
+  ],
+  "n": 2,
+  "start_commit": "16605873eba669ed0f8e9c779d75748ba874d0a0",
+  "checked": [
+   "agent_count_block",
+   "agent_logs",
+   "drive_status",
+   "memgen_agents"
+  ],
+  "mismatch": {},
+  "ok": true
+ },
+ "n2_long": {
+  "speakers": [
+   "KXBZM",
+   "XVZJX"
+  ],
+  "n": 2,
+  "start_commit": "16605873eba669ed0f8e9c779d75748ba874d0a0",
+  "checked": [
+   "agent_count_block",
+   "agent_logs",
+   "drive_status",
+   "memgen_agents"
+  ],
+  "mismatch": {},
+  "ok": true
+ },
+ "n3_short": {
+  "speakers": [
+   "FDDCU",
+   "KXBZM",
+   "XVZJX"
+  ],
+  "n": 3,
+  "start_commit": "f5d72f90cfb8f0a2d17f4eed2be539d8a55fb8e7",
+  "checked": [
+   "agent_logs",
+   "drive_status",
+   "memgen_agents"
+  ],
+  "mismatch": {},
+  "ok": true
+ },
+ "n3_long": {
+  "speakers": [
+   "FDDCU",
+   "KXBZM",
+   "XVZJX"
+  ],
+  "n": 3,
+  "start_commit": "f5d72f90cfb8f0a2d17f4eed2be539d8a55fb8e7+dirty",
+  "checked": [
+   "agent_logs",
+   "drive_status",
+   "memgen_agents"
+  ],
+  "mismatch": {},
+  "ok": true
+ },
+ "n5_short": {
+  "speakers": [
+   "CBWIO",
+   "FDDCU",
+   "KXBZM",
+   "XVZJX",
+   "ZNSPD"
+  ],
+  "n": 5,
+  "start_commit": "16605873eba669ed0f8e9c779d75748ba874d0a0",
+  "checked": [
+   "agent_count_block",
+   "agent_logs",
+   "drive_status",
+   "memgen_agents"
+  ],
+  "mismatch": {},
+  "ok": true
+ },
+ "n5_long": {
+  "speakers": [
+   "CBWIO",
+   "FDDCU",
+   "KXBZM",
+   "XVZJX",
+   "ZNSPD"
+  ],
+  "n": 5,
+  "start_commit": "16605873eba669ed0f8e9c779d75748ba874d0a0",
+  "checked": [
+   "agent_count_block",
+   "agent_logs",
+   "drive_status",
+   "memgen_agents"
+  ],
+  "mismatch": {},
+  "ok": true
+ }
+}

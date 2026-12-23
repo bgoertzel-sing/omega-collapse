@@ -202,14 +202,58 @@ pair that is not).
 Every agent other than the fact's speaker is scored on it (measure (b), section 3); shown = the code word is in that
 agent's context text. Pairs are spread evenly over rounds 40-190 so every callback has two later reads.
 
-How these plants are made (not yet a harness option at this commit; the pilot task M2 adds them before any
-generated run, and the pilot checks them): (1) a plan file per run (fact/callback pairs with r_i, r_c, the fact's
-speaker) given to s1_run.py; at round r_i the fact's speaker gets the instruction "Begin your message with this exact
-sentence: <fact>", and the run is refused if its record does not start with that sentence or in_head(record, code word) is false; (2) at round r_c the
-harness appends a record with speaker MODERATOR and the callback text, as an ordinary transcript record that every
-agent hears; replay.py must then treat MODERATOR as heard-only (no memory of its own, no read rows, no recency row),
-which it does not do yet; (3) --length short|long puts the word limit into each agent's instruction and sets the
-reply token cap to fit it (section 11). Until these exist, sections 3 and 9 use the overlay plants.
+How these plants are made (harness options added by t-2026-12-23-omega-collapse-memgen-harness; offline-tested with
+the harness mock only, no endpoint run yet; the pilot checks them on the endpoint):
+(1) Plan file. One JSON file per run, written by the holder before generation (format and rules: tools/memgen/plan.py):
+{"agents": N, "pairs": [{"code", "fact", "callback", "speaker", "r_i", "r_c"}, ...]}, speaker = 0-based index into
+the run's agents in creation order (the mapping log's last block). `python tools/memgen/check_plan.py PLAN --agents N`
+checks it before generation, and `s1_run.py --plan PLAN [--plan-range 40,190]` checks it again and refuses to start
+on any problem: code word ZQ + 6 capital letters, distinct, once in its fact, in no callback; the fact one sentence
+(ends with ".", no inner ". ", no line break) with the code word inside WMTM's head on its record line (plant.py
+in_head on "[round r_i] XXXXX: <fact> ..."); no shared content word (lowercased words of 4+ letters, stop words and
+the code word removed); gap (r_c - r_i) x agents >= 80 (each round holds at least one main turn per agent); rounds in
+[40, 190] with 190 <= rounds - 2; spread, for any number K of pairs: no two facts and no two callbacks share a round,
+and no ceil(151 / K) consecutive rounds of [40, 190] are without a fact or a callback (so both facts-then-callbacks
+and facts every ~10 rounds with callbacks 40 rounds later pass; tools/memgen/plan.py even_rounds, sizing_rounds).
+The checker prints pair numbers and rules only, never plan text.
+(2) The fact. In round r_i the fact's speaker's main-turn request gets the line "Begin your message with this exact
+sentence: <fact>" after its last user message (after a move task; a move-hook redo gets it too). The model writes the
+message; the harness never edits it. Before the reply is recorded it is checked: it must start with the fact sentence
+and in_head(record, code word) must hold; otherwise the run stops, status failed, error "PlantRefused: pair k: round
+r agent i: <which check failed>" (no text).
+(3) The callback. At the END of round r_c (after every agent's turns of that round) the harness writes one record with
+speaker MODERATOR and the callback text through the same record path as every turn (transcript.jsonl with the next
+turn number and move null; memory_provider.observe for every agent; move_hook.after_utterance), gives it to every
+agent's vendored memory as an incoming message "MODERATOR: <text>" and prints it in transcript.txt. Every agent hears it
+before its main turn of round r_c + 1, so t1 is that turn and t2 the one in round r_c + 2. Before writing it the
+records between the fact's record and the callback are counted; fewer than 80 stops the run (PlantRefused).
+A planned run writes memgen.json (plan sha256, agents, per pair the fact and callback record numbers and the records
+between them; no text) and plants.json (one plant per agent other than the fact's speaker: item = the fact's record,
+callback = the MODERATOR record; tools/memgen/plan.py plants_from_transcript). run_replays.sh uses a run's plants.json
+when it has one, and replay.py --generated scores those plants on the generated transcript as they are, with no
+overlay. replay.py gives MODERATOR no memory and no read row (every agent observes its records); measures.py and
+score.py ignore any read row or plant whose agent is MODERATOR, so it has no recency row and no callback row.
+(4) Length. `--length short|long` adds "Length: write at most 60 words in each message." or "Length: write 250 to
+350 words in each message." to every agent's system prompt (main and reaction turns) and sets the reply cap to 160 or
+640 tokens (about 1.3 tokens a word plus headroom: an assumption, not measured on the endpoint; chat_stats.json
+length_cut shows whether the cap cuts replies); not with --max-tokens. After the run the median words per agent record
+(MODERATOR excluded) is checked against the group's limit (short <= 80, long >= 250); outside it the run's status is
+failed with "length check: ...", and flags.json memgen.length_check records the numbers.
+(5) Launcher. `python tools/memgen/launch.py RUNS.json --root DIR --jobs N` runs a list of s1_run runs N at a time
+into DIR/<id>. A run with flags.json is finished and never started again; a folder without it (a killed run) is moved
+to DIR/<id>.killed-<k> and the run starts again from round 0 (a plan's state is not resumable). Its log
+(DIR/launch_log.jsonl, also printed) holds per run only the id, event, time, wall seconds, exit code, status, rounds,
+records and the chat_stats.json counters (calls, tokens, rate_limited); each run's console output goes to
+DIR/<id>.console.log. Run ids must not name a topic.
+Shared endpoint key: --jobs defaults to 2 and is refused above 4. After an HTTP 429 a run waits 2, 4, 8, ... s (at most
+120 s, longer if Retry-After asks), growing with each 429 and halved after a successful call
+(omega_harness/hive_endpoint.py wait_429; tested with a mocked endpoint in tests/test_endpoint_backoff.py).
+EMBEDDING_BASE_URL and EMBEDDING_API_KEY are read from the environment only: a run list with a non --mock run is
+refused when either is unset, a run list whose arguments contain the key is refused, and neither reaches the log.
+With none of these options s1_run gives the same output as before on the mock (results/memgen/harness/a1).
+The overlay plants of sections 3 and 9 are unchanged and still used on finished transcripts.
+wmtm tools/g1b_replay.py (main 6d984f7, the same file as 65cb77a) takes every speaker of transcript.jsonl as an agent,
+MODERATOR included: see results/memgen/harness/g1b_check for what that does on a generated run.
 
 Arm R runs: the harness's arm R output, the format wmtm tools/g1b_replay.py reads: RUN_DIR/transcript.jsonl (run_id,
 arm, round, turn, speaker, text, move {kind, task, hide_current_round}), flags.json (topic, seed, rounds),

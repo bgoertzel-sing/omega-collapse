@@ -11,7 +11,12 @@ one thread. WMTM's 20 s time_budget and 15 s cycle_budget then count clock calls
 change which phases run. Every budget check that answers "over budget" is counted; a replay with any such check is
 marked invalid (budget_trips > 0), so a result never rests on a skipped phase.
 
-Usage: replay.py --transcript T.jsonl --out read_log.json [--plants plants.json] [--max-records N]
+MODERATOR records (generated runs, MEMGEN_SPEC.md s7: the planted callbacks) are heard only: every agent observes
+them, but MODERATOR is no agent: no memory of its own, no read row (so no recency row and no callback row).
+
+Usage: replay.py --transcript T.jsonl --out read_log.json [--plants plants.json [--generated]] [--max-records N]
+--generated: the plants are already in the transcript (a planned run's plants.json, written by s1_run --plan); they
+are scored as they are, with no overlay and no plant dropped.
 Flag on: WMTM_WM_TURNOVER=1 in the environment; off: unset. WMTM_PATH = the WMTM checkout (65cb77a).
 """
 from __future__ import annotations
@@ -192,11 +197,14 @@ def map_shown_lines(ctx, recs_forms, upto):
     return shown, amb, unm
 
 
+MODERATOR = "MODERATOR"      # tools/memgen/plan.MODERATOR: heard by every agent, never an agent
+
+
 def replay(recs, plants=None, topic=""):
     from omega_collapse.memgoal.wmtm_memory import WMTMMemory
     import tempfile
     trips = count_budget_trips()
-    agents = sorted({r["speaker"] for r in recs})
+    agents = sorted({r["speaker"] for r in recs} - {MODERATOR})
     codes = {p["item"]: p["code"] for p in (plants or [])}
     full, clipped = tables(recs)
     rforms = [full[("", i)] for i in range(len(recs))]
@@ -206,7 +214,7 @@ def replay(recs, plants=None, topic=""):
 
     for t, rec in enumerate(recs):
         rnd, spk, mv = int(rec["round"]), rec["speaker"], rec.get("move") or {}
-        if (rnd, spk) not in seen:
+        if spk != MODERATOR and (rnd, spk) not in seen:
             seen.add((rnd, spk))
             q = mv.get("task") or last or topic
             ctx = mem.context_for(spk, q, hide_round=rnd) if mv.get("hide_current_round") else mem.context_for(spk, q)
@@ -241,7 +249,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--plants", default=None)
     ap.add_argument("--max-records", type=int, default=0)
+    ap.add_argument("--generated", action="store_true", help="plants already in the transcript: no overlay")
     a = ap.parse_args()
+    if a.generated and not a.plants:
+        sys.exit("refused: --generated needs --plants")
     if os.environ.get("PYTHONHASHSEED") != "0":
         sys.exit("refused: PYTHONHASHSEED must be 0")
     os.environ.setdefault("OMEGA_ALLOW_WMTM_DRIFT", "1")
@@ -255,13 +266,19 @@ def main():
     if a.max_records:
         recs = recs[:a.max_records]
     plants = None
-    if a.plants:
+    if a.plants and a.generated:
+        plants = json.loads(Path(a.plants).read_text())
+        if any(p["callback"] >= len(recs) or p["item"] >= len(recs) for p in plants):
+            sys.exit("refused: a plant lies beyond the replayed records (--max-records cuts a planned pair)")
+    elif a.plants:
         from tools.memgen.plant import overlay
         plants = [p for p in json.loads(Path(a.plants).read_text()) if p["callback"] < len(recs) - 8]
         recs = overlay(recs, plants)
     fl = tp.parent / "flags.json"
     topic = json.loads(fl.read_text()).get("topic", "") if fl.exists() else ""
     res = replay(recs, plants, topic)
+    if a.generated:                     # only then: overlay and plain replays keep their output bytes
+        res["plants_mode"] = "generated"
     res.update(transcript_sha256=hashlib.sha256(tp.read_bytes()).hexdigest(), plants=plants,
                plants_sha256=hashlib.sha256(Path(a.plants).read_bytes()).hexdigest() if a.plants else None)
     Path(a.out).write_text(json.dumps(res, sort_keys=True))
