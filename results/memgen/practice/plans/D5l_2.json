@@ -1,0 +1,101 @@
+{
+ "agents": 5,
+ "pairs": [
+  {
+   "code": "ZQCIZSAV",
+   "fact": "The judging rubric this year is sheet ZQCIZSAV online.",
+   "callback": "Moderator question: Which scoring guide do the evaluators use, as noted?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQJKRMJP",
+   "fact": "Project booth ZQJKRMJP had the volcano with real sensors.",
+   "callback": "Moderator question: Which stand showed the erupting mountain with measurement devices?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQNNOUUX",
+   "fact": "Judges meet first in room ZQNNOUUX at eight.",
+   "callback": "Moderator question: Where do the evaluators gather at the start?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQKFZKLJ",
+   "fact": "The tie-break procedure is written as rule ZQKFZKLJ.",
+   "callback": "Moderator question: Which guideline settles equal scores, as mentioned?",
+   "speaker": 3,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQXMXOAQ",
+   "fact": "Our volunteer roster is spreadsheet ZQXMXOAQ for Saturday.",
+   "callback": "Moderator question: Which list shows the helpers for the weekend?",
+   "speaker": 4,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQYTIUBS",
+   "fact": "The plant growth entry was registered as ZQYTIUBS.",
+   "callback": "Moderator question: Under what label was the botany project signed up?",
+   "speaker": 0,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQXMRRUZ",
+   "fact": "Safety approvals are filed in binder ZQXMRRUZ at the desk.",
+   "callback": "Moderator question: Where are the hazard clearances kept, as said before?",
+   "speaker": 1,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQMKFREJ",
+   "fact": "Grade band categories follow policy ZQMKFREJ this time.",
+   "callback": "Moderator question: Which document splits entrants by school year?",
+   "speaker": 2,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQCLYWEL",
+   "fact": "The robotics entries use power strip ZQCLYWEL by the wall.",
+   "callback": "Moderator question: Which socket line feeds the machine builds?",
+   "speaker": 3,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQWDTATY",
+   "fact": "Interview time slots are listed in schedule ZQWDTATY.",
+   "callback": "Moderator question: Which timetable gives the student questioning periods?",
+   "speaker": 4,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQMEAMUK",
+   "fact": "Award ribbons were ordered under invoice ZQMEAMUK.",
+   "callback": "Moderator question: Which bill covers the prize decorations?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQICXZVG",
+   "fact": "Feedback cards for students are template ZQICXZVG today.",
+   "callback": "Moderator question: Which form carries written comments for the young exhibitors?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

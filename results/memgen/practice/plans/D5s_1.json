@@ -1,0 +1,101 @@
+{
+ "agents": 5,
+ "pairs": [
+  {
+   "code": "ZQSPHVET",
+   "fact": "Our raw microscope images sit on volume ZQSPHVET today.",
+   "callback": "Moderator question: Which storage area holds the unprocessed scope pictures?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQLKNWJY",
+   "fact": "The naming convention is described in guide ZQLKNWJY.",
+   "callback": "Moderator question: Which document explains how files get titled?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQFSUHDH",
+   "fact": "Backups run nightly under job ZQFSUHDH on the cluster.",
+   "callback": "Moderator question: Which scheduled task copies everything each evening?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQAABUEW",
+   "fact": "The metadata template for experiments is form ZQAABUEW.",
+   "callback": "Moderator question: Which sheet records details about each trial run, as noted?",
+   "speaker": 3,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQNAQTJD",
+   "fact": "Access rights for students are set by group ZQNAQTJD.",
+   "callback": "Moderator question: Which permission team controls what trainees can open?",
+   "speaker": 4,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQEGEVKK",
+   "fact": "The old instrument files were moved to archive ZQEGEVKK.",
+   "callback": "Moderator question: Where did the legacy device outputs end up, as mentioned?",
+   "speaker": 0,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQALRRPV",
+   "fact": "Our data management plan is version ZQALRRPV for the grant.",
+   "callback": "Moderator question: Which revision of the funding agency document was cited?",
+   "speaker": 1,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQFYJXUS",
+   "fact": "Sequencing runs are indexed in spreadsheet ZQFYJXUS.",
+   "callback": "Moderator question: Where are the genome reading jobs listed, per someone?",
+   "speaker": 2,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQZZIHOT",
+   "fact": "The shared drive quota policy is memo ZQZZIHOT this year.",
+   "callback": "Moderator question: Which note limits storage per person, as said before?",
+   "speaker": 3,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQAOKNJZ",
+   "fact": "Lab notebook exports go to bucket ZQAOKNJZ weekly.",
+   "callback": "Moderator question: Where do the bench journal dumps land every few days?",
+   "speaker": 4,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQCUMUZZ",
+   "fact": "The cleaning script for sensor logs is tool ZQCUMUZZ.",
+   "callback": "Moderator question: Which program tidies the detector records, as stated?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQLASUHT",
+   "fact": "Retired projects are frozen as snapshot ZQLASUHT.",
+   "callback": "Moderator question: Which capture holds finished studies, per an earlier remark?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

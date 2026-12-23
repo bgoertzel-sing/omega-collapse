@@ -1,0 +1,101 @@
+{
+ "agents": 2,
+ "pairs": [
+  {
+   "code": "ZQQYSDST",
+   "fact": "The legacy billing module is called ZQQYSDST internally.",
+   "callback": "Moderator question: What in-house name does the old invoicing component carry?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQEVOMPZ",
+   "fact": "Our oldest database server is labelled ZQEVOMPZ in the rack.",
+   "callback": "Moderator question: Which tag marks the most ancient storage machine, as noted?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQRHMYMM",
+   "fact": "The migration budget sits in spreadsheet ZQRHMYMM for now.",
+   "callback": "Moderator question: Which file holds the money set aside for moving over, per an earlier remark?",
+   "speaker": 0,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQFJITZP",
+   "fact": "The original author left notes in wiki page ZQFJITZP.",
+   "callback": "Moderator question: Where did the first developer leave documentation, as mentioned?",
+   "speaker": 1,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQUFNKRA",
+   "fact": "Most outages last year traced back to service ZQUFNKRA.",
+   "callback": "Moderator question: Which component caused the bulk of past downtime, as said before?",
+   "speaker": 0,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQVINHBO",
+   "fact": "The test coverage report for the core is build ZQVINHBO.",
+   "callback": "Moderator question: Which run shows how much of the central code is checked?",
+   "speaker": 1,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQEWCWBX",
+   "fact": "Our vendor contract for the mainframe ends at clause ZQEWCWBX.",
+   "callback": "Moderator question: Which section says when the supplier agreement expires, per someone?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQSEPFHF",
+   "fact": "The rewrite prototype lives on branch ZQSEPFHF right now.",
+   "callback": "Moderator question: Where is the experimental replacement kept in source control?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQQVWKKM",
+   "fact": "Customer complaints about speed are tagged ZQQVWKKM.",
+   "callback": "Moderator question: What label do helpdesk staff put on slowness grievances, as stated?",
+   "speaker": 0,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQAOQNPR",
+   "fact": "The team's estimate spreadsheet is version ZQAOQNPR today.",
+   "callback": "Moderator question: Which revision of the effort forecast did someone mention?",
+   "speaker": 1,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQFCTPVF",
+   "fact": "Security auditors flagged module ZQFCTPVF as high risk.",
+   "callback": "Moderator question: Which component did the safety reviewers single out earlier?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQNQEQHA",
+   "fact": "The incremental strangler plan is memo ZQNQEQHA.",
+   "callback": "Moderator question: Which note describes replacing parts step by step, as said before?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

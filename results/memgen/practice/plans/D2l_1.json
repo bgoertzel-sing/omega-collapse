@@ -1,0 +1,101 @@
+{
+ "agents": 2,
+ "pairs": [
+  {
+   "code": "ZQRUOXQX",
+   "fact": "Our classroom map of the park is printed as sheet ZQRUOXQX.",
+   "callback": "Moderator question: Which page shows the green space chart used with pupils, as noted?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQDTVUIW",
+   "fact": "The compass lesson worksheet is numbered ZQDTVUIW this term.",
+   "callback": "Moderator question: What number does the direction-finding handout carry?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQJFRFUA",
+   "fact": "Treasure hunt clues are stored in envelope ZQJFRFUA today.",
+   "callback": "Moderator question: Where are the hints for the hidden-prize game kept, per an earlier remark?",
+   "speaker": 0,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQBYBOKC",
+   "fact": "The legend symbols poster hangs in room ZQBYBOKC at school.",
+   "callback": "Moderator question: Where is the chart of key icons displayed, as someone said?",
+   "speaker": 1,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQWEWIYC",
+   "fact": "Grid reference practice uses atlas page ZQWEWIYC first.",
+   "callback": "Moderator question: Which spread of the big book of charts do kids start coordinates on?",
+   "speaker": 0,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQIAJAVH",
+   "fact": "The field trip route is drawn on trail card ZQIAJAVH.",
+   "callback": "Moderator question: Which slip shows the outing's path, as mentioned before?",
+   "speaker": 1,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQKGBYOM",
+   "fact": "Parents signed consent forms filed under box ZQKGBYOM.",
+   "callback": "Moderator question: Where are the guardian permission papers stored, as noted?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQLBWNVU",
+   "fact": "Our scale model of the town is kit ZQLBWNVU from the shop.",
+   "callback": "Moderator question: Which set did the miniature village come from, per someone?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQALMSRD",
+   "fact": "The orienteering course in the woods is coded ZQALMSRD.",
+   "callback": "Moderator question: What label does the forest navigation route carry, as stated earlier?",
+   "speaker": 0,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQTJXEHW",
+   "fact": "Younger pupils use the picture map called ZQTJXEHW first.",
+   "callback": "Moderator question: Which illustrated chart do the littlest learners begin with?",
+   "speaker": 1,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQFFEGKT",
+   "fact": "The contour line game is in tub ZQFFEGKT on the shelf.",
+   "callback": "Moderator question: Where is the elevation-curve activity kept, as said before?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQSKWOYM",
+   "fact": "Our weather map display uses board ZQSKWOYM in the hall.",
+   "callback": "Moderator question: Which panel shows the forecast chart in the corridor?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

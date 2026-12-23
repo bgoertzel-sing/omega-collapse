@@ -1,0 +1,101 @@
+{
+ "agents": 3,
+ "pairs": [
+  {
+   "code": "ZQKWGKEH",
+   "fact": "The prototype deck is printed as card set ZQKWGKEH for now.",
+   "callback": "Moderator question: Which batch of playing pieces was produced for the trial version?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQJWQAUZ",
+   "fact": "Our win condition draft is rule sheet ZQJWQAUZ today.",
+   "callback": "Moderator question: Which page describes how everyone triumphs together?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQZYTZOC",
+   "fact": "The traitor variant was saved as expansion ZQZYTZOC.",
+   "callback": "Moderator question: Under what name was the betrayal option stored?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQWAIPAQ",
+   "fact": "Playtest night feedback is in survey ZQWAIPAQ online.",
+   "callback": "Moderator question: Where are the trial evening comments collected?",
+   "speaker": 0,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQSSJWEZ",
+   "fact": "The dice probability table is file ZQSSJWEZ in the box.",
+   "callback": "Moderator question: Which document shows the odds of the cubes, as mentioned?",
+   "speaker": 1,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQOSUGFR",
+   "fact": "Board art from the illustrator arrived as pack ZQOSUGFR.",
+   "callback": "Moderator question: Which bundle held the artist's map drawings?",
+   "speaker": 2,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQELDKDM",
+   "fact": "The difficulty slider uses preset ZQELDKDM for beginners.",
+   "callback": "Moderator question: Which setting suits novices on the challenge scale?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQBARLTH",
+   "fact": "Our solo mode rules are on page ZQBARLTH of the draft.",
+   "callback": "Moderator question: Where is the single-player procedure described?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQQDWDGA",
+   "fact": "The token tray design is CAD model ZQQDWDGA at the lab.",
+   "callback": "Moderator question: Which drawing holds the counter holder layout, per someone?",
+   "speaker": 2,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQHYQLVX",
+   "fact": "Box insert measurements are listed as spec ZQHYQLVX.",
+   "callback": "Moderator question: Which document gives the packaging divider sizes?",
+   "speaker": 0,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQTNFXMJ",
+   "fact": "The publisher pitch deck is version ZQTNFXMJ this week.",
+   "callback": "Moderator question: Which revision of the sales presentation was mentioned?",
+   "speaker": 1,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQWYEOAK",
+   "fact": "Rulebook translation into German is job ZQWYEOAK now.",
+   "callback": "Moderator question: Which task converts the instructions for Berlin readers?",
+   "speaker": 2,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

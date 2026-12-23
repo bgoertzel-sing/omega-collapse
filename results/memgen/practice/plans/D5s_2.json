@@ -1,0 +1,101 @@
+{
+ "agents": 5,
+ "pairs": [
+  {
+   "code": "ZQOIRPOT",
+   "fact": "The civility rule draft is posted as thread ZQOIRPOT.",
+   "callback": "Moderator question: Which discussion holds the politeness guideline proposal?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQVLZJTU",
+   "fact": "Our ban appeal form is page ZQVLZJTU in the help center.",
+   "callback": "Moderator question: Where do suspended users ask to come back, as noted?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQURIKGI",
+   "fact": "Volunteers flag personal attacks with tag ZQURIKGI.",
+   "callback": "Moderator question: Which label marks insults aimed at people, as mentioned?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQYYLOMS",
+   "fact": "The source citation requirement is rule ZQYYLOMS now.",
+   "callback": "Moderator question: Which guideline makes posters give references?",
+   "speaker": 3,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQTPRFVC",
+   "fact": "Time limits for replies follow setting ZQTPRFVC here.",
+   "callback": "Moderator question: Which option controls how long responders get, per someone?",
+   "speaker": 4,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQXFQMCQ",
+   "fact": "Our voting system for best argument is module ZQXFQMCQ.",
+   "callback": "Moderator question: Which component lets members pick the strongest case?",
+   "speaker": 0,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQDSUTHP",
+   "fact": "Anonymous posting was trialled in room ZQDSUTHP last month.",
+   "callback": "Moderator question: Where did the nameless contributions experiment happen?",
+   "speaker": 1,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQBYWDZU",
+   "fact": "The spam filter uses word list ZQBYWDZU by default.",
+   "callback": "Moderator question: Which vocabulary file screens junk messages?",
+   "speaker": 2,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQBVXHNH",
+   "fact": "Fact-check requests go to queue ZQBVXHNH for review.",
+   "callback": "Moderator question: Where do verification asks get sent, as said before?",
+   "speaker": 3,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQMRPENG",
+   "fact": "The topic rotation calendar is document ZQMRPENG.",
+   "callback": "Moderator question: Which schedule decides which subjects come up when?",
+   "speaker": 4,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQGSLQXS",
+   "fact": "Repeat offenders get strike policy ZQGSLQXS applied.",
+   "callback": "Moderator question: Which penalty scheme hits those who break rules again?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQJNPPGF",
+   "fact": "Our transparency report for removals is issue ZQJNPPGF.",
+   "callback": "Moderator question: Which publication explains deleted posts, per an earlier remark?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

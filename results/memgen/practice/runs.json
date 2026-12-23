@@ -1,0 +1,254 @@
+[
+ {
+  "id": "D2s_1",
+  "group": "2 agents, short",
+  "topic": "designing a fair exam for a programming course",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "0",
+   "--rounds",
+   "200",
+   "--agents",
+   "2",
+   "--topic",
+   "designing a fair exam for a programming course",
+   "--plan",
+   "results/memgen/practice/plans/D2s_1.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D2s_2",
+  "group": "2 agents, short",
+  "topic": "whether a small software team should rewrite a legacy system",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "2",
+   "--topic",
+   "whether a small software team should rewrite a legacy system",
+   "--plan",
+   "results/memgen/practice/plans/D2s_2.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D2l_1",
+  "group": "2 agents, long",
+  "topic": "teaching children to read maps",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "0",
+   "--rounds",
+   "200",
+   "--agents",
+   "2",
+   "--topic",
+   "teaching children to read maps",
+   "--plan",
+   "results/memgen/practice/plans/D2l_1.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D2l_2",
+  "group": "2 agents, long",
+  "topic": "how a self-driving car should choose in an unavoidable accident",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "2",
+   "--topic",
+   "how a self-driving car should choose in an unavoidable accident",
+   "--plan",
+   "results/memgen/practice/plans/D2l_2.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D3s_1",
+  "group": "3 agents, short",
+  "topic": "reducing medication errors in hospitals",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "0",
+   "--rounds",
+   "200",
+   "--agents",
+   "3",
+   "--topic",
+   "reducing medication errors in hospitals",
+   "--plan",
+   "results/memgen/practice/plans/D3s_1.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D3s_2",
+  "group": "3 agents, short",
+  "topic": "whether translation apps make learning languages unnecessary",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "3",
+   "--topic",
+   "whether translation apps make learning languages unnecessary",
+   "--plan",
+   "results/memgen/practice/plans/D3s_2.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D3l_1",
+  "group": "3 agents, long",
+  "topic": "designing a cooperative board game",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "0",
+   "--rounds",
+   "200",
+   "--agents",
+   "3",
+   "--topic",
+   "designing a cooperative board game",
+   "--plan",
+   "results/memgen/practice/plans/D3l_1.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D3l_2",
+  "group": "3 agents, long",
+  "topic": "preserving old family photographs and letters",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "3",
+   "--topic",
+   "preserving old family photographs and letters",
+   "--plan",
+   "results/memgen/practice/plans/D3l_2.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D5s_1",
+  "group": "5 agents, short",
+  "topic": "organising a research lab's shared data",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "0",
+   "--rounds",
+   "200",
+   "--agents",
+   "5",
+   "--topic",
+   "organising a research lab's shared data",
+   "--plan",
+   "results/memgen/practice/plans/D5s_1.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D5s_2",
+  "group": "5 agents, short",
+  "topic": "rules for a fair online debate forum",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "5",
+   "--topic",
+   "rules for a fair online debate forum",
+   "--plan",
+   "results/memgen/practice/plans/D5s_2.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D5l_1",
+  "group": "5 agents, long",
+  "topic": "choosing materials for a house in an earthquake zone",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "0",
+   "--rounds",
+   "200",
+   "--agents",
+   "5",
+   "--topic",
+   "choosing materials for a house in an earthquake zone",
+   "--plan",
+   "results/memgen/practice/plans/D5l_1.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D5l_2",
+  "group": "5 agents, long",
+  "topic": "judging a science fair",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "5",
+   "--topic",
+   "judging a science fair",
+   "--plan",
+   "results/memgen/practice/plans/D5l_2.json",
+   "--length",
+   "long"
+  ]
+ }
+]
