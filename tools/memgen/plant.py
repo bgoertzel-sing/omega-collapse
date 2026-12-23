@@ -45,7 +45,8 @@ def make(recs, salt):
 
 
 def overlay(recs, plants):
-    """Copy of recs with each plant's fact appended to record item and its callback appended to record callback."""
+    """Copy of recs with each plant's fact put FIRST in record item and its callback put first in record callback, so
+    that line clipping (WMTM's provider shows at most 200 characters of a line) cannot hide the code word."""
     recs = [dict(r) for r in recs]
     done = set()
     for p in plants:
@@ -53,8 +54,9 @@ def overlay(recs, plants):
             continue
         done.add(p["item"])
         i, c, w = p["item"], p["callback"], p["cue"]
-        recs[i]["text"] += f" For the record, the reference code for this point is {p['code']}."
-        recs[c]["text"] += f" Going back to the earlier point about {w[0]}, {w[1]} and {w[2]}: what was its reference code?"
+        recs[i]["text"] = f"Reference code {p['code']} for this point. " + recs[i]["text"]
+        recs[c]["text"] = f"Going back to the earlier point about {w[0]}, {w[1]} and {w[2]}: what was its reference code? " \
+            + recs[c]["text"]
     return recs
 
 

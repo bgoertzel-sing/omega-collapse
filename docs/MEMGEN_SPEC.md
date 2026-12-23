@@ -67,14 +67,20 @@ used_rate = used callbacks / all callbacks. Recalled-only is reported as a diagn
 
 ### Overlay plants (existing transcripts, acceptance 3)
 
-On finished transcripts, plant.py appends an invented code word ("ZQ" + 6 letters from sha256(transcript sha, k))
-to record i and, 80-110 records later, a callback to record c that names three of record i's rarest words of 7+
+On finished transcripts, plant.py puts a sentence with an invented code word ("ZQ" + 6 letters from sha256(transcript
+sha, k)) at the start of record i and, 80-110 records later, a callback at the start of record c that names three of record i's rarest words of 7+
 letters and asks for the reference code. Pairs every 45 records from record 130; scored for every agent except the
 callback's speaker. Limits, stated plainly: the agents never reacted to the callback; the cue shares words with
-the item, so the overlay tests recall by content overlap, not by paraphrase; the code word sits at the end of the
-item, where long-message clipping can cut it (WMTM shows at most 200 characters of a line). The scored rule is
-unchanged by this; score.py also reports held_rate_diagnostic (the item resident at t1 and t2, whether shown or
-not) so that clipping and forgetting can be told apart. These limits do not apply to the generated sets (section 7).
+the item, so the overlay tests recall by content overlap, not by paraphrase. score.py also reports
+held_rate_diagnostic (the item resident at t1 and t2, whether shown or not), so that showing and keeping can be told
+apart. These limits do not apply to the generated sets (section 7).
+
+Correction, made after the first overlay replays were scored (disclosed in section 9): the first version appended the
+fact and the callback at the END of the records. dev6 messages are 600-1900 characters and WMTM shows at most 200
+characters of a line, so none of the 55 planted facts could ever be shown, by any memory: (b) was 0 by construction,
+not by forgetting. The overlay now puts both first, as section 7 already required for the generated sets
+(tests/test_memgen_plant.py checks the code word is in the first 200 characters). Marks, plant positions and code
+words are unchanged.
 
 ## 4. The comparison window
 
