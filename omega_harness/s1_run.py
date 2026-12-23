@@ -143,6 +143,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--topic", default=None)
     ap.add_argument("--model", default=he.DS_MODEL)
+    ap.add_argument("--agents", type=int, default=3, choices=(2, 3, 4, 5), help="number of agents (M1: 2, 3 or 5)")
     ap.add_argument("--max-tokens", type=int, default=None,
                     help="reply cap for agent turns (main + reaction); default = vendored 200 (round 4: 512)")
     ap.add_argument("--mock", nargs="?", const="v2_native", default=None, choices=("v2_native", "reference"),
@@ -173,6 +174,8 @@ def main(argv=None):
         import s1_mock as mock
         url = mock.install(memory=a.mock_memory)
         kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out)          # the vendored clients, faked
+        if a.agents != 3:
+            kw["agent_models"] = ("gpt-4o-mini",) * a.agents                  # the vendored default id, faked
         kw["max_tokens"] = a.max_tokens
     else:
         he.STATS_PATH = os.path.join(out, "chat_stats.json")
@@ -182,7 +185,7 @@ def main(argv=None):
                 if k in he.STATS and isinstance(v, (int, float)):   # counters only; the 't' timestamp is not summed
                     he.STATS[k] = he.STATS.get(k, 0) + v
         url = he.install_chat()
-        kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out, agent_models=(a.model,) * 3,
+        kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out, agent_models=(a.model,) * a.agents,
                   referee_model=a.model, embed_fn=he.bge_embed_fn)
         kw["max_tokens"] = a.max_tokens
         if a.resume:

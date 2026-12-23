@@ -1,0 +1,127 @@
+{
+ "links": {
+  "a2_w0": {
+   "open_items_median": 3.0,
+   "own_items_median": 6.0,
+   "pair_link_rate": {
+    "0.02": 0.7063,
+    "0.1": 0.0312,
+    "0.3": 0.005
+   },
+   "reads": 322,
+   "reads_with_no_open_item": 0.081,
+   "reads_with_no_own_item": 0.0,
+   "tokens_per_item_median": 71.0
+  },
+  "a2_w20": {
+   "open_items_median": 0.0,
+   "own_items_median": 6.0,
+   "pair_link_rate": {
+    "0.02": 0.1725,
+    "0.1": 0.0512,
+    "0.3": 0.0103
+   },
+   "reads": 322,
+   "reads_with_no_open_item": 0.801,
+   "reads_with_no_own_item": 0.0,
+   "tokens_per_item_median": 10
+  },
+  "a3_w0": {
+   "open_items_median": 4,
+   "own_items_median": 5,
+   "pair_link_rate": {
+    "0.02": 0.7362,
+    "0.1": 0.0365,
+    "0.3": 0.0043
+   },
+   "reads": 483,
+   "reads_with_no_open_item": 0.021,
+   "reads_with_no_own_item": 0.0,
+   "tokens_per_item_median": 71.0
+  },
+  "a3_w20": {
+   "open_items_median": 0,
+   "own_items_median": 6,
+   "pair_link_rate": {
+    "0.02": 0.1623,
+    "0.1": 0.0437,
+    "0.3": 0.0075
+   },
+   "reads": 483,
+   "reads_with_no_open_item": 0.745,
+   "reads_with_no_own_item": 0.0,
+   "tokens_per_item_median": 10.0
+  }
+ },
+ "messages_with_open_item": {
+  "first_20_words": 0.014,
+  "full": 0.129,
+  "last_20_words": 0.023,
+  "sentences_to_20_words": 0.017
+ },
+ "share_of_turns_need_moves": {
+  "a2_w0": {
+   "closure": 0.145,
+   "coverage": 0.99,
+   "novelty": 0.98,
+   "relatedness": 0.085,
+   "uptake": 0.91
+  },
+  "a2_w20": {
+   "closure": 0.06,
+   "coverage": 0.985,
+   "novelty": 0.88,
+   "relatedness": 0.75,
+   "uptake": 0.9
+  },
+  "a3_w0": {
+   "closure": 0.154,
+   "coverage": 0.993,
+   "novelty": 0.957,
+   "relatedness": 0.104,
+   "uptake": 0.87
+  },
+  "a3_w20": {
+   "closure": 0.05,
+   "coverage": 0.993,
+   "novelty": 0.916,
+   "relatedness": 0.732,
+   "uptake": 0.88
+  },
+  "a5_w0": {
+   "closure": 0.064,
+   "coverage": 0.994,
+   "novelty": 0.944,
+   "relatedness": 0.102,
+   "uptake": 0.719
+  },
+  "a5_w20": {
+   "closure": 0.054,
+   "coverage": 0.994,
+   "novelty": 0.956,
+   "relatedness": 0.627,
+   "uptake": 0.747
+  },
+  "off_a2_w0": {
+   "closure": 0.02,
+   "coverage": 0.99,
+   "novelty": 0.575,
+   "relatedness": 0.24,
+   "uptake": 0.215
+  },
+  "off_a3_w0": {
+   "closure": 0.054,
+   "coverage": 0.993,
+   "novelty": 0.642,
+   "relatedness": 0.167,
+   "uptake": 0.301
+  },
+  "off_a3_w20": {
+   "closure": 0.07,
+   "coverage": 0.99,
+   "novelty": 0.936,
+   "relatedness": 0.686,
+   "uptake": 0.796
+  }
+ }
+}

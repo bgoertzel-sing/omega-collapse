@@ -76,6 +76,31 @@ def last_round(path) -> int:
     return last
 
 
+def _install_agent_count(runner, models):
+    """M1 (docs/MEMGEN_SPEC.md s7): 2 or 5 agents. The vendored runner's fresh mode always builds three (name, model)
+    pairs (runner.py:138-146); here the fresh list is cut to, or extended to, len(models) agents. Extra names are drawn
+    from the same random stream and in the same way (5 capital letters), so a seeded run stays reproducible; the
+    mapping log is rewritten so a resume reads the same agents. Continuation lists ((name, model, False), from the
+    mapping log) pass unchanged."""
+    import random as _r
+    import string as _s
+    orig = _ORIG["add_free_agents"]
+
+    def add_free_agents(self, agent_configs):
+        if agent_configs and all(len(c) == 2 for c in agent_configs):
+            names = [c[0] for c in agent_configs][:len(models)]
+            while len(names) < len(models):
+                names.append("".join(_r.choices(_s.ascii_uppercase, k=5)))
+            agent_configs = list(zip(names, models))
+            with open(runner.MAPPING_LOG, "a", encoding="utf-8") as mf:
+                mf.write(f"# agent count {len(models)} (omega_harness/patch.py)\n")
+                for name, model in agent_configs:
+                    mf.write(f"{name}: {model}\n")
+                mf.write("\n")
+        return orig(self, agent_configs)
+    runner.Environment.add_free_agents = add_free_agents
+
+
 def install(cfg):
     agents, llm_clients, memory, retrieval, runner = _mods()
     if _ORIG:
@@ -94,6 +119,7 @@ def install(cfg):
         "LLM_MAX_TOKENS": agents.LLM_MAX_TOKENS,
         "CONTINUE": (runner.CONTINUE_MODE, runner.EXTRA_ROUNDS),
         "models": (runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL),
+        "add_free_agents": runner.Environment.add_free_agents,
     })
     extra = system_extra(cfg)
     orig_main, orig_react = _ORIG["main"], _ORIG["react"]
@@ -136,9 +162,12 @@ def install(cfg):
         runner.CONTINUE_MODE = True
         runner.EXTRA_ROUNDS = int(cfg.total_rounds) - last
     if cfg.agent_models is not None:
-        if len(cfg.agent_models) != 3:
-            raise ValueError("agent_models needs exactly 3 model ids")
-        runner.MODEL_A, runner.MODEL_B, runner.MODEL_C = cfg.agent_models
+        n = len(cfg.agent_models)
+        if not 2 <= n <= 5:
+            raise ValueError("agent_models needs 2 to 5 model ids")
+        runner.MODEL_A, runner.MODEL_B, runner.MODEL_C = (tuple(cfg.agent_models) + (cfg.agent_models[-1],))[:3]
+        if n != 3:
+            _install_agent_count(runner, tuple(cfg.agent_models))
     if cfg.referee_model is not None:
         runner.REFEREE_MODEL = cfg.referee_model
 
@@ -159,5 +188,6 @@ def uninstall():
     agents.LLM_MAX_TOKENS = _ORIG["LLM_MAX_TOKENS"]
     runner.CONTINUE_MODE, runner.EXTRA_ROUNDS = _ORIG["CONTINUE"]
     runner.MODEL_A, runner.MODEL_B, runner.MODEL_C, runner.REFEREE_MODEL = _ORIG["models"]
+    runner.Environment.add_free_agents = _ORIG["add_free_agents"]
     _ORIG.clear()
     _clear_chroma_cache()

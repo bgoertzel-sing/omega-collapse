@@ -1,0 +1,113 @@
+{
+ "kinds": {
+  "ConnectClusters": {
+   "n": 204,
+   "sd": 0.2868
+  },
+  "DevelopNeglected": {
+   "n": 210,
+   "sd": 0.2674
+  },
+  "FarRecall": {
+   "n": 229,
+   "sd": 0.3773
+  },
+  "Objection": {
+   "n": 215,
+   "sd": 0.2255
+  },
+  "Predict": {
+   "n": 208,
+   "sd": 0.1382
+  },
+  "ReviveStale": {
+   "n": 132,
+   "sd": 0.262
+  }
+ },
+ "effects": {
+  "0.2": {
+   "n_deltas_per_kind_for_80pct": 202,
+   "p_pass_each_kind_at_g1b_n": {
+    "ConnectClusters": 0.804,
+    "DevelopNeglected": 0.815,
+    "FarRecall": 0.848,
+    "Objection": 0.824,
+    "Predict": 0.812,
+    "ReviveStale": 0.617
+   },
+   "p_pass_all6_at_g1b_n": 0.2294,
+   "p_pass_all6_at_80pct_each": 0.2621,
+   "n_per_kind_for_80pct_all6": 360
+  },
+  "0.3": {
+   "n_deltas_per_kind_for_80pct": 90,
+   "p_pass_each_kind_at_g1b_n": {
+    "ConnectClusters": 0.989,
+    "DevelopNeglected": 0.991,
+    "FarRecall": 0.994,
+    "Objection": 0.992,
+    "Predict": 0.99,
+    "ReviveStale": 0.926
+   },
+   "p_pass_all6_at_g1b_n": 0.886,
+   "p_pass_all6_at_80pct_each": 0.2621,
+   "n_per_kind_for_80pct_all6": 160
+  },
+  "0.5": {
+   "n_deltas_per_kind_for_80pct": 33,
+   "p_pass_each_kind_at_g1b_n": {
+    "ConnectClusters": 1.0,
+    "DevelopNeglected": 1.0,
+    "FarRecall": 1.0,
+    "Objection": 1.0,
+    "Predict": 1.0,
+    "ReviveStale": 1.0
+   },
+   "p_pass_all6_at_g1b_n": 1.0,
+   "p_pass_all6_at_80pct_each": 0.2621,
+   "n_per_kind_for_80pct_all6": 58
+  }
+ },
+ "kind_share_of_turns": {
+  "ConnectClusters": 0.1703,
+  "DevelopNeglected": 0.1753,
+  "FarRecall": 0.1912,
+  "Objection": 0.1795,
+  "Predict": 0.1736,
+  "ReviveStale": 0.1102
+ },
+ "r_runs_200_rounds": {
+  "d=0.2 80pct_each_kind": {
+   "2_agents": 5,
+   "3_agents": 4,
+   "5_agents": 2
+  },
+  "d=0.2 80pct_all6": {
+   "2_agents": 9,
+   "3_agents": 6,
+   "5_agents": 4
+  },
+  "d=0.3 80pct_each_kind": {
+   "2_agents": 3,
+   "3_agents": 2,
+   "5_agents": 1
+  },
+  "d=0.3 80pct_all6": {
+   "2_agents": 4,
+   "3_agents": 3,
+   "5_agents": 2
+  },
+  "d=0.5 80pct_each_kind": {
+   "2_agents": 1,
+   "3_agents": 1,
+   "5_agents": 1
+  },
+  "d=0.5 80pct_all6": {
+   "2_agents": 2,
+   "3_agents": 1,
+   "5_agents": 1
+  }
+ },
+ "rarest_kind": "ReviveStale"
+}

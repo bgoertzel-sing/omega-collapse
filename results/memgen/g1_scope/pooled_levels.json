@@ -1,0 +1,384 @@
+{
+ "a2_w0": {
+  "deltas": 200,
+  "share_of_turns_need_changed": {
+   "novelty": 0.98,
+   "relatedness": 0.085,
+   "uptake": 0.91,
+   "closure": 0.145,
+   "coverage": 0.99
+  },
+  "sensor_mean": {
+   "novelty": 0.538,
+   "relatedness": 0.014,
+   "uptake": 0.188,
+   "closure": 0.914,
+   "coverage": 0.426
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.02,
+   "relatedness": 0.95,
+   "uptake": 0.12,
+   "closure": 0.865,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "KXBZM": [
+    21,
+    60
+   ],
+   "FDDCU": [
+    27,
+    60
+   ]
+  },
+  "last20_records": 45,
+  "last20_main": 40
+ },
+ "a2_w20": {
+  "deltas": 200,
+  "share_of_turns_need_changed": {
+   "novelty": 0.88,
+   "relatedness": 0.75,
+   "uptake": 0.9,
+   "closure": 0.06,
+   "coverage": 0.985
+  },
+  "sensor_mean": {
+   "novelty": 0.574,
+   "relatedness": 0.293,
+   "uptake": 0.483,
+   "closure": 0.072,
+   "coverage": 0.424
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.07,
+   "relatedness": 0.247,
+   "uptake": 0.045,
+   "closure": 0.965,
+   "coverage": 0.02
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "KXBZM": [
+    25,
+    60
+   ],
+   "FDDCU": [
+    24,
+    60
+   ]
+  },
+  "last20_records": 45,
+  "last20_main": 40
+ },
+ "a3_w0": {
+  "deltas": 299,
+  "share_of_turns_need_changed": {
+   "novelty": 0.957,
+   "relatedness": 0.104,
+   "uptake": 0.87,
+   "closure": 0.154,
+   "coverage": 0.993
+  },
+  "sensor_mean": {
+   "novelty": 0.569,
+   "relatedness": 0.025,
+   "uptake": 0.162,
+   "closure": 0.951,
+   "coverage": 0.402
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.018,
+   "relatedness": 0.943,
+   "uptake": 0.287,
+   "closure": 0.857,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "XVZJX": [
+    35,
+    60
+   ],
+   "KXBZM": [
+    29,
+    60
+   ],
+   "FDDCU": [
+    38,
+    60
+   ]
+  },
+  "last20_records": 66,
+  "last20_main": 60
+ },
+ "a3_w20": {
+  "deltas": 299,
+  "share_of_turns_need_changed": {
+   "novelty": 0.916,
+   "relatedness": 0.732,
+   "uptake": 0.88,
+   "closure": 0.05,
+   "coverage": 0.993
+  },
+  "sensor_mean": {
+   "novelty": 0.61,
+   "relatedness": 0.334,
+   "uptake": 0.43,
+   "closure": 0.185,
+   "coverage": 0.452
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.045,
+   "relatedness": 0.323,
+   "uptake": 0.048,
+   "closure": 0.987,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "XVZJX": [
+    32,
+    60
+   ],
+   "KXBZM": [
+    28,
+    60
+   ],
+   "FDDCU": [
+    34,
+    60
+   ]
+  },
+  "last20_records": 66,
+  "last20_main": 60
+ },
+ "a5_w0": {
+  "deltas": 498,
+  "share_of_turns_need_changed": {
+   "novelty": 0.944,
+   "relatedness": 0.102,
+   "uptake": 0.719,
+   "closure": 0.064,
+   "coverage": 0.994
+  },
+  "sensor_mean": {
+   "novelty": 0.562,
+   "relatedness": 0.072,
+   "uptake": 0.209,
+   "closure": 0.979,
+   "coverage": 0.437
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.021,
+   "relatedness": 0.974,
+   "uptake": 0.411,
+   "closure": 0.948,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "XVZJX": [
+    27,
+    60
+   ],
+   "KXBZM": [
+    33,
+    60
+   ],
+   "FDDCU": [
+    28,
+    60
+   ],
+   "MJFMX": [
+    29,
+    60
+   ],
+   "KPTSG": [
+    31,
+    60
+   ]
+  },
+  "last20_records": 118,
+  "last20_main": 100
+ },
+ "a5_w20": {
+  "deltas": 498,
+  "share_of_turns_need_changed": {
+   "novelty": 0.956,
+   "relatedness": 0.627,
+   "uptake": 0.747,
+   "closure": 0.054,
+   "coverage": 0.994
+  },
+  "sensor_mean": {
+   "novelty": 0.558,
+   "relatedness": 0.394,
+   "uptake": 0.415,
+   "closure": 0.179,
+   "coverage": 0.451
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.021,
+   "relatedness": 0.523,
+   "uptake": 0.277,
+   "closure": 0.986,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "XVZJX": [
+    26,
+    60
+   ],
+   "KXBZM": [
+    28,
+    60
+   ],
+   "FDDCU": [
+    28,
+    60
+   ],
+   "MJFMX": [
+    26,
+    60
+   ],
+   "KPTSG": [
+    28,
+    60
+   ]
+  },
+  "last20_records": 118,
+  "last20_main": 100
+ },
+ "off_a2_w0": {
+  "deltas": 200,
+  "share_of_turns_need_changed": {
+   "novelty": 0.575,
+   "relatedness": 0.24,
+   "uptake": 0.215,
+   "closure": 0.02,
+   "coverage": 0.99
+  },
+  "sensor_mean": {
+   "novelty": 0.596,
+   "relatedness": 0.544,
+   "uptake": 0.573,
+   "closure": 0.235,
+   "coverage": 0.281
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.237,
+   "relatedness": 0.89,
+   "uptake": 0.805,
+   "closure": 1.0,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "KXBZM": [
+    4,
+    38
+   ],
+   "FDDCU": [
+    4,
+    38
+   ]
+  },
+  "last20_records": 45,
+  "last20_main": 40
+ },
+ "off_a3_w0": {
+  "deltas": 299,
+  "share_of_turns_need_changed": {
+   "novelty": 0.642,
+   "relatedness": 0.167,
+   "uptake": 0.301,
+   "closure": 0.054,
+   "coverage": 0.993
+  },
+  "sensor_mean": {
+   "novelty": 0.597,
+   "relatedness": 0.498,
+   "uptake": 0.433,
+   "closure": 0.175,
+   "coverage": 0.33
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.158,
+   "relatedness": 0.95,
+   "uptake": 0.653,
+   "closure": 0.913,
+   "coverage": 0.015
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "XVZJX": [
+    4,
+    59
+   ],
+   "KXBZM": [
+    4,
+    60
+   ],
+   "FDDCU": [
+    4,
+    60
+   ]
+  },
+  "last20_records": 66,
+  "last20_main": 60
+ },
+ "off_a3_w20": {
+  "deltas": 299,
+  "share_of_turns_need_changed": {
+   "novelty": 0.936,
+   "relatedness": 0.686,
+   "uptake": 0.796,
+   "closure": 0.07,
+   "coverage": 0.99
+  },
+  "sensor_mean": {
+   "novelty": 0.678,
+   "relatedness": 0.346,
+   "uptake": 0.394,
+   "closure": 0.162,
+   "coverage": 0.574
+  },
+  "sensor_at_0_or_1": {
+   "novelty": 0.072,
+   "relatedness": 0.445,
+   "uptake": 0.138,
+   "closure": 0.917,
+   "coverage": 0.022
+  },
+  "row3_as_written": null,
+  "end_round": 100,
+  "last20_at_end": {
+   "XVZJX": [
+    12,
+    60
+   ],
+   "KXBZM": [
+    15,
+    60
+   ],
+   "FDDCU": [
+    11,
+    60
+   ]
+  },
+  "last20_records": 66,
+  "last20_main": 60
+ }
+}
