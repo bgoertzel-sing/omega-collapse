@@ -1,0 +1,430 @@
+{
+ "sims": 20000,
+ "seed": 20261223,
+ "real": {
+  "effect 0.05, alike 1.5, tau 0.02": {
+   "6": {
+    "novelty": 0.144,
+    "relatedness": 0.1317,
+    "uptake": 0.2397,
+    "closure": 0.1112,
+    "all four": 0.0005
+   },
+   "12": {
+    "novelty": 0.3272,
+    "relatedness": 0.3259,
+    "uptake": 0.3629,
+    "closure": 0.3096,
+    "all four": 0.0115
+   },
+   "18": {
+    "novelty": 0.3467,
+    "relatedness": 0.347,
+    "uptake": 0.366,
+    "closure": 0.3482,
+    "all four": 0.0157
+   },
+   "24": {
+    "novelty": 0.3458,
+    "relatedness": 0.3505,
+    "uptake": 0.3626,
+    "closure": 0.3594,
+    "all four": 0.0152
+   }
+  },
+  "effect 0.05, alike 3, tau 0.05": {
+   "6": {
+    "novelty": 0.0508,
+    "relatedness": 0.0459,
+    "uptake": 0.0848,
+    "closure": 0.0384,
+    "all four": 0.0001
+   },
+   "12": {
+    "novelty": 0.197,
+    "relatedness": 0.1824,
+    "uptake": 0.2893,
+    "closure": 0.158,
+    "all four": 0.0018
+   },
+   "18": {
+    "novelty": 0.3149,
+    "relatedness": 0.2956,
+    "uptake": 0.3844,
+    "closure": 0.2684,
+    "all four": 0.0091
+   },
+   "24": {
+    "novelty": 0.3594,
+    "relatedness": 0.3548,
+    "uptake": 0.3926,
+    "closure": 0.3433,
+    "all four": 0.0163
+   }
+  },
+  "effect 0.075, alike 1.5, tau 0.02": {
+   "6": {
+    "novelty": 0.4893,
+    "relatedness": 0.4425,
+    "uptake": 0.7514,
+    "closure": 0.364,
+    "all four": 0.0587
+   },
+   "12": {
+    "novelty": 0.9141,
+    "relatedness": 0.9032,
+    "uptake": 0.9772,
+    "closure": 0.8481,
+    "all four": 0.6844
+   },
+   "18": {
+    "novelty": 0.9685,
+    "relatedness": 0.9604,
+    "uptake": 0.9937,
+    "closure": 0.944,
+    "all four": 0.872
+   },
+   "24": {
+    "novelty": 0.9859,
+    "relatedness": 0.9821,
+    "uptake": 0.9978,
+    "closure": 0.9703,
+    "all four": 0.9374
+   }
+  },
+  "effect 0.075, alike 3, tau 0.05": {
+   "6": {
+    "novelty": 0.1526,
+    "relatedness": 0.1394,
+    "uptake": 0.2538,
+    "closure": 0.1125,
+    "all four": 0.0005
+   },
+   "12": {
+    "novelty": 0.5554,
+    "relatedness": 0.5167,
+    "uptake": 0.7479,
+    "closure": 0.4401,
+    "all four": 0.0954
+   },
+   "18": {
+    "novelty": 0.7954,
+    "relatedness": 0.7641,
+    "uptake": 0.9044,
+    "closure": 0.6948,
+    "all four": 0.3824
+   },
+   "24": {
+    "novelty": 0.889,
+    "relatedness": 0.8717,
+    "uptake": 0.9418,
+    "closure": 0.8315,
+    "all four": 0.6081
+   }
+  },
+  "effect 0.1, alike 1.5, tau 0.02": {
+   "6": {
+    "novelty": 0.7872,
+    "relatedness": 0.7434,
+    "uptake": 0.957,
+    "closure": 0.6584,
+    "all four": 0.3705
+   },
+   "12": {
+    "novelty": 0.9976,
+    "relatedness": 0.9967,
+    "uptake": 1.0,
+    "closure": 0.9875,
+    "all four": 0.9818
+   },
+   "18": {
+    "novelty": 0.9999,
+    "relatedness": 0.9998,
+    "uptake": 1.0,
+    "closure": 0.9996,
+    "all four": 0.9992
+   },
+   "24": {
+    "novelty": 1.0,
+    "relatedness": 1.0,
+    "uptake": 1.0,
+    "closure": 0.9999,
+    "all four": 0.9999
+   }
+  },
+  "effect 0.1, alike 3, tau 0.05": {
+   "6": {
+    "novelty": 0.3249,
+    "relatedness": 0.2967,
+    "uptake": 0.5027,
+    "closure": 0.2469,
+    "all four": 0.0117
+   },
+   "12": {
+    "novelty": 0.8494,
+    "relatedness": 0.8267,
+    "uptake": 0.9612,
+    "closure": 0.7453,
+    "all four": 0.5037
+   },
+   "18": {
+    "novelty": 0.9765,
+    "relatedness": 0.965,
+    "uptake": 0.9971,
+    "closure": 0.9383,
+    "all four": 0.8816
+   },
+   "24": {
+    "novelty": 0.9968,
+    "relatedness": 0.9937,
+    "uptake": 0.9995,
+    "closure": 0.9868,
+    "all four": 0.9768
+   }
+  },
+  "effect 0.15, alike 1.5, tau 0.02": {
+   "6": {
+    "novelty": 0.9862,
+    "relatedness": 0.979,
+    "uptake": 0.9998,
+    "closure": 0.9522,
+    "all four": 0.9191
+   },
+   "12": {
+    "novelty": 1.0,
+    "relatedness": 1.0,
+    "uptake": 1.0,
+    "closure": 1.0,
+    "all four": 1.0
+   },
+   "18": {
+    "novelty": 1.0,
+    "relatedness": 1.0,
+    "uptake": 1.0,
+    "closure": 1.0,
+    "all four": 1.0
+   },
+   "24": {
+    "novelty": 1.0,
+    "relatedness": 1.0,
+    "uptake": 1.0,
+    "closure": 1.0,
+    "all four": 1.0
+   }
+  },
+  "effect 0.15, alike 3, tau 0.05": {
+   "6": {
+    "novelty": 0.7277,
+    "relatedness": 0.6812,
+    "uptake": 0.8893,
+    "closure": 0.6149,
+    "all four": 0.2727
+   },
+   "12": {
+    "novelty": 0.9968,
+    "relatedness": 0.994,
+    "uptake": 0.9999,
+    "closure": 0.9835,
+    "all four": 0.9745
+   },
+   "18": {
+    "novelty": 1.0,
+    "relatedness": 0.9999,
+    "uptake": 1.0,
+    "closure": 0.9998,
+    "all four": 0.9996
+   },
+   "24": {
+    "novelty": 1.0,
+    "relatedness": 1.0,
+    "uptake": 1.0,
+    "closure": 1.0,
+    "all four": 1.0
+   }
+  }
+ },
+ "fewer comparison turns": {
+  "effect 0.1, alike 3, tau 0.05, share 0.5": {
+   "6": {
+    "novelty": 0.2717,
+    "relatedness": 0.255,
+    "uptake": 0.457,
+    "closure": 0.2134,
+    "all four": 0.006
+   },
+   "12": {
+    "novelty": 0.7903,
+    "relatedness": 0.774,
+    "uptake": 0.9457,
+    "closure": 0.6952,
+    "all four": 0.4012
+   },
+   "18": {
+    "novelty": 0.9596,
+    "relatedness": 0.9465,
+    "uptake": 0.9956,
+    "closure": 0.9139,
+    "all four": 0.8257
+   },
+   "24": {
+    "novelty": 0.9926,
+    "relatedness": 0.9889,
+    "uptake": 0.9991,
+    "closure": 0.9792,
+    "all four": 0.9603
+   }
+  },
+  "effect 0.1, alike 3, tau 0.05, share 0.25": {
+   "6": {
+    "novelty": 0.2006,
+    "relatedness": 0.1957,
+    "uptake": 0.3872,
+    "closure": 0.1706,
+    "all four": 0.0025
+   },
+   "12": {
+    "novelty": 0.6787,
+    "relatedness": 0.6771,
+    "uptake": 0.9059,
+    "closure": 0.6076,
+    "all four": 0.2523
+   },
+   "18": {
+    "novelty": 0.9058,
+    "relatedness": 0.896,
+    "uptake": 0.9895,
+    "closure": 0.8591,
+    "all four": 0.6902
+   },
+   "24": {
+    "novelty": 0.9735,
+    "relatedness": 0.9725,
+    "uptake": 0.9984,
+    "closure": 0.9576,
+    "all four": 0.9052
+   }
+  }
+ },
+ "not real (alike 3, tau 0.05)": {
+  "no effect": {
+   "6": {
+    "novelty": 0.001,
+    "relatedness": 0.001,
+    "uptake": 0.0015,
+    "closure": 0.0016,
+    "all four": 0.0
+   },
+   "12": {
+    "novelty": 0.0008,
+    "relatedness": 0.0011,
+    "uptake": 0.0009,
+    "closure": 0.0015,
+    "all four": 0.0
+   },
+   "18": {
+    "novelty": 0.0004,
+    "relatedness": 0.0006,
+    "uptake": 0.0001,
+    "closure": 0.0007,
+    "all four": 0.0
+   },
+   "24": {
+    "novelty": 0.0,
+    "relatedness": 0.0,
+    "uptake": 0.0,
+    "closure": 0.0001,
+    "all four": 0.0
+   }
+  },
+  "every move lowers by 0.10": {
+   "6": {
+    "novelty": 0.0017,
+    "relatedness": 0.0018,
+    "uptake": 0.0023,
+    "closure": 0.0026,
+    "all four": 0.0
+   },
+   "12": {
+    "novelty": 0.0017,
+    "relatedness": 0.0017,
+    "uptake": 0.0014,
+    "closure": 0.0024,
+    "all four": 0.0
+   },
+   "18": {
+    "novelty": 0.0009,
+    "relatedness": 0.0011,
+    "uptake": 0.0002,
+    "closure": 0.0011,
+    "all four": 0.0
+   },
+   "24": {
+    "novelty": 0.0001,
+    "relatedness": 0.0001,
+    "uptake": 0.0001,
+    "closure": 0.0003,
+    "all four": 0.0
+   }
+  },
+  "effect 0.02, too small to matter": {
+   "6": {
+    "novelty": 0.007,
+    "relatedness": 0.0073,
+    "uptake": 0.0109,
+    "closure": 0.0073,
+    "all four": 0.0
+   },
+   "12": {
+    "novelty": 0.0162,
+    "relatedness": 0.0163,
+    "uptake": 0.0163,
+    "closure": 0.016,
+    "all four": 0.0
+   },
+   "18": {
+    "novelty": 0.0138,
+    "relatedness": 0.0158,
+    "uptake": 0.0095,
+    "closure": 0.018,
+    "all four": 0.0
+   },
+   "24": {
+    "novelty": 0.0082,
+    "relatedness": 0.0081,
+    "uptake": 0.0043,
+    "closure": 0.0123,
+    "all four": 0.0
+   }
+  },
+  "effect 0.10, all of it in the twin": {
+   "6": {
+    "novelty": 0.0081,
+    "relatedness": 0.0088,
+    "uptake": 0.0073,
+    "closure": 0.0088,
+    "all four": 0.0
+   },
+   "12": {
+    "novelty": 0.0067,
+    "relatedness": 0.0075,
+    "uptake": 0.0043,
+    "closure": 0.0097,
+    "all four": 0.0
+   },
+   "18": {
+    "novelty": 0.0053,
+    "relatedness": 0.0067,
+    "uptake": 0.0016,
+    "closure": 0.0069,
+    "all four": 0.0
+   },
+   "24": {
+    "novelty": 0.0024,
+    "relatedness": 0.0027,
+    "uptake": 0.0007,
+    "closure": 0.0052,
+    "all four": 0.0
+   }
+  }
+ }
+}
