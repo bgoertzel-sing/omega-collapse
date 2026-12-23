@@ -1,0 +1,288 @@
+[
+ {
+  "agent": "MJFMX",
+  "item": 50,
+  "callback": 130,
+  "code": "ZQMPIVWI",
+  "cue": [
+   "canonizes",
+   "identification",
+   "leftover"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 50,
+  "callback": 130,
+  "code": "ZQMPIVWI",
+  "cue": [
+   "canonizes",
+   "identification",
+   "leftover"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 80,
+  "callback": 175,
+  "code": "ZQDLSSGD",
+  "cue": [
+   "landform",
+   "reworked",
+   "undergrounded"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 80,
+  "callback": 175,
+  "code": "ZQDLSSGD",
+  "cue": [
+   "landform",
+   "reworked",
+   "undergrounded"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 110,
+  "callback": 220,
+  "code": "ZQPOEOXE",
+  "cue": [
+   "biologically",
+   "alternative",
+   "healthy"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 110,
+  "callback": 220,
+  "code": "ZQPOEOXE",
+  "cue": [
+   "biologically",
+   "alternative",
+   "healthy"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 185,
+  "callback": 265,
+  "code": "ZQUKHONK",
+  "cue": [
+   "inscribing",
+   "outlive",
+   "rendering"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 185,
+  "callback": 265,
+  "code": "ZQUKHONK",
+  "cue": [
+   "inscribing",
+   "outlive",
+   "rendering"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 215,
+  "callback": 310,
+  "code": "ZQBQRTLB",
+  "cue": [
+   "refocused",
+   "traffic",
+   "triangulates"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 215,
+  "callback": 310,
+  "code": "ZQBQRTLB",
+  "cue": [
+   "refocused",
+   "traffic",
+   "triangulates"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 245,
+  "callback": 355,
+  "code": "ZQJSLRSL",
+  "cue": [
+   "clavicular",
+   "insofar",
+   "steeply"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 245,
+  "callback": 355,
+  "code": "ZQJSLRSL",
+  "cue": [
+   "clavicular",
+   "insofar",
+   "steeply"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 320,
+  "callback": 400,
+  "code": "ZQKEAHBA",
+  "cue": [
+   "branching",
+   "constitutes",
+   "crystallize"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 320,
+  "callback": 400,
+  "code": "ZQKEAHBA",
+  "cue": [
+   "branching",
+   "constitutes",
+   "crystallize"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 350,
+  "callback": 445,
+  "code": "ZQBPKDMQ",
+  "cue": [
+   "conjugation",
+   "deictic",
+   "expresses"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 350,
+  "callback": 445,
+  "code": "ZQBPKDMQ",
+  "cue": [
+   "conjugation",
+   "deictic",
+   "expresses"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 380,
+  "callback": 490,
+  "code": "ZQOCCAYV",
+  "cue": [
+   "confirmations",
+   "hallucination",
+   "materials"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 380,
+  "callback": 490,
+  "code": "ZQOCCAYV",
+  "cue": [
+   "confirmations",
+   "hallucination",
+   "materials"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 455,
+  "callback": 535,
+  "code": "ZQBHJSCT",
+  "cue": [
+   "attenuate",
+   "dependency",
+   "magnocellularis"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 455,
+  "callback": 535,
+  "code": "ZQBHJSCT",
+  "cue": [
+   "attenuate",
+   "dependency",
+   "magnocellularis"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 485,
+  "callback": 580,
+  "code": "ZQWFMCTP",
+  "cue": [
+   "dichotomy",
+   "handling",
+   "recalculating"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 485,
+  "callback": 580,
+  "code": "ZQWFMCTP",
+  "cue": [
+   "dichotomy",
+   "handling",
+   "recalculating"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 515,
+  "callback": 625,
+  "code": "ZQGVSSDG",
+  "cue": [
+   "episode",
+   "undetected",
+   "immobilized"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 515,
+  "callback": 625,
+  "code": "ZQGVSSDG",
+  "cue": [
+   "episode",
+   "undetected",
+   "immobilized"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 590,
+  "callback": 670,
+  "code": "ZQWBYUBC",
+  "cue": [
+   "burhinus",
+   "equalize",
+   "equalized"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 590,
+  "callback": 670,
+  "code": "ZQWBYUBC",
+  "cue": [
+   "burhinus",
+   "equalize",
+   "equalized"
+  ]
+ }
+]

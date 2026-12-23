@@ -1,0 +1,398 @@
+[
+ {
+  "agent": "KPTSG",
+  "item": 50,
+  "callback": 130,
+  "code": "ZQUNXIKB",
+  "cue": [
+   "lysozyme",
+   "capacitance",
+   "dielectric"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 50,
+  "callback": 130,
+  "code": "ZQUNXIKB",
+  "cue": [
+   "lysozyme",
+   "capacitance",
+   "dielectric"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 80,
+  "callback": 175,
+  "code": "ZQMCVKJE",
+  "cue": [
+   "accompanying",
+   "breathes",
+   "contaminated"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 80,
+  "callback": 175,
+  "code": "ZQMCVKJE",
+  "cue": [
+   "accompanying",
+   "breathes",
+   "contaminated"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 110,
+  "callback": 220,
+  "code": "ZQNLMKLX",
+  "cue": [
+   "steadily",
+   "synchronizes",
+   "consonants"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 110,
+  "callback": 220,
+  "code": "ZQNLMKLX",
+  "cue": [
+   "steadily",
+   "synchronizes",
+   "consonants"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 185,
+  "callback": 265,
+  "code": "ZQOSODTX",
+  "cue": [
+   "transverse",
+   "striation",
+   "microstructure"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 185,
+  "callback": 265,
+  "code": "ZQOSODTX",
+  "cue": [
+   "transverse",
+   "striation",
+   "microstructure"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 215,
+  "callback": 310,
+  "code": "ZQKRVOBP",
+  "cue": [
+   "dictionary",
+   "recursion",
+   "countable"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 215,
+  "callback": 310,
+  "code": "ZQKRVOBP",
+  "cue": [
+   "dictionary",
+   "recursion",
+   "countable"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 245,
+  "callback": 355,
+  "code": "ZQFFAQOG",
+  "cue": [
+   "combines",
+   "germinates",
+   "orbiting"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 245,
+  "callback": 355,
+  "code": "ZQFFAQOG",
+  "cue": [
+   "combines",
+   "germinates",
+   "orbiting"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 320,
+  "callback": 400,
+  "code": "ZQMPMJAW",
+  "cue": [
+   "electrochemical",
+   "pierces",
+   "salinity"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 320,
+  "callback": 400,
+  "code": "ZQMPMJAW",
+  "cue": [
+   "electrochemical",
+   "pierces",
+   "salinity"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 350,
+  "callback": 445,
+  "code": "ZQBOTADU",
+  "cue": [
+   "synchronously",
+   "targets",
+   "causally"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 350,
+  "callback": 445,
+  "code": "ZQBOTADU",
+  "cue": [
+   "synchronously",
+   "targets",
+   "causally"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 380,
+  "callback": 490,
+  "code": "ZQPQXNSB",
+  "cue": [
+   "irregularity",
+   "occasional",
+   "sturnus"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 380,
+  "callback": 490,
+  "code": "ZQPQXNSB",
+  "cue": [
+   "irregularity",
+   "occasional",
+   "sturnus"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 455,
+  "callback": 535,
+  "code": "ZQHRANCU",
+  "cue": [
+   "checksums",
+   "decodable",
+   "decompressed"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 455,
+  "callback": 535,
+  "code": "ZQHRANCU",
+  "cue": [
+   "checksums",
+   "decodable",
+   "decompressed"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 485,
+  "callback": 580,
+  "code": "ZQLQRPNJ",
+  "cue": [
+   "canonical",
+   "chorale",
+   "constitutes"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 485,
+  "callback": 580,
+  "code": "ZQLQRPNJ",
+  "cue": [
+   "canonical",
+   "chorale",
+   "constitutes"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 515,
+  "callback": 625,
+  "code": "ZQYRYWPC",
+  "cue": [
+   "anticipating",
+   "deletions",
+   "deleted"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 515,
+  "callback": 625,
+  "code": "ZQYRYWPC",
+  "cue": [
+   "anticipating",
+   "deletions",
+   "deleted"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 590,
+  "callback": 670,
+  "code": "ZQDKAIRZ",
+  "cue": [
+   "identifiable",
+   "motorized",
+   "replicated"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 590,
+  "callback": 670,
+  "code": "ZQDKAIRZ",
+  "cue": [
+   "identifiable",
+   "motorized",
+   "replicated"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 620,
+  "callback": 715,
+  "code": "ZQAULALW",
+  "cue": [
+   "footstep",
+   "impressed",
+   "localize"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 620,
+  "callback": 715,
+  "code": "ZQAULALW",
+  "cue": [
+   "footstep",
+   "impressed",
+   "localize"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 650,
+  "callback": 760,
+  "code": "ZQRQVGGO",
+  "cue": [
+   "fertilized",
+   "inherently",
+   "nascent"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 650,
+  "callback": 760,
+  "code": "ZQRQVGGO",
+  "cue": [
+   "fertilized",
+   "inherently",
+   "nascent"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 725,
+  "callback": 805,
+  "code": "ZQWXRXWI",
+  "cue": [
+   "externalize",
+   "waterline",
+   "computes"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 725,
+  "callback": 805,
+  "code": "ZQWXRXWI",
+  "cue": [
+   "externalize",
+   "waterline",
+   "computes"
+  ]
+ },
+ {
+  "agent": "MJFMX",
+  "item": 755,
+  "callback": 850,
+  "code": "ZQMUGPRN",
+  "cue": [
+   "excludes",
+   "manually",
+   "musician"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 755,
+  "callback": 850,
+  "code": "ZQMUGPRN",
+  "cue": [
+   "excludes",
+   "manually",
+   "musician"
+  ]
+ },
+ {
+  "agent": "KPTSG",
+  "item": 785,
+  "callback": 895,
+  "code": "ZQBPNOIJ",
+  "cue": [
+   "permits",
+   "unopened",
+   "interpretations"
+  ]
+ },
+ {
+  "agent": "OUBDT",
+  "item": 785,
+  "callback": 895,
+  "code": "ZQBPNOIJ",
+  "cue": [
+   "permits",
+   "unopened",
+   "interpretations"
+  ]
+ }
+]
