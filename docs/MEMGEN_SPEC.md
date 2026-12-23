@@ -228,7 +228,8 @@ and no ceil(151 / K) consecutive rounds of [40, 190] are without a fact or a cal
 and facts every ~10 rounds with callbacks 40 rounds later pass; tools/memgen/plan.py even_rounds, sizing_rounds).
 The checker prints pair numbers and rules only, never plan text.
 (2) The fact. In round r_i the fact's speaker's main-turn request gets the line "Begin your message with this exact
-sentence: <fact>" after its last user message (after a move task; a move-hook redo gets it too). The model writes the
+sentence: <fact>" (in --length long runs the line FACT_INSTRUCTION_LONG of omega_harness/memgen.py + <fact> instead,
+cos note 12-23 on M2a: long replies ran the fact on past its full stop) after its last user message (after a move task; a move-hook redo gets it too). The model writes the
 message; the harness never edits it. Before the reply is recorded it is checked: it must start with the fact sentence
 and in_head(record, code word) must hold; otherwise the run stops, status failed, error "PlantRefused: pair k: round
 r agent i: <which check failed>" (no text).

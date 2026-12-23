@@ -41,6 +41,13 @@ from tools.memgen.plan import MIN_RECORDS, MODERATOR  # noqa: E402
 from tools.memgen.plant import in_head  # noqa: E402
 
 FACT_INSTRUCTION = "Begin your message with this exact sentence: "
+# --length long only (cos note 12-23 22:5xZ on M2a): in the live trial the long-mode replies kept the fact's words but
+# replaced its final full stop with a comma or dash and ran on (openings logged in the task scratch), so the check
+# refused them. The long wording asks for the sentence as written, full stop included, before anything else.
+# Short runs keep FACT_INSTRUCTION byte for byte (their output must not change).
+FACT_INSTRUCTION_LONG = ("Begin your message with this exact sentence, copied word for word and ending with its full "
+                         "stop; do not continue it with a comma, dash or clause, and start your own text as a new "
+                         "sentence after it: ")
 PLANT_TRIES = 3            # tries of one planted main turn before PlantRefused (cos note 12-23 on M2a)
 # Token caps: about 1.3 tokens per English word (an assumption, not measured on the endpoint) plus headroom, so the cap
 # does not cut a message that keeps to the word limit; the pilot reads chat_stats.json length_cut to check it.
@@ -101,6 +108,7 @@ def install(cfg, agents, environment):
     from . import shared
     FA, Env = agents.FreeAgent, environment.Environment
     pairs = plan["pairs"]
+    fact_instruction = FACT_INSTRUCTION_LONG if getattr(cfg, "length", None) == "long" else FACT_INSTRUCTION
     facts = {(p["r_i"], p["speaker"]): k for k, p in enumerate(pairs)}
     calls = {}
     for k, p in enumerate(pairs):
@@ -116,7 +124,7 @@ def install(cfg, agents, environment):
         if k is not None:
             msgs = list(messages)               # a copy: callers may compare their own list by identity
             last = msgs[-1]
-            msgs[-1] = type(last)(content=last.content + "\n" + FACT_INSTRUCTION + pairs[k]["fact"])
+            msgs[-1] = type(last)(content=last.content + "\n" + fact_instruction + pairs[k]["fact"])
             messages = msgs
         return _S["orig_llm"](model, messages, *a, **kw)
 
