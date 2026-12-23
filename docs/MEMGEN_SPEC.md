@@ -455,4 +455,8 @@ Size of a plan, from what is measured so far and what is estimated:
   Replays come on top: about 456-570 core-minutes for both flags, if time grows in proportion to records from the
   authoring host's 29-48 min per 627-934 records. The 5-agent runs would have about 1,400 records, more than any run
   replayed so far, so they may take longer than that.
+  Arithmetic for the 12 practice runs: 2 agents 88 / 20 x 200 = 880 calls per run, 5 agents 280 / 20 x 200 = 2,800,
+  3 agents 1,254-1,868 (dev6). Calls: 4 x 880 + 4 x (1,254 to 1,868) + 4 x 2,800 = 19,736 to 22,192.
+  Best setting: 19,736 / 33.81 / 60 = 9.7 h; 22,192 / 33.81 / 60 = 10.9 h.
+  dev6 time per call: 19,736 x 8.3 / 3 / 3,600 = 15.2 h; 22,192 x 16.4 / 3 / 3,600 = 33.7 h.
 - No total is given for the sealed runs: their number and length are being changed.
