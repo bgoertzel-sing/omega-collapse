@@ -46,7 +46,8 @@ whether. This is an argument, not a result: section 3's spread marks test it, on
 
 ## 2. Tuning
 
-On the 12 practice runs, each option is scored with the marks of section 3. Options that miss a spread mark are dropped.
+On the 12 practice runs, each option is scored with the marks of section 3. Options that miss a spread mark,
+or have a run with too few turns to compare, are dropped.
 Of the rest, the one with the lowest t of the "net" response (section 3) is chosen; a tie goes to the earlier one in the
 order of section 1, then to the shorter half-life. If none is left, the need has no candidate and fails. The choice, code
 hashes, memory commit and hashes of the practice transcripts go into a freeze file, committed before the judging
@@ -115,12 +116,13 @@ If the effect isn't real, one need passes with 18 runs in at most 0.1% of simula
 need by 0.10), 0.7% (an effect of 0.10 that the twin shows too) and 1.8% (a true effect of 0.02). All four never passed.
 
 So 6 runs are not enough, and 12 only if the noise is mild. 18 give a good chance from a true effect of 0.10. A true effect
-of exactly 0.05 passes at most about 0.38 of the time per need, however many runs: the mark is on the measured mean.
+of exactly 0.05 passes at most about 0.39 of the time per need, however many runs: the mark is on the measured mean.
 
 **Assumed, not measured for these sensors:** the spread of changes and the number of moves (G1b's published R-run figures,
 for other sensors); mild = likeness of turns within a run widens the variance 1.5 times and the true effect varies by SD
 0.02 between runs, cautious = 3 times and 0.05; normal errors; needs independent; twin noise independent of the sensor's;
-spread marks met. In G1b the largest fall after an intended move was 0.08, so 0.10 is not a given.
+spread marks met. In G1b the largest fall after an intended move was 0.082 (0.086 corrected), so 0.10 is not a
+given.
 
 ## 6. How the check runs
 
@@ -156,7 +158,8 @@ reached, the check ends as "not finished", without a verdict and without an exte
   effects by kind of move, and wrote the final gate draft that andy rejected on 2026-12-23.
 - Levels I had seen: G1b's D2g reads at exactly 0 or 1 (relatedness 99.4%, closure 98.0%, uptake 74.5%), the resting means,
   and M1's pooled levels for 2, 3 and 5 agents. The candidates were designed to avoid that failure.
-- Conversations: during G1 and G1b I saw excerpts of R_s0, D2g_s0 and other notes from those four runs. For this plan I
+- Conversations: during G1 and G1b I saw excerpts of notes and messages from those four runs. While writing
+  this disclosure I searched my own old logs and saw some of the same excerpts again. For this plan I
   opened R_s0's controller log and printed its record count, one record's field names and its event, round, turn and
   speaker.
 - I have not read the practice conversations. I know the 12 practice topics, which are listed in `docs/MEMGEN_SPEC.md`.
