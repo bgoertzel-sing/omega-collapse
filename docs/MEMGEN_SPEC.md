@@ -75,8 +75,55 @@ callbacks, and each group gets the same number of callbacks planted.
 
 ## 7. Conversations to generate, split, commitments
 
-(Filled in at the next commit: topics per set, counts per group, rounds, callback planting in the conversation,
-arm R format, harness needs for 2 and 5 agents, salted sha256 commitments.)
+Model: DeepSeek (deepseek-v4-flash) on the hive endpoint, agents and referee, as in omega_harness/s1_run.py. $0.
+
+Groups: 2, 3 and 5 agents x short (instruction: at most 60 words; group valid if median <= 80) and long (250-350
+words; valid if median >= 250, the length of the dev6 runs, median 285-345). Six groups. 200 rounds per run (the
+G1 rows are read at round 200; the chief of staff's plan for sealed R runs).
+
+| Set | Runs per group | Runs | Topics | Who sees it |
+|---|---|---|---|---|
+| development | 2 | 12 | 12, one per run, listed below | OmegaRunner (the developer) |
+| sealed | 4 | 24 | 24, one per run, none shared with development | only this account, until opening |
+
+Why 4 sealed runs per group: G1 row 2 needs, for a standardised effect d = 0.3 on all six kinds at 80% overall,
+4 / 3 / 2 R runs of 200 rounds with 2 / 3 / 5 agents (section 10); 4 covers every group. Measure (b) gets
+8 callbacks per run, so 32 per group (mark needs 20).
+
+Development topics (avoiding the order's excluded areas): designing a fair exam for a programming course; whether a
+small software team should rewrite a legacy system; teaching children to read maps; how a self-driving car should
+choose in an unavoidable accident; reducing medication errors in hospitals; whether translation apps make learning
+languages unnecessary; designing a cooperative board game; preserving old family photographs and letters; organising a
+research lab's shared data; rules for a fair online debate forum; choosing materials for a house in an earthquake
+zone; judging a science fair. Sealed topics are chosen at generation time, under the same exclusions, by the holder
+of the sealed set, written only to a folder outside the repository that only that account can read (mode 700),
+and never named, hinted at or counted by theme in the repository, a report or a message.
+
+Callbacks during the conversation (both sets): before a run, the holder writes 8 fact/callback pairs for its topic.
+A fact is a short claim with an invented code word ("ZQ" + 6 letters) that the harness has one agent state in round
+r_i; the callback is a question about that claim, written with NO content word in common with the fact (checked by
+script: lowercased words of 4+ letters, stop words removed), posted by the referee as a moderator record in round
+r_c, with at least 80 records between them (so the fact is 60+ messages old for every agent; callbacks() refuses a
+pair that is not).
+Every agent other than the fact's speaker is scored on it (measure (b), section 3); shown = the code word is in that
+agent's context text. Pairs are spread evenly over rounds 40-190 so every callback has two later reads.
+
+Arm R runs: the harness's arm R output, the format wmtm tools/g1b_replay.py reads: RUN_DIR/transcript.jsonl (run_id,
+arm, round, turn, speaker, text, move {kind, task, hide_current_round}), flags.json (topic, seed, rounds),
+omega_run.json.
+
+Harness for 2 and 5 agents (checked at base 43b0b76): three places fix the count at 3, so 2- and 5-agent runs
+need a harness change first, in the generation task: vendor/semantic-collapse-replication/simulation/runner.py:138-146
+(fresh mode creates exactly three names and agent_list), omega_harness/patch.py:139 (agent_models must have 3 ids),
+omega_harness/s1_run.py:185 (passes (model,) * 3). The memory provider (WMTMMemory) and replay.py already take any
+agent list.
+
+Commitments (acceptance 4): at generation time the holder draws a 32-byte salt (secrets.token_bytes) and keeps it in
+the sealed folder. For every sealed run it commits, in results/memgen/sealed/COMMITMENTS.json on the branch, before
+the developer's freeze: run id, group, sha256(salt || topic text in UTF-8), sha256(salt || transcript.jsonl bytes),
+sha256(salt || pairs file bytes). Only hashes, run ids and group labels are committed: no topic, length or theme.
+Opening: the holder publishes the salt, topics, transcripts and pairs; anyone recomputes every hash. The development
+set is committed in the clear.
 
 ## 8. Repeatable replay (order item 7)
 
@@ -91,3 +138,42 @@ a replay with budget_trips > 0 is invalid. Shown: section 9.
 ## 9. Results on existing transcripts (acceptance 3, 6)
 
 (Filled in from the final runs.)
+
+## 10. G1 gate on R runs with 2 or 5 agents (order item 6, acceptance 5)
+
+Sensors, constants, map and marks of wmtm tools/g1_analyze.py are taken as fixed. Evidence: results/memgen/g1_scope
+(pooled counts and resting levels over all moves; nothing per move kind) and results/memgen/g1_row2/power.json.
+Per the chief of staff's limit no need change by move kind was computed for this section; section 12 lists what was
+seen earlier.
+
+Row 1 (eta^2 of need change by kind >= 0.10 for >= 3 of 5 needs). Noise floor: under no effect, eta^2 averages
+0.025 / 0.017 / 0.010 for 2 / 3 / 5 agents at 1 run of 100 rounds and P(eta^2 >= 0.10) <= 0.001 in every group
+(row1_noise.txt), so group size does not make row 1 pass by chance. But two needs rarely move: across the derived
+2/3/5-agent replays, relatedness sits at 0 or 1 in 89-97% of reads without the 20-round window (25-52% with it) and
+closure in 86-100% of reads, and closure's open-item set is empty in 75-92% of reads with the window
+(pooled_levels.json, window_counts.json). A need pinned at a bound cannot change, so row 1 effectively asks 3 of the 3
+remaining needs. Applies as written, but see question Q1.
+
+Row 2 (each kind: mean change of its primary need <= -2 SE). From the g1b SDs only (n and se per kind; SD 0.14-0.38;
+2 R runs of 200 rounds, 3 agents, one delta per main turn), with the rarest kind (ReviveStale, 11% of turns) binding:
+
+| effect d (in SD) | deltas per kind, 80% each | R runs (200 rounds) 2 / 3 / 5 agents, 80% each | 80% for all 6 together | R runs, all 6 at 80% |
+|---|---|---|---|---|
+| 0.2 | 202 | 5 / 4 / 2 | 360 | 9 / 6 / 4 |
+| 0.3 | 90 | 3 / 2 / 1 | 160 | 4 / 3 / 2 |
+| 0.5 | 33 | 1 / 1 / 1 | 58 | 2 / 1 / 1 |
+
+If the effect is real and of size d, the chance that all 6 kinds pass on g1b's own 2 runs is 0.23 (d = 0.2),
+0.89 (d = 0.3), 1.00 (d = 0.5). Assumption, not measured: each kind keeps its share of turns with 2 or 5 agents.
+Applies as written.
+
+Row 3 (items from the last 20 rounds resident at round 200 >= 20 of 60). The last 20 rounds hold about 40 / 60 / 100
+main turns (45 / 66 / 118 records) with 2 / 3 / 5 agents, so the same "20" asks for half, a third or a fifth of the
+recent records: the row's strictness changes with group size. It is also undefined on runs shorter than 200 rounds
+(the derived 100-round runs give no value), hence 200-round R runs. Does not apply as written across groups: Q2.
+
+Questions for andy (not changed here):
+- Q1. Row 1: should a need whose sensor rests at 0 or 1 in most reads (relatedness, closure) still count among
+  the 5, so that row 1 needs 3 of the 3 others, or should it be scored on the needs that can move?
+- Q2. Row 3: keep "20 of 60" for every group size, or scale it to a third of the records in the last 20 rounds
+  (about 15 / 22 / 39 records for 2 / 3 / 5 agents), which is what 20 of 60 means for 3 agents?
