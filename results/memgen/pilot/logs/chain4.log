@@ -1,0 +1,27 @@
+17:03:04 start D1 seeds 0 load 2.30 1.93 2.07
+/home/omegarunner/work/memgen_scratch/speed3/D1_0 ok 17 records 239.5 s {'calls': 34, 'retries': 0, 'empty': 0, 'length_cut': 13, 'reasoning_tokens': 0, 'prompt_tokens': 38567, 'completion_tokens': 4715}
+{"window_s": 227.8, "calls": {"D1_0": 34}, "calls_per_min_total": 8.96}
+17:07:06 start T1 seeds 0 load 3.27 2.80 2.40
+/home/omegarunner/work/memgen_scratch/speed3/T1_0 ok 29 records 171.3 s {'calls': 58, 'retries': 0, 'empty': 0, 'length_cut': 22, 'reasoning_tokens': 0, 'prompt_tokens': 80250, 'completion_tokens': 7832}
+{"window_s": 160.9, "calls": {"T1_0": 58}, "calls_per_min_total": 21.63}
+17:10:01 start D2 seeds 0 1 load 2.05 2.36 2.29
+/home/omegarunner/work/memgen_scratch/speed3/D2_0 ok 26 records 731.0 s {'calls': 52, 'retries': 0, 'empty': 0, 'length_cut': 21, 'reasoning_tokens': 0, 'prompt_tokens': 65775, 'completion_tokens': 7114}
+/home/omegarunner/work/memgen_scratch/speed3/D2_1 ok 27 records 764.4 s {'calls': 54, 'retries': 0, 'empty': 0, 'length_cut': 18, 'reasoning_tokens': 0, 'prompt_tokens': 68053, 'completion_tokens': 7318}
+{"window_s": 715.3, "calls": {"D2_0": 52, "D2_1": 50}, "calls_per_min_total": 8.56}
+17:22:47 start T2 seeds 0 1 load 5.58 5.79 4.49
+/home/omegarunner/work/memgen_scratch/speed3/T2_0 ok 18 records 181.9 s {'calls': 36, 'retries': 0, 'empty': 0, 'length_cut': 13, 'reasoning_tokens': 0, 'prompt_tokens': 41188, 'completion_tokens': 4971}
+/home/omegarunner/work/memgen_scratch/speed3/T2_1 ok 26 records 230.9 s {'calls': 52, 'retries': 0, 'empty': 0, 'length_cut': 22, 'reasoning_tokens': 0, 'prompt_tokens': 73828, 'completion_tokens': 7200}
+{"window_s": 170.2, "calls": {"T2_0": 36, "T2_1": 38}, "calls_per_min_total": 26.09}
+17:26:41 start T4 seeds 0 1 2 3 load 2.04 3.77 3.95
+/home/omegarunner/work/memgen_scratch/speed3/T4_0 ok 19 records 293.2 s {'calls': 38, 'retries': 0, 'empty': 0, 'length_cut': 14, 'reasoning_tokens': 0, 'prompt_tokens': 46206, 'completion_tokens': 5175}
+/home/omegarunner/work/memgen_scratch/speed3/T4_1 ok 25 records 335.6 s {'calls': 50, 'retries': 0, 'empty': 0, 'length_cut': 18, 'reasoning_tokens': 0, 'prompt_tokens': 58288, 'completion_tokens': 6500}
+/home/omegarunner/work/memgen_scratch/speed3/T4_2 ok 25 records 362.7 s {'calls': 50, 'retries': 0, 'empty': 0, 'length_cut': 21, 'reasoning_tokens': 0, 'prompt_tokens': 66002, 'completion_tokens': 6997}
+/home/omegarunner/work/memgen_scratch/speed3/T4_3 ok 27 records 357.0 s {'calls': 54, 'retries': 0, 'empty': 0, 'length_cut': 20, 'reasoning_tokens': 0, 'prompt_tokens': 75471, 'completion_tokens': 7406}
+{"window_s": 275.1, "calls": {"T4_0": 38, "T4_1": 42, "T4_2": 36, "T4_3": 39}, "calls_per_min_total": 33.81}
+17:32:48 start D4 seeds 0 1 2 3 load 2.53 2.88 3.50
+/home/omegarunner/work/memgen_scratch/speed3/D4_0 ok 20 records 1330.4 s {'calls': 40, 'retries': 0, 'empty': 0, 'length_cut': 16, 'reasoning_tokens': 0, 'prompt_tokens': 45670, 'completion_tokens': 5409}
+/home/omegarunner/work/memgen_scratch/speed3/D4_1 ok 25 records 1377.8 s {'calls': 50, 'retries': 0, 'empty': 0, 'length_cut': 19, 'reasoning_tokens': 0, 'prompt_tokens': 57798, 'completion_tokens': 6758}
+/home/omegarunner/work/memgen_scratch/speed3/D4_2 ok 29 records 1425.4 s {'calls': 58, 'retries': 0, 'empty': 0, 'length_cut': 25, 'reasoning_tokens': 0, 'prompt_tokens': 75163, 'completion_tokens': 7967}
+/home/omegarunner/work/memgen_scratch/speed3/D4_3 ok 20 records 1296.1 s {'calls': 40, 'retries': 0, 'empty': 0, 'length_cut': 14, 'reasoning_tokens': 0, 'prompt_tokens': 47262, 'completion_tokens': 5467}
+{"window_s": 1271.7, "calls": {"D4_0": 38, "D4_1": 46, "D4_2": 47, "D4_3": 39}, "calls_per_min_total": 8.02}
+17:56:36 CHAIN4 DONE

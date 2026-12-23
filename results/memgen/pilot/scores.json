@@ -1,0 +1,158 @@
+{
+ "P2.off.json": {
+  "budget_trips": 0,
+  "memory": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 23,
+   "max_resident": 21,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {},
+   "recency_min": null,
+   "unmapped_items_max": 2,
+   "used_rate": null,
+   "valid": true
+  },
+  "n_records": 44,
+  "replay_valid": true,
+  "window": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 42,
+   "max_resident": 42,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {},
+   "recency_min": null,
+   "unmapped_items_max": 2,
+   "used_rate": null,
+   "valid": true
+  },
+  "wmtm_env": {}
+ },
+ "P2.on.json": {
+  "budget_trips": 0,
+  "memory": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 43,
+   "max_resident": 42,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {},
+   "recency_min": null,
+   "unmapped_items_max": 1,
+   "used_rate": null,
+   "valid": true
+  },
+  "n_records": 44,
+  "replay_valid": true,
+  "window": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 42,
+   "max_resident": 42,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {},
+   "recency_min": null,
+   "unmapped_items_max": 1,
+   "used_rate": null,
+   "valid": true
+  },
+  "wmtm_env": {
+   "WMTM_WM_TURNOVER": "1"
+  }
+ },
+ "P5.off.json": {
+  "budget_trips": 0,
+  "memory": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 60,
+   "max_resident": 60,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {
+    "CBWIO": 0.5708,
+    "FDDCU": 0.5833,
+    "KXBZM": 0.6125,
+    "XVZJX": 0.5708,
+    "ZNSPD": 0.5875
+   },
+   "recency_min": 0.5708,
+   "unmapped_items_max": 1,
+   "used_rate": null,
+   "valid": true
+  },
+  "n_records": 140,
+  "replay_valid": true,
+  "window": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 60,
+   "max_resident": 60,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {
+    "CBWIO": 1.0,
+    "FDDCU": 1.0,
+    "KXBZM": 1.0,
+    "XVZJX": 1.0,
+    "ZNSPD": 1.0
+   },
+   "recency_min": 1.0,
+   "unmapped_items_max": 1,
+   "used_rate": null,
+   "valid": true
+  },
+  "wmtm_env": {}
+ },
+ "P5.on.json": {
+  "budget_trips": 0,
+  "memory": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 60,
+   "max_resident": 60,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {
+    "CBWIO": 0.7083,
+    "FDDCU": 0.7292,
+    "KXBZM": 0.7208,
+    "XVZJX": 0.7083,
+    "ZNSPD": 0.7083
+   },
+   "recency_min": 0.7083,
+   "unmapped_items_max": 1,
+   "used_rate": null,
+   "valid": true
+  },
+  "n_records": 140,
+  "replay_valid": true,
+  "window": {
+   "callbacks": 0,
+   "held_rate_diagnostic": null,
+   "max_items": 60,
+   "max_resident": 60,
+   "over_cap_reads": 0,
+   "recalled_rate": null,
+   "recency": {
+    "CBWIO": 1.0,
+    "FDDCU": 1.0,
+    "KXBZM": 1.0,
+    "XVZJX": 1.0,
+    "ZNSPD": 1.0
+   },
+   "recency_min": 1.0,
+   "unmapped_items_max": 1,
+   "used_rate": null,
+   "valid": true
+  },
+  "wmtm_env": {
+   "WMTM_WM_TURNOVER": "1"
+  }
+ }
+}

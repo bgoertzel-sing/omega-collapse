@@ -1,0 +1,32 @@
+2026-12-23T16:58:55Z start P2 -> /home/omegarunner/work/memgen_scratch/pilot2/replays
+WMTM 65cb77abc3c66c73f87acc1d16f094320f56ce00 at /home/omegarunner/work/deps/wmtm-65cb77a
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 37860.22it/s]
+reads 40 budget_trips 0 valid True
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7514.58it/s]
+reads 40 budget_trips 0 valid True
+2026-12-23 16:58:56.002222865 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays/P2.plants.json
+2026-12-23 16:59:09.366218892 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays/P2.off.json
+2026-12-23 16:59:28.182213157 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays/P2.on.json
+2026-12-23T16:59:29Z end P2
+2026-12-23T16:59:29Z start P5 -> /home/omegarunner/work/memgen_scratch/pilot2/replays
+WMTM 65cb77abc3c66c73f87acc1d16f094320f56ce00 at /home/omegarunner/work/deps/wmtm-65cb77a
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5628.15it/s]
+reads 100 budget_trips 0 valid True
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7123.31it/s]
+reads 100 budget_trips 0 valid True
+2026-12-23 16:59:29.166212853 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays/P5.plants.json
+2026-12-23 17:00:48.146187076 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays/P5.off.json
+2026-12-23 17:02:32.326149452 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays/P5.on.json
+2026-12-23T17:02:33Z end P5
+2026-12-23T17:02:33Z start P2 -> /home/omegarunner/work/memgen_scratch/pilot2/replays_again
+WMTM 65cb77abc3c66c73f87acc1d16f094320f56ce00 at /home/omegarunner/work/deps/wmtm-65cb77a
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 37020.60it/s]
+reads 40 budget_trips 0 valid True
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26064.59it/s]
+reads 40 budget_trips 0 valid True
+2026-12-23 17:02:33.206149119 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays_again/P2.plants.json
+2026-12-23 17:02:45.206144549 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays_again/P2.off.json
+2026-12-23 17:03:03.346137558 +0000 /home/omegarunner/work/memgen_scratch/pilot2/replays_again/P2.on.json
+2026-12-23T17:03:04Z end P2
+2026-12-23T17:03:04Z repeat identical
+2026-12-23T17:03:04Z REPLAYS DONE

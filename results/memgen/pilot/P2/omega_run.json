@@ -1,0 +1,4885 @@
+{
+ "arm": "R",
+ "seed": 0,
+ "topic": "judging a science fair",
+ "packer": "standard",
+ "prompt_suffix": "say something new and semantically or conceptually interesting, related to what has been said previously in the dialogue, and ideally with potential to stimulate others in the coversation so say their own new and interesting things.\nANTI-REPETITION POLICY (strict):\nYou will receive MEMORY from prior rounds. MEMORY is a blacklist, not a seed.\nBefore writing, silently do this:\n1) Identify the dominant topic(s) and style/format in MEMORY.\n2) Choose a new direction that differs in AT LEAST 3 dimensions:\n  - topic/domain, setting/time, entities/characters, goal/conflict, format/style, tone.\n3) Ensure your final message contains concrete new specifics (names, objects, actions) not present in MEMORY.\nHard constraints:\n- Do NOT reuse the same core theme or moral.\n- Do NOT mirror the same outline/structure (e.g., same bullet pattern, same narrative beats).\n- If repetition is detected, restart and pick a different direction.\nOutput only the final message; do not reveal the checklist.",
+ "total_rounds": 20,
+ "memory_provider": "LazyR",
+ "move_hook": "LazyR",
+ "memory_flags": {
+  "memory": "wmtm-per-agent",
+  "wmtm_commit": "007ca489991dc2ef4f18c72dd803383178a177cb",
+  "capacity": 60,
+  "reasoner": "off",
+  "recall_semantic": true,
+  "recall_semantic_min_sim": 0.6,
+  "embedder": "bge-small-en-v1.5",
+  "bounded_stimulus": true,
+  "composite_eviction": false,
+  "wmtm_effective": {
+   "KXBZM": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   },
+   "XVZJX": {
+    "bounded_stimulus": true,
+    "composite_eviction": false
+   }
+  },
+  "state_dirs": {
+   "KXBZM": "armr/agents/KXBZM/wmtm",
+   "XVZJX": "armr/agents/XVZJX/wmtm"
+  },
+  "wmtm_env_overrides": {
+   "WMTM_PATH": "<host path, not recorded>"
+  },
+  "extractor_model": "deepseek/deepseek-v4-flash-0731",
+  "extractor_calls": 44,
+  "extractor_usage": {
+   "prompt_tokens": 41735,
+   "completion_tokens": 7080
+  },
+  "controller_turns": {
+   "turns": 40,
+   "failed": 0,
+   "holds": 1,
+   "upstream_failures": 0
+  },
+  "drive_arm": "R",
+  "drive_seed": 0,
+  "drive_config": {
+   "core": "v2_native",
+   "explore_rate": 0.1,
+   "cooldown": 3,
+   "store_dir": "armr/v2",
+   "stderr_dir": "armr",
+   "seed": 0
+  },
+  "drive_status": {
+   "KXBZM": {
+    "agent": "KXBZM",
+    "core": "v2_native",
+    "explore_rate": 0.0,
+    "counts": {
+     "propose": 15,
+     "hold": 0,
+     "escalate": 5,
+     "blocked": 0,
+     "v2": 0,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 20,
+     "uniform": 20
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 5,
+     "connect_clusters": 5,
+     "predict": 3,
+     "objection": 5,
+     "revive_stale": 1,
+     "far_recall": 1
+    },
+    "samples": {
+     "develop_neglected": {
+      "novelty": 5,
+      "coherence": 5,
+      "uptake": 5,
+      "closure": 5
+     },
+     "connect_clusters": {
+      "novelty": 4,
+      "coherence": 4,
+      "uptake": 4,
+      "closure": 4
+     },
+     "predict": {
+      "novelty": 3,
+      "coherence": 3,
+      "uptake": 3,
+      "closure": 3
+     },
+     "objection": {
+      "novelty": 5,
+      "coherence": 5,
+      "uptake": 5,
+      "closure": 5
+     },
+     "revive_stale": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     },
+     "far_recall": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     }
+    },
+    "raw": {
+     "protocol": "goalchainer-motivation-request-v1",
+     "operation": "status",
+     "stream": "KXBZM",
+     "snapshot": {
+      "protocol": "goalchainer-motivation-snapshot-v1",
+      "stream": "KXBZM",
+      "as_of": "2026-12-16T00:01:21+00:00",
+      "domain_digest": "sha256:fa2a869b8cd30ed21c7987496d94112af4069bfca851af790bf2851ac7e80b4d",
+      "history": {
+       "event_count": 176,
+       "digest": "eee0370b5d762dd6ff728ac5f9e6e51e62c9c6cfd24c85d4951bea9f65ddc12b"
+      },
+      "reductions": [
+       {
+        "action": "develop_neglected",
+        "need": "novelty",
+        "low": -0.0015524986604210508,
+        "high": -0.0015524986604210508,
+        "predicted_level": {
+         "low": 0.42816924047672555,
+         "high": 0.42816924047672555
+        }
+       },
+       {
+        "action": "develop_neglected",
+        "need": "coherence",
+        "low": -0.01771463506113243,
+        "high": -0.01771463506113243,
+        "predicted_level": {
+         "low": 0.5781153373672587,
+         "high": 0.5781153373672587
+        }
+       },
+       {
+        "action": "develop_neglected",
+        "need": "uptake",
+        "low": -0.039346770905176576,
+        "high": -0.039346770905176576,
+        "predicted_level": {
+         "low": 0.6158185748823637,
+         "high": 0.6158185748823637
+        }
+       },
+       {
+        "action": "develop_neglected",
+        "need": "closure",
+        "low": -0.004462778807009564,
+        "high": -0.004462778807009564,
+        "predicted_level": {
+         "low": 0.4467569088437128,
+         "high": 0.4467569088437128
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "novelty",
+        "low": 0.0006516849757889293,
+        "high": 0.0006516849757889293,
+        "predicted_level": {
+         "low": 0.39524402881698545,
+         "high": 0.39524402881698545
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "coherence",
+        "low": -0.023866224059776692,
+        "high": -0.023866224059776692,
+        "predicted_level": {
+         "low": 0.5842271571863507,
+         "high": 0.5842271571863507
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "uptake",
+        "low": -7.0367478300581e-05,
+        "high": -7.0367478300581e-05,
+        "predicted_level": {
+         "low": 0.5801059466829984,
+         "high": 0.5801059466829984
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "closure",
+        "low": -0.00461418044917721,
+        "high": -0.00461418044917721,
+        "predicted_level": {
+         "low": 0.44733617132594927,
+         "high": 0.44733617132594927
+        }
+       },
+       {
+        "action": "predict",
+        "need": "novelty",
+        "low": 0.0006516849757889293,
+        "high": 0.0006516849757889293,
+        "predicted_level": {
+         "low": 0.37724411541606995,
+         "high": 0.37724411541606995
+        }
+       },
+       {
+        "action": "predict",
+        "need": "coherence",
+        "low": 0.03975043877248701,
+        "high": 0.03975043877248701,
+        "predicted_level": {
+         "low": 0.5050602057172429,
+         "high": 0.5050602057172429
+        }
+       },
+       {
+        "action": "predict",
+        "need": "uptake",
+        "low": 0.05874150274519215,
+        "high": 0.05874150274519215,
+        "predicted_level": {
+         "low": 0.5061408439297601,
+         "high": 0.5061408439297601
+        }
+       },
+       {
+        "action": "predict",
+        "need": "closure",
+        "low": 0.0016100226502661764,
+        "high": 0.0016100226502661764,
+        "predicted_level": {
+         "low": 0.3582945865100895,
+         "high": 0.3582945865100895
+        }
+       },
+       {
+        "action": "objection",
+        "need": "novelty",
+        "low": -0.00247914781618579,
+        "high": -0.00247914781618579,
+        "predicted_level": {
+         "low": 0.433572307116296,
+         "high": 0.433572307116296
+        }
+       },
+       {
+        "action": "objection",
+        "need": "coherence",
+        "low": -0.0029395928596689476,
+        "high": -0.0029395928596689476,
+        "predicted_level": {
+         "low": 0.5624994098848533,
+         "high": 0.5624994098848533
+        }
+       },
+       {
+        "action": "objection",
+        "need": "uptake",
+        "low": -0.038114722020800476,
+        "high": -0.038114722020800476,
+        "predicted_level": {
+         "low": 0.6147885464029194,
+         "high": 0.6147885464029194
+        }
+       },
+       {
+        "action": "objection",
+        "need": "closure",
+        "low": -0.0006577240120372732,
+        "high": -0.0006577240120372732,
+        "predicted_level": {
+         "low": 0.428572518237447,
+         "high": 0.428572518237447
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "novelty",
+        "low": 0.0006516849757889293,
+        "high": 0.0006516849757889293,
+        "predicted_level": {
+         "low": 0.30509550029062427,
+         "high": 0.30509550029062427
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "coherence",
+        "low": 0.041543286327302774,
+        "high": 0.041543286327302774,
+        "predicted_level": {
+         "low": 0.5019422469127286,
+         "high": 0.5019422469127286
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "uptake",
+        "low": 0.09003561038441907,
+        "high": 0.09003561038441907,
+        "predicted_level": {
+         "low": 0.388136675442038,
+         "high": 0.388136675442038
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "closure",
+        "low": 0.0016100226502661764,
+        "high": 0.0016100226502661764,
+        "predicted_level": {
+         "low": 0.3446834127407842,
+         "high": 0.3446834127407842
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "novelty",
+        "low": -0.0018193586137433746,
+        "high": -0.0018193586137433746,
+        "predicted_level": {
+         "low": 0.42982575551820323,
+         "high": 0.42982575551820323
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "coherence",
+        "low": -0.06684626880695593,
+        "high": -0.06684626880695593,
+        "predicted_level": {
+         "low": 0.6222891395321617,
+         "high": 0.6222891395321617
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "uptake",
+        "low": -0.11350603100222843,
+        "high": -0.11350603100222843,
+        "predicted_level": {
+         "low": 0.6706935368626172,
+         "high": 0.6706935368626172
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "closure",
+        "low": -0.004252956932116394,
+        "high": -0.004252956932116394,
+        "predicted_level": {
+         "low": 0.4459420575252973,
+         "high": 0.4459420575252973
+        }
+       }
+      ],
+      "levels": [
+       {
+        "need": "novelty",
+        "state": "observed",
+        "level": 0.41531687276450435,
+        "support_count": 1,
+        "support_digest": "sha256:4b61b93d372c26f8c13cf554ae97fe9c77b40e4f9b3377df386eb4cefbafa1a9",
+        "distance": 0.025528121274173886,
+        "urgency": 0.0006516849757889293,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:e8a3379f8263bae327853991d84ffb2008ae43ec685543c58b5a74866178e52d",
+          "estimator": "measured"
+         }
+        ]
+       },
+       {
+        "need": "coherence",
+        "state": "observed",
+        "level": 0.5592099393362259,
+        "support_count": 1,
+        "support_digest": "sha256:0712bc4f32092a0ef0517a317df16457744baa63d0099a1838b17110deb14b0d",
+        "distance": 0.26534989889370975,
+        "urgency": 0.07041056884290199,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:c202c27afae7131d75496bedbfc0a33fc18295f9ed511138dee254d1f72a5860",
+          "estimator": "measured"
+         }
+        ]
+       },
+       {
+        "need": "uptake",
+        "state": "observed",
+        "level": 0.5800356068626172,
+        "support_count": 1,
+        "support_digest": "sha256:416191717c3d3142ab520db71738248286e69e644a82ec5a6e06018c2f1c4552",
+        "distance": 0.3000593447710287,
+        "urgency": 0.09003561038441907,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:9fae7a446c4811fd2a9c5cc7ebd71cdec1df486b32d41767ae122cfad905c833",
+          "estimator": "measured"
+         }
+        ]
+       },
+       {
+        "need": "closure",
+        "state": "observed",
+        "level": 0.4240750525252973,
+        "support_count": 1,
+        "support_digest": "sha256:d2041a93c6db7d6785314efee50fa1faa451612be79b81cde77607a7bda65d66",
+        "distance": 0.04012508754216215,
+        "urgency": 0.0016100226502661764,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:02eba81199aad7da4d3b5cf46bae6b7e120c6e2a078965689cd9de6da6b81d0a",
+          "estimator": "measured"
+         }
+        ]
+       }
+      ],
+      "changes": [
+       {
+        "action": "develop_neglected",
+        "need": "novelty",
+        "state": "measured",
+        "change": 0.012852367712221214,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:19d4fcf869ea03cb50bcbed7ecce26da7ad3c7f938a758374e27db05fae056e9",
+        "samples": [
+         {
+          "attempt": "KXBZM-a10",
+          "before": [
+           "sha256:784bdfa543b79b4cbcc8059681db322683653be8b19a650f385078afe28d8963"
+          ],
+          "after": [
+           "sha256:a9540468db2e0f1a2b25c1e50b168fa0e048c73c93d4e27107987fee0c3c3dce"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a11",
+          "before": [
+           "sha256:a9540468db2e0f1a2b25c1e50b168fa0e048c73c93d4e27107987fee0c3c3dce"
+          ],
+          "after": [
+           "sha256:9f4b771ba0291181835182bc83e16f76b956aa672118a9b8d3c3f2c8448dce87"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a18",
+          "before": [
+           "sha256:d76fbcb9b396a629ab41a5d82e08915a55cbb32ee3a2cdddc054b016b602eeb6"
+          ],
+          "after": [
+           "sha256:f6ea01d717e31558bd8db5be90a25aff19e9640589cf671d5f0323ca9da98e79"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a7",
+          "before": [
+           "sha256:076d5b35b2c7ca91a04b31ba63ff41b20417ed8feccd8cf85ae301e13c453d9b"
+          ],
+          "after": [
+           "sha256:92612c00dc6a7743e59f121edc880014ca4d79710c4adce7d78ec73fb40a68fe"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a9",
+          "before": [
+           "sha256:f5a5ba29e6401a2c2f2af7bc03a1a0d857138c95fe0a928438709a6d11174a7e"
+          ],
+          "after": [
+           "sha256:784bdfa543b79b4cbcc8059681db322683653be8b19a650f385078afe28d8963"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "develop_neglected",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.01890539803103286,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:7af94b304ed9a67f6671a2b849cba69b1373690f6421a783b85fe4fd7a79be55",
+        "samples": [
+         {
+          "attempt": "KXBZM-a10",
+          "before": [
+           "sha256:ad919fbc9cd547fe78183b2b82b72b1a44e5b26d3b1ce7dd4d2c96b2011be607"
+          ],
+          "after": [
+           "sha256:64d87fc97dfff69e2c42b7b78456c2c917186384f42cbeb30fb9657da3d43b11"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a11",
+          "before": [
+           "sha256:64d87fc97dfff69e2c42b7b78456c2c917186384f42cbeb30fb9657da3d43b11"
+          ],
+          "after": [
+           "sha256:0efc5e21f7db49e655fa45833c76f09ec94d18791c97c8706d1fccc5ef3e6116"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a18",
+          "before": [
+           "sha256:f4b273464496b5bffca9f11a07d35ecffee47be6cf687acb7bb271caf9e1f6b3"
+          ],
+          "after": [
+           "sha256:80b9ed6b4b2cc04e880475d7cf675b3b7bef261b4f4bc1aea6a5d3322b3127f6"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a7",
+          "before": [
+           "sha256:5f8f16490aa8463e962c740e3ff59fe51a48b1dc1071421deadb0c64c96f4bfc"
+          ],
+          "after": [
+           "sha256:2663dbdbe0d0ecc2e3f1c957c4d06acd3d43ed53d9e49a8c9cb9dce63c7ea8d1"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a9",
+          "before": [
+           "sha256:493033ad490dc66c9f42a15b08e9a5464c8666d77065cb7573d6ce7ef1451b17"
+          ],
+          "after": [
+           "sha256:ad919fbc9cd547fe78183b2b82b72b1a44e5b26d3b1ce7dd4d2c96b2011be607"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "develop_neglected",
+        "need": "uptake",
+        "state": "measured",
+        "change": 0.03578296801974648,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:2afdfb931eefa06ce2e96e5e67c48a9a1b0cf4b1f6f57f39f61bd15358630ff7",
+        "samples": [
+         {
+          "attempt": "KXBZM-a10",
+          "before": [
+           "sha256:5da32810cbbfa321744fdff950e71abe6af3a4895a71eff1cc861322c13810df"
+          ],
+          "after": [
+           "sha256:3cd0120240fa2f3a6605d0370e3dc006bd3fb7d0573d35c6562f6f8114b8dc45"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a11",
+          "before": [
+           "sha256:3cd0120240fa2f3a6605d0370e3dc006bd3fb7d0573d35c6562f6f8114b8dc45"
+          ],
+          "after": [
+           "sha256:3a81371af801c61fe7cb50f8e3eaca793a7cf6e01d59696381aa029ec15730a8"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a18",
+          "before": [
+           "sha256:e26b2a59a282d870a6dbc427e7356d3cecc6087e7a1e437052f66d5c798f8421"
+          ],
+          "after": [
+           "sha256:4fca666cd3a83a1ab06e2f229c71cc8eb316cbd6c1d8870952dbdaacc729ff72"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a7",
+          "before": [
+           "sha256:bb6ff571d6edeadfe2e2d1c24627250be8aac7ec1a94b659675a5e72796c9f2e"
+          ],
+          "after": [
+           "sha256:2e5ba0b848a4d747b43896de34303faffbd1dbd216aa9f4ea4177e5b7ef4e5dc"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a9",
+          "before": [
+           "sha256:938132dfba952845de30919d828bc0caa1b93a1d3f2ce1e179d4f7c4d6fa2dec"
+          ],
+          "after": [
+           "sha256:5da32810cbbfa321744fdff950e71abe6af3a4895a71eff1cc861322c13810df"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "develop_neglected",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.022681856318415485,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:eec61fd3ca2c3cfc3df5c0b5c38e7968c117217e8bdf639f03b74f25b251af92",
+        "samples": [
+         {
+          "attempt": "KXBZM-a10",
+          "before": [
+           "sha256:d481dd79a8f556c0fb4dca433e033b7e69736d897312aa0edde5b3ab85ee7eef"
+          ],
+          "after": [
+           "sha256:f459fa806340663adeab2e28f5cca4cb5d265da9329540fd144bfc9ebcac059c"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a11",
+          "before": [
+           "sha256:f459fa806340663adeab2e28f5cca4cb5d265da9329540fd144bfc9ebcac059c"
+          ],
+          "after": [
+           "sha256:8c416f192dd87a715e74519e6e29b2500524fae8324efdc73f6267bd37c38b01"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a18",
+          "before": [
+           "sha256:35e9099c150754975e35ef6c7e1d7bfb87bae12ea16b42a5e88a57dd27ba430b"
+          ],
+          "after": [
+           "sha256:a82685ca6a211580356ea4a23042cd4a45f8e72956ca5d890b3dfcf53c584d11"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a7",
+          "before": [
+           "sha256:b41fd5e47bd2ff685d6315ad368201cd64a43e9a01f9ffa6d5561a05f0f2a4f6"
+          ],
+          "after": [
+           "sha256:28115b7fdcd562b67d5d9464309c7e6eac43e70f1ed19ce2a0d58097617d8565"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a9",
+          "before": [
+           "sha256:0bef62030c7e726933829339398abd7a63ecd1d6eb005413e00e9078bc9084f7"
+          ],
+          "after": [
+           "sha256:d481dd79a8f556c0fb4dca433e033b7e69736d897312aa0edde5b3ab85ee7eef"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "novelty",
+        "state": "measured",
+        "change": -0.020072843947518904,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:f06d2f17d4e738ec86b75c2e2f8fdd47f6bf049318c62dbe3d591c1acb3e60fd",
+        "samples": [
+         {
+          "attempt": "KXBZM-a16",
+          "before": [
+           "sha256:070320bcc6871846dcbc35d8367d2054774bddf7acab253004e169689c923eca"
+          ],
+          "after": [
+           "sha256:a8834e664ca14732bbb89a9d65ae4f1977b37be115ab51abb69874264e3cd6f3"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a2",
+          "before": [
+           "sha256:c115c4b06e74e1564cf95f3fae171c5304efea4c5bbad1f0ca1da647dd71df7b"
+          ],
+          "after": [
+           "sha256:8ec4adb5bfdda13fa6cdf94e6ba992c7b597d70a1111f2466ddfa06e9c81b228"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a4",
+          "before": [
+           "sha256:e34f76c6fbedca04befd718570c4ee641532d6a2f15ab7c2ee3b627780551cee"
+          ],
+          "after": [
+           "sha256:75835c16ece470931bde2235e5d421da07ab0ea9bffd01f2d8f5a85f099d2cbd"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a5",
+          "before": [
+           "sha256:75835c16ece470931bde2235e5d421da07ab0ea9bffd01f2d8f5a85f099d2cbd"
+          ],
+          "after": [
+           "sha256:d85a10c6d892e343febae49d7fc7b1b9782b902bafad2702327f7c2d3cd972e6"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.02501721785012473,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:f098afcf7d67116b5825d8c8a67f24a589bb42c1774dffc2e67f4c3abc60184b",
+        "samples": [
+         {
+          "attempt": "KXBZM-a16",
+          "before": [
+           "sha256:be5f24d4b0c3a9adc069ef335d78099596badf925093ff560a788d1c5ce9488e"
+          ],
+          "after": [
+           "sha256:92550354411681c5658a05f5537b6c2b964cc35ca42392eb60492d3703774c07"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a2",
+          "before": [
+           "sha256:2aa4594d4940f48845f24b40fdafcbe0344a3450e926b416049de610ae9bb1f8"
+          ],
+          "after": [
+           "sha256:8d13a2d2efcda823a328f71b5c20eef69b8b997440e04b6d2b1aeef94934468d"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a4",
+          "before": [
+           "sha256:2126c9666202bd63df080fcd9508c9a959cbcd86fd218a729c9ad98872c25dee"
+          ],
+          "after": [
+           "sha256:8870a048fe7586a7c467f433233a93f756c8b216eff45f1c9e12e4df1841bd87"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a5",
+          "before": [
+           "sha256:8870a048fe7586a7c467f433233a93f756c8b216eff45f1c9e12e4df1841bd87"
+          ],
+          "after": [
+           "sha256:20e194166f1c3951129e15e95a3de76c2f2b91aefea8d7af04d8b9fef0aab9bc"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "uptake",
+        "state": "measured",
+        "change": 7.033982038121174e-05,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:834d01c859f25326fa783841561d9dcd92a5a50a2228f9b6e1ecf7b28504bf78",
+        "samples": [
+         {
+          "attempt": "KXBZM-a16",
+          "before": [
+           "sha256:e8a8a3296771e012ee3953d915c73b0078845a3300bd351c08316db3bf6e1386"
+          ],
+          "after": [
+           "sha256:19e4b73b81144637c23f889814cf6228388d14b5159587bcca2c6c817cef659c"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a2",
+          "before": [
+           "sha256:708f74a37f4239840156fdb8403669fd5e0edb19a12508c291cd912559425a31"
+          ],
+          "after": [
+           "sha256:6dab35ad928b6184b80ca474e8c4f1675ab6025bc3da8b1d7a4794fcf7ef25bb"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a4",
+          "before": [
+           "sha256:95e9bfd99cd2d56cbbb713abbecc63f9f0b03e67800dc51342e28149bb489399"
+          ],
+          "after": [
+           "sha256:454b70729e9c918004f1fb44af02af501cfff7720ee4b7ab571d0f85034cb2e9"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a5",
+          "before": [
+           "sha256:454b70729e9c918004f1fb44af02af501cfff7720ee4b7ab571d0f85034cb2e9"
+          ],
+          "after": [
+           "sha256:d8c48d5d3d8a11d0450ba9d572493449a0b49b04dd1c41721d9f1c1e9d517e7b"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.023261118800651945,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:a9c52a970c7bf27c3363c0d4fa58fd42b82e722488fe216a6678832268e92ddd",
+        "samples": [
+         {
+          "attempt": "KXBZM-a16",
+          "before": [
+           "sha256:c1ae27b897a4f3a446a56ffd85fc59c020236ee5fb48709776452b0af33852ae"
+          ],
+          "after": [
+           "sha256:8019723a7eb0d05f0b7b6c1f424c374c4a7e0c9da12dcba7f1ecf6fe51b03443"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a2",
+          "before": [
+           "sha256:05ef82f50ac7f16bbc9a5186458953ddd0034b3d214503124ec6c9e08f8bbb8d"
+          ],
+          "after": [
+           "sha256:ae12064b391c693bbbb17d40b7f6d120ce1d7253e3b4824f18f297156daa8a20"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a4",
+          "before": [
+           "sha256:e94ad1e1dadfeff7ee7dc0cda18687361d6d60c1887519dc9bf0b6085d65862f"
+          ],
+          "after": [
+           "sha256:4ff74da07eb7379188747ee1b5d6a76a910baa022adcf751301a20c55be974ee"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a5",
+          "before": [
+           "sha256:4ff74da07eb7379188747ee1b5d6a76a910baa022adcf751301a20c55be974ee"
+          ],
+          "after": [
+           "sha256:429e26311da8afc70e251971d65119db812d0f6a8356cc3c38abadb66ccaac5c"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "novelty",
+        "state": "measured",
+        "change": -0.03807275734843442,
+        "estimator": "receipt-calibrated",
+        "count": 3,
+        "samples_digest": "sha256:856634883f12d1f922a620aa6524ee60b96e5c63207d81412aecd07318683408",
+        "samples": [
+         {
+          "attempt": "KXBZM-a1",
+          "before": [
+           "sha256:25b0dfb1dec219ae0f1e7fb2fa9b02944417a045555e73a0b97b5a38a72b15e5"
+          ],
+          "after": [
+           "sha256:c115c4b06e74e1564cf95f3fae171c5304efea4c5bbad1f0ca1da647dd71df7b"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a14",
+          "before": [
+           "sha256:959ba5cbd7ccb79db8bcce0aa9e45caf104fbf3602f885646985408e25ee4c12"
+          ],
+          "after": [
+           "sha256:ea175721066c34ba131c0ae95fac5c43579fd374bc646caac9a27ce60e784879"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a19",
+          "before": [
+           "sha256:f6ea01d717e31558bd8db5be90a25aff19e9640589cf671d5f0323ca9da98e79"
+          ],
+          "after": [
+           "sha256:e8a3379f8263bae327853991d84ffb2008ae43ec685543c58b5a74866178e52d"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "coherence",
+        "state": "measured",
+        "change": -0.05414973361898297,
+        "estimator": "receipt-calibrated",
+        "count": 3,
+        "samples_digest": "sha256:5f2d1bc1642a6cfdb65a1b6d10f97d4b2f24039024b3b1f28d298d4e65b410ea",
+        "samples": [
+         {
+          "attempt": "KXBZM-a1",
+          "before": [
+           "sha256:8523cef333bb165c438ec537f842bba1dad9d4070cdbab7196c4c5accbd64780"
+          ],
+          "after": [
+           "sha256:2aa4594d4940f48845f24b40fdafcbe0344a3450e926b416049de610ae9bb1f8"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a14",
+          "before": [
+           "sha256:b449c2248aad9b0292349889c2480c35ca82d3398c987c9931f7a3f83dcc1026"
+          ],
+          "after": [
+           "sha256:28cbfc8aa516c3151c35cdcea04b6d00724de766d57a686dc2e2a0b89db9c760"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a19",
+          "before": [
+           "sha256:80b9ed6b4b2cc04e880475d7cf675b3b7bef261b4f4bc1aea6a5d3322b3127f6"
+          ],
+          "after": [
+           "sha256:c202c27afae7131d75496bedbfc0a33fc18295f9ed511138dee254d1f72a5860"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "uptake",
+        "state": "measured",
+        "change": -0.07389476293285713,
+        "estimator": "receipt-calibrated",
+        "count": 3,
+        "samples_digest": "sha256:ee19f031a0680cfb95e146185884d84d7970df3e4f7d06b8b1f3902b955c8ea4",
+        "samples": [
+         {
+          "attempt": "KXBZM-a1",
+          "before": [
+           "sha256:ddac9c3d9ec7d7230bf5af6c16dfc8c5321ddea79483992c74664b17e7a64532"
+          ],
+          "after": [
+           "sha256:708f74a37f4239840156fdb8403669fd5e0edb19a12508c291cd912559425a31"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a14",
+          "before": [
+           "sha256:44ef74d3813e418ab9f3407be2823808122fd5377ff4bad887047af590ca2a8f"
+          ],
+          "after": [
+           "sha256:9eecbd63174805b91a79c153225f29cafabe81b9395202780a5a3e25f5c7209c"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a19",
+          "before": [
+           "sha256:4fca666cd3a83a1ab06e2f229c71cc8eb316cbd6c1d8870952dbdaacc729ff72"
+          ],
+          "after": [
+           "sha256:9fae7a446c4811fd2a9c5cc7ebd71cdec1df486b32d41767ae122cfad905c833"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "closure",
+        "state": "measured",
+        "change": -0.0657804660152078,
+        "estimator": "receipt-calibrated",
+        "count": 3,
+        "samples_digest": "sha256:b15ebd160a566e689e564e59cdf319cbd2ce2ed28cb9febf299b267e36aceb2d",
+        "samples": [
+         {
+          "attempt": "KXBZM-a1",
+          "before": [
+           "sha256:70fcf5e6d065bb05b43aaff93f29e163a30f9c8119c6a47431f28921d34bb7fb"
+          ],
+          "after": [
+           "sha256:05ef82f50ac7f16bbc9a5186458953ddd0034b3d214503124ec6c9e08f8bbb8d"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a14",
+          "before": [
+           "sha256:3ec4a1c8d395f71f87760716c2b6c6f5ac2d87c7acb03b81839fcb5c6323a8db"
+          ],
+          "after": [
+           "sha256:733fa8ae0e56c4d235c889cba3522f85656c26105124a458b09578e208ec791a"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a19",
+          "before": [
+           "sha256:a82685ca6a211580356ea4a23042cd4a45f8e72956ca5d890b3dfcf53c584d11"
+          ],
+          "after": [
+           "sha256:02eba81199aad7da4d3b5cf46bae6b7e120c6e2a078965689cd9de6da6b81d0a"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "novelty",
+        "state": "measured",
+        "change": 0.01825543435179167,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:437f2bae8c302322177f546298c90be5c0c2015a03a6d2ccd2ef8f393b19181b",
+        "samples": [
+         {
+          "attempt": "KXBZM-a12",
+          "before": [
+           "sha256:9f4b771ba0291181835182bc83e16f76b956aa672118a9b8d3c3f2c8448dce87"
+          ],
+          "after": [
+           "sha256:04e702640ceace5a9e0591bcc222cfbc5e9357faef525038d87ed0f1e47921a9"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a13",
+          "before": [
+           "sha256:04e702640ceace5a9e0591bcc222cfbc5e9357faef525038d87ed0f1e47921a9"
+          ],
+          "after": [
+           "sha256:959ba5cbd7ccb79db8bcce0aa9e45caf104fbf3602f885646985408e25ee4c12"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a15",
+          "before": [
+           "sha256:ea175721066c34ba131c0ae95fac5c43579fd374bc646caac9a27ce60e784879"
+          ],
+          "after": [
+           "sha256:070320bcc6871846dcbc35d8367d2054774bddf7acab253004e169689c923eca"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a6",
+          "before": [
+           "sha256:d85a10c6d892e343febae49d7fc7b1b9782b902bafad2702327f7c2d3cd972e6"
+          ],
+          "after": [
+           "sha256:076d5b35b2c7ca91a04b31ba63ff41b20417ed8feccd8cf85ae301e13c453d9b"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a8",
+          "before": [
+           "sha256:92612c00dc6a7743e59f121edc880014ca4d79710c4adce7d78ec73fb40a68fe"
+          ],
+          "after": [
+           "sha256:f5a5ba29e6401a2c2f2af7bc03a1a0d857138c95fe0a928438709a6d11174a7e"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.0032894705486273823,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:4058a871bcf2bb3fa75f7bdad9bf08793078eb0e298544abbb4f655875918ad9",
+        "samples": [
+         {
+          "attempt": "KXBZM-a12",
+          "before": [
+           "sha256:0efc5e21f7db49e655fa45833c76f09ec94d18791c97c8706d1fccc5ef3e6116"
+          ],
+          "after": [
+           "sha256:b1d6fda5661e51b28b42a7ebada427f696120ebc2871d9aeceeb43e6c9e88810"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a13",
+          "before": [
+           "sha256:b1d6fda5661e51b28b42a7ebada427f696120ebc2871d9aeceeb43e6c9e88810"
+          ],
+          "after": [
+           "sha256:b449c2248aad9b0292349889c2480c35ca82d3398c987c9931f7a3f83dcc1026"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a15",
+          "before": [
+           "sha256:28cbfc8aa516c3151c35cdcea04b6d00724de766d57a686dc2e2a0b89db9c760"
+          ],
+          "after": [
+           "sha256:be5f24d4b0c3a9adc069ef335d78099596badf925093ff560a788d1c5ce9488e"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a6",
+          "before": [
+           "sha256:20e194166f1c3951129e15e95a3de76c2f2b91aefea8d7af04d8b9fef0aab9bc"
+          ],
+          "after": [
+           "sha256:5f8f16490aa8463e962c740e3ff59fe51a48b1dc1071421deadb0c64c96f4bfc"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a8",
+          "before": [
+           "sha256:2663dbdbe0d0ecc2e3f1c957c4d06acd3d43ed53d9e49a8c9cb9dce63c7ea8d1"
+          ],
+          "after": [
+           "sha256:493033ad490dc66c9f42a15b08e9a5464c8666d77065cb7573d6ce7ef1451b17"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "uptake",
+        "state": "measured",
+        "change": 0.03475293954030212,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:f52c65b9d6dce66145ace770c3d7f87cc78e87f7fbdcf9e06ea9722e9bc584f4",
+        "samples": [
+         {
+          "attempt": "KXBZM-a12",
+          "before": [
+           "sha256:3a81371af801c61fe7cb50f8e3eaca793a7cf6e01d59696381aa029ec15730a8"
+          ],
+          "after": [
+           "sha256:b25a4af967ee214b93c40904458b21ee164dd5545ee36e8a06cc89c58c4207a3"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a13",
+          "before": [
+           "sha256:b25a4af967ee214b93c40904458b21ee164dd5545ee36e8a06cc89c58c4207a3"
+          ],
+          "after": [
+           "sha256:44ef74d3813e418ab9f3407be2823808122fd5377ff4bad887047af590ca2a8f"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a15",
+          "before": [
+           "sha256:9eecbd63174805b91a79c153225f29cafabe81b9395202780a5a3e25f5c7209c"
+          ],
+          "after": [
+           "sha256:e8a8a3296771e012ee3953d915c73b0078845a3300bd351c08316db3bf6e1386"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a6",
+          "before": [
+           "sha256:d8c48d5d3d8a11d0450ba9d572493449a0b49b04dd1c41721d9f1c1e9d517e7b"
+          ],
+          "after": [
+           "sha256:bb6ff571d6edeadfe2e2d1c24627250be8aac7ec1a94b659675a5e72796c9f2e"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a8",
+          "before": [
+           "sha256:2e5ba0b848a4d747b43896de34303faffbd1dbd216aa9f4ea4177e5b7ef4e5dc"
+          ],
+          "after": [
+           "sha256:938132dfba952845de30919d828bc0caa1b93a1d3f2ce1e179d4f7c4d6fa2dec"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.004497465712149717,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:947753be8e60c3da708078c24dd72a49f912ee8a2cd3db4bed5a2c6c8bc8868c",
+        "samples": [
+         {
+          "attempt": "KXBZM-a12",
+          "before": [
+           "sha256:8c416f192dd87a715e74519e6e29b2500524fae8324efdc73f6267bd37c38b01"
+          ],
+          "after": [
+           "sha256:86a449f672a524a83d5b9aa1bde26ddf46610c385bb56b3b751f5681d27e485a"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a13",
+          "before": [
+           "sha256:86a449f672a524a83d5b9aa1bde26ddf46610c385bb56b3b751f5681d27e485a"
+          ],
+          "after": [
+           "sha256:3ec4a1c8d395f71f87760716c2b6c6f5ac2d87c7acb03b81839fcb5c6323a8db"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a15",
+          "before": [
+           "sha256:733fa8ae0e56c4d235c889cba3522f85656c26105124a458b09578e208ec791a"
+          ],
+          "after": [
+           "sha256:c1ae27b897a4f3a446a56ffd85fc59c020236ee5fb48709776452b0af33852ae"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a6",
+          "before": [
+           "sha256:429e26311da8afc70e251971d65119db812d0f6a8356cc3c38abadb66ccaac5c"
+          ],
+          "after": [
+           "sha256:b41fd5e47bd2ff685d6315ad368201cd64a43e9a01f9ffa6d5561a05f0f2a4f6"
+          ]
+         },
+         {
+          "attempt": "KXBZM-a8",
+          "before": [
+           "sha256:28115b7fdcd562b67d5d9464309c7e6eac43e70f1ed19ce2a0d58097617d8565"
+          ],
+          "after": [
+           "sha256:0bef62030c7e726933829339398abd7a63ecd1d6eb005413e00e9078bc9084f7"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "revive_stale",
+        "need": "novelty",
+        "state": "measured",
+        "change": -0.11022137247388009,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:e536fe7e525d4fea8a24209508660d15740d2b33ac0b68032c20fa08913bb531",
+        "samples": [
+         {
+          "attempt": "KXBZM-a17",
+          "before": [
+           "sha256:a8834e664ca14732bbb89a9d65ae4f1977b37be115ab51abb69874264e3cd6f3"
+          ],
+          "after": [
+           "sha256:d76fbcb9b396a629ab41a5d82e08915a55cbb32ee3a2cdddc054b016b602eeb6"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "revive_stale",
+        "need": "coherence",
+        "state": "measured",
+        "change": -0.057267692423497274,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:409d16c788b0c307019a245ecc9e8f871293d2b72f3034837bc9f8efc22c5a23",
+        "samples": [
+         {
+          "attempt": "KXBZM-a17",
+          "before": [
+           "sha256:92550354411681c5658a05f5537b6c2b964cc35ca42392eb60492d3703774c07"
+          ],
+          "after": [
+           "sha256:f4b273464496b5bffca9f11a07d35ecffee47be6cf687acb7bb271caf9e1f6b3"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "revive_stale",
+        "need": "uptake",
+        "state": "measured",
+        "change": -0.19189893142057923,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:5b7962eafe9214d175630e960e03a89fdfd723872b495b3cd6a00056b204c463",
+        "samples": [
+         {
+          "attempt": "KXBZM-a17",
+          "before": [
+           "sha256:19e4b73b81144637c23f889814cf6228388d14b5159587bcca2c6c817cef659c"
+          ],
+          "after": [
+           "sha256:e26b2a59a282d870a6dbc427e7356d3cecc6087e7a1e437052f66d5c798f8421"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "revive_stale",
+        "need": "closure",
+        "state": "measured",
+        "change": -0.07939163978451313,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:58c2673bfcb932f371977ac24c0ab5c89d1b781c1da3e55e44304c179e9945b7",
+        "samples": [
+         {
+          "attempt": "KXBZM-a17",
+          "before": [
+           "sha256:8019723a7eb0d05f0b7b6c1f424c374c4a7e0c9da12dcba7f1ecf6fe51b03443"
+          ],
+          "after": [
+           "sha256:35e9099c150754975e35ef6c7e1d7bfb87bae12ea16b42a5e88a57dd27ba430b"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "novelty",
+        "state": "measured",
+        "change": 0.014508882753698882,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:2800d5a6a1eca78f9cb007bdb8ec4518281e1db92dea90eea0c0af0787b66cc3",
+        "samples": [
+         {
+          "attempt": "KXBZM-a3",
+          "before": [
+           "sha256:8ec4adb5bfdda13fa6cdf94e6ba992c7b597d70a1111f2466ddfa06e9c81b228"
+          ],
+          "after": [
+           "sha256:e34f76c6fbedca04befd718570c4ee641532d6a2f15ab7c2ee3b627780551cee"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.06307920019593583,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:7af69ef5530d07c1a93b2eae1c111d7c17b762feca7d565c0047d5a0c269732a",
+        "samples": [
+         {
+          "attempt": "KXBZM-a3",
+          "before": [
+           "sha256:8d13a2d2efcda823a328f71b5c20eef69b8b997440e04b6d2b1aeef94934468d"
+          ],
+          "after": [
+           "sha256:2126c9666202bd63df080fcd9508c9a959cbcd86fd218a729c9ad98872c25dee"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "uptake",
+        "state": "measured",
+        "change": 0.09065793,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:a05063dd327ea9df5a384e29c3c09074bb047664bf91fb870169ac996544cdb7",
+        "samples": [
+         {
+          "attempt": "KXBZM-a3",
+          "before": [
+           "sha256:6dab35ad928b6184b80ca474e8c4f1675ab6025bc3da8b1d7a4794fcf7ef25bb"
+          ],
+          "after": [
+           "sha256:95e9bfd99cd2d56cbbb713abbecc63f9f0b03e67800dc51342e28149bb489399"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.021867004999999995,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:d58ee83246de539b37724bc984e30424697571c715f590303f2b967208ef8814",
+        "samples": [
+         {
+          "attempt": "KXBZM-a3",
+          "before": [
+           "sha256:ae12064b391c693bbbb17d40b7f6d120ce1d7253e3b4824f18f297156daa8a20"
+          ],
+          "after": [
+           "sha256:e94ad1e1dadfeff7ee7dc0cda18687361d6d60c1887519dc9bf0b6085d65862f"
+          ]
+         }
+        ]
+       }
+      ],
+      "samples": [
+       {
+        "attempt": "KXBZM-a7",
+        "before": [
+         "sha256:076d5b35b2c7ca91a04b31ba63ff41b20417ed8feccd8cf85ae301e13c453d9b"
+        ],
+        "after": [
+         "sha256:92612c00dc6a7743e59f121edc880014ca4d79710c4adce7d78ec73fb40a68fe"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": -0.05293662277334765,
+        "expected": -0.15,
+        "residual": 0.09706337722665234
+       },
+       {
+        "attempt": "KXBZM-a9",
+        "before": [
+         "sha256:f5a5ba29e6401a2c2f2af7bc03a1a0d857138c95fe0a928438709a6d11174a7e"
+        ],
+        "after": [
+         "sha256:784bdfa543b79b4cbcc8059681db322683653be8b19a650f385078afe28d8963"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": -0.012204257699679255,
+        "expected": -0.05293662277334765,
+        "residual": 0.0407323650736684
+       },
+       {
+        "attempt": "KXBZM-a10",
+        "before": [
+         "sha256:784bdfa543b79b4cbcc8059681db322683653be8b19a650f385078afe28d8963"
+        ],
+        "after": [
+         "sha256:a9540468db2e0f1a2b25c1e50b168fa0e048c73c93d4e27107987fee0c3c3dce"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": 0.0766351570830115,
+        "expected": -0.032570440236513454,
+        "residual": 0.10920559731952495
+       },
+       {
+        "attempt": "KXBZM-a11",
+        "before": [
+         "sha256:a9540468db2e0f1a2b25c1e50b168fa0e048c73c93d4e27107987fee0c3c3dce"
+        ],
+        "after": [
+         "sha256:9f4b771ba0291181835182bc83e16f76b956aa672118a9b8d3c3f2c8448dce87"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": -0.013352611545380588,
+        "expected": 0.0038314255366615306,
+        "residual": -0.01718403708204212
+       },
+       {
+        "attempt": "KXBZM-a18",
+        "before": [
+         "sha256:d76fbcb9b396a629ab41a5d82e08915a55cbb32ee3a2cdddc054b016b602eeb6"
+        ],
+        "after": [
+         "sha256:f6ea01d717e31558bd8db5be90a25aff19e9640589cf671d5f0323ca9da98e79"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": 0.06612017349650207,
+        "expected": -0.0004645837338489991,
+        "residual": 0.06658475723035107
+       },
+       {
+        "attempt": "KXBZM-a7",
+        "before": [
+         "sha256:5f8f16490aa8463e962c740e3ff59fe51a48b1dc1071421deadb0c64c96f4bfc"
+        ],
+        "after": [
+         "sha256:2663dbdbe0d0ecc2e3f1c957c4d06acd3d43ed53d9e49a8c9cb9dce63c7ea8d1"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": -0.10121222347802511,
+        "expected": -0.05,
+        "residual": -0.05121222347802511
+       },
+       {
+        "attempt": "KXBZM-a9",
+        "before": [
+         "sha256:493033ad490dc66c9f42a15b08e9a5464c8666d77065cb7573d6ce7ef1451b17"
+        ],
+        "after": [
+         "sha256:ad919fbc9cd547fe78183b2b82b72b1a44e5b26d3b1ce7dd4d2c96b2011be607"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": 0.05917957744604363,
+        "expected": -0.10121222347802511,
+        "residual": 0.16039180092406874
+       },
+       {
+        "attempt": "KXBZM-a10",
+        "before": [
+         "sha256:ad919fbc9cd547fe78183b2b82b72b1a44e5b26d3b1ce7dd4d2c96b2011be607"
+        ],
+        "after": [
+         "sha256:64d87fc97dfff69e2c42b7b78456c2c917186384f42cbeb30fb9657da3d43b11"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": 0.012079904847596912,
+        "expected": -0.02101632301599074,
+        "residual": 0.03309622786358765
+       },
+       {
+        "attempt": "KXBZM-a11",
+        "before": [
+         "sha256:64d87fc97dfff69e2c42b7b78456c2c917186384f42cbeb30fb9657da3d43b11"
+        ],
+        "after": [
+         "sha256:0efc5e21f7db49e655fa45833c76f09ec94d18791c97c8706d1fccc5ef3e6116"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": -0.02392302752358172,
+        "expected": -0.009984247061461522,
+        "residual": -0.013938780462120198
+       },
+       {
+        "attempt": "KXBZM-a18",
+        "before": [
+         "sha256:f4b273464496b5bffca9f11a07d35ecffee47be6cf687acb7bb271caf9e1f6b3"
+        ],
+        "after": [
+         "sha256:80b9ed6b4b2cc04e880475d7cf675b3b7bef261b4f4bc1aea6a5d3322b3127f6"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": 0.1484027588631306,
+        "expected": -0.013468942176991572,
+        "residual": 0.16187170104012216
+       },
+       {
+        "attempt": "KXBZM-a7",
+        "before": [
+         "sha256:bb6ff571d6edeadfe2e2d1c24627250be8aac7ec1a94b659675a5e72796c9f2e"
+        ],
+        "after": [
+         "sha256:2e5ba0b848a4d747b43896de34303faffbd1dbd216aa9f4ea4177e5b7ef4e5dc"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": -0.05234863590176109,
+        "expected": -0.05,
+        "residual": -0.002348635901761084
+       },
+       {
+        "attempt": "KXBZM-a9",
+        "before": [
+         "sha256:938132dfba952845de30919d828bc0caa1b93a1d3f2ce1e179d4f7c4d6fa2dec"
+        ],
+        "after": [
+         "sha256:5da32810cbbfa321744fdff950e71abe6af3a4895a71eff1cc861322c13810df"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": 0.03434822114921088,
+        "expected": -0.05234863590176109,
+        "residual": 0.08669685705097196
+       },
+       {
+        "attempt": "KXBZM-a10",
+        "before": [
+         "sha256:5da32810cbbfa321744fdff950e71abe6af3a4895a71eff1cc861322c13810df"
+        ],
+        "after": [
+         "sha256:3cd0120240fa2f3a6605d0370e3dc006bd3fb7d0573d35c6562f6f8114b8dc45"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": 0.09202950460834636,
+        "expected": -0.009000207376275104,
+        "residual": 0.10102971198462146
+       },
+       {
+        "attempt": "KXBZM-a11",
+        "before": [
+         "sha256:3cd0120240fa2f3a6605d0370e3dc006bd3fb7d0573d35c6562f6f8114b8dc45"
+        ],
+        "after": [
+         "sha256:3a81371af801c61fe7cb50f8e3eaca793a7cf6e01d59696381aa029ec15730a8"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": -0.02035733413459828,
+        "expected": 0.024676363285265384,
+        "residual": -0.04503369741986367
+       },
+       {
+        "attempt": "KXBZM-a18",
+        "before": [
+         "sha256:e26b2a59a282d870a6dbc427e7356d3cecc6087e7a1e437052f66d5c798f8421"
+        ],
+        "after": [
+         "sha256:4fca666cd3a83a1ab06e2f229c71cc8eb316cbd6c1d8870952dbdaacc729ff72"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": 0.1252430843775345,
+        "expected": 0.013417938930299467,
+        "residual": 0.11182514544723504
+       },
+       {
+        "attempt": "KXBZM-a7",
+        "before": [
+         "sha256:b41fd5e47bd2ff685d6315ad368201cd64a43e9a01f9ffa6d5561a05f0f2a4f6"
+        ],
+        "after": [
+         "sha256:28115b7fdcd562b67d5d9464309c7e6eac43e70f1ed19ce2a0d58097617d8565"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": 0.04076719245157501,
+        "expected": -0.1,
+        "residual": 0.140767192451575
+       },
+       {
+        "attempt": "KXBZM-a9",
+        "before": [
+         "sha256:0bef62030c7e726933829339398abd7a63ecd1d6eb005413e00e9078bc9084f7"
+        ],
+        "after": [
+         "sha256:d481dd79a8f556c0fb4dca433e033b7e69736d897312aa0edde5b3ab85ee7eef"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": -0.021982435786882415,
+        "expected": 0.04076719245157501,
+        "residual": -0.06274962823845742
+       },
+       {
+        "attempt": "KXBZM-a10",
+        "before": [
+         "sha256:d481dd79a8f556c0fb4dca433e033b7e69736d897312aa0edde5b3ab85ee7eef"
+        ],
+        "after": [
+         "sha256:f459fa806340663adeab2e28f5cca4cb5d265da9329540fd144bfc9ebcac059c"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": 0.08270883207372914,
+        "expected": 0.009392378332346296,
+        "residual": 0.07331645374138285
+       },
+       {
+        "attempt": "KXBZM-a11",
+        "before": [
+         "sha256:f459fa806340663adeab2e28f5cca4cb5d265da9329540fd144bfc9ebcac059c"
+        ],
+        "after": [
+         "sha256:8c416f192dd87a715e74519e6e29b2500524fae8324efdc73f6267bd37c38b01"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": 0.025545929472320927,
+        "expected": 0.033831196246140574,
+        "residual": -0.008285266773819647
+       },
+       {
+        "attempt": "KXBZM-a18",
+        "before": [
+         "sha256:35e9099c150754975e35ef6c7e1d7bfb87bae12ea16b42a5e88a57dd27ba430b"
+        ],
+        "after": [
+         "sha256:a82685ca6a211580356ea4a23042cd4a45f8e72956ca5d890b3dfcf53c584d11"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": -0.013630236618665248,
+        "expected": 0.031759879552685666,
+        "residual": -0.045390116171350914
+       },
+       {
+        "attempt": "KXBZM-a2",
+        "before": [
+         "sha256:c115c4b06e74e1564cf95f3fae171c5304efea4c5bbad1f0ca1da647dd71df7b"
+        ],
+        "after": [
+         "sha256:8ec4adb5bfdda13fa6cdf94e6ba992c7b597d70a1111f2466ddfa06e9c81b228"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": -0.0034452692937265716,
+        "expected": -0.1,
+        "residual": 0.09655473070627343
+       },
+       {
+        "attempt": "KXBZM-a4",
+        "before": [
+         "sha256:e34f76c6fbedca04befd718570c4ee641532d6a2f15ab7c2ee3b627780551cee"
+        ],
+        "after": [
+         "sha256:75835c16ece470931bde2235e5d421da07ab0ea9bffd01f2d8f5a85f099d2cbd"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": -0.07865137456394211,
+        "expected": -0.0034452692937265716,
+        "residual": -0.07520610527021554
+       },
+       {
+        "attempt": "KXBZM-a5",
+        "before": [
+         "sha256:75835c16ece470931bde2235e5d421da07ab0ea9bffd01f2d8f5a85f099d2cbd"
+        ],
+        "after": [
+         "sha256:d85a10c6d892e343febae49d7fc7b1b9782b902bafad2702327f7c2d3cd972e6"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": 0.007657303699913243,
+        "expected": -0.04104832192883434,
+        "residual": 0.048705625628747584
+       },
+       {
+        "attempt": "KXBZM-a16",
+        "before": [
+         "sha256:070320bcc6871846dcbc35d8367d2054774bddf7acab253004e169689c923eca"
+        ],
+        "after": [
+         "sha256:a8834e664ca14732bbb89a9d65ae4f1977b37be115ab51abb69874264e3cd6f3"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": -0.005852035632320174,
+        "expected": -0.02481311338591848,
+        "residual": 0.018961077753598305
+       },
+       {
+        "attempt": "KXBZM-a2",
+        "before": [
+         "sha256:2aa4594d4940f48845f24b40fdafcbe0344a3450e926b416049de610ae9bb1f8"
+        ],
+        "after": [
+         "sha256:8d13a2d2efcda823a328f71b5c20eef69b8b997440e04b6d2b1aeef94934468d"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": 0.11723822061875921,
+        "expected": -0.15,
+        "residual": 0.26723822061875924
+       },
+       {
+        "attempt": "KXBZM-a4",
+        "before": [
+         "sha256:2126c9666202bd63df080fcd9508c9a959cbcd86fd218a729c9ad98872c25dee"
+        ],
+        "after": [
+         "sha256:8870a048fe7586a7c467f433233a93f756c8b216eff45f1c9e12e4df1841bd87"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": -0.016352348319856325,
+        "expected": 0.11723822061875921,
+        "residual": -0.13359056893861554
+       },
+       {
+        "attempt": "KXBZM-a5",
+        "before": [
+         "sha256:8870a048fe7586a7c467f433233a93f756c8b216eff45f1c9e12e4df1841bd87"
+        ],
+        "after": [
+         "sha256:20e194166f1c3951129e15e95a3de76c2f2b91aefea8d7af04d8b9fef0aab9bc"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": -0.02337606986013563,
+        "expected": 0.050442936149451445,
+        "residual": -0.07381900600958707
+       },
+       {
+        "attempt": "KXBZM-a16",
+        "before": [
+         "sha256:be5f24d4b0c3a9adc069ef335d78099596badf925093ff560a788d1c5ce9488e"
+        ],
+        "after": [
+         "sha256:92550354411681c5658a05f5537b6c2b964cc35ca42392eb60492d3703774c07"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": 0.022559068961731654,
+        "expected": 0.02583660081292242,
+        "residual": -0.0032775318511907674
+       },
+       {
+        "attempt": "KXBZM-a2",
+        "before": [
+         "sha256:708f74a37f4239840156fdb8403669fd5e0edb19a12508c291cd912559425a31"
+        ],
+        "after": [
+         "sha256:6dab35ad928b6184b80ca474e8c4f1675ab6025bc3da8b1d7a4794fcf7ef25bb"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": -0.07214700000000007,
+        "expected": -0.1,
+        "residual": 0.027852999999999933
+       },
+       {
+        "attempt": "KXBZM-a4",
+        "before": [
+         "sha256:95e9bfd99cd2d56cbbb713abbecc63f9f0b03e67800dc51342e28149bb489399"
+        ],
+        "after": [
+         "sha256:454b70729e9c918004f1fb44af02af501cfff7720ee4b7ab571d0f85034cb2e9"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": -0.03597267080240241,
+        "expected": -0.07214700000000007,
+        "residual": 0.036174329197597666
+       },
+       {
+        "attempt": "KXBZM-a5",
+        "before": [
+         "sha256:454b70729e9c918004f1fb44af02af501cfff7720ee4b7ab571d0f85034cb2e9"
+        ],
+        "after": [
+         "sha256:d8c48d5d3d8a11d0450ba9d572493449a0b49b04dd1c41721d9f1c1e9d517e7b"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": 0.08026773075245641,
+        "expected": -0.05405983540120124,
+        "residual": 0.13432756615365765
+       },
+       {
+        "attempt": "KXBZM-a16",
+        "before": [
+         "sha256:e8a8a3296771e012ee3953d915c73b0078845a3300bd351c08316db3bf6e1386"
+        ],
+        "after": [
+         "sha256:19e4b73b81144637c23f889814cf6228388d14b5159587bcca2c6c817cef659c"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": 0.028133299331470907,
+        "expected": -0.009283980016648687,
+        "residual": 0.03741727934811959
+       },
+       {
+        "attempt": "KXBZM-a2",
+        "before": [
+         "sha256:05ef82f50ac7f16bbc9a5186458953ddd0034b3d214503124ec6c9e08f8bbb8d"
+        ],
+        "after": [
+         "sha256:ae12064b391c693bbbb17d40b7f6d120ce1d7253e3b4824f18f297156daa8a20"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": 0.03941349999999988,
+        "expected": -0.05,
+        "residual": 0.08941349999999988
+       },
+       {
+        "attempt": "KXBZM-a4",
+        "before": [
+         "sha256:e94ad1e1dadfeff7ee7dc0cda18687361d6d60c1887519dc9bf0b6085d65862f"
+        ],
+        "after": [
+         "sha256:4ff74da07eb7379188747ee1b5d6a76a910baa022adcf751301a20c55be974ee"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": -0.04288415149999997,
+        "expected": 0.03941349999999988,
+        "residual": -0.08229765149999985
+       },
+       {
+        "attempt": "KXBZM-a5",
+        "before": [
+         "sha256:4ff74da07eb7379188747ee1b5d6a76a910baa022adcf751301a20c55be974ee"
+        ],
+        "after": [
+         "sha256:429e26311da8afc70e251971d65119db812d0f6a8356cc3c38abadb66ccaac5c"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": 0.04264523981000001,
+        "expected": -0.001735325750000044,
+        "residual": 0.04438056556000006
+       },
+       {
+        "attempt": "KXBZM-a16",
+        "before": [
+         "sha256:c1ae27b897a4f3a446a56ffd85fc59c020236ee5fb48709776452b0af33852ae"
+        ],
+        "after": [
+         "sha256:8019723a7eb0d05f0b7b6c1f424c374c4a7e0c9da12dcba7f1ecf6fe51b03443"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": 0.053869886892607854,
+        "expected": 0.013058196103333308,
+        "residual": 0.040811690789274546
+       },
+       {
+        "attempt": "KXBZM-a1",
+        "before": [
+         "sha256:25b0dfb1dec219ae0f1e7fb2fa9b02944417a045555e73a0b97b5a38a72b15e5"
+        ],
+        "after": [
+         "sha256:c115c4b06e74e1564cf95f3fae171c5304efea4c5bbad1f0ca1da647dd71df7b"
+        ],
+        "action": "predict",
+        "need": "novelty",
+        "change": 0.04500000000000004,
+        "expected": -0.1,
+        "residual": 0.14500000000000005
+       },
+       {
+        "attempt": "KXBZM-a14",
+        "before": [
+         "sha256:959ba5cbd7ccb79db8bcce0aa9e45caf104fbf3602f885646985408e25ee4c12"
+        ],
+        "after": [
+         "sha256:ea175721066c34ba131c0ae95fac5c43579fd374bc646caac9a27ce60e784879"
+        ],
+        "action": "predict",
+        "need": "novelty",
+        "change": -0.07477832181243871,
+        "expected": 0.04500000000000004,
+        "residual": -0.11977832181243875
+       },
+       {
+        "attempt": "KXBZM-a19",
+        "before": [
+         "sha256:f6ea01d717e31558bd8db5be90a25aff19e9640589cf671d5f0323ca9da98e79"
+        ],
+        "after": [
+         "sha256:e8a3379f8263bae327853991d84ffb2008ae43ec685543c58b5a74866178e52d"
+        ],
+        "action": "predict",
+        "need": "novelty",
+        "change": -0.0844399502328646,
+        "expected": -0.014889160906219334,
+        "residual": -0.06955078932664527
+       },
+       {
+        "attempt": "KXBZM-a1",
+        "before": [
+         "sha256:8523cef333bb165c438ec537f842bba1dad9d4070cdbab7196c4c5accbd64780"
+        ],
+        "after": [
+         "sha256:2aa4594d4940f48845f24b40fdafcbe0344a3450e926b416049de610ae9bb1f8"
+        ],
+        "action": "predict",
+        "need": "coherence",
+        "change": -0.10192176724877444,
+        "expected": -0.05,
+        "residual": -0.05192176724877444
+       },
+       {
+        "attempt": "KXBZM-a14",
+        "before": [
+         "sha256:b449c2248aad9b0292349889c2480c35ca82d3398c987c9931f7a3f83dcc1026"
+        ],
+        "after": [
+         "sha256:28cbfc8aa516c3151c35cdcea04b6d00724de766d57a686dc2e2a0b89db9c760"
+        ],
+        "action": "predict",
+        "need": "coherence",
+        "change": -0.01894627040278518,
+        "expected": -0.10192176724877444,
+        "residual": 0.08297549684598926
+       },
+       {
+        "attempt": "KXBZM-a19",
+        "before": [
+         "sha256:80b9ed6b4b2cc04e880475d7cf675b3b7bef261b4f4bc1aea6a5d3322b3127f6"
+        ],
+        "after": [
+         "sha256:c202c27afae7131d75496bedbfc0a33fc18295f9ed511138dee254d1f72a5860"
+        ],
+        "action": "predict",
+        "need": "coherence",
+        "change": -0.04158116320538929,
+        "expected": -0.06043401882577981,
+        "residual": 0.01885285562039052
+       },
+       {
+        "attempt": "KXBZM-a1",
+        "before": [
+         "sha256:ddac9c3d9ec7d7230bf5af6c16dfc8c5321ddea79483992c74664b17e7a64532"
+        ],
+        "after": [
+         "sha256:708f74a37f4239840156fdb8403669fd5e0edb19a12508c291cd912559425a31"
+        ],
+        "action": "predict",
+        "need": "uptake",
+        "change": 0.04500000000000004,
+        "expected": -0.15,
+        "residual": 0.19500000000000003
+       },
+       {
+        "attempt": "KXBZM-a14",
+        "before": [
+         "sha256:44ef74d3813e418ab9f3407be2823808122fd5377ff4bad887047af590ca2a8f"
+        ],
+        "after": [
+         "sha256:9eecbd63174805b91a79c153225f29cafabe81b9395202780a5a3e25f5c7209c"
+        ],
+        "action": "predict",
+        "need": "uptake",
+        "change": -0.1836284141527852,
+        "expected": 0.04500000000000004,
+        "residual": -0.22862841415278523
+       },
+       {
+        "attempt": "KXBZM-a19",
+        "before": [
+         "sha256:4fca666cd3a83a1ab06e2f229c71cc8eb316cbd6c1d8870952dbdaacc729ff72"
+        ],
+        "after": [
+         "sha256:9fae7a446c4811fd2a9c5cc7ebd71cdec1df486b32d41767ae122cfad905c833"
+        ],
+        "action": "predict",
+        "need": "uptake",
+        "change": -0.08305587464578623,
+        "expected": -0.06931420707639258,
+        "residual": -0.013741667569393656
+       },
+       {
+        "attempt": "KXBZM-a1",
+        "before": [
+         "sha256:70fcf5e6d065bb05b43aaff93f29e163a30f9c8119c6a47431f28921d34bb7fb"
+        ],
+        "after": [
+         "sha256:05ef82f50ac7f16bbc9a5186458953ddd0034b3d214503124ec6c9e08f8bbb8d"
+        ],
+        "action": "predict",
+        "need": "closure",
+        "change": -0.034999999999999976,
+        "expected": -0.05,
+        "residual": 0.015000000000000027
+       },
+       {
+        "attempt": "KXBZM-a14",
+        "before": [
+         "sha256:3ec4a1c8d395f71f87760716c2b6c6f5ac2d87c7acb03b81839fcb5c6323a8db"
+        ],
+        "after": [
+         "sha256:733fa8ae0e56c4d235c889cba3522f85656c26105124a458b09578e208ec791a"
+        ],
+        "action": "predict",
+        "need": "closure",
+        "change": -0.04629136302875858,
+        "expected": -0.034999999999999976,
+        "residual": -0.011291363028758605
+       },
+       {
+        "attempt": "KXBZM-a19",
+        "before": [
+         "sha256:a82685ca6a211580356ea4a23042cd4a45f8e72956ca5d890b3dfcf53c584d11"
+        ],
+        "after": [
+         "sha256:02eba81199aad7da4d3b5cf46bae6b7e120c6e2a078965689cd9de6da6b81d0a"
+        ],
+        "action": "predict",
+        "need": "closure",
+        "change": -0.11605003501686484,
+        "expected": -0.04064568151437928,
+        "residual": -0.07540435350248556
+       },
+       {
+        "attempt": "KXBZM-a6",
+        "before": [
+         "sha256:d85a10c6d892e343febae49d7fc7b1b9782b902bafad2702327f7c2d3cd972e6"
+        ],
+        "after": [
+         "sha256:076d5b35b2c7ca91a04b31ba63ff41b20417ed8feccd8cf85ae301e13c453d9b"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.04947797069639681,
+        "expected": -0.05,
+        "residual": 0.09947797069639681
+       },
+       {
+        "attempt": "KXBZM-a8",
+        "before": [
+         "sha256:92612c00dc6a7743e59f121edc880014ca4d79710c4adce7d78ec73fb40a68fe"
+        ],
+        "after": [
+         "sha256:f5a5ba29e6401a2c2f2af7bc03a1a0d857138c95fe0a928438709a6d11174a7e"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.01891507111476165,
+        "expected": 0.04947797069639681,
+        "residual": -0.03056289958163516
+       },
+       {
+        "attempt": "KXBZM-a12",
+        "before": [
+         "sha256:9f4b771ba0291181835182bc83e16f76b956aa672118a9b8d3c3f2c8448dce87"
+        ],
+        "after": [
+         "sha256:04e702640ceace5a9e0591bcc222cfbc5e9357faef525038d87ed0f1e47921a9"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.026038613372925568,
+        "expected": 0.03419652090557923,
+        "residual": -0.008157907532653663
+       },
+       {
+        "attempt": "KXBZM-a13",
+        "before": [
+         "sha256:04e702640ceace5a9e0591bcc222cfbc5e9357faef525038d87ed0f1e47921a9"
+        ],
+        "after": [
+         "sha256:959ba5cbd7ccb79db8bcce0aa9e45caf104fbf3602f885646985408e25ee4c12"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": -0.007428480311868935,
+        "expected": 0.031477218394694674,
+        "residual": -0.03890569870656361
+       },
+       {
+        "attempt": "KXBZM-a15",
+        "before": [
+         "sha256:ea175721066c34ba131c0ae95fac5c43579fd374bc646caac9a27ce60e784879"
+        ],
+        "after": [
+         "sha256:070320bcc6871846dcbc35d8367d2054774bddf7acab253004e169689c923eca"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.0042739968867432365,
+        "expected": 0.021750793718053774,
+        "residual": -0.017476796831310537
+       },
+       {
+        "attempt": "KXBZM-a6",
+        "before": [
+         "sha256:20e194166f1c3951129e15e95a3de76c2f2b91aefea8d7af04d8b9fef0aab9bc"
+        ],
+        "after": [
+         "sha256:5f8f16490aa8463e962c740e3ff59fe51a48b1dc1071421deadb0c64c96f4bfc"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": 0.029140600036224207,
+        "expected": -0.1,
+        "residual": 0.1291406000362242
+       },
+       {
+        "attempt": "KXBZM-a8",
+        "before": [
+         "sha256:2663dbdbe0d0ecc2e3f1c957c4d06acd3d43ed53d9e49a8c9cb9dce63c7ea8d1"
+        ],
+        "after": [
+         "sha256:493033ad490dc66c9f42a15b08e9a5464c8666d77065cb7573d6ce7ef1451b17"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": -0.026844013830389313,
+        "expected": 0.029140600036224207,
+        "residual": -0.05598461386661352
+       },
+       {
+        "attempt": "KXBZM-a12",
+        "before": [
+         "sha256:0efc5e21f7db49e655fa45833c76f09ec94d18791c97c8706d1fccc5ef3e6116"
+        ],
+        "after": [
+         "sha256:b1d6fda5661e51b28b42a7ebada427f696120ebc2871d9aeceeb43e6c9e88810"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": -0.036270536662637354,
+        "expected": 0.001148293102917447,
+        "residual": -0.0374188297655548
+       },
+       {
+        "attempt": "KXBZM-a13",
+        "before": [
+         "sha256:b1d6fda5661e51b28b42a7ebada427f696120ebc2871d9aeceeb43e6c9e88810"
+        ],
+        "after": [
+         "sha256:b449c2248aad9b0292349889c2480c35ca82d3398c987c9931f7a3f83dcc1026"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": 0.08970453510753479,
+        "expected": -0.011324650152267487,
+        "residual": 0.10102918525980227
+       },
+       {
+        "attempt": "KXBZM-a15",
+        "before": [
+         "sha256:28cbfc8aa516c3151c35cdcea04b6d00724de766d57a686dc2e2a0b89db9c760"
+        ],
+        "after": [
+         "sha256:be5f24d4b0c3a9adc069ef335d78099596badf925093ff560a788d1c5ce9488e"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": -0.03928323190759542,
+        "expected": 0.013932646162683082,
+        "residual": -0.0532158780702785
+       },
+       {
+        "attempt": "KXBZM-a6",
+        "before": [
+         "sha256:d8c48d5d3d8a11d0450ba9d572493449a0b49b04dd1c41721d9f1c1e9d517e7b"
+        ],
+        "after": [
+         "sha256:bb6ff571d6edeadfe2e2d1c24627250be8aac7ec1a94b659675a5e72796c9f2e"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": -0.06711227883432769,
+        "expected": -0.1,
+        "residual": 0.03288772116567232
+       },
+       {
+        "attempt": "KXBZM-a8",
+        "before": [
+         "sha256:2e5ba0b848a4d747b43896de34303faffbd1dbd216aa9f4ea4177e5b7ef4e5dc"
+        ],
+        "after": [
+         "sha256:938132dfba952845de30919d828bc0caa1b93a1d3f2ce1e179d4f7c4d6fa2dec"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.08771443570934656,
+        "expected": -0.06711227883432769,
+        "residual": 0.15482671454367425
+       },
+       {
+        "attempt": "KXBZM-a12",
+        "before": [
+         "sha256:3a81371af801c61fe7cb50f8e3eaca793a7cf6e01d59696381aa029ec15730a8"
+        ],
+        "after": [
+         "sha256:b25a4af967ee214b93c40904458b21ee164dd5545ee36e8a06cc89c58c4207a3"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.05090481851620854,
+        "expected": 0.010301078437509437,
+        "residual": 0.0406037400786991
+       },
+       {
+        "attempt": "KXBZM-a13",
+        "before": [
+         "sha256:b25a4af967ee214b93c40904458b21ee164dd5545ee36e8a06cc89c58c4207a3"
+        ],
+        "after": [
+         "sha256:44ef74d3813e418ab9f3407be2823808122fd5377ff4bad887047af590ca2a8f"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.032265951386574176,
+        "expected": 0.02383565846374247,
+        "residual": 0.008430292922831706
+       },
+       {
+        "attempt": "KXBZM-a15",
+        "before": [
+         "sha256:9eecbd63174805b91a79c153225f29cafabe81b9395202780a5a3e25f5c7209c"
+        ],
+        "after": [
+         "sha256:e8a8a3296771e012ee3953d915c73b0078845a3300bd351c08316db3bf6e1386"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.069991770923709,
+        "expected": 0.025943231694450397,
+        "residual": 0.04404853922925861
+       },
+       {
+        "attempt": "KXBZM-a6",
+        "before": [
+         "sha256:429e26311da8afc70e251971d65119db812d0f6a8356cc3c38abadb66ccaac5c"
+        ],
+        "after": [
+         "sha256:b41fd5e47bd2ff685d6315ad368201cd64a43e9a01f9ffa6d5561a05f0f2a4f6"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": 0.11628648217424992,
+        "expected": -0.15,
+        "residual": 0.2662864821742499
+       },
+       {
+        "attempt": "KXBZM-a8",
+        "before": [
+         "sha256:28115b7fdcd562b67d5d9464309c7e6eac43e70f1ed19ce2a0d58097617d8565"
+        ],
+        "after": [
+         "sha256:0bef62030c7e726933829339398abd7a63ecd1d6eb005413e00e9078bc9084f7"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": 0.05071904105411851,
+        "expected": 0.11628648217424992,
+        "residual": -0.06556744112013141
+       },
+       {
+        "attempt": "KXBZM-a12",
+        "before": [
+         "sha256:8c416f192dd87a715e74519e6e29b2500524fae8324efdc73f6267bd37c38b01"
+        ],
+        "after": [
+         "sha256:86a449f672a524a83d5b9aa1bde26ddf46610c385bb56b3b751f5681d27e485a"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": -0.14113725294211776,
+        "expected": 0.08350276161418421,
+        "residual": -0.22464001455630198
+       },
+       {
+        "attempt": "KXBZM-a13",
+        "before": [
+         "sha256:86a449f672a524a83d5b9aa1bde26ddf46610c385bb56b3b751f5681d27e485a"
+        ],
+        "after": [
+         "sha256:3ec4a1c8d395f71f87760716c2b6c6f5ac2d87c7acb03b81839fcb5c6323a8db"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": 0.007155734331966257,
+        "expected": 0.008622756762083551,
+        "residual": -0.0014670224301172943
+       },
+       {
+        "attempt": "KXBZM-a15",
+        "before": [
+         "sha256:733fa8ae0e56c4d235c889cba3522f85656c26105124a458b09578e208ec791a"
+        ],
+        "after": [
+         "sha256:c1ae27b897a4f3a446a56ffd85fc59c020236ee5fb48709776452b0af33852ae"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": -0.01053667605746833,
+        "expected": 0.008256001154554228,
+        "residual": -0.01879267721202256
+       },
+       {
+        "attempt": "KXBZM-a17",
+        "before": [
+         "sha256:a8834e664ca14732bbb89a9d65ae4f1977b37be115ab51abb69874264e3cd6f3"
+        ],
+        "after": [
+         "sha256:d76fbcb9b396a629ab41a5d82e08915a55cbb32ee3a2cdddc054b016b602eeb6"
+        ],
+        "action": "revive_stale",
+        "need": "novelty",
+        "change": -0.11022137247388009,
+        "expected": -0.05,
+        "residual": -0.06022137247388008
+       },
+       {
+        "attempt": "KXBZM-a17",
+        "before": [
+         "sha256:92550354411681c5658a05f5537b6c2b964cc35ca42392eb60492d3703774c07"
+        ],
+        "after": [
+         "sha256:f4b273464496b5bffca9f11a07d35ecffee47be6cf687acb7bb271caf9e1f6b3"
+        ],
+        "action": "revive_stale",
+        "need": "coherence",
+        "change": -0.057267692423497274,
+        "expected": -0.1,
+        "residual": 0.04273230757650273
+       },
+       {
+        "attempt": "KXBZM-a17",
+        "before": [
+         "sha256:19e4b73b81144637c23f889814cf6228388d14b5159587bcca2c6c817cef659c"
+        ],
+        "after": [
+         "sha256:e26b2a59a282d870a6dbc427e7356d3cecc6087e7a1e437052f66d5c798f8421"
+        ],
+        "action": "revive_stale",
+        "need": "uptake",
+        "change": -0.19189893142057923,
+        "expected": -0.05,
+        "residual": -0.14189893142057924
+       },
+       {
+        "attempt": "KXBZM-a17",
+        "before": [
+         "sha256:8019723a7eb0d05f0b7b6c1f424c374c4a7e0c9da12dcba7f1ecf6fe51b03443"
+        ],
+        "after": [
+         "sha256:35e9099c150754975e35ef6c7e1d7bfb87bae12ea16b42a5e88a57dd27ba430b"
+        ],
+        "action": "revive_stale",
+        "need": "closure",
+        "change": -0.07939163978451313,
+        "expected": -0.15,
+        "residual": 0.07060836021548686
+       },
+       {
+        "attempt": "KXBZM-a3",
+        "before": [
+         "sha256:8ec4adb5bfdda13fa6cdf94e6ba992c7b597d70a1111f2466ddfa06e9c81b228"
+        ],
+        "after": [
+         "sha256:e34f76c6fbedca04befd718570c4ee641532d6a2f15ab7c2ee3b627780551cee"
+        ],
+        "action": "far_recall",
+        "need": "novelty",
+        "change": 0.014508882753698882,
+        "expected": -0.15,
+        "residual": 0.16450888275369888
+       },
+       {
+        "attempt": "KXBZM-a3",
+        "before": [
+         "sha256:8d13a2d2efcda823a328f71b5c20eef69b8b997440e04b6d2b1aeef94934468d"
+        ],
+        "after": [
+         "sha256:2126c9666202bd63df080fcd9508c9a959cbcd86fd218a729c9ad98872c25dee"
+        ],
+        "action": "far_recall",
+        "need": "coherence",
+        "change": 0.06307920019593583,
+        "expected": 0.05,
+        "residual": 0.013079200195935822
+       },
+       {
+        "attempt": "KXBZM-a3",
+        "before": [
+         "sha256:6dab35ad928b6184b80ca474e8c4f1675ab6025bc3da8b1d7a4794fcf7ef25bb"
+        ],
+        "after": [
+         "sha256:95e9bfd99cd2d56cbbb713abbecc63f9f0b03e67800dc51342e28149bb489399"
+        ],
+        "action": "far_recall",
+        "need": "uptake",
+        "change": 0.09065793,
+        "expected": -0.05,
+        "residual": 0.14065793
+       },
+       {
+        "attempt": "KXBZM-a3",
+        "before": [
+         "sha256:ae12064b391c693bbbb17d40b7f6d120ce1d7253e3b4824f18f297156daa8a20"
+        ],
+        "after": [
+         "sha256:e94ad1e1dadfeff7ee7dc0cda18687361d6d60c1887519dc9bf0b6085d65862f"
+        ],
+        "action": "far_recall",
+        "need": "closure",
+        "change": 0.021867004999999995,
+        "expected": -0.05,
+        "residual": 0.071867005
+       }
+      ],
+      "not_sampled": [],
+      "excluded": []
+     },
+     "inferences": 641936
+    }
+   },
+   "XVZJX": {
+    "agent": "XVZJX",
+    "core": "v2_native",
+    "explore_rate": 0.0,
+    "counts": {
+     "propose": 13,
+     "hold": 0,
+     "escalate": 6,
+     "blocked": 1,
+     "v2": 0,
+     "tie": 0,
+     "explore": 0,
+     "attempts": 19,
+     "uniform": 19
+    },
+    "attempts_by_kind": {
+     "develop_neglected": 5,
+     "connect_clusters": 5,
+     "predict": 1,
+     "objection": 6,
+     "revive_stale": 0,
+     "far_recall": 2
+    },
+    "samples": {
+     "develop_neglected": {
+      "novelty": 5,
+      "coherence": 5,
+      "uptake": 5,
+      "closure": 5
+     },
+     "connect_clusters": {
+      "novelty": 4,
+      "coherence": 4,
+      "uptake": 4,
+      "closure": 4
+     },
+     "predict": {
+      "novelty": 1,
+      "coherence": 1,
+      "uptake": 1,
+      "closure": 1
+     },
+     "objection": {
+      "novelty": 6,
+      "coherence": 6,
+      "uptake": 6,
+      "closure": 6
+     },
+     "far_recall": {
+      "novelty": 2,
+      "coherence": 2,
+      "uptake": 2,
+      "closure": 2
+     }
+    },
+    "raw": {
+     "protocol": "goalchainer-motivation-request-v1",
+     "operation": "status",
+     "stream": "XVZJX",
+     "snapshot": {
+      "protocol": "goalchainer-motivation-snapshot-v1",
+      "stream": "XVZJX",
+      "as_of": "2026-12-16T00:01:19+00:00",
+      "domain_digest": "sha256:fa2a869b8cd30ed21c7987496d94112af4069bfca851af790bf2851ac7e80b4d",
+      "history": {
+       "event_count": 171,
+       "digest": "172fd7df20f2d731e77db64c1f543f9b71501a1af24ed897affa225dd8b00767"
+      },
+      "reductions": [
+       {
+        "action": "develop_neglected",
+        "need": "novelty",
+        "low": -0.0018536490603674406,
+        "high": -0.0018536490603674406,
+        "predicted_level": {
+         "low": 0.5762549686117915,
+         "high": 0.5762549686117915
+        }
+       },
+       {
+        "action": "develop_neglected",
+        "need": "coherence",
+        "low": 0.020674696804262538,
+        "high": 0.020674696804262538,
+        "predicted_level": {
+         "low": 0.5831218147245352,
+         "high": 0.5831218147245352
+        }
+       },
+       {
+        "action": "develop_neglected",
+        "need": "uptake",
+        "low": 0.05016757113820542,
+        "high": 0.05016757113820542,
+        "predicted_level": {
+         "low": 0.5972191934185623,
+         "high": 0.5972191934185623
+        }
+       },
+       {
+        "action": "develop_neglected",
+        "need": "closure",
+        "low": -0.00016444937317931522,
+        "high": -0.00016444937317931522,
+        "predicted_level": {
+         "low": 0.5575773626196303,
+         "high": 0.5575773626196303
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "novelty",
+        "low": 0.013119233730620359,
+        "high": 0.013119233730620359,
+        "predicted_level": {
+         "low": 0.5602360014340971,
+         "high": 0.5602360014340971
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "coherence",
+        "low": 0.014018271861135436,
+        "high": 0.014018271861135436,
+        "predicted_level": {
+         "low": 0.5895518715484834,
+         "high": 0.5895518715484834
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "uptake",
+        "low": 0.013408740164008292,
+        "high": 0.013408740164008292,
+        "predicted_level": {
+         "low": 0.6283168618463806,
+         "high": 0.6283168618463806
+        }
+       },
+       {
+        "action": "connect_clusters",
+        "need": "closure",
+        "low": -0.024386079610357186,
+        "high": -0.024386079610357186,
+        "predicted_level": {
+         "low": 0.5831677157567416,
+         "high": 0.5831677157567416
+        }
+       },
+       {
+        "action": "predict",
+        "need": "novelty",
+        "low": -0.049139980033148394,
+        "high": -0.049139980033148394,
+        "predicted_level": {
+         "low": 0.6192917990043055,
+         "high": 0.6192917990043055
+        }
+       },
+       {
+        "action": "predict",
+        "need": "coherence",
+        "low": -0.07379992227404752,
+        "high": -0.07379992227404752,
+        "predicted_level": {
+         "low": 0.6598931740084734,
+         "high": 0.6598931740084734
+        }
+       },
+       {
+        "action": "predict",
+        "need": "uptake",
+        "low": -0.1494635302952441,
+        "high": -0.1494635302952441,
+        "predicted_level": {
+         "low": 0.7328101662640583,
+         "high": 0.7328101662640583
+        }
+       },
+       {
+        "action": "predict",
+        "need": "closure",
+        "low": -0.05495649973308112,
+        "high": -0.05495649973308112,
+        "predicted_level": {
+         "low": 0.6110823615078321,
+         "high": 0.6110823615078321
+        }
+       },
+       {
+        "action": "objection",
+        "need": "novelty",
+        "low": -0.0069438399439490095,
+        "high": -0.0069438399439490095,
+        "predicted_level": {
+         "low": 0.5813788374602532,
+         "high": 0.5813788374602532
+        }
+       },
+       {
+        "action": "objection",
+        "need": "coherence",
+        "low": -0.010386174073501533,
+        "high": -0.010386174073501533,
+        "predicted_level": {
+         "low": 0.6114604278440816,
+         "high": 0.6114604278440816
+        }
+       },
+       {
+        "action": "objection",
+        "need": "uptake",
+        "low": -0.015103590863025405,
+        "high": -0.015103590863025405,
+        "predicted_level": {
+         "low": 0.6497859655247096,
+         "high": 0.6497859655247096
+        }
+       },
+       {
+        "action": "objection",
+        "need": "closure",
+        "low": 0.04040262819637352,
+        "high": 0.04040262819637352,
+        "predicted_level": {
+         "low": 0.5011260465217515,
+         "high": 0.5011260465217515
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "novelty",
+        "low": 0.04148657138886155,
+        "high": 0.04148657138886155,
+        "predicted_level": {
+         "low": 0.5243516569999015,
+         "high": 0.5243516569999015
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "coherence",
+        "low": 0.08468139159946324,
+        "high": 0.08468139159946324,
+        "predicted_level": {
+         "low": 0.5024265048790338,
+         "high": 0.5024265048790338
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "uptake",
+        "low": 0.05934833574641657,
+        "high": 0.05934833574641657,
+        "predicted_level": {
+         "low": 0.5886540086870996,
+         "high": 0.5886540086870996
+        }
+       },
+       {
+        "action": "revive_stale",
+        "need": "closure",
+        "low": 0.06865783387194946,
+        "high": 0.06865783387194946,
+        "predicted_level": {
+         "low": 0.40738940064633933,
+         "high": 0.40738940064633933
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "novelty",
+        "low": 0.030107006934684016,
+        "high": 0.030107006934684016,
+        "predicted_level": {
+         "low": 0.5398569905372094,
+         "high": 0.5398569905372094
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "coherence",
+        "low": -0.012417018852730553,
+        "high": -0.012417018852730553,
+        "predicted_level": {
+         "low": 0.613182120883822,
+         "high": 0.613182120883822
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "uptake",
+        "low": -0.0380288702018115,
+        "high": -0.0380288702018115,
+        "predicted_level": {
+         "low": 0.665793395582122,
+         "high": 0.665793395582122
+        }
+       },
+       {
+        "action": "far_recall",
+        "need": "closure",
+        "low": -0.07366672796586993,
+        "high": -0.07366672796586993,
+        "predicted_level": {
+         "low": 0.6264761477584937,
+         "high": 0.6264761477584937
+        }
+       }
+      ],
+      "levels": [
+       {
+        "need": "novelty",
+        "state": "observed",
+        "level": 0.5743516569999015,
+        "support_count": 1,
+        "support_digest": "sha256:15d82adcf59856e81134a63dc3b72ae8345c62b270dba0b38309c47ab44fd0fd",
+        "distance": 0.2905860949998359,
+        "urgency": 0.08444027860725366,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:87ffad52f0a7fbedc9fcee3a38fedd02cdca573b482a3ed7b9bdb713f7384a7e",
+          "estimator": "measured"
+         }
+        ]
+       },
+       {
+        "need": "coherence",
+        "state": "observed",
+        "level": 0.6024265048790338,
+        "support_count": 1,
+        "support_digest": "sha256:caedf1c3098e0f626f6e5f5a417e945c6536ac7283366aa29c408d0414d07418",
+        "distance": 0.337377508131723,
+        "urgency": 0.11382358299317083,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:0b184999218d05fbdfa6d749f08864de26f1a9514394f4b1d0913dae1b10dff5",
+          "estimator": "measured"
+         }
+        ]
+       },
+       {
+        "need": "uptake",
+        "state": "observed",
+        "level": 0.6386540086870997,
+        "support_count": 1,
+        "support_digest": "sha256:a949f25ed44b06c2b9855b07b0e2a664d6c10461447edddb6342650dd1314802",
+        "distance": 0.39775668114516605,
+        "urgency": 0.1582103773956173,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:a4edda1cdbb5f35115d9385d124f2a9c97a5ffe2c205fe030f9414ca5fb0cdfd",
+          "estimator": "measured"
+         }
+        ]
+       },
+       {
+        "need": "closure",
+        "state": "observed",
+        "level": 0.5573894006463394,
+        "support_count": 1,
+        "support_digest": "sha256:e9a475a80483424e1df1a9ec9d065217f6b129737eeadb5bf1d5db9150a337f9",
+        "distance": 0.2623156677438989,
+        "urgency": 0.06880950954392757,
+        "support_estimators": [
+         "measured"
+        ],
+        "support": [
+         {
+          "observation": "sha256:2cf5da1f14adb417f1e868ddfd39868bb79280837e9a48cb781aa049aa4ccfd4",
+          "estimator": "measured"
+         }
+        ]
+       }
+      ],
+      "changes": [
+       {
+        "action": "develop_neglected",
+        "need": "novelty",
+        "state": "measured",
+        "change": 0.0019033116118899246,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:64419a892202975b674b723641cdcd8d012ca50f0c42db120003a94f52551646",
+        "samples": [
+         {
+          "attempt": "XVZJX-a1",
+          "before": [
+           "sha256:dee4340a0ec0f1b00e0bfa4830a76e40375c4aac1614988fd3d608a3ed98bb3a"
+          ],
+          "after": [
+           "sha256:02e183311d31d2640bd1a4b23a25cb82dba66abfbd5b0ad6bd2ea020759a4895"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a12",
+          "before": [
+           "sha256:752819b241a0022caa12c4738ddfe53453655ee14c30fe50e8b45987ef52c747"
+          ],
+          "after": [
+           "sha256:330f52d51cf3213af18df5995fd272e56253bb94653c091b47be66d4c4314717"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a15",
+          "before": [
+           "sha256:503d09a1ae348fa9c4506ac3a77c8e1253cf1dc9c1ad2447066392e7a6874a92"
+          ],
+          "after": [
+           "sha256:c49e432fdf19a3222a3fcda6b79adb0b8f4fbde29c60ca04aa33582eeaa8f3bc"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a7",
+          "before": [
+           "sha256:805911a13d991cfda0abaaceeab1d2cc5f1a058d6dce76e609a20394df42b0bc"
+          ],
+          "after": [
+           "sha256:a5c1475c7bc436d53d89650ae14c7dbb9bddbe9239a2c85e1c76e136ab1183cb"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a9",
+          "before": [
+           "sha256:f6244d2eff9b79a6b5393e2d064a576a1d2c8efeaf6e18bfd3d84fb023174bf3"
+          ],
+          "after": [
+           "sha256:60df75c4bd99789d6130d2d7114d8c6d70b30319d28f357779d5d03445e982e4"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "develop_neglected",
+        "need": "coherence",
+        "state": "measured",
+        "change": -0.01930469015449864,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:663b99f626de67a7c0891a83e510d500b96af4a2566b64787a52c60e95bd25f3",
+        "samples": [
+         {
+          "attempt": "XVZJX-a1",
+          "before": [
+           "sha256:a2ac4c2898aa97148693d8b48ac33c667fc7a8d0fe720043af8a919be07a3b07"
+          ],
+          "after": [
+           "sha256:7275fdfd0086e047462663551bff649c6095d3663ae32b60d47ac37df72b1aa0"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a12",
+          "before": [
+           "sha256:fff2f3843297cd4fe51e3b1ab8d9b5e757dcd39999e8dad57748b94aa8b34ee3"
+          ],
+          "after": [
+           "sha256:e0b4453dae6dad4afbbecce0c59043a29484683b7f744412c30007d48824331d"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a15",
+          "before": [
+           "sha256:c3cdab27ba3be33fe114e7cd7986102ea5ac572b2eea42b98b4aa3812a39ae50"
+          ],
+          "after": [
+           "sha256:7eb528336ad70bad5ce1ef1f10fee6c5427efeff1f6b6f870f503d2845edf658"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a7",
+          "before": [
+           "sha256:2817c8cc9255f089de031b469a9592afafda68d5a16d4886da6f00e10ed23191"
+          ],
+          "after": [
+           "sha256:deb654db05d665caf3870a0e917211350a80f992c090c60526104a4731d1cc9b"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a9",
+          "before": [
+           "sha256:5602b365fad57e4d51454597782d478dfa619c1f7d6d97d44f56747a378d7cb2"
+          ],
+          "after": [
+           "sha256:b3e1fc6127693467c1214cbf68fd55873153c2c1201b3a7696549c6b71c683ae"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "develop_neglected",
+        "need": "uptake",
+        "state": "measured",
+        "change": -0.04143481526853736,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:e2d28c76eb4e1662fd95cb90100261ddb14b4a468e3344a20e5326adde73fef2",
+        "samples": [
+         {
+          "attempt": "XVZJX-a1",
+          "before": [
+           "sha256:82d91b6ab00c4167d958693c11b82e77e62881ce8b8f05e585ddb5d493432e93"
+          ],
+          "after": [
+           "sha256:45e5857a71432f1575f3e62e0e261e52d29d9f860cb70eb5450b7bd439b3b891"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a12",
+          "before": [
+           "sha256:2b754050e6f6f0c0ff5e0a0436b7ea576324710d9e61b2f8f074631b40107a33"
+          ],
+          "after": [
+           "sha256:131eec49c552b38fb68a4169952b6847c8ad56b0b548431131e57875daafeb17"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a15",
+          "before": [
+           "sha256:6d27f019af213a0ffe6e8ec089cb5a132a789224cd2ae2d0ef557028852b3816"
+          ],
+          "after": [
+           "sha256:91d07e14418f6bc5f0396b711e95eb5a2e5fc997ac15cd1e1df4e55f094a13de"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a7",
+          "before": [
+           "sha256:9d28e79f4f763906dc7b6bff4598a62e64de45b554f6a052c78ecc10ee34c637"
+          ],
+          "after": [
+           "sha256:8b696a7c8bb746482454c988053468bfbac65185b67caccc813396e76199a5f8"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a9",
+          "before": [
+           "sha256:ce348b7d019d1f8ad6e9703282a8f54602e4bc97165b65460a5a47c9dca97652"
+          ],
+          "after": [
+           "sha256:0fced250a9b20db2f96eb4b057bdb48bb9f2bd62cbc203248f1752af1a03dbba"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "develop_neglected",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.00018796197329100806,
+        "estimator": "receipt-calibrated",
+        "count": 5,
+        "samples_digest": "sha256:20c7ec7f5b90da2c613ab5f038e80b3b87c9e2170db0c889a526f61024a80d39",
+        "samples": [
+         {
+          "attempt": "XVZJX-a1",
+          "before": [
+           "sha256:7789bce1f8f7ba2e451110dcecba653b4e3b516918d1861327f8e90aa3d0ca6f"
+          ],
+          "after": [
+           "sha256:0c0580ffd67c8a4f2fb90a1eeeda1516c11c5eb2881f65142dc60791b2094dfc"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a12",
+          "before": [
+           "sha256:03e42b7be955eb37c6c8f4bd0ed5f1495db5be7a19923701fee4db668560fd42"
+          ],
+          "after": [
+           "sha256:14230d04c0f1210b41d963f4aefc8557be75d07b91b5193b6dfcf1e3b11867b1"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a15",
+          "before": [
+           "sha256:0f5190c316d7f6d2d30162e953d5ea851780c6c941e806bab37bce5efe3e79e6"
+          ],
+          "after": [
+           "sha256:d5475a081a0848e0c57b5180b3ff9122391d219b875943c4dc45d64b6458e3a7"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a7",
+          "before": [
+           "sha256:1471eb06d6a0029913aaf1f986e973fe1cb789fd9b95f486c7a4e90c72278295"
+          ],
+          "after": [
+           "sha256:3eaf479146db7771657c9633fcb4091af0c6bf4abfe6eb66f0ad46bca5d9f2f1"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a9",
+          "before": [
+           "sha256:9b86d0c832f2a3b15756d6414a408725bfe8d51af1315ebe36e24bc5c7692967"
+          ],
+          "after": [
+           "sha256:3a9d1f531a6ae1d7a015ec3183bead53c06f80389524e1081222e744c8758ab9"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "novelty",
+        "state": "measured",
+        "change": -0.01411565556580438,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:bcd6e813694ca5d5b326bec12e6a32089e5f38944bf2f7d3db2b79160939d084",
+        "samples": [
+         {
+          "attempt": "XVZJX-a13",
+          "before": [
+           "sha256:330f52d51cf3213af18df5995fd272e56253bb94653c091b47be66d4c4314717"
+          ],
+          "after": [
+           "sha256:8ebe9e413a92cda8cdc6cadbf07f816cb6e2f125b980d9db46f2176baa55de9e"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a16",
+          "before": [
+           "sha256:c49e432fdf19a3222a3fcda6b79adb0b8f4fbde29c60ca04aa33582eeaa8f3bc"
+          ],
+          "after": [
+           "sha256:3aa4fa8864c247e4e4cc4fbd8d1db85d0a641854d05545c80b9aba3ed857965e"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a4",
+          "before": [
+           "sha256:e130b49cb4a48aeae416ac8f07ec9ac33e900268f1e85185aed0ff8cee2aa84f"
+          ],
+          "after": [
+           "sha256:9a330a78fa8db2da4308eacb6b2a939e2ba2897adad1107845d69e9c8ad2b5b1"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a8",
+          "before": [
+           "sha256:a5c1475c7bc436d53d89650ae14c7dbb9bddbe9239a2c85e1c76e136ab1183cb"
+          ],
+          "after": [
+           "sha256:f6244d2eff9b79a6b5393e2d064a576a1d2c8efeaf6e18bfd3d84fb023174bf3"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "coherence",
+        "state": "measured",
+        "change": -0.01287463333055043,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:d043bc7e7fcda4638c3b1c2ebc002f3e696ad080a8f2c00d97d3280159169056",
+        "samples": [
+         {
+          "attempt": "XVZJX-a13",
+          "before": [
+           "sha256:e0b4453dae6dad4afbbecce0c59043a29484683b7f744412c30007d48824331d"
+          ],
+          "after": [
+           "sha256:ca6c20f9c693a728eb47750f4310d3f8116b24542f522838c832da43b73316af"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a16",
+          "before": [
+           "sha256:7eb528336ad70bad5ce1ef1f10fee6c5427efeff1f6b6f870f503d2845edf658"
+          ],
+          "after": [
+           "sha256:28c297cbe9f3f0a1ba3147b8d7156ea797442e601f85c63a2fa3b56e673e17e1"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a4",
+          "before": [
+           "sha256:f6878d84fb9dfa646340da7821e30fa882ae19a442792cc3069604fa5e05a8e0"
+          ],
+          "after": [
+           "sha256:a7eedeb2aedfbdda31387b9c32dab7ef44766785cc6818b9fbff92c94028acc5"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a8",
+          "before": [
+           "sha256:deb654db05d665caf3870a0e917211350a80f992c090c60526104a4731d1cc9b"
+          ],
+          "after": [
+           "sha256:5602b365fad57e4d51454597782d478dfa619c1f7d6d97d44f56747a378d7cb2"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "uptake",
+        "state": "measured",
+        "change": -0.01033714684071904,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:708b04ce1bea2ef2a5c1abc7db95fc24606c19d73bb7ec404bc93f6dfe4bc432",
+        "samples": [
+         {
+          "attempt": "XVZJX-a13",
+          "before": [
+           "sha256:131eec49c552b38fb68a4169952b6847c8ad56b0b548431131e57875daafeb17"
+          ],
+          "after": [
+           "sha256:ce662bc380acdd4cebd7c1ec10e84d26a619ae422096c2fd2e050dd1eae4a6c4"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a16",
+          "before": [
+           "sha256:91d07e14418f6bc5f0396b711e95eb5a2e5fc997ac15cd1e1df4e55f094a13de"
+          ],
+          "after": [
+           "sha256:e91c8131472a00f8bd5f9556563bafbfd53467bdf5a9936bf77321299f097a69"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a4",
+          "before": [
+           "sha256:d1a54e7c05214fa02522dbb3421680e0443313ba3e2da7a03d5943de8463e078"
+          ],
+          "after": [
+           "sha256:a4286a756c634d22e989d9875f822505d2fe8b93b62bb38b70a778ea9d2ff306"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a8",
+          "before": [
+           "sha256:8b696a7c8bb746482454c988053468bfbac65185b67caccc813396e76199a5f8"
+          ],
+          "after": [
+           "sha256:ce348b7d019d1f8ad6e9703282a8f54602e4bc97165b65460a5a47c9dca97652"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "connect_clusters",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.025778315110402322,
+        "estimator": "receipt-calibrated",
+        "count": 4,
+        "samples_digest": "sha256:9367af79f4982f2461980c41013141e4e2868ae21d5466437b1048b30b939e20",
+        "samples": [
+         {
+          "attempt": "XVZJX-a13",
+          "before": [
+           "sha256:14230d04c0f1210b41d963f4aefc8557be75d07b91b5193b6dfcf1e3b11867b1"
+          ],
+          "after": [
+           "sha256:d35cb26d8c8513fac46b679eb61bddff2853141db43fba00a3a1fb75abeabb77"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a16",
+          "before": [
+           "sha256:d5475a081a0848e0c57b5180b3ff9122391d219b875943c4dc45d64b6458e3a7"
+          ],
+          "after": [
+           "sha256:5db5b8f59e54bd3727d69ac0ccd7dd3c19942283a8946c79884a07d00eae42c1"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a4",
+          "before": [
+           "sha256:7878b1fc35c2fac351c942aa1c493e04505e25edfbda60e16e514921bb6a1ae9"
+          ],
+          "after": [
+           "sha256:dc36f39ce8d1fd3455a84d06912d6eb17f5f81d2ac150d602e324be67d2e0e3c"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a8",
+          "before": [
+           "sha256:3eaf479146db7771657c9633fcb4091af0c6bf4abfe6eb66f0ad46bca5d9f2f1"
+          ],
+          "after": [
+           "sha256:9b86d0c832f2a3b15756d6414a408725bfe8d51af1315ebe36e24bc5c7692967"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "novelty",
+        "state": "measured",
+        "change": 0.04494014200440399,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:b6aed037d3fdbf7646ef2a6fd5117885f28a0993f7d00314ebad328689ca92c6",
+        "samples": [
+         {
+          "attempt": "XVZJX-a10",
+          "before": [
+           "sha256:60df75c4bd99789d6130d2d7114d8c6d70b30319d28f357779d5d03445e982e4"
+          ],
+          "after": [
+           "sha256:fef5a1acec7ebdb920e2c9ddceeca2026b3ef358a015c0159840dfab58439024"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.05746666912943954,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:9933295f73015ab7d8b6dd3c5b708dccbb82ff53ce759a5bc16196786b186af8",
+        "samples": [
+         {
+          "attempt": "XVZJX-a10",
+          "before": [
+           "sha256:b3e1fc6127693467c1214cbf68fd55873153c2c1201b3a7696549c6b71c683ae"
+          ],
+          "after": [
+           "sha256:d668bddc47e3d88fe1622bbf7623f799586f4ee7c8b050cebc5624651d189a93"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "uptake",
+        "state": "measured",
+        "change": 0.09415615757695861,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:6c168862c1fd4ce11a6b0b596f17617e15f697efd475071ac8c069c240424d8a",
+        "samples": [
+         {
+          "attempt": "XVZJX-a10",
+          "before": [
+           "sha256:0fced250a9b20db2f96eb4b057bdb48bb9f2bd62cbc203248f1752af1a03dbba"
+          ],
+          "after": [
+           "sha256:b5bd167a7009a6c5573d1c01db14df6302449ce722d131a9a2d26adae9114858"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "predict",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.05369296086149278,
+        "estimator": "receipt-calibrated",
+        "count": 1,
+        "samples_digest": "sha256:a93280ae46d02acddc76d850128891a11176eb7a9b1a87e03aa7a4a9c11e75ee",
+        "samples": [
+         {
+          "attempt": "XVZJX-a10",
+          "before": [
+           "sha256:3a9d1f531a6ae1d7a015ec3183bead53c06f80389524e1081222e744c8758ab9"
+          ],
+          "after": [
+           "sha256:c37acc1dfc6c4c186d1f8a5e064ea6076c3940926cada0f798abb950d8c47a6e"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "novelty",
+        "state": "measured",
+        "change": 0.007027180460351688,
+        "estimator": "receipt-calibrated",
+        "count": 6,
+        "samples_digest": "sha256:85fca830c4120b30bdfcbfbbc6fcc86346a8f45971cc5c594b3fe620da1205d2",
+        "samples": [
+         {
+          "attempt": "XVZJX-a11",
+          "before": [
+           "sha256:fef5a1acec7ebdb920e2c9ddceeca2026b3ef358a015c0159840dfab58439024"
+          ],
+          "after": [
+           "sha256:752819b241a0022caa12c4738ddfe53453655ee14c30fe50e8b45987ef52c747"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a14",
+          "before": [
+           "sha256:8ebe9e413a92cda8cdc6cadbf07f816cb6e2f125b980d9db46f2176baa55de9e"
+          ],
+          "after": [
+           "sha256:503d09a1ae348fa9c4506ac3a77c8e1253cf1dc9c1ad2447066392e7a6874a92"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a17",
+          "before": [
+           "sha256:3aa4fa8864c247e4e4cc4fbd8d1db85d0a641854d05545c80b9aba3ed857965e"
+          ],
+          "after": [
+           "sha256:cfa91a63fc4994143722486697f3fa36278d0be36fd81fb5a8013a762407cd52"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a18",
+          "before": [
+           "sha256:cfa91a63fc4994143722486697f3fa36278d0be36fd81fb5a8013a762407cd52"
+          ],
+          "after": [
+           "sha256:87ffad52f0a7fbedc9fcee3a38fedd02cdca573b482a3ed7b9bdb713f7384a7e"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a2",
+          "before": [
+           "sha256:02e183311d31d2640bd1a4b23a25cb82dba66abfbd5b0ad6bd2ea020759a4895"
+          ],
+          "after": [
+           "sha256:68a120eb93c1509ab00253fadaca79c7250a3d7beae752c105651a1dad4e5016"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a3",
+          "before": [
+           "sha256:68a120eb93c1509ab00253fadaca79c7250a3d7beae752c105651a1dad4e5016"
+          ],
+          "after": [
+           "sha256:e130b49cb4a48aeae416ac8f07ec9ac33e900268f1e85185aed0ff8cee2aa84f"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.009033922965047814,
+        "estimator": "receipt-calibrated",
+        "count": 6,
+        "samples_digest": "sha256:2a0f6b3af463b32cc1d185111d408968dd413e897b8ec1a5a95b6fcff19004f9",
+        "samples": [
+         {
+          "attempt": "XVZJX-a11",
+          "before": [
+           "sha256:d668bddc47e3d88fe1622bbf7623f799586f4ee7c8b050cebc5624651d189a93"
+          ],
+          "after": [
+           "sha256:fff2f3843297cd4fe51e3b1ab8d9b5e757dcd39999e8dad57748b94aa8b34ee3"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a14",
+          "before": [
+           "sha256:ca6c20f9c693a728eb47750f4310d3f8116b24542f522838c832da43b73316af"
+          ],
+          "after": [
+           "sha256:c3cdab27ba3be33fe114e7cd7986102ea5ac572b2eea42b98b4aa3812a39ae50"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a17",
+          "before": [
+           "sha256:28c297cbe9f3f0a1ba3147b8d7156ea797442e601f85c63a2fa3b56e673e17e1"
+          ],
+          "after": [
+           "sha256:5489c769b0a74ba2fd86b95151dd6f827bc52b104ecaa68d717ae2805273e79a"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a18",
+          "before": [
+           "sha256:5489c769b0a74ba2fd86b95151dd6f827bc52b104ecaa68d717ae2805273e79a"
+          ],
+          "after": [
+           "sha256:0b184999218d05fbdfa6d749f08864de26f1a9514394f4b1d0913dae1b10dff5"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a2",
+          "before": [
+           "sha256:7275fdfd0086e047462663551bff649c6095d3663ae32b60d47ac37df72b1aa0"
+          ],
+          "after": [
+           "sha256:4337a8cc832db327877e2780cbd5292325947f60f0f41170106517269b252c6c"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a3",
+          "before": [
+           "sha256:4337a8cc832db327877e2780cbd5292325947f60f0f41170106517269b252c6c"
+          ],
+          "after": [
+           "sha256:f6878d84fb9dfa646340da7821e30fa882ae19a442792cc3069604fa5e05a8e0"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "uptake",
+        "state": "measured",
+        "change": 0.011131956837609886,
+        "estimator": "receipt-calibrated",
+        "count": 6,
+        "samples_digest": "sha256:835058db066e62824d9f4af546d03ea43d764dc1f0cd12b20b11f61108e12e78",
+        "samples": [
+         {
+          "attempt": "XVZJX-a11",
+          "before": [
+           "sha256:b5bd167a7009a6c5573d1c01db14df6302449ce722d131a9a2d26adae9114858"
+          ],
+          "after": [
+           "sha256:2b754050e6f6f0c0ff5e0a0436b7ea576324710d9e61b2f8f074631b40107a33"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a14",
+          "before": [
+           "sha256:ce662bc380acdd4cebd7c1ec10e84d26a619ae422096c2fd2e050dd1eae4a6c4"
+          ],
+          "after": [
+           "sha256:6d27f019af213a0ffe6e8ec089cb5a132a789224cd2ae2d0ef557028852b3816"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a17",
+          "before": [
+           "sha256:e91c8131472a00f8bd5f9556563bafbfd53467bdf5a9936bf77321299f097a69"
+          ],
+          "after": [
+           "sha256:99fe7a0660acd803e29cee6eceda76a8ca85c6733a7f52b62660191ec208ef30"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a18",
+          "before": [
+           "sha256:99fe7a0660acd803e29cee6eceda76a8ca85c6733a7f52b62660191ec208ef30"
+          ],
+          "after": [
+           "sha256:a4edda1cdbb5f35115d9385d124f2a9c97a5ffe2c205fe030f9414ca5fb0cdfd"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a2",
+          "before": [
+           "sha256:45e5857a71432f1575f3e62e0e261e52d29d9f860cb70eb5450b7bd439b3b891"
+          ],
+          "after": [
+           "sha256:d8c02f23fef979cf662e0812d248985a7c28dee8b7c5516f70185d44d07f228c"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a3",
+          "before": [
+           "sha256:d8c02f23fef979cf662e0812d248985a7c28dee8b7c5516f70185d44d07f228c"
+          ],
+          "after": [
+           "sha256:d1a54e7c05214fa02522dbb3421680e0443313ba3e2da7a03d5943de8463e078"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "objection",
+        "need": "closure",
+        "state": "measured",
+        "change": -0.05626335412458778,
+        "estimator": "receipt-calibrated",
+        "count": 6,
+        "samples_digest": "sha256:2e363e564ee92773b16605dea658057d421f780eb1d4527548221a3aef2e00ab",
+        "samples": [
+         {
+          "attempt": "XVZJX-a11",
+          "before": [
+           "sha256:c37acc1dfc6c4c186d1f8a5e064ea6076c3940926cada0f798abb950d8c47a6e"
+          ],
+          "after": [
+           "sha256:03e42b7be955eb37c6c8f4bd0ed5f1495db5be7a19923701fee4db668560fd42"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a14",
+          "before": [
+           "sha256:d35cb26d8c8513fac46b679eb61bddff2853141db43fba00a3a1fb75abeabb77"
+          ],
+          "after": [
+           "sha256:0f5190c316d7f6d2d30162e953d5ea851780c6c941e806bab37bce5efe3e79e6"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a17",
+          "before": [
+           "sha256:5db5b8f59e54bd3727d69ac0ccd7dd3c19942283a8946c79884a07d00eae42c1"
+          ],
+          "after": [
+           "sha256:c83e819eda0184f91767bfc7ee2b7bfbab870bab460c2b7e37c6da017049ae57"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a18",
+          "before": [
+           "sha256:c83e819eda0184f91767bfc7ee2b7bfbab870bab460c2b7e37c6da017049ae57"
+          ],
+          "after": [
+           "sha256:2cf5da1f14adb417f1e868ddfd39868bb79280837e9a48cb781aa049aa4ccfd4"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a2",
+          "before": [
+           "sha256:0c0580ffd67c8a4f2fb90a1eeeda1516c11c5eb2881f65142dc60791b2094dfc"
+          ],
+          "after": [
+           "sha256:721e7dab80485c834b0306d6d34a99da21930c30cc55233281af973d6629948c"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a3",
+          "before": [
+           "sha256:721e7dab80485c834b0306d6d34a99da21930c30cc55233281af973d6629948c"
+          ],
+          "after": [
+           "sha256:7878b1fc35c2fac351c942aa1c493e04505e25edfbda60e16e514921bb6a1ae9"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "revive_stale",
+        "need": "novelty",
+        "state": "declared",
+        "change": -0.05,
+        "estimator": "human-asserted",
+        "count": 0,
+        "samples_digest": "sha256:459702367cbe62b54262b350823a86b7875ef5798bba4936c3b25c8a575fe6ba",
+        "samples": []
+       },
+       {
+        "action": "revive_stale",
+        "need": "coherence",
+        "state": "declared",
+        "change": -0.1,
+        "estimator": "human-asserted",
+        "count": 0,
+        "samples_digest": "sha256:459702367cbe62b54262b350823a86b7875ef5798bba4936c3b25c8a575fe6ba",
+        "samples": []
+       },
+       {
+        "action": "revive_stale",
+        "need": "uptake",
+        "state": "declared",
+        "change": -0.05,
+        "estimator": "human-asserted",
+        "count": 0,
+        "samples_digest": "sha256:459702367cbe62b54262b350823a86b7875ef5798bba4936c3b25c8a575fe6ba",
+        "samples": []
+       },
+       {
+        "action": "revive_stale",
+        "need": "closure",
+        "state": "declared",
+        "change": -0.15,
+        "estimator": "human-asserted",
+        "count": 0,
+        "samples_digest": "sha256:459702367cbe62b54262b350823a86b7875ef5798bba4936c3b25c8a575fe6ba",
+        "samples": []
+       },
+       {
+        "action": "far_recall",
+        "need": "novelty",
+        "state": "measured",
+        "change": -0.03449466646269217,
+        "estimator": "receipt-calibrated",
+        "count": 2,
+        "samples_digest": "sha256:6e60675b7174b8cd5752595b479bc364f031f6e9428213f0229a849e599e03cf",
+        "samples": [
+         {
+          "attempt": "XVZJX-a5",
+          "before": [
+           "sha256:9a330a78fa8db2da4308eacb6b2a939e2ba2897adad1107845d69e9c8ad2b5b1"
+          ],
+          "after": [
+           "sha256:3a1ba195b21d7196db72e5202e0fc48901b9b21f5254733979ba90d52138f980"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a6",
+          "before": [
+           "sha256:3a1ba195b21d7196db72e5202e0fc48901b9b21f5254733979ba90d52138f980"
+          ],
+          "after": [
+           "sha256:805911a13d991cfda0abaaceeab1d2cc5f1a058d6dce76e609a20394df42b0bc"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "coherence",
+        "state": "measured",
+        "change": 0.010755616004788193,
+        "estimator": "receipt-calibrated",
+        "count": 2,
+        "samples_digest": "sha256:157f85c3c4a5f8b2057a78f8267968e057319e4af571ddd4f5ecbbb62a72faed",
+        "samples": [
+         {
+          "attempt": "XVZJX-a5",
+          "before": [
+           "sha256:a7eedeb2aedfbdda31387b9c32dab7ef44766785cc6818b9fbff92c94028acc5"
+          ],
+          "after": [
+           "sha256:d0429234f647a4905d88c6913cd1731f2e68b227a2940a6647a6a5134823b05d"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a6",
+          "before": [
+           "sha256:d0429234f647a4905d88c6913cd1731f2e68b227a2940a6647a6a5134823b05d"
+          ],
+          "after": [
+           "sha256:2817c8cc9255f089de031b469a9592afafda68d5a16d4886da6f00e10ed23191"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "uptake",
+        "state": "measured",
+        "change": 0.02713938689502232,
+        "estimator": "receipt-calibrated",
+        "count": 2,
+        "samples_digest": "sha256:7a01f9118479d140603984fb846902c79e117bceed994cb23918e681e546a65e",
+        "samples": [
+         {
+          "attempt": "XVZJX-a5",
+          "before": [
+           "sha256:a4286a756c634d22e989d9875f822505d2fe8b93b62bb38b70a778ea9d2ff306"
+          ],
+          "after": [
+           "sha256:66239ed6b2265ff2bfb730ce2c5c26a34c46842a3435d3e9ed999fa7dbeb3564"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a6",
+          "before": [
+           "sha256:66239ed6b2265ff2bfb730ce2c5c26a34c46842a3435d3e9ed999fa7dbeb3564"
+          ],
+          "after": [
+           "sha256:9d28e79f4f763906dc7b6bff4598a62e64de45b554f6a052c78ecc10ee34c637"
+          ]
+         }
+        ]
+       },
+       {
+        "action": "far_recall",
+        "need": "closure",
+        "state": "measured",
+        "change": 0.0690867471121544,
+        "estimator": "receipt-calibrated",
+        "count": 2,
+        "samples_digest": "sha256:adeaaac77bc848c42a77a6a5cf55745e98bb320361500445ee241a33b0231929",
+        "samples": [
+         {
+          "attempt": "XVZJX-a5",
+          "before": [
+           "sha256:dc36f39ce8d1fd3455a84d06912d6eb17f5f81d2ac150d602e324be67d2e0e3c"
+          ],
+          "after": [
+           "sha256:03b61cf37619584a1e2d1535e49a1770c89aa15c17e558452377c8ae731fac68"
+          ]
+         },
+         {
+          "attempt": "XVZJX-a6",
+          "before": [
+           "sha256:03b61cf37619584a1e2d1535e49a1770c89aa15c17e558452377c8ae731fac68"
+          ],
+          "after": [
+           "sha256:1471eb06d6a0029913aaf1f986e973fe1cb789fd9b95f486c7a4e90c72278295"
+          ]
+         }
+        ]
+       }
+      ],
+      "samples": [
+       {
+        "attempt": "XVZJX-a1",
+        "before": [
+         "sha256:dee4340a0ec0f1b00e0bfa4830a76e40375c4aac1614988fd3d608a3ed98bb3a"
+        ],
+        "after": [
+         "sha256:02e183311d31d2640bd1a4b23a25cb82dba66abfbd5b0ad6bd2ea020759a4895"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": 0.039681617063746066,
+        "expected": -0.15,
+        "residual": 0.18968161706374606
+       },
+       {
+        "attempt": "XVZJX-a7",
+        "before": [
+         "sha256:805911a13d991cfda0abaaceeab1d2cc5f1a058d6dce76e609a20394df42b0bc"
+        ],
+        "after": [
+         "sha256:a5c1475c7bc436d53d89650ae14c7dbb9bddbe9239a2c85e1c76e136ab1183cb"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": -0.03472732978141857,
+        "expected": 0.039681617063746066,
+        "residual": -0.07440894684516464
+       },
+       {
+        "attempt": "XVZJX-a9",
+        "before": [
+         "sha256:f6244d2eff9b79a6b5393e2d064a576a1d2c8efeaf6e18bfd3d84fb023174bf3"
+        ],
+        "after": [
+         "sha256:60df75c4bd99789d6130d2d7114d8c6d70b30319d28f357779d5d03445e982e4"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": -0.049956506120370836,
+        "expected": 0.002477143641163748,
+        "residual": -0.052433649761534584
+       },
+       {
+        "attempt": "XVZJX-a12",
+        "before": [
+         "sha256:752819b241a0022caa12c4738ddfe53453655ee14c30fe50e8b45987ef52c747"
+        ],
+        "after": [
+         "sha256:330f52d51cf3213af18df5995fd272e56253bb94653c091b47be66d4c4314717"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": 0.021764196148577053,
+        "expected": -0.015000739612681111,
+        "residual": 0.036764935761258166
+       },
+       {
+        "attempt": "XVZJX-a15",
+        "before": [
+         "sha256:503d09a1ae348fa9c4506ac3a77c8e1253cf1dc9c1ad2447066392e7a6874a92"
+        ],
+        "after": [
+         "sha256:c49e432fdf19a3222a3fcda6b79adb0b8f4fbde29c60ca04aa33582eeaa8f3bc"
+        ],
+        "action": "develop_neglected",
+        "need": "novelty",
+        "change": 0.03275458074891591,
+        "expected": -0.00580950567236657,
+        "residual": 0.03856408642128248
+       },
+       {
+        "attempt": "XVZJX-a1",
+        "before": [
+         "sha256:a2ac4c2898aa97148693d8b48ac33c667fc7a8d0fe720043af8a919be07a3b07"
+        ],
+        "after": [
+         "sha256:7275fdfd0086e047462663551bff649c6095d3663ae32b60d47ac37df72b1aa0"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": 0.012853007154841722,
+        "expected": -0.05,
+        "residual": 0.06285300715484173
+       },
+       {
+        "attempt": "XVZJX-a7",
+        "before": [
+         "sha256:2817c8cc9255f089de031b469a9592afafda68d5a16d4886da6f00e10ed23191"
+        ],
+        "after": [
+         "sha256:deb654db05d665caf3870a0e917211350a80f992c090c60526104a4731d1cc9b"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": -0.07747570277429516,
+        "expected": 0.012853007154841722,
+        "residual": -0.09032870992913689
+       },
+       {
+        "attempt": "XVZJX-a9",
+        "before": [
+         "sha256:5602b365fad57e4d51454597782d478dfa619c1f7d6d97d44f56747a378d7cb2"
+        ],
+        "after": [
+         "sha256:b3e1fc6127693467c1214cbf68fd55873153c2c1201b3a7696549c6b71c683ae"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": -0.06865952465604819,
+        "expected": -0.03231134780972672,
+        "residual": -0.03634817684632147
+       },
+       {
+        "attempt": "XVZJX-a12",
+        "before": [
+         "sha256:fff2f3843297cd4fe51e3b1ab8d9b5e757dcd39999e8dad57748b94aa8b34ee3"
+        ],
+        "after": [
+         "sha256:e0b4453dae6dad4afbbecce0c59043a29484683b7f744412c30007d48824331d"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": 0.008129414971783155,
+        "expected": -0.04442740675850054,
+        "residual": 0.0525568217302837
+       },
+       {
+        "attempt": "XVZJX-a15",
+        "before": [
+         "sha256:c3cdab27ba3be33fe114e7cd7986102ea5ac572b2eea42b98b4aa3812a39ae50"
+        ],
+        "after": [
+         "sha256:7eb528336ad70bad5ce1ef1f10fee6c5427efeff1f6b6f870f503d2845edf658"
+        ],
+        "action": "develop_neglected",
+        "need": "coherence",
+        "change": 0.02862935453122528,
+        "expected": -0.03128820132592962,
+        "residual": 0.0599175558571549
+       },
+       {
+        "attempt": "XVZJX-a1",
+        "before": [
+         "sha256:82d91b6ab00c4167d958693c11b82e77e62881ce8b8f05e585ddb5d493432e93"
+        ],
+        "after": [
+         "sha256:45e5857a71432f1575f3e62e0e261e52d29d9f860cb70eb5450b7bd439b3b891"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": -0.06782938892931056,
+        "expected": -0.05,
+        "residual": -0.01782938892931056
+       },
+       {
+        "attempt": "XVZJX-a7",
+        "before": [
+         "sha256:9d28e79f4f763906dc7b6bff4598a62e64de45b554f6a052c78ecc10ee34c637"
+        ],
+        "after": [
+         "sha256:8b696a7c8bb746482454c988053468bfbac65185b67caccc813396e76199a5f8"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": -0.06269175728614618,
+        "expected": -0.06782938892931056,
+        "residual": 0.0051376316431643865
+       },
+       {
+        "attempt": "XVZJX-a9",
+        "before": [
+         "sha256:ce348b7d019d1f8ad6e9703282a8f54602e4bc97165b65460a5a47c9dca97652"
+        ],
+        "after": [
+         "sha256:0fced250a9b20db2f96eb4b057bdb48bb9f2bd62cbc203248f1752af1a03dbba"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": -0.008856591033628125,
+        "expected": -0.06526057310772837,
+        "residual": 0.056403982074100245
+       },
+       {
+        "attempt": "XVZJX-a12",
+        "before": [
+         "sha256:2b754050e6f6f0c0ff5e0a0436b7ea576324710d9e61b2f8f074631b40107a33"
+        ],
+        "after": [
+         "sha256:131eec49c552b38fb68a4169952b6847c8ad56b0b548431131e57875daafeb17"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": 0.07210822893230928,
+        "expected": -0.046459245749694955,
+        "residual": 0.11856747468200424
+       },
+       {
+        "attempt": "XVZJX-a15",
+        "before": [
+         "sha256:6d27f019af213a0ffe6e8ec089cb5a132a789224cd2ae2d0ef557028852b3816"
+        ],
+        "after": [
+         "sha256:91d07e14418f6bc5f0396b711e95eb5a2e5fc997ac15cd1e1df4e55f094a13de"
+        ],
+        "action": "develop_neglected",
+        "need": "uptake",
+        "change": -0.13990456802591122,
+        "expected": -0.016817377079193896,
+        "residual": -0.12308719094671733
+       },
+       {
+        "attempt": "XVZJX-a1",
+        "before": [
+         "sha256:7789bce1f8f7ba2e451110dcecba653b4e3b516918d1861327f8e90aa3d0ca6f"
+        ],
+        "after": [
+         "sha256:0c0580ffd67c8a4f2fb90a1eeeda1516c11c5eb2881f65142dc60791b2094dfc"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": -0.07971499999999998,
+        "expected": -0.1,
+        "residual": 0.020285000000000025
+       },
+       {
+        "attempt": "XVZJX-a7",
+        "before": [
+         "sha256:1471eb06d6a0029913aaf1f986e973fe1cb789fd9b95f486c7a4e90c72278295"
+        ],
+        "after": [
+         "sha256:3eaf479146db7771657c9633fcb4091af0c6bf4abfe6eb66f0ad46bca5d9f2f1"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": 0.0500859831826348,
+        "expected": -0.07971499999999998,
+        "residual": 0.12980098318263478
+       },
+       {
+        "attempt": "XVZJX-a9",
+        "before": [
+         "sha256:9b86d0c832f2a3b15756d6414a408725bfe8d51af1315ebe36e24bc5c7692967"
+        ],
+        "after": [
+         "sha256:3a9d1f531a6ae1d7a015ec3183bead53c06f80389524e1081222e744c8758ab9"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": 0.022014334096552957,
+        "expected": -0.014814508408682592,
+        "residual": 0.03682884250523555
+       },
+       {
+        "attempt": "XVZJX-a12",
+        "before": [
+         "sha256:03e42b7be955eb37c6c8f4bd0ed5f1495db5be7a19923701fee4db668560fd42"
+        ],
+        "after": [
+         "sha256:14230d04c0f1210b41d963f4aefc8557be75d07b91b5193b6dfcf1e3b11867b1"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": 0.03511297135965097,
+        "expected": -0.0025382275736040745,
+        "residual": 0.03765119893325504
+       },
+       {
+        "attempt": "XVZJX-a15",
+        "before": [
+         "sha256:0f5190c316d7f6d2d30162e953d5ea851780c6c941e806bab37bce5efe3e79e6"
+        ],
+        "after": [
+         "sha256:d5475a081a0848e0c57b5180b3ff9122391d219b875943c4dc45d64b6458e3a7"
+        ],
+        "action": "develop_neglected",
+        "need": "closure",
+        "change": -0.02655847877238371,
+        "expected": 0.006874572159709686,
+        "residual": -0.033433050932093394
+       },
+       {
+        "attempt": "XVZJX-a4",
+        "before": [
+         "sha256:e130b49cb4a48aeae416ac8f07ec9ac33e900268f1e85185aed0ff8cee2aa84f"
+        ],
+        "after": [
+         "sha256:9a330a78fa8db2da4308eacb6b2a939e2ba2897adad1107845d69e9c8ad2b5b1"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": -0.028386095382741505,
+        "expected": -0.1,
+        "residual": 0.0716139046172585
+       },
+       {
+        "attempt": "XVZJX-a8",
+        "before": [
+         "sha256:a5c1475c7bc436d53d89650ae14c7dbb9bddbe9239a2c85e1c76e136ab1183cb"
+        ],
+        "after": [
+         "sha256:f6244d2eff9b79a6b5393e2d064a576a1d2c8efeaf6e18bfd3d84fb023174bf3"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": -0.014347056467209796,
+        "expected": -0.028386095382741505,
+        "residual": 0.01403903891553171
+       },
+       {
+        "attempt": "XVZJX-a13",
+        "before": [
+         "sha256:330f52d51cf3213af18df5995fd272e56253bb94653c091b47be66d4c4314717"
+        ],
+        "after": [
+         "sha256:8ebe9e413a92cda8cdc6cadbf07f816cb6e2f125b980d9db46f2176baa55de9e"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": -0.032989290761083145,
+        "expected": -0.02136657592497565,
+        "residual": -0.011622714836107495
+       },
+       {
+        "attempt": "XVZJX-a16",
+        "before": [
+         "sha256:c49e432fdf19a3222a3fcda6b79adb0b8f4fbde29c60ca04aa33582eeaa8f3bc"
+        ],
+        "after": [
+         "sha256:3aa4fa8864c247e4e4cc4fbd8d1db85d0a641854d05545c80b9aba3ed857965e"
+        ],
+        "action": "connect_clusters",
+        "need": "novelty",
+        "change": 0.019259820347816925,
+        "expected": -0.025240814203678148,
+        "residual": 0.04450063455149507
+       },
+       {
+        "attempt": "XVZJX-a4",
+        "before": [
+         "sha256:f6878d84fb9dfa646340da7821e30fa882ae19a442792cc3069604fa5e05a8e0"
+        ],
+        "after": [
+         "sha256:a7eedeb2aedfbdda31387b9c32dab7ef44766785cc6818b9fbff92c94028acc5"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": 0.0009004513899468769,
+        "expected": -0.15,
+        "residual": 0.15090045138994687
+       },
+       {
+        "attempt": "XVZJX-a8",
+        "before": [
+         "sha256:deb654db05d665caf3870a0e917211350a80f992c090c60526104a4731d1cc9b"
+        ],
+        "after": [
+         "sha256:5602b365fad57e4d51454597782d478dfa619c1f7d6d97d44f56747a378d7cb2"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": -0.02438360827172037,
+        "expected": 0.0009004513899468769,
+        "residual": -0.025284059661667246
+       },
+       {
+        "attempt": "XVZJX-a13",
+        "before": [
+         "sha256:e0b4453dae6dad4afbbecce0c59043a29484683b7f744412c30007d48824331d"
+        ],
+        "after": [
+         "sha256:ca6c20f9c693a728eb47750f4310d3f8116b24542f522838c832da43b73316af"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": -0.09455372414604973,
+        "expected": -0.011741578440886746,
+        "residual": -0.08281214570516299
+       },
+       {
+        "attempt": "XVZJX-a16",
+        "before": [
+         "sha256:7eb528336ad70bad5ce1ef1f10fee6c5427efeff1f6b6f870f503d2845edf658"
+        ],
+        "after": [
+         "sha256:28c297cbe9f3f0a1ba3147b8d7156ea797442e601f85c63a2fa3b56e673e17e1"
+        ],
+        "action": "connect_clusters",
+        "need": "coherence",
+        "change": 0.0665383477056215,
+        "expected": -0.03934562700927441,
+        "residual": 0.10588397471489591
+       },
+       {
+        "attempt": "XVZJX-a4",
+        "before": [
+         "sha256:d1a54e7c05214fa02522dbb3421680e0443313ba3e2da7a03d5943de8463e078"
+        ],
+        "after": [
+         "sha256:a4286a756c634d22e989d9875f822505d2fe8b93b62bb38b70a778ea9d2ff306"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": -0.06293448664706702,
+        "expected": -0.1,
+        "residual": 0.03706551335293298
+       },
+       {
+        "attempt": "XVZJX-a8",
+        "before": [
+         "sha256:8b696a7c8bb746482454c988053468bfbac65185b67caccc813396e76199a5f8"
+        ],
+        "after": [
+         "sha256:ce348b7d019d1f8ad6e9703282a8f54602e4bc97165b65460a5a47c9dca97652"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": 0.039203172453810886,
+        "expected": -0.06293448664706702,
+        "residual": 0.10213765910087791
+       },
+       {
+        "attempt": "XVZJX-a13",
+        "before": [
+         "sha256:131eec49c552b38fb68a4169952b6847c8ad56b0b548431131e57875daafeb17"
+        ],
+        "after": [
+         "sha256:ce662bc380acdd4cebd7c1ec10e84d26a619ae422096c2fd2e050dd1eae4a6c4"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": -0.034781330743998806,
+        "expected": -0.011865657096628068,
+        "residual": -0.022915673647370738
+       },
+       {
+        "attempt": "XVZJX-a16",
+        "before": [
+         "sha256:91d07e14418f6bc5f0396b711e95eb5a2e5fc997ac15cd1e1df4e55f094a13de"
+        ],
+        "after": [
+         "sha256:e91c8131472a00f8bd5f9556563bafbfd53467bdf5a9936bf77321299f097a69"
+        ],
+        "action": "connect_clusters",
+        "need": "uptake",
+        "change": 0.017164057574378777,
+        "expected": -0.01950421497908498,
+        "residual": 0.036668272553463756
+       },
+       {
+        "attempt": "XVZJX-a4",
+        "before": [
+         "sha256:7878b1fc35c2fac351c942aa1c493e04505e25edfbda60e16e514921bb6a1ae9"
+        ],
+        "after": [
+         "sha256:dc36f39ce8d1fd3455a84d06912d6eb17f5f81d2ac150d602e324be67d2e0e3c"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": 0.006598578157349988,
+        "expected": -0.05,
+        "residual": 0.05659857815734999
+       },
+       {
+        "attempt": "XVZJX-a8",
+        "before": [
+         "sha256:3eaf479146db7771657c9633fcb4091af0c6bf4abfe6eb66f0ad46bca5d9f2f1"
+        ],
+        "after": [
+         "sha256:9b86d0c832f2a3b15756d6414a408725bfe8d51af1315ebe36e24bc5c7692967"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": -0.006618886344823438,
+        "expected": 0.006598578157349988,
+        "residual": -0.013217464502173426
+       },
+       {
+        "attempt": "XVZJX-a13",
+        "before": [
+         "sha256:14230d04c0f1210b41d963f4aefc8557be75d07b91b5193b6dfcf1e3b11867b1"
+        ],
+        "after": [
+         "sha256:d35cb26d8c8513fac46b679eb61bddff2853141db43fba00a3a1fb75abeabb77"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": 0.03453389140789531,
+        "expected": -1.0154093736725045e-05,
+        "residual": 0.03454404550163204
+       },
+       {
+        "attempt": "XVZJX-a16",
+        "before": [
+         "sha256:d5475a081a0848e0c57b5180b3ff9122391d219b875943c4dc45d64b6458e3a7"
+        ],
+        "after": [
+         "sha256:5db5b8f59e54bd3727d69ac0ccd7dd3c19942283a8946c79884a07d00eae42c1"
+        ],
+        "action": "connect_clusters",
+        "need": "closure",
+        "change": 0.06859967722118743,
+        "expected": 0.011504527740140621,
+        "residual": 0.057095149481046804
+       },
+       {
+        "attempt": "XVZJX-a10",
+        "before": [
+         "sha256:60df75c4bd99789d6130d2d7114d8c6d70b30319d28f357779d5d03445e982e4"
+        ],
+        "after": [
+         "sha256:fef5a1acec7ebdb920e2c9ddceeca2026b3ef358a015c0159840dfab58439024"
+        ],
+        "action": "predict",
+        "need": "novelty",
+        "change": 0.04494014200440399,
+        "expected": -0.1,
+        "residual": 0.144940142004404
+       },
+       {
+        "attempt": "XVZJX-a10",
+        "before": [
+         "sha256:b3e1fc6127693467c1214cbf68fd55873153c2c1201b3a7696549c6b71c683ae"
+        ],
+        "after": [
+         "sha256:d668bddc47e3d88fe1622bbf7623f799586f4ee7c8b050cebc5624651d189a93"
+        ],
+        "action": "predict",
+        "need": "coherence",
+        "change": 0.05746666912943954,
+        "expected": -0.05,
+        "residual": 0.10746666912943954
+       },
+       {
+        "attempt": "XVZJX-a10",
+        "before": [
+         "sha256:0fced250a9b20db2f96eb4b057bdb48bb9f2bd62cbc203248f1752af1a03dbba"
+        ],
+        "after": [
+         "sha256:b5bd167a7009a6c5573d1c01db14df6302449ce722d131a9a2d26adae9114858"
+        ],
+        "action": "predict",
+        "need": "uptake",
+        "change": 0.09415615757695861,
+        "expected": -0.15,
+        "residual": 0.2441561575769586
+       },
+       {
+        "attempt": "XVZJX-a10",
+        "before": [
+         "sha256:3a9d1f531a6ae1d7a015ec3183bead53c06f80389524e1081222e744c8758ab9"
+        ],
+        "after": [
+         "sha256:c37acc1dfc6c4c186d1f8a5e064ea6076c3940926cada0f798abb950d8c47a6e"
+        ],
+        "action": "predict",
+        "need": "closure",
+        "change": 0.05369296086149278,
+        "expected": -0.05,
+        "residual": 0.10369296086149278
+       },
+       {
+        "attempt": "XVZJX-a2",
+        "before": [
+         "sha256:02e183311d31d2640bd1a4b23a25cb82dba66abfbd5b0ad6bd2ea020759a4895"
+        ],
+        "after": [
+         "sha256:68a120eb93c1509ab00253fadaca79c7250a3d7beae752c105651a1dad4e5016"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.06242128249868806,
+        "expected": -0.05,
+        "residual": 0.11242128249868806
+       },
+       {
+        "attempt": "XVZJX-a3",
+        "before": [
+         "sha256:68a120eb93c1509ab00253fadaca79c7250a3d7beae752c105651a1dad4e5016"
+        ],
+        "after": [
+         "sha256:e130b49cb4a48aeae416ac8f07ec9ac33e900268f1e85185aed0ff8cee2aa84f"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.02028846256558714,
+        "expected": 0.06242128249868806,
+        "residual": -0.04213281993310092
+       },
+       {
+        "attempt": "XVZJX-a11",
+        "before": [
+         "sha256:fef5a1acec7ebdb920e2c9ddceeca2026b3ef358a015c0159840dfab58439024"
+        ],
+        "after": [
+         "sha256:752819b241a0022caa12c4738ddfe53453655ee14c30fe50e8b45987ef52c747"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": -0.06729448869156052,
+        "expected": 0.0413548725321376,
+        "residual": -0.10864936122369812
+       },
+       {
+        "attempt": "XVZJX-a14",
+        "before": [
+         "sha256:8ebe9e413a92cda8cdc6cadbf07f816cb6e2f125b980d9db46f2176baa55de9e"
+        ],
+        "after": [
+         "sha256:503d09a1ae348fa9c4506ac3a77c8e1253cf1dc9c1ad2447066392e7a6874a92"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.07811895478456166,
+        "expected": 0.005138418790904892,
+        "residual": 0.07298053599365677
+       },
+       {
+        "attempt": "XVZJX-a17",
+        "before": [
+         "sha256:3aa4fa8864c247e4e4cc4fbd8d1db85d0a641854d05545c80b9aba3ed857965e"
+        ],
+        "after": [
+         "sha256:cfa91a63fc4994143722486697f3fa36278d0be36fd81fb5a8013a762407cd52"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": -0.0945345980299751,
+        "expected": 0.023383552789319084,
+        "residual": -0.11791815081929419
+       },
+       {
+        "attempt": "XVZJX-a18",
+        "before": [
+         "sha256:cfa91a63fc4994143722486697f3fa36278d0be36fd81fb5a8013a762407cd52"
+        ],
+        "after": [
+         "sha256:87ffad52f0a7fbedc9fcee3a38fedd02cdca573b482a3ed7b9bdb713f7384a7e"
+        ],
+        "action": "objection",
+        "need": "novelty",
+        "change": 0.04316346963480888,
+        "expected": -0.0002000773745397498,
+        "residual": 0.043363547009348635
+       },
+       {
+        "attempt": "XVZJX-a2",
+        "before": [
+         "sha256:7275fdfd0086e047462663551bff649c6095d3663ae32b60d47ac37df72b1aa0"
+        ],
+        "after": [
+         "sha256:4337a8cc832db327877e2780cbd5292325947f60f0f41170106517269b252c6c"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": -0.04488485364602468,
+        "expected": -0.1,
+        "residual": 0.055115146353975325
+       },
+       {
+        "attempt": "XVZJX-a3",
+        "before": [
+         "sha256:4337a8cc832db327877e2780cbd5292325947f60f0f41170106517269b252c6c"
+        ],
+        "after": [
+         "sha256:f6878d84fb9dfa646340da7821e30fa882ae19a442792cc3069604fa5e05a8e0"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": -0.021693555393580866,
+        "expected": -0.04488485364602468,
+        "residual": 0.023191298252443815
+       },
+       {
+        "attempt": "XVZJX-a11",
+        "before": [
+         "sha256:d668bddc47e3d88fe1622bbf7623f799586f4ee7c8b050cebc5624651d189a93"
+        ],
+        "after": [
+         "sha256:fff2f3843297cd4fe51e3b1ab8d9b5e757dcd39999e8dad57748b94aa8b34ee3"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": 0.0053537304067799996,
+        "expected": -0.03328920451980277,
+        "residual": 0.03864293492658277
+       },
+       {
+        "attempt": "XVZJX-a14",
+        "before": [
+         "sha256:ca6c20f9c693a728eb47750f4310d3f8116b24542f522838c832da43b73316af"
+        ],
+        "after": [
+         "sha256:c3cdab27ba3be33fe114e7cd7986102ea5ac572b2eea42b98b4aa3812a39ae50"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": 0.11748786598445682,
+        "expected": -0.020408226210941845,
+        "residual": 0.13789609219539867
+       },
+       {
+        "attempt": "XVZJX-a17",
+        "before": [
+         "sha256:28c297cbe9f3f0a1ba3147b8d7156ea797442e601f85c63a2fa3b56e673e17e1"
+        ],
+        "after": [
+         "sha256:5489c769b0a74ba2fd86b95151dd6f827bc52b104ecaa68d717ae2805273e79a"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": -0.04316781910660805,
+        "expected": 0.014065796837907821,
+        "residual": -0.05723361594451587
+       },
+       {
+        "attempt": "XVZJX-a18",
+        "before": [
+         "sha256:5489c769b0a74ba2fd86b95151dd6f827bc52b104ecaa68d717ae2805273e79a"
+        ],
+        "after": [
+         "sha256:0b184999218d05fbdfa6d749f08864de26f1a9514394f4b1d0913dae1b10dff5"
+        ],
+        "action": "objection",
+        "need": "coherence",
+        "change": 0.04110816954526364,
+        "expected": 0.002619073649004648,
+        "residual": 0.03848909589625899
+       },
+       {
+        "attempt": "XVZJX-a2",
+        "before": [
+         "sha256:45e5857a71432f1575f3e62e0e261e52d29d9f860cb70eb5450b7bd439b3b891"
+        ],
+        "after": [
+         "sha256:d8c02f23fef979cf662e0812d248985a7c28dee8b7c5516f70185d44d07f228c"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.10728331439984318,
+        "expected": -0.1,
+        "residual": 0.20728331439984318
+       },
+       {
+        "attempt": "XVZJX-a3",
+        "before": [
+         "sha256:d8c02f23fef979cf662e0812d248985a7c28dee8b7c5516f70185d44d07f228c"
+        ],
+        "after": [
+         "sha256:d1a54e7c05214fa02522dbb3421680e0443313ba3e2da7a03d5943de8463e078"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": -0.01784273260348246,
+        "expected": 0.10728331439984318,
+        "residual": -0.12512604700332564
+       },
+       {
+        "attempt": "XVZJX-a11",
+        "before": [
+         "sha256:b5bd167a7009a6c5573d1c01db14df6302449ce722d131a9a2d26adae9114858"
+        ],
+        "after": [
+         "sha256:2b754050e6f6f0c0ff5e0a0436b7ea576324710d9e61b2f8f074631b40107a33"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": -0.12623345610159797,
+        "expected": 0.04472029089818036,
+        "residual": -0.17095374699977833
+       },
+       {
+        "attempt": "XVZJX-a14",
+        "before": [
+         "sha256:ce662bc380acdd4cebd7c1ec10e84d26a619ae422096c2fd2e050dd1eae4a6c4"
+        ],
+        "after": [
+         "sha256:6d27f019af213a0ffe6e8ec089cb5a132a789224cd2ae2d0ef557028852b3816"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.09273351606810365,
+        "expected": -0.012264291435079084,
+        "residual": 0.10499780750318273
+       },
+       {
+        "attempt": "XVZJX-a17",
+        "before": [
+         "sha256:e91c8131472a00f8bd5f9556563bafbfd53467bdf5a9936bf77321299f097a69"
+        ],
+        "after": [
+         "sha256:99fe7a0660acd803e29cee6eceda76a8ca85c6733a7f52b62660191ec208ef30"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": -0.12347642288507543,
+        "expected": 0.013985160440716599,
+        "residual": -0.13746158332579203
+       },
+       {
+        "attempt": "XVZJX-a18",
+        "before": [
+         "sha256:99fe7a0660acd803e29cee6eceda76a8ca85c6733a7f52b62660191ec208ef30"
+        ],
+        "after": [
+         "sha256:a4edda1cdbb5f35115d9385d124f2a9c97a5ffe2c205fe030f9414ca5fb0cdfd"
+        ],
+        "action": "objection",
+        "need": "uptake",
+        "change": 0.13432752214786836,
+        "expected": -0.013507156224441806,
+        "residual": 0.14783467837231018
+       },
+       {
+        "attempt": "XVZJX-a2",
+        "before": [
+         "sha256:0c0580ffd67c8a4f2fb90a1eeeda1516c11c5eb2881f65142dc60791b2094dfc"
+        ],
+        "after": [
+         "sha256:721e7dab80485c834b0306d6d34a99da21930c30cc55233281af973d6629948c"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": 0.04612794499999995,
+        "expected": -0.15,
+        "residual": 0.19612794499999994
+       },
+       {
+        "attempt": "XVZJX-a3",
+        "before": [
+         "sha256:721e7dab80485c834b0306d6d34a99da21930c30cc55233281af973d6629948c"
+        ],
+        "after": [
+         "sha256:7878b1fc35c2fac351c942aa1c493e04505e25edfbda60e16e514921bb6a1ae9"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": 0.026154544815000014,
+        "expected": 0.04612794499999995,
+        "residual": -0.019973400184999934
+       },
+       {
+        "attempt": "XVZJX-a11",
+        "before": [
+         "sha256:c37acc1dfc6c4c186d1f8a5e064ea6076c3940926cada0f798abb950d8c47a6e"
+        ],
+        "after": [
+         "sha256:03e42b7be955eb37c6c8f4bd0ed5f1495db5be7a19923701fee4db668560fd42"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": -0.2360158394311198,
+        "expected": 0.03614124490749998,
+        "residual": -0.2721570843386198
+       },
+       {
+        "attempt": "XVZJX-a14",
+        "before": [
+         "sha256:d35cb26d8c8513fac46b679eb61bddff2853141db43fba00a3a1fb75abeabb77"
+        ],
+        "after": [
+         "sha256:0f5190c316d7f6d2d30162e953d5ea851780c6c941e806bab37bce5efe3e79e6"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": 0.08422816114385667,
+        "expected": -0.05457778320537329,
+        "residual": 0.13880594434922996
+       },
+       {
+        "attempt": "XVZJX-a17",
+        "before": [
+         "sha256:5db5b8f59e54bd3727d69ac0ccd7dd3c19942283a8946c79884a07d00eae42c1"
+        ],
+        "after": [
+         "sha256:c83e819eda0184f91767bfc7ee2b7bfbab870bab460c2b7e37c6da017049ae57"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": -0.22618573476864112,
+        "expected": -0.0198762971180658,
+        "residual": -0.20630943765057533
+       },
+       {
+        "attempt": "XVZJX-a18",
+        "before": [
+         "sha256:c83e819eda0184f91767bfc7ee2b7bfbab870bab460c2b7e37c6da017049ae57"
+        ],
+        "after": [
+         "sha256:2cf5da1f14adb417f1e868ddfd39868bb79280837e9a48cb781aa049aa4ccfd4"
+        ],
+        "action": "objection",
+        "need": "closure",
+        "change": -0.03188920150662233,
+        "expected": -0.06113818464818087,
+        "residual": 0.029248983141558535
+       },
+       {
+        "attempt": "XVZJX-a5",
+        "before": [
+         "sha256:9a330a78fa8db2da4308eacb6b2a939e2ba2897adad1107845d69e9c8ad2b5b1"
+        ],
+        "after": [
+         "sha256:3a1ba195b21d7196db72e5202e0fc48901b9b21f5254733979ba90d52138f980"
+        ],
+        "action": "far_recall",
+        "need": "novelty",
+        "change": -0.08722238890697653,
+        "expected": -0.15,
+        "residual": 0.06277761109302346
+       },
+       {
+        "attempt": "XVZJX-a6",
+        "before": [
+         "sha256:3a1ba195b21d7196db72e5202e0fc48901b9b21f5254733979ba90d52138f980"
+        ],
+        "after": [
+         "sha256:805911a13d991cfda0abaaceeab1d2cc5f1a058d6dce76e609a20394df42b0bc"
+        ],
+        "action": "far_recall",
+        "need": "novelty",
+        "change": 0.018233055981592194,
+        "expected": -0.08722238890697653,
+        "residual": 0.10545544488856873
+       },
+       {
+        "attempt": "XVZJX-a5",
+        "before": [
+         "sha256:a7eedeb2aedfbdda31387b9c32dab7ef44766785cc6818b9fbff92c94028acc5"
+        ],
+        "after": [
+         "sha256:d0429234f647a4905d88c6913cd1731f2e68b227a2940a6647a6a5134823b05d"
+        ],
+        "action": "far_recall",
+        "need": "coherence",
+        "change": -0.04938335132136096,
+        "expected": 0.05,
+        "residual": -0.09938335132136096
+       },
+       {
+        "attempt": "XVZJX-a6",
+        "before": [
+         "sha256:d0429234f647a4905d88c6913cd1731f2e68b227a2940a6647a6a5134823b05d"
+        ],
+        "after": [
+         "sha256:2817c8cc9255f089de031b469a9592afafda68d5a16d4886da6f00e10ed23191"
+        ],
+        "action": "far_recall",
+        "need": "coherence",
+        "change": 0.07089458333093734,
+        "expected": -0.04938335132136096,
+        "residual": 0.1202779346522983
+       },
+       {
+        "attempt": "XVZJX-a5",
+        "before": [
+         "sha256:a4286a756c634d22e989d9875f822505d2fe8b93b62bb38b70a778ea9d2ff306"
+        ],
+        "after": [
+         "sha256:66239ed6b2265ff2bfb730ce2c5c26a34c46842a3435d3e9ed999fa7dbeb3564"
+        ],
+        "action": "far_recall",
+        "need": "uptake",
+        "change": -0.0628551287027983,
+        "expected": -0.05,
+        "residual": -0.012855128702798299
+       },
+       {
+        "attempt": "XVZJX-a6",
+        "before": [
+         "sha256:66239ed6b2265ff2bfb730ce2c5c26a34c46842a3435d3e9ed999fa7dbeb3564"
+        ],
+        "after": [
+         "sha256:9d28e79f4f763906dc7b6bff4598a62e64de45b554f6a052c78ecc10ee34c637"
+        ],
+        "action": "far_recall",
+        "need": "uptake",
+        "change": 0.11713390249284295,
+        "expected": -0.0628551287027983,
+        "residual": 0.17998903119564125
+       },
+       {
+        "attempt": "XVZJX-a5",
+        "before": [
+         "sha256:dc36f39ce8d1fd3455a84d06912d6eb17f5f81d2ac150d602e324be67d2e0e3c"
+        ],
+        "after": [
+         "sha256:03b61cf37619584a1e2d1535e49a1770c89aa15c17e558452377c8ae731fac68"
+        ],
+        "action": "far_recall",
+        "need": "closure",
+        "change": 0.04017839320276495,
+        "expected": -0.05,
+        "residual": 0.09017839320276495
+       },
+       {
+        "attempt": "XVZJX-a6",
+        "before": [
+         "sha256:03b61cf37619584a1e2d1535e49a1770c89aa15c17e558452377c8ae731fac68"
+        ],
+        "after": [
+         "sha256:1471eb06d6a0029913aaf1f986e973fe1cb789fd9b95f486c7a4e90c72278295"
+        ],
+        "action": "far_recall",
+        "need": "closure",
+        "change": 0.09799510102154385,
+        "expected": 0.04017839320276495,
+        "residual": 0.0578167078187789
+       }
+      ],
+      "not_sampled": [],
+      "excluded": []
+     },
+     "inferences": 640895
+    }
+   }
+  },
+  "sensor_thresholds": {
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "fire_if": "level >= threshold",
+   "threshold": {
+    "novelty": 0.6510644751284909,
+    "coherence": 0.6859881692369633,
+    "uptake": 0.6495867445399909,
+    "closure": 0.5688645947057963
+   }
+  },
+  "sensors": "NeedSensors",
+  "sensor_interface": "push",
+  "sensor_observations": 44,
+  "sensor_params": {
+   "path": "results/sensor_calib/thresholds.json",
+   "sha256": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "params": {
+    "unify_cos": 0.9,
+    "region_cos": 0.85,
+    "novelty_window": 3,
+    "novelty_atom": "share",
+    "rel_window": 30,
+    "clo_relative": true,
+    "upt_relative": true,
+    "closure_cap": 6,
+    "open_unify": 0.8,
+    "echo_cos": 0.95,
+    "answer_cos": 0.8,
+    "age_scale": 6.0,
+    "max_age": 40,
+    "no_reopen": true,
+    "nov_lo": -0.10092753981672394,
+    "nov_hi": 0.05956455064943722,
+    "coh_lo": -0.0652797669172287,
+    "coh_hi": 0.06526078581809996,
+    "upt_lo": -0.07867389867703134,
+    "upt_hi": 0.07892111465334886,
+    "clo_lo": -0.5,
+    "clo_hi": 1.0,
+    "rate": [
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "gain": [
+     0.3,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "from_file": [
+    "age_scale",
+    "answer_cos",
+    "clo_hi",
+    "clo_lo",
+    "clo_relative",
+    "closure_cap",
+    "coh_hi",
+    "coh_lo",
+    "echo_cos",
+    "gain",
+    "max_age",
+    "no_reopen",
+    "nov_hi",
+    "nov_lo",
+    "novelty_atom",
+    "novelty_window",
+    "open_unify",
+    "rate",
+    "region_cos",
+    "rel_window",
+    "unify_cos",
+    "upt_hi",
+    "upt_lo",
+    "upt_relative"
+   ],
+   "defaulted": []
+  },
+  "sensor_embedder": {
+   "embedder": "BgeEmbedder",
+   "model": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+   "calibration": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "source": "tools/sensor_replay/embed_cache.py: BgeEmbedder() defaults (the thresholds file names no embedder)"
+   },
+   "matches_calibration": true
+  }
+ },
+ "agent_models": [
+  "deepseek/deepseek-v4-flash-0731",
+  "deepseek/deepseek-v4-flash-0731"
+ ],
+ "referee_model": "deepseek/deepseek-v4-flash-0731",
+ "embedder": "bge_embed_fn",
+ "vendored_sha": "39f2c712a0808b2a13912705eb4c4a279b74ac25",
+ "memory_flags_written": "end of run (dthin.LazyDrive.close)",
+ "paths_relative_to": "the run folder (the folder holding this file)"
+}

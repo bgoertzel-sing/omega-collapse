@@ -1,0 +1,2 @@
+chat ok 0.33 s '42' deepseek/deepseek-v4-flash-0731 {'calls': 1, 'retries': 0, 'empty': 0, 'length_cut': 0, 'reasoning_tokens': 0, 'prompt_tokens': 18, 'completion_tokens': 2}
+embedding ok 0.16 s dim 1024 WhereIsAI--UAE-Large-V1

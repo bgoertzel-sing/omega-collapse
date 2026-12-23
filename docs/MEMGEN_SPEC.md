@@ -227,6 +227,15 @@ runner still prints "Fresh mode: randomly created 3 Agents" whatever N is (a har
 vendor/semantic-collapse-replication/simulation/runner.py:150, left unchanged); count the agents from the transcript's
 speakers or from the mapping log, never from that line.
 
+Runs with 2 or 5 agents made before commit 2fecd46 are invalid and must not be used. omega_harness/shared.py was a
+fourth place tied to 3 agents: it stored the names before patch.py cut or extended the list. With 2 agents the memory
+and the drives got a third agent that never speaks; with 5 agents two speakers had no memory or drive, and the pilot's
+first 5-agent run stopped with an error before its first record. This includes the 2- and 5-agent mock runs named
+above: their record and speaker counts hold, their memories do not. Since 2fecd46 the names are taken after the list
+is final, fresh and resumed (tests/test_agent_names.py: 2, 3 and 5 agents). 3-agent runs are not affected: a 3-round
+mock arm R run is byte-identical before and after. Check for every run: the folders in RUN_DIR/armr/agents are exactly
+the transcript's speakers.
+
 Commitments (acceptance 4): at generation time the holder draws a 32-byte salt (secrets.token_bytes) and keeps it in
 the sealed folder. For every sealed run it commits, in results/memgen/sealed/COMMITMENTS.json on the branch, before
 the developer's freeze: run id, group, sha256(salt || topic text in UTF-8), sha256(salt || transcript.jsonl bytes),
@@ -344,7 +353,9 @@ Questions for andy (not changed here):
 
 The pilot (acceptance 7) was moved by the chief of staff (answer 2, 2026-12-23) to its own task,
 t-2026-12-23-omega-collapse-memgen-pilot, which runs it on another machine from the merged commit of this branch.
-Measured numbers below are marked "pending the pilot"; estimates are labelled as such with their basis.
+The pilot runs used here were made on vm3 (4 CPUs, 15 GB RAM) at commit 2fecd46, after the agent-name fix (section 7).
+The first P2 and P5, made before the fix, are not used. Measured numbers are marked as measured; estimates are labelled
+as such with their basis.
 
 What the pilot is: one short conversation each with 2 and 5 agents, arm R, 20 rounds, seed 0, development topic
 "judging a science fair" (from the development list in section 7; never a sealed topic), WMTM flag off during
@@ -369,7 +380,10 @@ Commands, from a clean checkout (COMMIT = the merged commit of hive/t-2026-12-22
     git clone https://github.com/bgoertzel-sing/omega-collapse.git && cd omega-collapse && git checkout COMMIT
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-bge.txt
     git clone https://github.com/bgoertzel-sing/wmtm.git ../wmtm && git -C ../wmtm checkout 65cb77abc3c66c73f87acc1d16f094320f56ce00
-    export WMTM_PATH=$PWD/../wmtm PY=$PWD/.venv/bin/python RUNS=$PWD/pilot   # plus EMBEDDING_*, HF_HOME as above
+    # generation needs WMTM at the harness pin 007ca489 (docs/PINS.md; omega_collapse/memgoal/wmtm_memory.py refuses others)
+    git clone https://github.com/bgoertzel-sing/wmtm.git ../wmtm-gen && git -C ../wmtm-gen checkout 007ca489991dc2ef4f18c72dd803383178a177cb
+    export WMTM_PATH=$PWD/../wmtm-gen PY=$PWD/.venv/bin/python RUNS=$PWD/pilot   # plus EMBEDDING_*, HF_HOME as above
+    # before the replays: export WMTM_PATH=$PWD/../wmtm (65cb77a)
     mkdir -p pilot
     # generation (hive endpoint); time each with date -u before/after
     .venv/bin/python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 2 --topic "judging a science fair" --out pilot/P2
@@ -389,17 +403,64 @@ and size, not the marks. The command path (generation with --agents 2 and 5, run
 offline on the authoring host with the harness mock (--mock reference, 3 rounds; 12 and 75 records; every step exit 0,
 replays valid, 0 budget trips); the mock makes no endpoint call, so it says nothing about time.
 
-Time per run: pending the pilot (generation wall time and chat_stats.json calls/tokens for 2 and 5 agents; replay wall
-time per flag).
+Time per run (measured on vm3, wall time including startup):
+- P2 (2 agents, 20 rounds): 608 s, 44 records (2.2 per round), 88 calls, 6.9 s per call all-in, median 140 words per
+  message, 38 of the 88 calls cut at the length cap.
+- P5 (5 agents, 20 rounds): 1960 s, 140 records (7.0 per round; 21 in round 1, 5-13 after it), 280 calls, 7.0 s per call all-in,
+  median 143 words per message, 104 of the 280 calls cut at the length cap.
+- Replays (one at a time, one thread, file times including startup): P2 off and on together 34 s; P5 off and on
+  together 184 s. A second replay of P2 gave byte-identical files.
+- Speed controls (3 agents, 5 rounds, commit 2fecd46, run one group after the other; one thread = OMP/MKL/torch 1):
 
-Size of the full plan (36 runs of 200 rounds: 12 development + 24 sealed, 12 per agent count), from what is measured so
-far and what is estimated:
+| runs at once | threads | calls per minute, all runs | all-in s per call, each run | mean chat call s | outside calls, s per call |
+|---|---|---|---|---|---|
+| 1 | default | 8.96 | 7.1 | 1.6 | 5.1 |
+| 1 | one | 21.63 | 3.0 | 1.5 | 1.2 |
+| 2 | default | 8.56 | 14.1-14.2 | 2.6-2.7 | 11.1-11.2 |
+| 2 | one | 26.09 | 4.5-5.1 | 2.5-2.5 | 1.7-2.2 |
+| 4 | default | 8.02 | 24.6-33.4 | 2.1-2.6 | 22.0-30.1 |
+| 4 | one | 33.81 | 6.7-7.8 | 4.1-4.6 | 1.9-2.7 |
+
+  One thread per run was faster in every pair: 2.4x with 1 run, 3.0x with 2 at once, 4.2x with 4.
+  From 1 to 4 runs at once the total rate changed 1.56x with one thread and 0.90x with default threads.
+  Embeddings of 67 test texts were byte-identical with default threads and one thread.
+  vm3 was shared with another user during these controls. That user's test suite ran from 17:51:17 on, during the last
+  5 of the 24 minutes of the group with 4 at once and default threads (17:32:48-17:56:36), so that row may be too low.
+  Other load from that user during the other groups was not recorded.
+- Default-thread runs vary about 2x between runs with the same settings: one run at a time gave 6.91 (before the
+  agent-name fix), 13.89 (with a profiler) and 8.96 calls per minute. Each cell above is one group of runs.
+- Earlier default-thread groups, before the fix: 9.97 calls per minute with 2 at once, 8.54 with 4.
+
+Size of a plan, from what is measured so far and what is estimated:
 - Measured, generation per 3-agent 200-round run (dev6 R_s0, R_s1, D2g_s0, D2g_s1, chat_stats.json): 1254-1868
-  DeepSeek calls, 5.3-10.2 M prompt tokens, 0.30-0.50 M completion tokens. No wall time was recorded for these runs.
+  DeepSeek calls, 5.3-10.2 M prompt tokens, 0.30-0.50 M completion tokens. Wall time (flags.json elapsed_s):
+  15,549-22,599 s per run, 8.3-16.4 s per call all-in, with up to 3 runs at once and a 512-token reply cap.
 - Measured, replay and scoring per 200-round 3-agent run on the authoring 4-CPU host (627-934 records): flag off about
   4-8 min, flag on about 25-40 min, one core each (A3 file times, two replays at once on 4 CPUs).
-- ESTIMATE (not measured; pending the pilot): calls scale with turns per round, so 2 / 5 agents take about 2/3 and 5/3
-  of the 3-agent calls; the plan is then about 40 three-agent run-equivalents, 50,000-75,000 calls. At an ASSUMED 3-10 s
-  per sequential call (an assumption, no latency was measured on the endpoint), generation is about 40-210 h if runs go
-  one at a time, less in parallel as the endpoint allows. Replays, assuming time grows in proportion to records: about
-  40 x (29-48 min), 19-32 core-hours, both flags. The pilot replaces these with measured numbers.
+- Measured, generation with 2 and 5 agents (P2 and P5, one run each, one at a time, default threads, 200-token reply cap):
+
+| agents | per | records | calls | wall s | prompt tokens | completion tokens |
+|---|---|---|---|---|---|---|
+| 2 | run of 20 rounds | 44 | 88 | 608 | 202,786 | 12,270 |
+| 2 | 100 records | 100 | 200 | 1,382 | 460,877 | 27,886 |
+| 5 | run of 20 rounds | 140 | 280 | 1,960 | 821,935 | 38,552 |
+| 5 | 100 records | 100 | 200 | 1,400 | 587,096 | 27,537 |
+
+- Best setting measured: one thread per run (OMP/MKL/torch = 1), 4 runs at once, 33.81 calls per minute over all runs (5-round, 3-agent runs).
+- To size any plan: every record took 2 calls. Records = rounds x records per round (2.2 with 2 agents, 7.0 with 5;
+  dev6 3.1-4.7 with 3). Hours = 2 x records / (calls per minute x 60). Prompt tokens per call grow with the length of
+  the run (2,304 and 2,935 in the 20-round pilots, 4,221-5,472 in the 200-round dev6 runs), so scaling the 20-round
+  prompt tokens to 200 rounds gives too little.
+- ESTIMATE (not measured), the 12 practice runs (development set, 200 rounds, 2 per group, so 4 per agent count):
+  19,736-22,192 calls, from the calls per round of P2 and P5 and the calls of the four dev6 runs. Generation: 10-11 h at
+  the best setting. That may be too low: the rate comes from short runs. At the all-in time per call of the dev6 runs
+  (8.3-16.4 s, up to 3 at once, default threads, 512-token cap) and 3 runs at once it is 15-34 h. Half of these
+  runs ask for 250-350 words per message, which needs a higher reply cap than the pilot's; that is not measured here.
+  Replays come on top: about 456-570 core-minutes for both flags, if time grows in proportion to records from the
+  authoring host's 29-48 min per 627-934 records. The 5-agent runs would have about 1,400 records, more than any run
+  replayed so far, so they may take longer than that.
+  Arithmetic for the 12 practice runs: 2 agents 88 / 20 x 200 = 880 calls per run, 5 agents 280 / 20 x 200 = 2,800,
+  3 agents 1,254-1,868 (dev6). Calls: 4 x 880 + 4 x (1,254 to 1,868) + 4 x 2,800 = 19,736 to 22,192.
+  Best setting: 19,736 / 33.81 / 60 = 9.7 h; 22,192 / 33.81 / 60 = 10.9 h.
+  dev6 time per call: 19,736 x 8.3 / 3 / 3,600 = 15.2 h; 22,192 x 16.4 / 3 / 3,600 = 33.7 h.
+- No total is given for the sealed runs: their number and length are being changed.
