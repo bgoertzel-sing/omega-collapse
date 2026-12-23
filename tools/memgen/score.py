@@ -18,7 +18,14 @@ def score(log, plants):
             "recalled_rate": round(sum(r["recalled"] for r in rows) / len(rows), 4) if rows else None,
             "used_rate": None if not rows else round(used_rate(rows), 4),
             "held_rate_diagnostic": round(sum(r["held"] for r in rows) / len(rows), 4) if rows else None,
-            "max_items": max((r.get("n_items", 0) for r in log), default=0)}
+            "max_items": max((r.get("n_items", 0) for r in log), default=0),
+            "max_resident": max((len(set(r["resident"])) for r in log), default=0),
+            "unmapped_items_max": max((r.get("unmapped_items", 0) for r in log), default=0)}
+
+
+def verdict_valid(replay_valid, s):
+    """A scored run is valid only if the replay had no budget trip AND no read was over the item cap."""
+    return bool(replay_valid) and s["over_cap_reads"] == 0
 
 
 def main(paths):
@@ -26,9 +33,10 @@ def main(paths):
     for p in paths:
         d = json.loads(Path(p).read_text())
         log, plants = d["reads"], d.get("plants") or []
-        out[Path(p).name] = {"valid": d["valid"], "budget_trips": d["budget_trips"], "n_records": d["n_records"],
-                             "wmtm_env": d["wmtm_env"], "memory": score(log, plants),
-                             "window": score(window_log(log), plants)}
+        mem, win = score(log, plants), score(window_log(log), plants)
+        mem["valid"], win["valid"] = verdict_valid(d["valid"], mem), verdict_valid(d["valid"], win)
+        out[Path(p).name] = {"replay_valid": d["valid"], "budget_trips": d["budget_trips"], "n_records": d["n_records"],
+                             "wmtm_env": d["wmtm_env"], "memory": mem, "window": win}
     json.dump(out, sys.stdout, indent=1, sort_keys=True)
     print()
 

@@ -20,9 +20,13 @@ def window_log(log, n=WINDOW):
 
 def over_cap(log, cap=CAP):
     """Reads that hold or show more than `cap` items. Any such read makes the run invalid for (a) and (b): otherwise a
-    memory that never forgets would score 1.0 on (a). n_items (all items held, also ones that are no transcript record)
-    is used when the log has it."""
-    return [r for r in log if max(r.get("n_items", 0), len(set(r["resident"])), len(set(r["shown"]))) > cap]
+    memory that never forgets would score 1.0 on (a). Items are counted, not matched records: n_items (every item held,
+    also ones that are no transcript record) when the log has it, else the resident records (hand-built logs). The
+    replay maps items to records one-to-one, so resident never exceeds n_items; a log where it does is refused."""
+    for r in log:
+        if "n_items" in r and len(set(r["resident"])) > r["n_items"]:
+            raise ValueError(f"read at turn {r['turn']}: {len(set(r['resident']))} resident records > {r['n_items']} items")
+    return [r for r in log if max(r.get("n_items", len(set(r["resident"]))), len(set(r["shown"]))) > cap]
 
 
 def passes_recency(log, mark, cap=CAP):

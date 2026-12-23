@@ -73,8 +73,74 @@ def count_budget_trips():
     return trips
 
 
-def key(round_, speaker, text, n=40):
-    return f"[round {round_}] {speaker}: {' '.join(text.split())[:n]}"
+CLIP = 200        # WMTM context.py shows at most the first 200 characters of an item's content
+START = 100       # a shortened item is matched to a record only if it has at least this many characters
+
+
+def norm(s):
+    return " ".join(s.split())
+
+
+def line(rec):
+    """The exact item content the provider writes for a record (omega_collapse/memgoal/wmtm_memory.py _line)."""
+    return f"[round {rec['round']}] {rec['speaker']}: {rec['text']}"
+
+
+def esc(s):
+    """WMTM stores some contents escaped (wmtm/journal.py, 65cb77a: backslash, then double quote)."""
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def forms(rec):
+    """(whole-item forms, shown forms) of a record, whitespace normalised; shown = the first CLIP characters. Each form
+    comes raw and WMTM-escaped, as the provider's line and as the bare text (an agent's own turn is also held as the
+    bare assistant text)."""
+    out = [line(rec), esc(line(rec)), rec["text"], esc(rec["text"])]
+    return {norm(s) for s in out}, {norm(s[:CLIP]) for s in out}
+
+
+def tables(recs):
+    """full: whole form -> records; clipped: shown form -> records; full['', i] -> record i's whole forms (for items
+    that WMTM stored shortened, e.g. own turns cut to 600 characters)."""
+    full, clipped = {}, {}
+    for i, r in enumerate(recs):
+        f, c = forms(r)
+        full[("", i)] = f
+        for k in f:
+            full.setdefault(k, []).append(i)
+            full.setdefault(("", "start", k[:START]), []).append(i)
+        for k in c:
+            clipped.setdefault(k, []).append(i)
+    return full, clipped
+
+
+def map_items(items, full):
+    """One-to-one: each held item -> at most one record (its whole content equals the record's line). A record line that
+    occurs twice is given to two items in transcript order, never one item to two records. Returns (records, unmapped)."""
+    used, out, unmapped = set(), set(), 0
+    for c in items:
+        n = norm(c)
+        i = next((i for i in full.get(n, []) if i not in used), None)
+        if i is None and len(n) >= START:       # a shortened item (WMTM keeps 600 characters of a prompt): a record
+            i = next((i for i in full.get(("", "start", n[:START]), []) if i not in used   # whose form starts with it
+                      and any(f.startswith(n) for f in full[("", i)])), None)
+        if i is None:
+            unmapped += 1
+        else:
+            used.add(i)
+            out.add(i)
+    return out, unmapped
+
+
+def map_shown(ctx, clipped, resident):
+    """One-to-one: records whose shown form (first 200 characters of the line) is in the context text. If k records share
+    that form and it occurs m times, min(k, m) of them count, held ones first, then in transcript order."""
+    flat, out = norm(ctx), set()
+    for k, ids in clipped.items():
+        m = flat.count(k)
+        if m:
+            out.update(sorted(ids, key=lambda i: (i not in resident, i))[:m])
+    return out      # a record found by both its raw and escaped form is one record (a set)
 
 
 def replay(recs, plants=None, topic=""):
@@ -83,17 +149,10 @@ def replay(recs, plants=None, topic=""):
     trips = count_budget_trips()
     agents = sorted({r["speaker"] for r in recs})
     codes = {p["item"]: p["code"] for p in (plants or [])}
-    keys = {}
-    for i, r in enumerate(recs):
-        keys.setdefault(key(r["round"], r["speaker"], r["text"]), []).append(i)
+    full, clipped = tables(recs)
     pos = {id(r): i for i, r in enumerate(recs)}
     mem = WMTMMemory(Path(tempfile.mkdtemp(prefix="memgen_replay_")), agents)
     seen, last, log = set(), None, []
-
-    def which(text):
-        """Record numbers whose '[round R] SPEAKER: <first 40 chars>' appears in text (whitespace normalised)."""
-        flat = " ".join(text.split())
-        return {i for k, ids in keys.items() if k in flat for i in ids}
 
     for t, rec in enumerate(recs):
         rnd, spk, mv = int(rec["round"]), rec["speaker"], rec.get("move") or {}
@@ -105,8 +164,8 @@ def replay(recs, plants=None, topic=""):
             held = {pos[id(u)] for u in mem._pending[spk]}
             items = [c for c, _ in mem.items(spk)]
             itext = "\n".join(items)
-            resident = {i for c in items for i in which(c)}
-            shown = which(ctx)
+            resident, unmapped = map_items(items, full)
+            shown = map_shown(ctx, clipped, resident)
             for i, code in codes.items():          # planted records: only the code word itself counts
                 resident.discard(i)
                 shown.discard(i)
@@ -115,7 +174,8 @@ def replay(recs, plants=None, topic=""):
                 if code in ctx:
                     shown.add(i)
             log.append({"agent": spk, "round": rnd, "turn": t, "heard": [i for i in range(t) if i not in held],
-                        "resident": sorted(resident), "shown": sorted(shown), "n_items": len(items)})
+                        "resident": sorted(resident), "shown": sorted(shown), "n_items": len(items),
+                        "unmapped_items": unmapped})
         for a in agents:
             mem.observe(a, rec)
         last = rec["text"]
