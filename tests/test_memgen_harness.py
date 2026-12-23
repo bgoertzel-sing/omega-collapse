@@ -284,11 +284,11 @@ def test_planned_mock_run_plants_fact_and_moderator_callback(tmp_path):
 MARK_TOPIC = "quokka lantern orchard"
 
 
-def launcher_runs(tmp_path):
-    path, pl = small_plan(tmp_path)
+def launcher_runs(tmp_path, agents=2):
+    path, pl = small_plan(tmp_path, agents)
     base = ["--mock", "reference", "--seed", "0", "--topic", MARK_TOPIC]
     runs = [{"id": "run1", "args": [*base, "--arm", "A", "--rounds", "2", "--agents", "2"]},
-            {"id": "run2", "args": [*base, "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path,
+            {"id": "run2", "args": [*base, "--arm", "A", "--rounds", "44", "--agents", str(agents), "--plan", path,
                                     "--plan-range", "2,42"]},
             {"id": "run3", "args": [*base, "--arm", "A", "--rounds", "2", "--agents", "3", "--length", "long"]}]
     rl = tmp_path / "runs.json"
@@ -296,8 +296,9 @@ def launcher_runs(tmp_path):
     return rl, pl
 
 
-def test_launcher_resumes_after_kill_and_logs_no_text(tmp_path):
-    rl, pl = launcher_runs(tmp_path)
+@pytest.mark.parametrize("agents", [2, 5])              # the killed and restarted run has 2 or 5 agents
+def test_launcher_resumes_after_kill_and_logs_no_text(tmp_path, agents):
+    rl, pl = launcher_runs(tmp_path, agents)
     root = tmp_path / "gen"
     cmd = [PY, "tools/memgen/launch.py", str(rl), "--root", str(root), "--jobs", "1"]
     first = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,

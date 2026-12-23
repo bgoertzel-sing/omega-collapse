@@ -10,7 +10,7 @@ text this launcher prints or logs.
 Resume: a run whose folder holds flags.json is finished (s1_run writes it last, also for a failed run) and is never
 started again; its status is logged as "skip". A folder without flags.json is a run that was killed: it is moved
 aside to DIR/<id>.killed-<k> (kept, never deleted) and the run starts again from round 0. (s1_run --resume does not
-restore a plan's state and the vendored resume reads 3 agents only, so a killed run is not continued.)
+restore a plan's state, so a killed run is not continued; this holds for 2 to 5 agents alike.)
 A lock file DIR/.launch.lock (holding the launcher's pid) refuses a second launcher on the same DIR while the first
 is alive.
 
