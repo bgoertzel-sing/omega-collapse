@@ -75,3 +75,17 @@ def test_lines_made_by_wmtm_clip_match_their_record():
         shown_line = _clip(whole, 200, terms)
         assert map_shown_lines(ctx(shown_line), forms(recs), 2) == ({0}, 0, 0), shown_line
     assert " \u2026 " in _clip(whole, 200, {"harmonics": 1.0, "godwit": 1.0})   # the head … window form was exercised
+
+
+def test_item_stored_shortened_and_shown_whole_matches_its_record():
+    recs = [rec(81, "K", LONG + " (the \"reversed proposer\" it's)")]
+    stored = line(recs[0])[:150]                       # no ellipsis: the item itself is the shortened text
+    assert map_shown_lines(ctx(stored), forms(recs), 1) == ({0}, 0, 0)
+    assert map_shown_lines(ctx(stored[:40]), forms(recs), 1) == (set(), 0, 1)   # too short to be taken as a prefix
+
+
+def test_apostrophe_escaped_by_display_still_matches():
+    recs = [rec(81, "K", 'Start. it\'s the "reversed proposer" ' + " ".join(f"w{i}" for i in range(60)))]
+    shown = 'it\\\'s'.join(line(recs[0]).replace('"', '\\"').split("it's"))[:199] + "\u2026"
+    assert "\\'" in shown
+    assert map_shown_lines(ctx(shown), forms(recs), 1) == ({0}, 0, 0)

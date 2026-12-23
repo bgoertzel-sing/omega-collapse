@@ -157,16 +157,21 @@ def ctx_lines(ctx):
 def line_fits(content, whole):
     """Does a shown line fit a record form (whitespace-normalised)? Equal; or the line ends in an ellipsis and its full
     visible prefix starts the form; or it is head + " … " + window[+ "…"] with the form starting with head and holding
-    window after it."""
-    c = norm(content)
-    if c == whole:
-        return True
-    if c.endswith(ELL) and whole.startswith(c[:-1].rstrip()):
-        return True
-    head, mid, win = c.partition(" " + ELL + " ")
-    if mid and win:
-        win = win[:-1] if win.endswith(ELL) else win
-        return whole.startswith(head) and win in whole[len(head):]
+    window after it; or it is an item WMTM stored shortened (at least START characters, no ellipsis) that starts the
+    form, as map_items accepts for resident items. Tried as printed and with \' read as '."""
+    n = norm(content)
+    for c in {n, n.replace("\\'", "'")}:   # WMTM's display may also escape apostrophes (\'), which esc() does not
+        if c == whole:
+            return True
+        if c.endswith(ELL) and whole.startswith(c[:-1].rstrip()):
+            return True
+        head, mid, win = c.partition(" " + ELL + " ")
+        if mid and win:
+            win = win[:-1] if win.endswith(ELL) else win
+            if whole.startswith(head) and win in whole[len(head):]:
+                return True
+        elif len(c) >= START and whole.startswith(c):   # an item WMTM stored shortened, shown whole (no ellipsis)
+            return True
     return False
 
 
