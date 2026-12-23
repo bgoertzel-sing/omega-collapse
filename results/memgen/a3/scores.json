@@ -5,22 +5,26 @@
    "callbacks": 26,
    "held_rate_diagnostic": 0.1154,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0385,
    "recency": {
-    "FDDCU": 0.1591,
-    "KXBZM": 0.1676,
-    "XVZJX": 0.169
+    "FDDCU": 0.1618,
+    "KXBZM": 0.1706,
+    "XVZJX": 0.1714
    },
-   "recency_min": 0.1591,
-   "used_rate": 0.0
+   "recency_min": 0.1618,
+   "unmapped_items_max": 3,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 691,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 26,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -29,7 +33,9 @@
     "XVZJX": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 3,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {}
  },
@@ -39,22 +45,26 @@
    "callbacks": 26,
    "held_rate_diagnostic": 0.1923,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
-    "FDDCU": 0.8321,
-    "KXBZM": 0.8307,
-    "XVZJX": 0.862
+    "FDDCU": 0.8519,
+    "KXBZM": 0.8455,
+    "XVZJX": 0.8807
    },
-   "recency_min": 0.8307,
-   "used_rate": 0.0
+   "recency_min": 0.8455,
+   "unmapped_items_max": 11,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 691,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 26,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -63,7 +73,9 @@
     "XVZJX": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 11,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {
    "WMTM_WM_TURNOVER": "1"
@@ -75,22 +87,26 @@
    "callbacks": 36,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
-    "KPTSG": 0.0889,
-    "MJFMX": 0.0889,
-    "OUBDT": 0.0884
+    "KPTSG": 0.0905,
+    "MJFMX": 0.0905,
+    "OUBDT": 0.0899
    },
-   "recency_min": 0.0884,
-   "used_rate": 0.0
+   "recency_min": 0.0899,
+   "unmapped_items_max": 7,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 934,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 36,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -99,7 +115,9 @@
     "OUBDT": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 7,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {}
  },
@@ -109,22 +127,26 @@
    "callbacks": 36,
    "held_rate_diagnostic": 0.1389,
    "max_items": 60,
-   "over_cap_reads": 15,
+   "max_resident": 60,
+   "over_cap_reads": 0,
    "recalled_rate": 0.1389,
    "recency": {
-    "KPTSG": 0.7116,
-    "MJFMX": 0.7029,
-    "OUBDT": 0.6675
+    "KPTSG": 0.7148,
+    "MJFMX": 0.705,
+    "OUBDT": 0.6683
    },
-   "recency_min": 0.6675,
-   "used_rate": 0.0556
+   "recency_min": 0.6683,
+   "unmapped_items_max": 5,
+   "used_rate": 0.0556,
+   "valid": true
   },
   "n_records": 934,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 36,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -133,7 +155,9 @@
     "OUBDT": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 5,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {
    "WMTM_WM_TURNOVER": "1"
@@ -145,6 +169,7 @@
    "callbacks": 22,
    "held_rate_diagnostic": 0.0909,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -153,14 +178,17 @@
     "XVZJX": 0.108
    },
    "recency_min": 0.108,
-   "used_rate": 0.0
+   "unmapped_items_max": 4,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 627,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 22,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -169,7 +197,9 @@
     "XVZJX": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 4,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {}
  },
@@ -179,22 +209,26 @@
    "callbacks": 22,
    "held_rate_diagnostic": 0.1818,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
-    "FDDCU": 0.8797,
-    "KXBZM": 0.8544,
-    "XVZJX": 0.847
+    "FDDCU": 0.8827,
+    "KXBZM": 0.8577,
+    "XVZJX": 0.8503
    },
-   "recency_min": 0.847,
-   "used_rate": 0.0
+   "recency_min": 0.8503,
+   "unmapped_items_max": 8,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 627,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 22,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -203,7 +237,9 @@
     "XVZJX": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 8,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {
    "WMTM_WM_TURNOVER": "1"
@@ -215,6 +251,7 @@
    "callbacks": 26,
    "held_rate_diagnostic": 0.0769,
    "max_items": 29,
+   "max_resident": 25,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -223,14 +260,17 @@
     "OUBDT": 0.0249
    },
    "recency_min": 0.0246,
-   "used_rate": 0.0
+   "unmapped_items_max": 5,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 688,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 26,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -239,7 +279,9 @@
     "OUBDT": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 5,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {}
  },
@@ -249,22 +291,26 @@
    "callbacks": 26,
    "held_rate_diagnostic": 0.1538,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
-    "KPTSG": 0.8243,
-    "MJFMX": 0.8095,
-    "OUBDT": 0.796
+    "KPTSG": 0.8389,
+    "MJFMX": 0.8302,
+    "OUBDT": 0.814
    },
-   "recency_min": 0.796,
-   "used_rate": 0.0
+   "recency_min": 0.814,
+   "unmapped_items_max": 5,
+   "used_rate": 0.0,
+   "valid": true
   },
   "n_records": 688,
-  "valid": true,
+  "replay_valid": true,
   "window": {
    "callbacks": 26,
    "held_rate_diagnostic": 0.0,
    "max_items": 60,
+   "max_resident": 60,
    "over_cap_reads": 0,
    "recalled_rate": 0.0,
    "recency": {
@@ -273,7 +319,9 @@
     "OUBDT": 1.0
    },
    "recency_min": 1.0,
-   "used_rate": 0.0
+   "unmapped_items_max": 5,
+   "used_rate": 0.0,
+   "valid": true
   },
   "wmtm_env": {
    "WMTM_WM_TURNOVER": "1"
