@@ -1,4 +1,4 @@
-"""Known-answer canary: an invented 12-round dialogue through the real memory and read_memory.py's exact path.
+"""Known-answer canary: invented 12-round dialogues (3 and 5 agents) through the real memory and read_memory.py's exact path.
 
 Same environment as read_memory.py. Usage: python -m tools.sensor_check.canary SCRATCH_DIR   (exits non-zero on a miss)
 """
@@ -36,8 +36,9 @@ def write(d):
                 n += 1
 
 
-def main(scratch):
-    d = Path(scratch)
+def check(d, agents):
+    global AGENTS
+    AGENTS = agents
     d.mkdir(parents=True, exist_ok=True)
     write(d)
     m.ROUNDS = ROUNDS
@@ -48,8 +49,12 @@ def main(scratch):
     words = [frozenset(RecallBridge._tokenize(x["text"])) for x in recs]
     print("coverage", data["coverage"])
     ok = {"one read per turn": len(reads) == ROUNDS * len(AGENTS),
-          "first reads are empty": all(not x["items"] for x in reads[:3]),
+          "first reads are empty": all(not x["items"] for x in reads[:len(AGENTS)]),
           "nothing from the current round": all(i.rnd < x["round"] for x in reads for i in x["items"]),
+          "each read holds the agent's own turn of the round before": all(
+              any(i.rnd == x["round"] - 1 and i.speaker == x["agent"] for i in x["items"]) for x in reads if x["round"] > 1),
+          "each read holds the whole round before": all(
+              {i.speaker for i in x["items"] if i.rnd == x["round"] - 1} == set(AGENTS) for x in reads if x["round"] > 1),
           "every resident item is a turn, a bare copy or a task prompt": data["coverage"]["unmapped_share"] == 0,
           "quoted turns are read": len({i.turn for x in reads for i in x["items"] if i.turn % 3 == 1}) >= 8,
           "items hold the turn's own words": all(i.toks == words[i.turn] for x in reads for i in x["items"]),
@@ -64,6 +69,12 @@ def main(scratch):
         print("ok  " if v else "MISS", k)
     if not all(ok.values()):
         raise SystemExit("canary failed")
+
+
+def main(scratch):
+    for agents in (("ANN", "BOB", "CAT"), ("ANN", "BOB", "CAT", "DAN", "EVE")):
+        print(len(agents), "agents")
+        check(Path(scratch) / f"agents{len(agents)}", agents)
 
 
 if __name__ == "__main__":

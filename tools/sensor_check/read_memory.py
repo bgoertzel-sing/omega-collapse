@@ -1,8 +1,10 @@
 """Replays one arm R transcript through the memory and stores each agent's reads (docs/SENSOR_CHECK_PLAN.md, section 6).
 
-Same record loop and fixed clock as tools/memgen/replay.py (credit: OmegaRunner's M1). A read is taken inside
-context_for, after the others' past-round turns are written and before the new task is used for recall, so the coming
-move can't touch its own "before". Needs PYTHONHASHSEED=0, WMTM_PATH (the frozen M3 commit) and WMTM_WM_TURNOVER=1.
+Same record loop and fixed clock as tools/memgen/replay.py (credit: OmegaRunner's M1). The memory takes new
+turns into its store only inside context_for, in the same pass that recalls items for the new task. So each read is a side
+read: a forked copy of the agent's memory gets a fixed neutral prompt and is thrown away. It holds everything up to the
+previous round, the coming move can't touch its own "before", and the replay itself goes on unchanged.
+Needs PYTHONHASHSEED=0, WMTM_PATH (the frozen M3 commit) and WMTM_WM_TURNOVER=1.
 Usage: python -m tools.sensor_check.read_memory RUN_DIR OUT_JSON      (OUT holds word lists: keep it out of the repo)
 """
 from __future__ import annotations
@@ -10,7 +12,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import pickle
 import re
+import shutil
+import signal
 import statistics
 import subprocess
 import sys
@@ -19,6 +24,8 @@ from pathlib import Path
 
 LINE = re.compile(r"^\[round (\d+)\] ([^:]+):\s*(.*)$", re.S)
 ROUNDS = 200
+MAX_STALE = 0.01         # of a run's reads that may lack a turn of the round before
+NEUTRAL = "Please continue the conversation."      # the side read's prompt, the same for every read
 MAX_UNMAPPED = 0.01      # of a run's resident items, summed over its reads
 
 
@@ -62,6 +69,62 @@ def coverage(reads):
     return out
 
 
+def side_read(w, inner, n_agents, trips=(0,)):
+    """[(id, content, sti)] that agent memory w holds once it has taken in the past rounds; w and its files stay as they were."""
+    state = Path(w.state_dir)
+    with tempfile.TemporaryDirectory(prefix="side_read_") as tmp:
+        shutil.copytree(state, Path(tmp) / "state")
+        rd, wr = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            code = 1
+            try:
+                os.close(rd)
+                signal.alarm(600)       # a hung child dies, and the run is refused
+                before = trips[0]
+                os.environ["WMTM_WM_TURNOVER_RECENT"] = str(n_agents)     # default 3: too few for a round of 5
+                inner(NEUTRAL)
+                orch = w.orchestrator
+                res = [(i.id, i.content, float(i.attention.sti)) for i in orch.store.get_active_set()] if orch else []
+                with os.fdopen(wr, "wb") as f:
+                    pickle.dump((res, trips[0] - before), f)
+                code = 0
+            finally:
+                os._exit(code)
+        os.close(wr)
+        with os.fdopen(rd, "rb") as f:
+            data = f.read()
+        status = os.waitpid(pid, 0)[1]
+        shutil.rmtree(state)
+        shutil.copytree(Path(tmp) / "state", state)
+    if status or not data:
+        raise SystemExit("refused: a side read failed")
+    res, tripped = pickle.loads(data)
+    if tripped:
+        raise SystemExit("refused: a budget trip in a side read")
+    return res
+
+
+def fresh(reads, recs):
+    """Shares of the reads after round 1 that lack the agent's own turn, or any turn, of the round before; refuses a stale run."""
+    prev = {}
+    for t, r in enumerate(recs):
+        prev.setdefault(int(r["round"]), {})[t] = r["speaker"]
+    own = anyone = n = 0
+    for x in reads:
+        want = prev.get(x["round"] - 1)
+        if not want:
+            continue
+        n += 1
+        missing = set(want) - {i["turn"] for i in x["items"]}
+        anyone += bool(missing)
+        own += any(want[t] == x["agent"] for t in missing)
+    out = {"own_previous_missing_share": own / max(n, 1), "previous_round_missing_share": anyone / max(n, 1)}
+    if out["previous_round_missing_share"] > MAX_STALE:
+        raise SystemExit(f"refused: {anyone} of {n} reads lack a turn of the round before (limit {MAX_STALE:.0%})")
+    return out
+
+
 def turns(recs):
     out = {}
     for t, r in enumerate(recs):
@@ -76,16 +139,15 @@ def allowed_kinds(log):
             for r in log if r.get("event") == "move"}
 
 
-def read_run(recs, mem, tokenize, is_open, allowed, topic=""):
+def read_run(recs, mem, tokenize, is_open, allowed, topic="", trips=(0,)):
     agents, turn_of, seen, last, reads = sorted({r["speaker"] for r in recs}), turns(recs), set(), None, []
-    now, asked = {}, {a: set() for a in agents}
+    now, asked = {}, {a: {NEUTRAL} for a in agents}
 
     def hook(a):
         inner = mem.mem[a].context_for
 
         def context_for(prompt, *p, **k):
-            orch = mem.mem[a].orchestrator
-            res = [(i.id, i.content, i.attention.sti) for i in orch.store.get_active_set()] if orch else []
+            res = side_read(mem.mem[a], inner, len(agents), trips)
             items, n = snapshot(res, turn_of, tokenize, is_open, asked[a])
             reads.append({"agent": a, **now, "n_resident": len(res), **n, "items": items})
             return inner(prompt, *p, **k)
@@ -132,11 +194,11 @@ def main(run_dir, out):
     mem = WMTMMemory(Path(tempfile.mkdtemp(prefix="sensor_check_")), sorted({r["speaker"] for r in recs}))
     reads = read_run(recs, mem, RecallBridge._tokenize, lambda t: questions(t) or objections(t),
                      allowed_kinds(map(json.loads, (run / "controller_log.jsonl").open(encoding="utf-8"))),
-                     json.loads(fl.read_text()).get("topic", "") if fl.exists() else "")
+                     json.loads(fl.read_text()).get("topic", "") if fl.exists() else "", trips)
     mem.close()
     if trips[0]:
         raise SystemExit(f"refused: {trips[0]} budget trips")
-    cover = coverage(reads)
+    cover = {**coverage(reads), **fresh(reads, recs)}
     Path(out).write_text(json.dumps({
         "run": run.name, "wmtm": git("rev-parse", "HEAD"), "agents": len({r["speaker"] for r in recs}),
         "median_words": statistics.median(len(r["text"].split()) for r in recs),
@@ -144,7 +206,8 @@ def main(run_dir, out):
         "reads": reads}))
     print(run.name, "reads", len(reads), "mean parsed items", round(sum(len(r["items"]) for r in reads) / len(reads), 1),
           "unmapped share", round(cover["unmapped_share"], 4), "bare copies", round(cover["bare_share"], 4),
-          "task prompts", round(cover["task_share"], 4))
+          "task prompts", round(cover["task_share"], 4),
+          "reads lacking a turn of the round before", round(cover["previous_round_missing_share"], 4))
 
 
 if __name__ == "__main__":

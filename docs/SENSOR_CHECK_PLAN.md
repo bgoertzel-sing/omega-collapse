@@ -64,8 +64,10 @@ conversations are handed over. Only the four chosen options are judged, once.
 | Uptake | Predict | a testable claim gives the others something to answer | none |
 | Closure | ReviveStale | asks to answer an open question | Objection: opens an item |
 
-Moves left out are reported. "Before" is read just before the agent speaks, before the new task touches its memory.
-"After" is the same agent's next read; for uptake the one after that, since others first see a message a round later.
+Moves left out are reported. "Before" is read just before the agent speaks and holds everything up to the
+previous round, the agent's own last message included; the new task hasn't touched it. "After" is the same agent's next
+read, the first that holds its reply; for uptake the one after that, the first that holds the others' answers, since they
+see a message a round later.
 
 **(i) Spread.** Each mark must hold in at least 15 of the 18 runs (in tuning, 10 of 12):
 - at most 10% of reads at exactly 0 or 1;
@@ -129,15 +131,22 @@ given.
 ## 6. How the check runs
 
 1. The memory is the reviewed final commit of M3, turnover flag on. Without a passing commit the check doesn't run.
-2. Canary: `canary.py`, an invented dialogue with known answers through the exact path. Then one practice run as a pilot,
+2. Canary: `canary.py`, invented dialogues of 3 and 5 agents with known answers through the exact path. Then one practice run as a pilot,
    timed.
 3. `read_memory.py` replays the 12 practice runs; `run.py tune` writes the freeze file; it is committed.
 4. Only then does protocosmo hand over the 18 judging conversations. They are on topics other than the practice ones.
 5. `read_memory.py` replays them; `run.py judge` gives the verdict once.
 
+The memory takes new messages in only while it answers a prompt, together with items recalled for that prompt. So each read
+is a side read: a copy of the agent's memory gets one fixed neutral prompt, may take in as many new messages as there are
+agents (the default is 3, too few for 5 agents), is read and is thrown away. The replay itself goes on unchanged. The
+sensors therefore see the memory as it stands after a neutral prompt, not after the agent's real task. **The reader refuses
+a run in which more than 1% of the reads after round 1 lack any message of the round before**, and reports both shares:
+any message, and the agent's own. This counts as a reader gap, handled as below.
+
 The memory stores double quotes and backslashes escaped; the reader undoes this before it matches an item to its turn. For
 each run it reports the share of resident items that match no turn, and the share that are bare copies of a turn's text
-(an agent's own turn is also held that way; the copy isn't used). The memory also holds the task prompts an agent was
+(none in the canary; a copy wouldn't be used). The memory also holds the task prompts an agent was
 given; they are no one's message, so no sensor uses them, and their share is reported separately. A prompt is recognised
 only by matching a prompt that agent was given earlier in the run. **It refuses a run in which more than 1% of the resident
 items, summed over all reads, are none of these.** Such a gap is a fault of the reader, not of the conversation: in practice it

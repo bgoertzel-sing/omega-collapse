@@ -70,37 +70,62 @@ def test_no_overwriting_a_result(tmp_path):
         r.main(["judge", "freeze.json", str(out)])
 
 
-def test_reads_are_taken_before_the_move_and_without_the_current_round():
-    """A stand-in memory that holds past rounds only, like the provider with hide_current_round."""
-    recs = [{"round": n, "speaker": a, "text": f"word{n}{a} said here", "move": {"kind": "Predict", "task": "t",
+def test_reads_hold_the_previous_round_and_leave_the_memory_alone(tmp_path):
+    """A stand-in like the real memory: turns enter its store only inside context_for, together with items for the prompt."""
+    recs = [{"round": n, "speaker": a, "text": f"word{n}{a} said here", "move": {"kind": "Predict", "task": f"task{n}{a}",
              "hide_current_round": True}} for n in (1, 2, 3) for a in "AB"]
 
+    class Agent:
+        def __init__(self, d):
+            self.state_dir, self.log, self.held, self.prompts, self.hide = d, [], [], [], 0
+            d.mkdir(parents=True)
+            (d / "state").write_text("")
+            store = types.SimpleNamespace(get_active_set=lambda: self.held)
+            self.orchestrator = types.SimpleNamespace(store=store)
+
+        def context_for(self, prompt):
+            self.prompts.append(prompt)
+            (self.state_dir / "state").write_text(repr(self.prompts))
+            rows = [f"[round {u['round']}] {u['speaker']}: {u['text']}" for u in self.log if u["round"] < self.hide]
+            self.held = [types.SimpleNamespace(id=c, content=c, attention=types.SimpleNamespace(sti=1.0))
+                         for c in rows + [prompt]]
+
     class Mem:
-        def __init__(self):
-            self.log, self.mem = [], {}
-            for a in "AB":
-                store = types.SimpleNamespace(get_active_set=lambda: [
-                    types.SimpleNamespace(id=str(k), content=f"[round {u['round']}] {u['speaker']}: {u['text']}",
-                                          attention=types.SimpleNamespace(sti=1.0))
-                    for k, u in enumerate(self.log) if u["round"] < self.hide])
-                self.mem[a] = types.SimpleNamespace(orchestrator=types.SimpleNamespace(store=store),
-                                                    context_for=lambda p: "")
+        def __init__(self, d):
+            self.mem = {a: Agent(d / a) for a in "AB"}
 
         def context_for(self, a, q, hide_round=None):
-            self.hide = hide_round
+            self.mem[a].hide = hide_round
             return self.mem[a].context_for(q)
 
         def observe(self, a, u):
-            if a == "A":
-                self.log.append(u)
+            self.mem[a].log.append(u)
 
-    reads = rm.read_run(recs, Mem(), lambda t: set(t.split()), lambda t: False,
-                        {(n, a): ["Predict"] for n in (1, 2, 3) for a in "AB"})
+    args = (lambda t: set(t.split()), lambda t: False)
+    mem = Mem(tmp_path / "one")
+    reads = rm.read_run(recs, mem, *args, {(n, a): ["Predict"] for n in (1, 2, 3) for a in "AB"})
     assert [(x["agent"], x["round"], x["kind"]) for x in reads] == [(a, n, "Predict") for n in (1, 2, 3) for a in "AB"]
-    assert [len(x["items"]) for x in reads] == [0, 0, 2, 2, 4, 4]
-    assert [i["turn"] for i in reads[-1]["items"]] == [0, 1, 2, 3]
+    assert [[i["turn"] for i in x["items"]] for x in reads] == [[], [], [0, 1], [0, 1], [0, 1, 2, 3], [0, 1, 2, 3]]
+    assert [(x["task"], x["unmapped"]) for x in reads] == [(1, 0)] * 6          # the neutral prompt, never the coming task
+    for a in "AB":      # the replayed memory and its files saw the real prompts only
+        assert mem.mem[a].prompts == [f"task{n}{a}" for n in (1, 2, 3)]
+        assert (mem.mem[a].state_dir / "state").read_text() == repr(mem.mem[a].prompts)
+    assert rm.fresh(reads, recs) == {"own_previous_missing_share": 0, "previous_round_missing_share": 0}
+    stale = [{**x, "items": [i for i in x["items"] if i["rnd"] < x["round"] - 1]} for x in reads]
+    with pytest.raises(SystemExit, match="lack a turn"):
+        rm.fresh(stale, recs)
     with pytest.raises(SystemExit):
-        rm.read_run(recs, Mem(), lambda t: set(t.split()), lambda t: False, {})
+        rm.read_run(recs, Mem(tmp_path / "two"), *args, {})
+
+
+def test_a_failed_side_read_refuses_the_run(tmp_path):
+    (tmp_path / "s").mkdir()
+    w = types.SimpleNamespace(state_dir=tmp_path / "s", orchestrator=None)
+    with pytest.raises(SystemExit, match="side read failed"):
+        rm.side_read(w, lambda p: 1 / 0, 2)
+    trips = [0]
+    with pytest.raises(SystemExit, match="budget trip"):
+        rm.side_read(w, lambda p: trips.__setitem__(0, 1), 2, trips)
 
 
 def test_allowed_kinds_come_from_the_move_records():
