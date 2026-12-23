@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -143,6 +144,47 @@ def map_shown(ctx, clipped, resident):
     return out      # a record found by both its raw and escaped form is one record (a set)
 
 
+ELL = "\u2026"     # WMTM context.py _clip: plain = first n-1 characters + "…"; long = head + " … " + window [+ "…"]
+_TAG = re.compile(r"^\s+\[(?!recent focus\])[^\]]*\] (.*)$")   # not the "[recent focus] high attention, …" label line
+
+
+def ctx_lines(ctx):
+    """The item contents shown in a context text: every indented line that starts with a bracketed tag (evidence
+    lines and recent-focus lines alike), with the tag removed."""
+    return [m.group(1) for m in (_TAG.match(s) for s in str(ctx).splitlines()) if m]
+
+
+def line_fits(content, whole):
+    """Does a shown line fit a record form (whitespace-normalised)? Equal; or the line ends in an ellipsis and its full
+    visible prefix starts the form; or it is head + " … " + window[+ "…"] with the form starting with head and holding
+    window after it."""
+    c = norm(content)
+    if c == whole:
+        return True
+    if c.endswith(ELL) and whole.startswith(c[:-1].rstrip()):
+        return True
+    head, mid, win = c.partition(" " + ELL + " ")
+    if mid and win:
+        win = win[:-1] if win.endswith(ELL) else win
+        return whole.startswith(head) and win in whole[len(head):]
+    return False
+
+
+def map_shown_lines(ctx, recs_forms, upto):
+    """Shown records, one line -> at most one record: a line counts only if exactly one record before turn upto fits
+    it (any of its raw/escaped, line/bare forms). Returns (shown, ambiguous lines, unmatched lines)."""
+    shown, amb, unm = set(), 0, 0
+    for content in ctx_lines(ctx):
+        fit = [i for i in range(upto) if any(line_fits(content, f) for f in recs_forms[i])]
+        if len(fit) == 1:
+            shown.add(fit[0])
+        elif fit:
+            amb += 1
+        else:
+            unm += 1
+    return shown, amb, unm
+
+
 def replay(recs, plants=None, topic=""):
     from omega_collapse.memgoal.wmtm_memory import WMTMMemory
     import tempfile
@@ -150,6 +192,7 @@ def replay(recs, plants=None, topic=""):
     agents = sorted({r["speaker"] for r in recs})
     codes = {p["item"]: p["code"] for p in (plants or [])}
     full, clipped = tables(recs)
+    rforms = [full[("", i)] for i in range(len(recs))]
     pos = {id(r): i for i, r in enumerate(recs)}
     mem = WMTMMemory(Path(tempfile.mkdtemp(prefix="memgen_replay_")), agents)
     seen, last, log = set(), None, []
@@ -165,7 +208,7 @@ def replay(recs, plants=None, topic=""):
             items = [c for c, _ in mem.items(spk)]
             itext = "\n".join(items)
             resident, unmapped = map_items(items, full)
-            shown = map_shown(ctx, clipped, resident)
+            shown, amb, unm = map_shown_lines(ctx, rforms, t)
             for i, code in codes.items():          # planted records: only the code word itself counts
                 resident.discard(i)
                 shown.discard(i)
@@ -175,7 +218,7 @@ def replay(recs, plants=None, topic=""):
                     shown.add(i)
             log.append({"agent": spk, "round": rnd, "turn": t, "heard": [i for i in range(t) if i not in held],
                         "resident": sorted(resident), "shown": sorted(shown), "n_items": len(items),
-                        "unmapped_items": unmapped})
+                        "unmapped_items": unmapped, "ambiguous_lines": amb, "unmatched_lines": unm})
         for a in agents:
             mem.observe(a, rec)
         last = rec["text"]
