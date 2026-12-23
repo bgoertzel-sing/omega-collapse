@@ -8,6 +8,7 @@ from tests.test_sensor_check_dialogue import dialogue
 from tools.sensor_check import judge as j
 from tools.sensor_check import read_memory as rm
 from tools.sensor_check import run as r
+from tools.sensor_check.rows import rows_for
 
 MIXES = sorted(r.MIXES)
 
@@ -35,6 +36,11 @@ def judging():
 def test_judge_runs_on_the_frozen_choice(judging, frozen):
     res = r.judge(judging, frozen)
     assert res["verdict"] in ("partly", "no") and res["needs"]["closure"]["pass"] is False
+    rep = res["reported_only"]["novelty"]
+    have = sum(any(x["kind"] == "FarRecall" for x in rows_for(d["run"], d["reads"], "novelty", "N-a", 1)) for d in judging)
+    assert have == 17                    # one short invented run happens to draw no FarRecall
+    assert set(rep["left_out_moves"]) == {"FarRecall"} and rep["left_out_moves"]["FarRecall"]["runs"] == have
+    assert len(rep["per_mix"]) == 6
     assert r.judge(judging, {**frozen, "chosen": dict.fromkeys(j.NEEDS)})["verdict"] == "no"
 
 

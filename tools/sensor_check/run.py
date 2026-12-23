@@ -60,6 +60,19 @@ def tune(D):
             "practice": sorted(d["transcript_sha256"] for d in D)}
 
 
+def report_only(D, rows):
+    """Figures that decide nothing: mean change after each left-out move, and the response per mix (3 runs each)."""
+    mixes, out = {d["run"]: "%d agents, %s" % mix(d) for d in D}, {}
+    for n in sorted({x["need"] for x in rows}):
+        R = [x for x in rows if x["need"] == n]
+        left = {k: [j.mean(v) for v in ([x["after"] - x["before"] for x in S if x["kind"] == k]
+                                        for S in j.by_run(R).values()) if v] for k in sorted(j.LEFT_OUT.get(n, ()))}
+        per = {m: j.effects([x for x in R if mixes[x["run"]] == m], n) for m in sorted(set(mixes.values()))}
+        out[n] = {"left_out_moves": {k: {"runs": len(v), "mean": j.mean(v) if v else None} for k, v in left.items()},
+                  "per_mix": {m: e and {k: j.mean(v) for k, v in e.items()} for m, e in per.items()}}
+    return out
+
+
 def judge(D, fr):
     if fr["code"] != code_sha():
         raise SystemExit("refused: the code differs from the freeze file")
@@ -72,7 +85,7 @@ def judge(D, fr):
             for x in rows_for(d["run"], d["reads"], n, c["candidate"], c["half"])]
     if not rows:
         return {"needs": {}, "verdict": "no", "why": "no candidate met the spread marks in tuning"}
-    return j.judge(rows, fr["chosen"])
+    return {**j.judge(rows, fr["chosen"]), "reported_only": report_only(D, rows)}
 
 
 def main(argv):
