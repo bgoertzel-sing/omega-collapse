@@ -41,14 +41,42 @@ def _context_for(mp, agent, query, move, current_round):
     return mp.context_for(agent, query)
 
 
+def _resume_agents(path):
+    """Resume with 2, 4 or 5 agents: [(name, model, False), ...] from the last '# agent count' block patch.py wrote to
+    the mapping log; None without one (3 agents). The vendored reader accepts only a 3-line last block, so one is
+    appended for it; add_free_agents below then puts the full list in place of what it read."""
+    pairs, on = None, False
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fp:
+            for s in map(str.strip, fp):
+                if s.startswith("# agent count "):
+                    pairs, on = [], True
+                elif not s or s.startswith("#"):
+                    on = False
+                elif on:
+                    name, model = [x.strip() for x in s.split(":", 1)]
+                    pairs.append((name, model, False))
+    if pairs:
+        with open(path, "a", encoding="utf-8") as fp:
+            fp.write("# generated at resume, for the 3-line reader only; the agents are in the '# agent count' block\n")
+            fp.writelines(f"{n}: {m}\n" for n, m, _ in (pairs * 2)[:3])
+            fp.write("\n")
+    return pairs
+
+
 def install(cfg, agents, environment, run_id: str, jsonl_path: str):
     FA = agents.FreeAgent
     _STATE.clear()
     orig_add = environment.Environment.add_free_agents
+    resumed = None
+    if getattr(cfg, "resume", False):
+        from simulation import runner
+        resumed = _resume_agents(runner.MAPPING_LOG)
 
     def add_free_agents(env, agent_configs):
-        _STATE["names"].extend(c[0] for c in agent_configs)
-        return orig_add(env, agent_configs)
+        res = orig_add(env, resumed or agent_configs)
+        _STATE["names"][:] = [a.name for a in env.agents]   # after the inner call: patch.py may cut or extend the list
+        return res
     environment.Environment.add_free_agents = add_free_agents
     _STATE["orig_add"] = orig_add
     _STATE.update(orig_next=FA.decide_next, orig_react=FA.decide_reaction, orig_main=FA._build_chat_messages_for_main,
