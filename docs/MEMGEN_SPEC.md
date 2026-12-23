@@ -257,18 +257,64 @@ Questions for andy (not changed here):
 
 ## 11. Pilot and the size of the plan (order item 8, acceptance 7)
 
-Planned pilot: one short conversation each with 2 and 5 agents, arm R, 20 rounds, short messages, on development
-topic "judging a science fair", flag off, then both replays and scoring:
+The pilot (acceptance 7) was moved by the chief of staff (answer 2, 2026-12-23) to its own task,
+t-2026-12-23-omega-collapse-memgen-pilot, which runs it on another machine from the merged commit of this branch.
+Measured numbers below are marked "pending the pilot"; estimates are labelled as such with their basis.
 
-    python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 2 --topic "judging a science fair" --out P2
-    python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 5 --topic "judging a science fair" --out P5
-    tools/memgen/run_replays.sh <dir> <run>   (RUNS=<pilot dir>)
+What the pilot is: one short conversation each with 2 and 5 agents, arm R, 20 rounds, seed 0, development topic
+"judging a science fair" (from the development list in section 7; never a sealed topic), WMTM flag off during
+generation; then both replays (flag off and WMTM_WM_TURNOVER=1) and scoring of each run. Reply length: the harness
+default reply cap (--max-tokens unset = the vendored 200 tokens). The short/long length instruction of section 7 is a
+generation setting for the planned runs that this task does not add to the harness; the pilot reports the median
+words per message it got.
 
-PILOT_STATUS
+Environment, by name only (values come from the operator of the machine; never commit or print them):
+- EMBEDDING_BASE_URL, EMBEDDING_API_KEY: the hive endpoint (OpenAI-compatible) that serves deepseek-v4-flash, used by
+  omega_harness/hive_endpoint.py for agents and referee. $0; s1_run sets OPENAI_API_KEY to a dummy so no OpenAI call
+  can spend.
+- HF_HOME: a Hugging Face cache holding BAAI/bge-small-en-v1.5 (the harness's bge_embed_fn and WMTM's embedder).
+  The replays set HF_HUB_OFFLINE=1, so fill the cache first.
+- WMTM_PATH: a WMTM checkout at 65cb77abc3c66c73f87acc1d16f094320f56ce00 (only for the replays).
+- PY: the Python of the venv below (run_replays.sh default is a path on the authoring host).
+- RUNS: the folder holding the pilot run folders (run_replays.sh reads RUNS/RUN/transcript.jsonl).
+- WMTM_WM_TURNOVER: set by run_replays.sh itself (unset for off, 1 for on); do not set it for generation.
 
-Size of the full plan (36 runs of 200 rounds: 12 development + 24 sealed), from what is measured so far:
-- Generation, per 3-agent 200-round run (dev6 R_s0, R_s1, D2g_s0, D2g_s1, chat_stats.json): 1254-1868 DeepSeek calls,
-  5.3-10.2 M prompt tokens, 0.30-0.50 M completion tokens. With 2 and 5 agents the call count scales with the turns
-  per round; the pilot measures it.
-- Replay and scoring, per 200-round 3-agent run on this 4-CPU host (627-934 records): flag off about 4-8 min, flag on
-  about 25-40 min per run, one core each (A3 file times, two replays at once on 4 CPUs).
+Commands, from a clean checkout (COMMIT = the merged commit of hive/t-2026-12-22-omega-collapse-memgen-spec):
+
+    git clone https://github.com/bgoertzel-sing/omega-collapse.git && cd omega-collapse && git checkout COMMIT
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-bge.txt
+    git clone https://github.com/bgoertzel-sing/wmtm.git ../wmtm && git -C ../wmtm checkout 65cb77abc3c66c73f87acc1d16f094320f56ce00
+    export WMTM_PATH=$PWD/../wmtm PY=$PWD/.venv/bin/python RUNS=$PWD/pilot   # plus EMBEDDING_*, HF_HOME as above
+    mkdir -p pilot
+    # generation (hive endpoint); time each with date -u before/after
+    .venv/bin/python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 2 --topic "judging a science fair" --out pilot/P2
+    .venv/bin/python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 5 --topic "judging a science fair" --out pilot/P5
+    # replays (local, deterministic: section 8): writes OUT/RUN.plants.json, OUT/RUN.off.json, OUT/RUN.on.json
+    tools/memgen/run_replays.sh pilot/replays P2
+    tools/memgen/run_replays.sh pilot/replays P5
+    # scoring (memory and the last-60 window, per run and flag)
+    PYTHONPATH=. .venv/bin/python tools/memgen/score.py pilot/replays/P2.off.json pilot/replays/P2.on.json \
+        pilot/replays/P5.off.json pilot/replays/P5.on.json > pilot/scores.json
+
+Check before trusting it: P2 has 2 speakers and P5 has 5 in transcript.jsonl; chat_stats.json shows calls > 0, empty 0;
+replaying one run a second time gives byte-identical .json (cmp), as in section 9. Both measures need history: (a)
+reads with at least 60 heard messages, (b) fact/callback gaps of 80+ records. 20 rounds may give fewer records than
+that (dev6 runs had 3.1-4.7 records per round with 3 agents), so the pilot's score rows may be null: it measures time
+and size, not the marks. The command path (generation with --agents 2 and 5, run_replays.sh, score.py) was checked
+offline on the authoring host with the harness mock (--mock reference, 3 rounds; 12 and 75 records; every step exit 0,
+replays valid, 0 budget trips); the mock makes no endpoint call, so it says nothing about time.
+
+Time per run: pending the pilot (generation wall time and chat_stats.json calls/tokens for 2 and 5 agents; replay wall
+time per flag).
+
+Size of the full plan (36 runs of 200 rounds: 12 development + 24 sealed, 12 per agent count), from what is measured so
+far and what is estimated:
+- Measured, generation per 3-agent 200-round run (dev6 R_s0, R_s1, D2g_s0, D2g_s1, chat_stats.json): 1254-1868
+  DeepSeek calls, 5.3-10.2 M prompt tokens, 0.30-0.50 M completion tokens. No wall time was recorded for these runs.
+- Measured, replay and scoring per 200-round 3-agent run on the authoring 4-CPU host (627-934 records): flag off about
+  4-8 min, flag on about 25-40 min, one core each (A3 file times, two replays at once on 4 CPUs).
+- ESTIMATE (not measured; pending the pilot): calls scale with turns per round, so 2 / 5 agents take about 2/3 and 5/3
+  of the 3-agent calls; the plan is then about 40 three-agent run-equivalents, 50,000-75,000 calls. At an ASSUMED 3-10 s
+  per sequential call (an assumption, no latency was measured on the endpoint), generation is about 40-210 h if runs go
+  one at a time, less in parallel as the endpoint allows. Replays, assuming time grows in proportion to records: about
+  40 x (29-48 min), 19-32 core-hours, both flags. The pilot replaces these with measured numbers.
