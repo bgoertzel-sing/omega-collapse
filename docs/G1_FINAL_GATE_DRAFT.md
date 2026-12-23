@@ -1,3 +1,5 @@
+**REJECTED by andy on 2026-12-23. NEVER RUN.** The G1b sensor design is recorded as failed and closed; G1, G1b and the corrected G1b failed; the gate was dropped before any flag-on or sealed run.
+
 DRAFT. Not in force until andy approves it.
 
 # The one final G1 gate (omega-collapse)

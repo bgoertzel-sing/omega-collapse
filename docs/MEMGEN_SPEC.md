@@ -171,6 +171,8 @@ G1 rows are read at round 200; the chief of staff's plan for sealed R runs).
 | development | 2 | 12 | 12, one per run, listed below | OmegaRunner (the developer) |
 | sealed | 4 | 24 | 24, one per run, none shared with development | only this account, until opening |
 
+Sealed set sized for marks (a) and (b) alone, after the G1 gate was rejected: docs/MEMGEN_SEALED_SIZE.md.
+
 Why 4 sealed runs per group: G1 row 2 needs, for a standardised effect d = 0.3 on all six kinds at 80% overall,
 4 / 3 / 2 R runs of 200 rounds with 2 / 3 / 5 agents (section 10); 4 covers every group. Measure (b) gets
 8 callbacks per run, so 32 per group (mark needs 20).
@@ -298,6 +300,8 @@ byte-identical (off sha256 24c4e696…, on fb9bb345…). A second full-length R_
 A3 log (sha256 bce2b42f…). Identical read logs give identical scores.
 
 ## 10. G1 gate on R runs with 2 or 5 agents (order item 6, acceptance 5)
+
+REJECTED: andy rejected the final G1 gate on 2026-12-23 (docs/G1_FINAL_GATE_DRAFT.md); it never ran and will not run, so Q1 and Q2 below are moot.
 
 Sensors, constants, map and marks of wmtm tools/g1_analyze.py are taken as fixed. Evidence: results/memgen/g1_scope
 (pooled counts and resting levels over all moves; nothing per move kind) and results/memgen/g1_row2/power.json.
