@@ -1,0 +1,35 @@
+{
+ "g1b_replay_commit": "6d984f7c8eb3ca609a07bfa8432db414138e3b76",
+ "wmtm_run_commit": "eb34fb6d30d30090f02b3f3cff789072237702f0",
+ "run": "P2",
+ "loaded": true,
+ "g1b_summary": {
+  "run": "P2",
+  "rows": 346,
+  "cycles": {
+   "XVZJX": 86,
+   "KXBZM": 86,
+   "MODERATOR": 2
+  },
+  "wmtm": "eb34fb6",
+  "pinned": "007ca48",
+  "flags": {
+   "bounded_stimulus": true,
+   "composite_eviction": false
+  },
+  "semantic": true
+ },
+ "transcript_records": 346,
+ "moderator_records": 2,
+ "rows_per_agent_phase": {
+  "KXBZM/after": 86,
+  "KXBZM/before": 86,
+  "MODERATOR/after": 2,
+  "MODERATOR/before": 2,
+  "XVZJX/after": 86,
+  "XVZJX/before": 86
+ },
+ "moderator_rows": 4,
+ "moderator_has_store": true,
+ "moderator_in_cycles": true
+}
