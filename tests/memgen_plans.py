@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from tools.memgen.plan import HI, LO, even_rounds
+from tools.memgen.plan import HI, LO, even_rounds, sizing_rounds
 
 FACTS = [("We filed the blue folder under ZQKMWTRA as agreed.",
           "Moderator question: which label did the group pick earlier for that stack of papers?"),
@@ -21,11 +21,20 @@ FACTS = [("We filed the blue folder under ZQKMWTRA as agreed.",
          ("Visitors sign the paper log labelled ZQWERTXZ first.",
           "Moderator question: which guest register name came up earlier in this chat?"),
          ("Spare chargers sit in drawer ZQASDFGH beside the sink.",
-          "Moderator question: where are the extra power adapters kept, as someone noted?")]
+          "Moderator question: where are the extra power adapters kept, as someone noted?"),
+         ("The tall fern near reception is called ZQBNMLKJ.",
+          "Moderator question: what name did someone give the leafy thing by the front entrance?"),
+         ("Parcel pickups happen at window ZQCXVBNP on weekdays.",
+          "Moderator question: where do deliveries get collected, per an earlier remark?"),
+         ("The coffee machine fund sits in envelope ZQGHJKLD now.",
+          "Moderator question: which pouch holds the money for the brewer, as stated before?"),
+         ("Broken chairs are tagged with sticker ZQYTREWA until repair.",
+          "Moderator question: what label marks damaged seats, according to someone earlier?")]
 
 
-def make_plan(agents, k=8, lo=LO, hi=HI, speakers=None):
-    rounds = even_rounds(k, agents, lo, hi)
+def make_plan(agents, k=8, lo=LO, hi=HI, speakers=None, layout="even"):
+    """layout "even": plan.even_rounds; "sizing": plan.sizing_rounds (docs/MEMGEN_SEALED_SIZE.md s4, 12 pairs)."""
+    rounds = even_rounds(k, agents, lo, hi) if layout == "even" else sizing_rounds(k)
     pairs = []
     for j, (ri, rc) in enumerate(rounds):
         fact, cb = FACTS[j]

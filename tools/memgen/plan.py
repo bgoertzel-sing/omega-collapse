@@ -28,9 +28,14 @@ Rules (each is section 7's, made exact here):
   the real records again when it writes the callback and refuses the run below 80;
 - rounds: lo <= r_i < r_c <= hi (section 7: 40-190 in 200-round runs); hi <= rounds - 2 when the run's rounds are
   given, so every callback has two later reads of every agent;
-- spread ("pairs spread evenly over rounds 40-190"): the 2K plan events (K facts and K callbacks) are cut into 2K bins
-  of equal width over [lo, hi]; every bin holds exactly one event. So no stretch of the range is left without a fact
-  or a callback, and no two events share a round.
+- spread ("pairs spread evenly over rounds 40-190"), for any number K of pairs: no two facts share a round and no two
+  callbacks share a round (a fact and a callback may: the callback closes its round after every main turn); and no
+  stretch of W = ceil((hi + 1 - lo) / K) consecutive rounds of [lo, hi] is without a fact or a callback. W is twice
+  the spacing of 2K evenly placed events, so both even layouts pass: even_rounds (facts in the first half, callbacks
+  in the second) and sizing_rounds (docs/MEMGEN_SEALED_SIZE.md s4: 12 pairs, facts every 10 rounds in 40-150,
+  callbacks 40 rounds later); bunched facts or callbacks leave a stretch empty. (Until the 12-pair sizing this rule
+  was "2K equal bins of [lo, hi], one event in each", which refuses the sizing layout: 40-80 holds facts only, 10
+  rounds apart, wider than a bin.)
 """
 from __future__ import annotations
 
@@ -144,22 +149,26 @@ def events(pairs):
 
 
 def spread_problems(pairs, lo=LO, hi=HI):
-    """2K equal bins over [lo, hi] (hi included); each must hold exactly one fact or callback round."""
-    ev = events(pairs)
-    n = len(ev)
+    """No two facts (no two callbacks) in one round; no W consecutive rounds of [lo, hi] without a fact or a callback,
+    W = ceil((hi + 1 - lo) / K) for K pairs. Problems name rounds and counts only."""
+    probs = []
+    for key, what in (("r_i", "facts"), ("r_c", "callbacks")):
+        rs = [p[key] for p in pairs]
+        dup = sorted({r for r in rs if rs.count(r) > 1})
+        if dup:
+            probs.append(f"spread: two or more {what} in round(s) {dup}")
     if lo >= hi:
-        return []
-    width = (hi + 1 - lo) / n
-    counts = [0] * n
-    for r in ev:
-        if lo <= r <= hi:
-            counts[min(n - 1, int((r - lo) / width))] += 1
-    empty = [b for b, c in enumerate(counts) if c == 0]
-    full = [b for b, c in enumerate(counts) if c > 1]
-    if empty or full:
-        return [f"spread: {n} events over rounds {lo}-{hi} need one per bin of {width:.2f} rounds; "
-                f"empty bins {empty}, bins with more than one {full}"]
-    return []
+        return probs
+    w = math.ceil((hi + 1 - lo) / len(pairs))
+    ev = sorted({r for r in events(pairs) if lo <= r <= hi})
+    empty = []                                   # stretches (first, last) of >= w rounds holding no event
+    for a, b in zip([lo - 1] + ev, ev + [hi + 1]):
+        if b - a - 1 >= w:
+            empty.append((a + 1, b - 1))
+    if empty:
+        probs.append(f"spread: {len(pairs)} pairs over rounds {lo}-{hi} allow at most {w - 1} rounds without a fact "
+                     f"or callback; none in rounds " + ", ".join(f"{a}-{b}" for a, b in empty))
+    return probs
 
 
 def even_rounds(k, agents, lo=LO, hi=HI):
@@ -172,6 +181,13 @@ def even_rounds(k, agents, lo=LO, hi=HI):
         if (rc - ri) * agents < MIN_RECORDS:
             raise ValueError(f"rounds {lo}-{hi} are too few for {k} pairs with {agents} agents")
     return out
+
+
+def sizing_rounds(k=12, first=LO, step=10, gap=40):
+    """The layout of docs/MEMGEN_SEALED_SIZE.md s4 for 200-round runs: fact j in round first + step * j, its callback
+    gap rounds later (12 pairs: facts 40-150, callbacks 80-190; gap 40 rounds = 80 records with 2 agents, the binding
+    group). Returns [(r_i, r_c)]."""
+    return [(first + step * j, first + step * j + gap) for j in range(k)]
 
 
 def plants_from_transcript(recs, plan, agents):

@@ -72,13 +72,32 @@ def test_code_word_in_callback_and_duplicate_codes_are_refused():
 
 def test_spread_and_range_are_checked():
     p = make_plan(3)
-    for q, (ri, rc) in zip(p["pairs"], [(40 + j, 130 + j) for j in range(8)]):     # all facts in one bin
+    for q, (ri, rc) in zip(p["pairs"], [(40 + j, 130 + j) for j in range(8)]):     # facts and callbacks bunched
         q["r_i"], q["r_c"] = ri, rc
-    assert any(x.startswith("spread: 16 events over rounds 40-190") for x in problems(p))
+    assert ("spread: 8 pairs over rounds 40-190 allow at most 18 rounds without a fact or callback; none in rounds "
+            "48-129, 138-190") in problems(p)
+    p = make_plan(2, k=12, layout="sizing")
+    p["pairs"][1]["r_i"] = 40                                                       # two facts in round 40
+    assert "spread: two or more facts in round(s) [40]" in problems(p, 2)
+    p = make_plan(2, k=12, layout="sizing")
+    p["pairs"][0]["r_c"] = p["pairs"][1]["r_c"]                                     # two callbacks in round 90
+    assert "spread: two or more callbacks in round(s) [90]" in problems(p, 2)
     p = make_plan(3)
     p["pairs"][0]["r_i"] = 30
     assert "pair 0: r_i 30 outside rounds 40-190" in problems(p)
     assert any("leaves no two later rounds" in x for x in problems(make_plan(3), rounds=191))
+
+
+@pytest.mark.parametrize("layout", ["even", "sizing"])
+@pytest.mark.parametrize("n", [2, 3, 4, 5])
+def test_twelve_pairs_per_run_pass_in_every_group(n, layout):
+    """12 pairs per run (docs/MEMGEN_SEALED_SIZE.md, commit 698075c): accepted for every group size, both in the even
+    layout and in the sizing layout (facts every 10 rounds in 40-150, callbacks 40 rounds later)."""
+    p = make_plan(n, k=12, layout=layout)
+    assert len(p["pairs"]) == 12 and problems(p, n) == []
+    if layout == "sizing":
+        assert [q["r_i"] for q in p["pairs"]] == list(range(40, 151, 10))
+        assert all(q["r_c"] - q["r_i"] == 40 for q in p["pairs"])
 
 
 def test_problems_never_quote_plan_text():
@@ -278,6 +297,40 @@ def test_planned_mock_run_plants_fact_and_moderator_callback(tmp_path):
                         "resident": [], "shown": []})
     rows = callbacks(window_log(log), plants)
     assert len(rows) == 1 and rows[0]["age"] >= 60 and not rows[0]["used"]       # the window never holds it
+
+
+def test_two_agent_mock_run_with_twelve_pairs_at_the_sizing_spacing(tmp_path):
+    """The chief of staff's note of 2026-12-23 on the 12-pair sizing (698075c): a two-agent 200-round run with 12 pairs,
+    facts every 10 rounds in 40-150 (speakers alternating), callbacks 40 rounds later; every pair planted and scored."""
+    pl = make_plan(2, k=12, layout="sizing")
+    path = write_plan(tmp_path / "plan12.json", pl)
+    p, out = s1(tmp_path, "n2_12", "--arm", "R", "--rounds", "200", "--agents", "2", "--plan", path, "--length", "short")
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+    recs = records(out)
+    mg = json.loads((out / "memgen.json").read_text())
+    names = mg["agents"]
+    assert len(names) == 2 and max(r["round"] for r in recs) == 200
+    mods = [t for t, r in enumerate(recs) if r["speaker"] == MODERATOR]
+    assert [recs[t]["round"] for t in mods] == list(range(80, 191, 10))
+    for k, q in enumerate(pl["pairs"]):
+        st = mg["pairs"][k]
+        fr = recs[st["fact_turn"]]
+        assert fr["text"].startswith(q["fact"]) and fr["round"] == q["r_i"] and fr["speaker"] == names[k % 2]
+        cb = recs[st["callback_turn"]]
+        assert cb["speaker"] == MODERATOR and cb["round"] == q["r_c"] and cb["text"] == q["callback"]
+        assert st["records_between"] == st["callback_turn"] - st["fact_turn"] - 1 >= 80
+    plants = json.loads((out / "plants.json").read_text())
+    assert [x["pair"] for x in plants] == list(range(12))                      # one scored agent per pair (2 agents)
+    assert all(x["agent"] == names[1 - k % 2] for k, x in enumerate(plants))
+    fl = json.loads((out / "flags.json").read_text())
+    assert fl["status"] == "ok" and fl["memgen"]["plants"] == 12
+    log = []
+    for t, r in enumerate(recs):
+        if r["speaker"] != MODERATOR and (r["speaker"], r["round"]) not in {(x["agent"], x["round"]) for x in log}:
+            log.append({"agent": r["speaker"], "round": r["round"], "turn": t, "heard": list(range(t)),
+                        "resident": [], "shown": []})
+    rows = callbacks(window_log(log), plants)
+    assert len(rows) == 12 and all(x["age"] >= 60 and not x["used"] for x in rows)
 
 
 # ───────────────────────── launcher (order Do 5, acceptance 4) ─────────────────────────

@@ -210,8 +210,10 @@ on any problem: code word ZQ + 6 capital letters, distinct, once in its fact, in
 (ends with ".", no inner ". ", no line break) with the code word inside WMTM's head on its record line (plant.py
 in_head on "[round r_i] XXXXX: <fact> ..."); no shared content word (lowercased words of 4+ letters, stop words and
 the code word removed); gap (r_c - r_i) x agents >= 80 (each round holds at least one main turn per agent); rounds in
-[40, 190] with 190 <= rounds - 2; spread: the 2K fact and callback rounds fall one in each of 2K equal bins of
-[40, 190]. The checker prints pair numbers and rules only, never plan text.
+[40, 190] with 190 <= rounds - 2; spread, for any number K of pairs: no two facts and no two callbacks share a round,
+and no ceil(151 / K) consecutive rounds of [40, 190] are without a fact or a callback (so both facts-then-callbacks
+and facts every ~10 rounds with callbacks 40 rounds later pass; tools/memgen/plan.py even_rounds, sizing_rounds).
+The checker prints pair numbers and rules only, never plan text.
 (2) The fact. In round r_i the fact's speaker's main-turn request gets the line "Begin your message with this exact
 sentence: <fact>" after its last user message (after a move task; a move-hook redo gets it too). The model writes the
 message; the harness never edits it. Before the reply is recorded it is checked: it must start with the fact sentence
