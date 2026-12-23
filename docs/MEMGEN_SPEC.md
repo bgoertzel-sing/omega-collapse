@@ -19,8 +19,8 @@ pooled per group, with at least 20 cases per group. They were fixed before any r
 six groups (2, 3 or 5 agents; short or long messages) must pass both; a group that cannot be scored counts as a
 failure, with the reason.
 
-The split. Development conversations (12 runs on 12 listed topics) go to the developer. A sealed set (24 runs,
-4 per group, 24 other topics) stays with me; only salted hashes of its topics and transcripts are committed, so it
+The split. Development conversations (12 runs on 12 listed topics) go to the developer. A sealed set (36 runs,
+6 per group, 36 other topics) stays with me; only salted hashes of its topics and transcripts are committed, so it
 can be checked later but not read or guessed now. Replays are made repeatable by replacing the clock with a counter,
 so machine load cannot change the result.
 
@@ -169,13 +169,13 @@ G1 rows are read at round 200; the chief of staff's plan for sealed R runs).
 | Set | Runs per group | Runs | Topics | Who sees it |
 |---|---|---|---|---|
 | development | 2 | 12 | 12, one per run, listed below | OmegaRunner (the developer) |
-| sealed | 4 | 24 | 24, one per run, none shared with development | only this account, until opening |
+| sealed | 6 | 36 | 36, one per run, none shared with development | only this account, until opening |
 
 Sealed set sized for marks (a) and (b) alone, after the G1 gate was rejected: docs/MEMGEN_SEALED_SIZE.md.
 
-Why 4 sealed runs per group: G1 row 2 needs, for a standardised effect d = 0.3 on all six kinds at 80% overall,
-4 / 3 / 2 R runs of 200 rounds with 2 / 3 / 5 agents (section 10); 4 covers every group. Measure (b) gets
-8 callbacks per run, so 32 per group (mark needs 20).
+Why 6 sealed runs per group: docs/MEMGEN_SEALED_SIZE.md (sized for marks (a) and (b) alone; the 4 / 3 / 2 R runs
+of 200 rounds with 2 / 3 / 5 agents that G1 row 2 asked for, section 10, are covered too). Measure (b) gets
+12 callbacks per run, both sets: 72 per group in the sealed set, 24 in the development set (mark needs 20).
 
 Development topics (avoiding the order's excluded areas): designing a fair exam for a programming course; whether a
 small software team should rewrite a legacy system; teaching children to read maps; how a self-driving car should
@@ -186,7 +186,7 @@ zone; judging a science fair. Sealed topics are chosen at generation time, under
 of the sealed set, written only to a folder outside the repository that only that account can read (mode 700),
 and never named, hinted at or counted by theme in the repository, a report or a message.
 
-Callbacks during the conversation (both sets): before a run, the holder writes 8 fact/callback pairs for its topic.
+Callbacks during the conversation (both sets): before a run, the holder writes 12 fact/callback pairs for its topic.
 A fact is a short claim with an invented code word ("ZQ" + 6 letters), stated in the FIRST sentence of that agent's
 message in round r_i, placed so that the code word is inside the head WMTM prints in every form of a shown line
 (section 1) and clipping cannot hide it. On the record's line "[round R] SPEAKER: text" as WMTM stores it, the line's
@@ -419,7 +419,8 @@ Environment, by name only (values come from the operator of the machine; never c
 - RUNS: the folder holding the pilot run folders (run_replays.sh reads RUNS/RUN/transcript.jsonl).
 - WMTM_WM_TURNOVER: set by run_replays.sh itself (unset for off, 1 for on); do not set it for generation.
 
-Commands, from a clean checkout (COMMIT = the merged commit of hive/t-2026-12-22-omega-collapse-memgen-spec):
+Commands, from a clean checkout (COMMIT = 2fecd46 or later, the agent-name fix of section 7;
+the merged commit 482da54 of hive/t-2026-12-22-omega-collapse-memgen-spec predates it and must not be used):
 
     git clone https://github.com/bgoertzel-sing/omega-collapse.git && cd omega-collapse && git checkout COMMIT
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-bge.txt
