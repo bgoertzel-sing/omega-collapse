@@ -61,7 +61,8 @@ def callbacks(log, plants, min_age=WINDOW):
         if age < min_age:
             raise ValueError(f"item is only {age} messages old: {p}")
         one = p["item"] in r1["shown"]
-        rows.append(dict(p, age=age, recalled=one, used=one and p["item"] in r2["shown"]))
+        held = p["item"] in r1["resident"] and p["item"] in r2["resident"]      # diagnostic only, never scored
+        rows.append(dict(p, age=age, recalled=one, used=one and p["item"] in r2["shown"], held=held))
     return rows
 
 

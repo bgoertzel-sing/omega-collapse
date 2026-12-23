@@ -20,6 +20,11 @@ def test_recall_and_keep_passes():
     assert (r["recalled"], r["used"], r["age"]) == (True, True, 96)
 
 
+def test_held_but_not_shown_is_a_diagnostic_not_a_pass():
+    r = callbacks(log([], [], resident=lambda h: h[-59:] + [3]), PLANT)[0]
+    assert r["held"] and not r["recalled"] and not r["used"]
+
+
 def test_drop_before_next_turn_fails():
     r = callbacks(log([3], []), PLANT)[0]
     assert r["recalled"] and not r["used"]

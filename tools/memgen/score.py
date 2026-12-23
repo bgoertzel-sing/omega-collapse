@@ -17,6 +17,7 @@ def score(log, plants):
             "over_cap_reads": len(over_cap(log)), "callbacks": len(rows),
             "recalled_rate": round(sum(r["recalled"] for r in rows) / len(rows), 4) if rows else None,
             "used_rate": None if not rows else round(used_rate(rows), 4),
+            "held_rate_diagnostic": round(sum(r["held"] for r in rows) / len(rows), 4) if rows else None,
             "max_items": max((r.get("n_items", 0) for r in log), default=0)}
 
 

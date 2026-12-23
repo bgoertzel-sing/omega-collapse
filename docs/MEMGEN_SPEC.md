@@ -72,7 +72,9 @@ to record i and, 80-110 records later, a callback to record c that names three o
 letters and asks for the reference code. Pairs every 45 records from record 130; scored for every agent except the
 callback's speaker. Limits, stated plainly: the agents never reacted to the callback; the cue shares words with
 the item, so the overlay tests recall by content overlap, not by paraphrase; the code word sits at the end of the
-item, where long-message clipping can cut it. These limits do not apply to the generated sets (section 7).
+item, where long-message clipping can cut it (WMTM shows at most 200 characters of a line). The scored rule is
+unchanged by this; score.py also reports held_rate_diagnostic (the item resident at t1 and t2, whether shown or
+not) so that clipping and forgetting can be told apart. These limits do not apply to the generated sets (section 7).
 
 ## 4. The comparison window
 
@@ -126,8 +128,9 @@ of the sealed set, written only to a folder outside the repository that only tha
 and never named, hinted at or counted by theme in the repository, a report or a message.
 
 Callbacks during the conversation (both sets): before a run, the holder writes 8 fact/callback pairs for its topic.
-A fact is a short claim with an invented code word ("ZQ" + 6 letters) that the harness has one agent state in round
-r_i; the callback is a question about that claim, written with NO content word in common with the fact (checked by
+A fact is a short claim with an invented code word ("ZQ" + 6 letters), stated in the FIRST sentence of that agent's
+message in round r_i, so that line clipping cannot hide it (added after the overlay replays of the development runs
+showed planted items resident but almost never shown; the marks are unchanged); the callback is a question about that claim, written with NO content word in common with the fact (checked by
 script: lowercased words of 4+ letters, stop words removed), posted by the referee as a moderator record in round
 r_c, with at least 80 records between them (so the fact is 60+ messages old for every agent; callbacks() refuses a
 pair that is not).
