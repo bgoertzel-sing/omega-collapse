@@ -1,5 +1,31 @@
 # M1: the test for a general memory (omega-collapse)
 
+## Summary for andy (plain words)
+
+What is measured. We replay a conversation through an agent's memory and look, at each of the agent's turns, at
+two things. (a) Recency: of the 20 newest messages the agent has heard, how many does its memory hold? A memory that
+keeps up holds nearly all of them. (b) Old ideas that matter now: we plant an old fact (with an invented code word)
+and, much later (more than 60 messages on), a question that needs it. The memory passes a planted case only if the
+fact is in what the agent is shown when the question arrives AND still there at the agent's next turn. Which old
+fact matters is fixed by how we planted it, never judged by the memory's own embedder. A memory may hold at most 60
+items, the size of the comparison window; holding more makes the run invalid, so "never forget anything" cannot
+pass (a).
+
+The comparison. A plain "last 60 messages" window gets (a) right by construction and (b) always wrong, because every
+planted fact is older than 60 messages. A general memory has to do both.
+
+The marks. (a): every agent at least 0.90 in every run. (b): at least half of the planted cases recalled and kept,
+pooled per group, with at least 20 cases per group. They were fixed before any replay was scored, and every one of
+six groups (2, 3 or 5 agents; short or long messages) must pass both; a group that cannot be scored counts as a
+failure, with the reason.
+
+The split. Development conversations (12 runs on 12 listed topics) go to the developer. A sealed set (24 runs,
+4 per group, 24 other topics) stays with me; only salted hashes of its topics and transcripts are committed, so it
+can be checked later but not read or guessed now. Replays are made repeatable by replacing the clock with a counter,
+so machine load cannot change the result.
+
+Open for you: two G1 rows do not carry over to 2 or 5 agents as written (section 10, Q1 and Q2).
+
 Status: definitions and marks FIXED at the commit that adds this file, before any replay was scored.
 Code: tools/memgen/measures.py (measures, window, cap), replay.py (read log), plant.py (overlay plants),
 score.py, run_replays.sh. Tests: tests/test_memgen_measures.py, tests/test_memgen_plant.py.
