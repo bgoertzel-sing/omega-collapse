@@ -46,7 +46,9 @@ def make(recs, salt):
 
 def overlay(recs, plants):
     """Copy of recs with each plant's fact put FIRST in record item and its callback put first in record callback, so
-    that line clipping (WMTM's provider shows at most 200 characters of a line) cannot hide the code word."""
+    the code word is in the line's head, which WMTM 65cb77a prints in every form of a shown line (cut to 250-600
+    characters, or head + " … " + request window; MEMGEN_SPEC.md section 1). Placed at the end, it is shown only when
+    the request window lands on it."""
     recs = [dict(r) for r in recs]
     done = set()
     for p in plants:

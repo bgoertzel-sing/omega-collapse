@@ -74,7 +74,8 @@ def count_budget_trips():
     return trips
 
 
-CLIP = 200        # WMTM context.py shows at most the first 200 characters of an item's content
+CLIP = 200        # prefix length of the superseded review-1 shown rule (map_shown, kept for tests and shown_check.py
+                  # only). Not WMTM's display limit: 65cb77a prints 250-600 characters a line, MEMGEN_SPEC.md s1
 START = 100       # a shortened item is matched to a record only if it has at least this many characters
 
 
@@ -93,9 +94,9 @@ def esc(s):
 
 
 def forms(rec):
-    """(whole-item forms, shown forms) of a record, whitespace normalised; shown = the first CLIP characters. Each form
-    comes raw and WMTM-escaped, as the provider's line and as the bare text (an agent's own turn is also held as the
-    bare assistant text)."""
+    """(whole-item forms, clipped forms) of a record, whitespace normalised; clipped = the first CLIP characters, used
+    only by the superseded map_shown. Each form comes raw and WMTM-escaped, as the provider's line and as the bare text
+    (an agent's own turn is also held as the bare assistant text)."""
     out = [line(rec), esc(line(rec)), rec["text"], esc(rec["text"])]
     return {norm(s) for s in out}, {norm(s[:CLIP]) for s in out}
 
@@ -134,7 +135,8 @@ def map_items(items, full):
 
 
 def map_shown(ctx, clipped, resident):
-    """One-to-one: records whose shown form (first 200 characters of the line) is in the context text. If k records share
+    """One-to-one: records whose first CLIP characters are in the context text (the
+    superseded review-1 rule; replay() uses map_shown_lines). If k records share
     that form and it occurs m times, min(k, m) of them count, held ones first, then in transcript order."""
     flat, out = norm(ctx), set()
     for k, ids in clipped.items():

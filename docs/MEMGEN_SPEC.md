@@ -55,14 +55,31 @@ a line that fits none (an item that is no transcript record) is unmatched. The l
 (Correction after review 1: the first version mapped by the 40-character prefix "[round R] SPEAKER: <40 chars>",
 so two records of one speaker in one round with the same opening made one item count as two records, and items held
 escaped or shortened were missed. Tests: tests/test_memgen_replay_mapping.py.) (Correction after answer 3: the
-review-1 version took shown = records whose first 200 characters occur in the context text. WMTM prints most long
+review-1 version took shown = records whose first 200 characters occur in the context text, on the premise that WMTM
+shows at most 200 characters of a line; that was WMTM rc2's limit, not 65cb77a's (see "What WMTM shows of a line"
+below). WMTM prints most long
 lines as head … window, so that version missed every such line: on the first 300 records of R_s0 (flag off) it found
 388 of the 798 matched lines, which is why its shown sets differed from the 40-character version in about 90% of
 reads. Shown enters no mark for unplanted records (only the cap, which 15 lines cannot reach); planted records were
 and are scored by their code word alone. Tests: tests/test_memgen_shown_lines.py; hand check of 20 reads:
 results/memgen/shown_check.) For a planted record only its code
 word counts: it is resident if the code word is in an item, shown if the code word is in the context text itself,
-so a line clipped before the code word does not count. No embedder is used to score.
+so a line clipped before the code word does not count. The code word may sit in an item WMTM derived (for example a
+"MemoryCluster wmtm-enrich" item), not in the record's own item: the planted record then counts resident while that
+item also counts in unmapped_items, so resident + unmapped_items can exceed n_items by one per such record (review 2
+found it in 13 reads each of R_s0 and D2g_s0 flag on). This touches only the held diagnostic (section 3). No embedder is used to
+score.
+
+What WMTM shows of a line (65cb77a: wmtm/context.py render_ranked and _clip; wmtm/runtime_config.py
+context_item_chars = 600, context_total_chars = 6000, context_max_items = 15). With n lines shown, each line gets
+max(250, min(600, 6000 // n)) characters, so 400-600 at the default 15 lines and never fewer than 250; only the last
+line can get less, what is left of the 6000 (at least 120), and a "[recent focus]" line gets at most 300. A longer
+line is printed either cut (its first characters + "…") or, when the request has terms, as head + " … " + window:
+head = the line up to its first ". " if that falls within its first 90 characters (else its first 60 characters, cut
+at a word), window = the span with the most request-term weight, which can be anywhere in the line. So the opening
+of a line is shown in every form, and any later part only when the window lands on it. (The 200-character limit
+stated in earlier versions of this file was WMTM rc2's, kept only in the comment on context_item_chars; review 2
+measured 300-600-character lines on the replay path.)
 
 ## 2. Measure (a): recency, "the memory keeps up"
 
@@ -95,11 +112,18 @@ held_rate_diagnostic (the item resident at t1 and t2, whether shown or not), so 
 apart. These limits do not apply to the generated sets (section 7).
 
 Correction, made after the first overlay replays were scored (disclosed in section 9): the first version appended the
-fact and the callback at the END of the records. dev6 messages are 600-1900 characters and WMTM shows at most 200
-characters of a line, so none of the 55 planted facts could ever be shown, by any memory: (b) was 0 by construction,
-not by forgetting. The overlay now puts both first, as section 7 already required for the generated sets
-(tests/test_memgen_plant.py checks the code word is in the first 200 characters). Marks, plant positions and code
-words are unchanged.
+fact and the callback at the END of the records. In those replays (6 scored logs: R_s0 and R_s1 with both flags,
+D2g_s0 and D2g_s1 flag off; 158 cases on 55 planted facts) the code word was shown at the callback in 0 cases, though
+the planted item was held at the callback and at the next read in 15 of them (scratch logs, outside the repository,
+listed in the result report). That 0 was an observed result, not a property of WMTM: dev6 messages are 600-1900
+characters and WMTM 65cb77a prints a line in 250-600 characters (section 1, "What WMTM shows of a line"), so an
+end-placed fact is shown only when the request-relevant window lands on it, which it can. (Corrected after review 2:
+versions up to 250a3bf said WMTM shows at most 200 characters of a line, so the facts could never be shown and (b) was
+0 by construction. 200 is WMTM rc2's limit, not 65cb77a's.) The overlay now puts the fact and the callback first: the
+fact sentence "Reference code ZQ... for this point." ends at character 56-58 of its line on all 55 dev6 plants, inside
+the head that every form of a shown line includes, so a shown line always shows the code word. This is what section 7
+requires for the generated sets. tests/test_memgen_plant.py checks it with WMTM's own _clip at 120-600 characters and
+several request terms. Marks, plant positions and code words are unchanged.
 
 ## 4. The comparison window
 
@@ -154,8 +178,10 @@ and never named, hinted at or counted by theme in the repository, a report or a 
 
 Callbacks during the conversation (both sets): before a run, the holder writes 8 fact/callback pairs for its topic.
 A fact is a short claim with an invented code word ("ZQ" + 6 letters), stated in the FIRST sentence of that agent's
-message in round r_i, so that line clipping cannot hide it (added after the overlay replays of the development runs
-showed planted items resident but almost never shown; the marks are unchanged); the callback is a question about that claim, written with NO content word in common with the fact (checked by
+message in round r_i, a sentence that ends within the first 90 characters of the record's line "[round R] SPEAKER:
+text" (about 60 characters of message text), so that it is in the head WMTM prints in every form of a shown line
+(section 1) and clipping cannot hide it (added after the end-placed overlay replays of the development runs showed
+planted items held but never shown, 0 of 158 cases; the marks are unchanged); the callback is a question about that claim, written with NO content word in common with the fact (checked by
 script: lowercased words of 4+ letters, stop words removed), posted by the referee as a moderator record in round
 r_c, with at least 80 records between them (so the fact is 60+ messages old for every agent; callbacks() refuses a
 pair that is not).
@@ -165,7 +191,8 @@ agent's context text. Pairs are spread evenly over rounds 40-190 so every callba
 How these plants are made (not yet a harness option at this commit; the pilot task M2 adds them before any
 generated run, and the pilot checks them): (1) a plan file per run (fact/callback pairs with r_i, r_c, the fact's
 speaker) given to s1_run.py; at round r_i the fact's speaker gets the instruction "Begin your message with this exact
-sentence: <fact>", and the run is refused if its record does not start with the code word; (2) at round r_c the
+sentence: <fact>", and the run is refused if its record does not start with that sentence or the sentence does not end within the first
+90 characters of the record's line; (2) at round r_c the
 harness appends a record with speaker MODERATOR and the callback text, as an ordinary transcript record that every
 agent hears; replay.py must then treat MODERATOR as heard-only (no memory of its own, no read rows, no recency row),
 which it does not do yet; (3) --length short|long puts the word limit into each agent's instruction and sets the
@@ -208,7 +235,9 @@ Repeatable per machine, not across machines: the embedder's floating-point resul
 review 1 found 2-3 of 183 reads whose shown set differed by one record on another host (scores equal there). So all
 sealed replays, of every memory version compared, run on ONE fixed machine (named with its CPU model in the sealed
 results), with the pinned bge cache and the environment of run_replays.sh; a number from another machine is not
-compared with them.
+compared with them. The cap trusts the provider: n_items is what its items() reports, so a memory version that kept a
+hidden store and reported 60 would pass it. The holder therefore runs the sealed replays only against a provider
+version whose code they have read (commit named in the sealed results).
 
 ## 9. Results on existing transcripts (acceptance 3, 6)
 
@@ -261,8 +290,8 @@ A3 log (sha256 bce2b42f…). Identical read logs give identical scores.
 
 Sensors, constants, map and marks of wmtm tools/g1_analyze.py are taken as fixed. Evidence: results/memgen/g1_scope
 (pooled counts and resting levels over all moves; nothing per move kind) and results/memgen/g1_row2/power.json.
-Per the chief of staff's limit no need change by move kind was computed for this section; section 12 lists what was
-seen earlier.
+Per the chief of staff's limit no need change by move kind was computed for this section; the result reports of
+this task (Disclosures) list what was seen earlier.
 
 Row 1 (eta^2 of need change by kind >= 0.10 for >= 3 of 5 needs). Noise floor: under no effect, eta^2 averages
 0.025 / 0.017 / 0.010 for 2 / 3 / 5 agents at 1 run of 100 rounds and P(eta^2 >= 0.10) <= 0.001 in every group
