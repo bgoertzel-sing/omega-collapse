@@ -6,6 +6,8 @@ ASSUMED, not measured for the new sensors:
   sensors; uptake's SD is raised by sqrt(2) because its change spans two own turns; moves scale with the number of agents (2, 3, 5 in equal parts).
 - alike: factor by which likeness between turns of one run widens the variance.
 - tau: SD of the true effect from run to run. The twin has the same noise as the sensor, independent of it, no effect.
+- comparison moves: all turns with another kind count. judge.py compares only turns where the intended move was allowed
+  too, so the real number is lower; "fewer comparison turns" shows the result with a half and a quarter of them.
 - normal errors; needs independent of each other.
 Usage: python -m tools.sensor_check.power > tools/sensor_check/power.json
 """
@@ -20,14 +22,14 @@ N = {"DevelopNeglected": 105, "ConnectClusters": 102, "Predict": 104, "Objection
 SIMS, SEED = 20000, 20261223
 
 
-def sim(own, other, runs, alike, tau, twin_own=0.0):
+def sim(own, other, runs, alike, tau, twin_own=0.0, share=1.0):
     """Mean fall after the intended move (own) and after the others (other); twin_own: the part of own - other that the
-    twin shows too. Returns the pass rate per need and for all four."""
+    twin shows too; share: part of the other moves that can be compared. Returns the pass rate per need and for all four."""
     rng = np.random.default_rng(SEED)
     ag, crit = np.resize([2, 3, 5], runs) / 3, t_crit(runs - 1)
     every, out = np.ones(SIMS, bool), {}
     for need in NEEDS:
-        nb = sum(v for k, v in N.items() if k != OWN[need] and k not in LEFT_OUT.get(need, ()))
+        nb = sum(v for k, v in N.items() if k != OWN[need] and k not in LEFT_OUT.get(need, ())) * share
         noise = lambda n: rng.normal(size=(SIMS, runs)) * SD[need] * np.sqrt(alike / (n * ag))
         a = -own + rng.normal(size=(SIMS, runs)) * tau + noise(N[OWN[need]])
         gap = a - (-other + noise(nb))
@@ -48,7 +50,8 @@ def main():
             for e in (.05, .075, .10, .15) for d, t in ((1.5, .02), (3, .05))}
     none = {"no effect": (0, 0, 0), "every move lowers by 0.10": (.10, .10, 0),
             "effect 0.02, too small to matter": (.02, 0, 0), "effect 0.10, all of it in the twin": (.10, 0, .10)}
-    print(json.dumps({"sims": SIMS, "seed": SEED, "real": real, "not real (alike 3, tau 0.05)":
+    fewer = {f"effect 0.1, alike 3, tau 0.05, share {s}": {r: sim(.10, 0, r, 3, .05, share=s) for r in R} for s in (.5, .25)}
+    print(json.dumps({"sims": SIMS, "seed": SEED, "real": real, "fewer comparison turns": fewer, "not real (alike 3, tau 0.05)":
                       {k: {r: sim(a, b, r, 3, .05, w) for r in R} for k, (a, b, w) in none.items()}}, indent=1))
 
 

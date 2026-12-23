@@ -121,7 +121,9 @@ of exactly 0.05 passes at most about 0.39 of the time per need, however many run
 **Assumed, not measured for these sensors:** the spread of changes and the number of moves (G1b's published R-run figures,
 for other sensors); mild = likeness of turns within a run widens the variance 1.5 times and the true effect varies by SD
 0.02 between runs, cautious = 3 times and 0.05; normal errors; needs independent; twin noise independent of the sensor's;
-spread marks met. In G1b the largest fall after an intended move was 0.082 (0.086 corrected), so 0.10 is not a
+spread marks met; all other moves count in the comparison. The judge compares only turns where the intended move was also
+allowed, so there are fewer. With an effect of 0.10, the cautious case and 18 runs, all four pass in 0.83 of simulations if
+half of those turns remain and in 0.69 if a quarter do (instead of 0.88). In G1b the largest fall after an intended move was 0.082 (0.086 corrected), so 0.10 is not a
 given.
 
 ## 6. How the check runs
@@ -133,9 +135,17 @@ given.
 4. Only then does protocosmo hand over the 18 judging conversations. They are on topics other than the practice ones.
 5. `read_memory.py` replays them; `run.py judge` gives the verdict once.
 
+The memory stores double quotes and backslashes escaped; the reader undoes this before it matches an item to its turn. For
+each run it reports the share of resident items that match no turn, and the share that are bare copies of a turn's text
+(an agent's own turn is also held that way; the copy isn't used). The memory also holds the task prompts an agent was
+given; they are no one's message, so no sensor uses them, and their share is reported separately. A prompt is recognised
+only by matching a prompt that agent was given earlier in the run. **It refuses a run in which more than 1% of the resident
+items, summed over all reads, are none of these.** Such a gap is a fault of the reader, not of the conversation: in practice it
+is fixed before the freeze; in judging the check stops as "not finished", and the run is not replaced.
+
 The code refuses a changed file, another memory commit, a practice transcript among the judging runs, a wrong number or mix
 of runs, a run that ends before round 200, a skipped memory phase, a move that the run's own log didn't allow, and a second
-result file. A judging run refused for its own faults is replaced by a new one of the same mix, before any level is computed.
+result file. A judging run refused for its own faults (not for a reader gap) is replaced by a new one of the same mix, before any level is computed.
 Stored reads hold word lists, so they stay out of the repository.
 
 **Time limit: 48 hours of machine time on vm3**, from the first practice replay to the verdict. Expected: about 14 to 22

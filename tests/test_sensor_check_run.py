@@ -108,3 +108,31 @@ def test_allowed_kinds_come_from_the_move_records():
            {"event": "move", "round": 1, "agent": "A", "admissible": ["predict", "revive_stale"]},
            {"event": "move", "round": 1, "agent": "B", "failed": True}]
     assert rm.allowed_kinds(log) == {(1, "A"): ["Predict", "ReviveStale"], (1, "B"): []}
+
+
+TEXTS = ['You said "the tide turns" and I agree', 'The path C:\\\\new\\dir is "odd" to me', "It's plain text here", 'A \\" raw pair']
+
+
+@pytest.mark.parametrize("escaped", [True, False])
+def test_quotes_and_backslashes_are_read(escaped):
+    """WMTM stores double quotes and backslashes escaped; such items must reach the sensors with their own words."""
+    from tools.memgen.replay import esc
+    recs = [{"round": 1, "speaker": "ABCD"[k], "text": t} for k, t in enumerate(TEXTS)]
+    held = [(str(k), (esc if escaped else str)(f"[round 1] {x['speaker']}: {x['text']}"), 1.0) for k, x in enumerate(recs)]
+    items, n = rm.snapshot(held, rm.turns(recs), lambda t: set(t.split()), lambda t: False)
+    assert [i["turn"] for i in items] == [0, 1, 2, 3] and n == {"bare": 0, "task": 0, "unmapped": 0}
+    if escaped:
+        assert [i["toks"] for i in items] == [sorted(set(t.split())) for t in TEXTS]
+
+
+def test_unmatched_items_are_counted_and_a_gap_is_refused():
+    recs = [{"round": 1, "speaker": "A", "text": 'Say "yes" now'}]
+    held = [("1", '[round 1] A: Say \\"yes\\" now', 1.0), ("2", 'Say \\"yes\\" now', 1.0), ("3", "[round 9] A: unknown", 1.0),
+            ("4", 'Connect \\"a\\" to b', 1.0), ("5", "Connect c to d", 1.0)]
+    items, n = rm.snapshot(held, rm.turns(recs), lambda t: set(t.split()), lambda t: False, {'Connect "a" to b'})
+    assert len(items) == 1 and n == {"bare": 1, "task": 1, "unmapped": 2}
+    read = lambda total, bad: {"n_resident": total, "bare": 0, "task": 0, "unmapped": bad}
+    assert rm.coverage([read(0, 0), read(100, 1)])["unmapped_share"] == rm.MAX_UNMAPPED
+    for bad in ([read(100, 2)], [read(0, 0)]):
+        with pytest.raises(SystemExit):
+            rm.coverage(bad)
