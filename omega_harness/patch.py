@@ -52,6 +52,9 @@ def system_extra(cfg) -> str:
         parts.append(f"Starting question for this space: {cfg.topic}")
     if cfg.prompt_suffix:
         parts.append(cfg.prompt_suffix)
+    if getattr(cfg, "length", None):            # M1 --length (omega_harness/memgen.py); absent = no line
+        from .memgen import system_line
+        parts.append(system_line(cfg))
     return "\n".join(parts)
 
 

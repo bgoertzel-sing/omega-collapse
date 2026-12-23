@@ -122,6 +122,7 @@ def install(cfg, agents, environment, run_id: str, jsonl_path: str):
         record(self, current_round, text, None)
         return text
 
+    _STATE["record"] = record          # the one record path, also for M1's MODERATOR records (omega_harness/memgen.py)
     FA.decide_next, FA.decide_reaction = decide_next, decide_reaction
     if mp is not None or hook is not None:
         FA._build_chat_messages_for_main = build_main

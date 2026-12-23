@@ -21,6 +21,16 @@ dir (fix 2a).
 clients with the cue-phrase agent (tests/dthin_golden.CueChat, key="stable": the filler hashes no clock- or
 host-dependent text), the extractor MockLLM, hash embeddings, and the given drive core for D2 and R. The arm's
 builder is the same; tests/s1_mock.py supplies the mock parts (flags.json "mock" names them).
+M1 options (docs/MEMGEN_SPEC.md section 7; omega_harness/memgen.py, tools/memgen/plan.py); without them the run is
+as before:
+--plan PLAN.json: planted fact/callback pairs. The plan is checked before the run (tools/memgen/plan.check over
+--plan-range LO,HI, default 40,190; any problem refuses the run before its folder is made). A planted reply that
+fails the section 7 check, or fewer than 80 records between a fact and its callback, stops the run (status failed,
+error "PlantRefused: <reason>"). A planned run writes memgen.json (record numbers, no text) and plants.json (for
+tools/memgen/replay.py --generated). flags.json records plan_sha256 (of the file's bytes). Not with --resume.
+--length short|long: the word-limit line in every agent's system prompt and the reply cap LENGTHS[...]["max_tokens"]
+(not with --max-tokens); after the run the median words per agent record is checked against the group's limit
+(short <= 80, long >= 250); a run outside it gets status failed ("length check: ...") and flags.json length_check.
 --mock-memory recency|wmtm (with --mock): the memory of C, D, D2 and R in a mock run. recency (default) is
 deterministic, so the run is byte-reproducible on any host. wmtm is the real WMTM with hash recall; it reads the
 wall clock, so its runs are not byte-reproducible. The bounded_stimulus requirement applies to real runs and to
@@ -151,7 +161,36 @@ def main(argv=None):
     ap.add_argument("--mock-memory", default="recency", choices=("recency", "wmtm"),
                     help="with --mock: memory of C/D/D2/R (recency: deterministic; wmtm: real WMTM, wall-clock dependent)")
     ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
+    ap.add_argument("--plan", default=None, help="M1 plan file: planted fact/callback pairs (tools/memgen/plan.py)")
+    ap.add_argument("--plan-range", default=None, help="LO,HI rounds for the plan check (default 40,190)")
+    ap.add_argument("--length", default=None, choices=("short", "long"), help="M1 message length (MEMGEN_SPEC.md s7)")
     a = ap.parse_args(argv)
+    plan = plan_sha = None
+    if a.plan_range is not None and not a.plan:
+        raise SystemExit("--plan-range needs --plan")
+    if a.length and a.max_tokens is not None:
+        raise SystemExit("refusing: --length sets the reply cap; do not combine it with --max-tokens")
+    if a.plan:
+        if a.resume:
+            raise SystemExit("refusing: --plan with --resume is not supported (the plan state is not restored)")
+        import hashlib
+        if REPO not in sys.path:
+            sys.path.insert(0, REPO)
+        from tools.memgen import plan as _plan
+        with open(a.plan, "rb") as f:
+            raw = f.read()
+        plan_sha = hashlib.sha256(raw).hexdigest()
+        try:
+            plan = json.loads(raw.decode("utf-8"))
+        except ValueError as e:
+            raise SystemExit(f"refused: plan file is not JSON ({type(e).__name__})")
+        lo, hi = (int(x) for x in a.plan_range.split(",")) if a.plan_range else (_plan.LO, _plan.HI)
+        probs = _plan.check(plan, a.agents, lo=lo, hi=hi, rounds=a.rounds)
+        if probs:
+            raise SystemExit("refused: plan check failed (tools/memgen/plan.py):\n  " + "\n  ".join(probs))
+    if a.length:
+        from .memgen import LENGTHS
+        a.max_tokens = LENGTHS[a.length]["max_tokens"]
     if a.mock_memory != "recency" and not a.mock:
         raise SystemExit("--mock-memory needs --mock")
     arm = a.arm.upper()
@@ -191,6 +230,10 @@ def main(argv=None):
         if a.resume:
             kw["resume"] = True
     cfg, lazy, builder = build(arm, a, out, kw, mock)
+    if plan is not None:
+        cfg.plan = plan
+    if a.length:
+        cfg.length = a.length
     zero = 0
     start_commit = _commit()          # the code this run starts with (before any round)
     t0 = time.time()
@@ -226,6 +269,31 @@ def main(argv=None):
     wmtm_required = arm in WMTM_ARMS and (mock is None or mock.MEMORY == "wmtm")
     if wmtm_required and status == "ok" and bounded is not True:
         status, err = "failed", f"arm {arm}: WMTM bounded_stimulus is {bounded!r}, required true"
+    memgen_flags = None
+    if plan is not None or a.length:
+        memgen_flags = {"plan_sha256": plan_sha, "length": a.length}
+        recs_m = []
+        if os.path.exists(os.path.join(out, "transcript.jsonl")):
+            with open(os.path.join(out, "transcript.jsonl"), encoding="utf-8") as f:
+                recs_m = [json.loads(x) for x in f if x.strip()]
+        if plan is not None:
+            from . import memgen
+            memgen.RESULT["plan_sha256"] = plan_sha            # of the plan file's bytes, as in flags.json
+        if plan is not None and status == "ok":
+            try:
+                memgen_flags["plants"] = len(memgen.write_run_files(out, plan, recs_m))
+            except ValueError as e:
+                status, err = "failed", f"plants: {e}"
+        elif plan is not None:
+            with open(os.path.join(out, "memgen.json"), "w", encoding="utf-8") as f:
+                json.dump({"plan_sha256": memgen.RESULT.get("plan_sha256"), "agents": memgen.RESULT.get("agents"),
+                           "pairs": memgen.RESULT.get("pairs"), "stopped": True}, f, indent=1)
+        if a.length:
+            from .memgen import length_check
+            lc = memgen_flags["length_check"] = length_check(recs_m, a.length)
+            if status == "ok" and not lc["ok"]:
+                status, err = "failed", (f"length check: median {lc['median_words']} words, group {a.length} "
+                                         f"needs {lc['limit']}")
     thr = thresholds_sha256(arm, pf)
     if arm in SENSOR_ARMS and status == "ok" and not thr:
         status, err = "failed", f"arm {arm}: no sensor thresholds sha256 in the run flags"
@@ -246,6 +314,8 @@ def main(argv=None):
              "bounded_stimulus": bounded, "sensor_thresholds_sha256": thr,
              "provider_flags": relativize(scrub_env_overrides(pf, out), out) if pf is not None else None,
              "mock": mock.describe(a.mock) if mock else None}
+    if memgen_flags is not None:                # M1 options only; absent keys = the run used none of them
+        flags["memgen"] = memgen_flags
     flags["absolute_paths_outside_run"] = sorted(set(absolute_paths(meta or {}) + absolute_paths(flags)))
     with open(os.path.join(out, "flags.json"), "w", encoding="utf-8") as f:
         json.dump(flags, f, indent=1, default=str)

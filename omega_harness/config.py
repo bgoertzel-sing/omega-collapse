@@ -39,6 +39,8 @@ class RunConfig:
     referee_model: Optional[str] = None          # None = vendored gpt-4o-mini
     max_tokens: Optional[int] = None             # reply cap for agent turns (main + reaction); None = vendored LLM_MAX_TOKENS (200)
     embed_fn: Optional[Callable] = None          # text -> list[float]; None = vendored text-embedding-3-large
+    plan: Optional[dict] = None                  # M1 planted fact/callback pairs (tools/memgen/plan.py; omega_harness/memgen.py)
+    length: Optional[str] = None                 # M1 message length: None | "short" | "long" (omega_harness/memgen.LENGTHS)
     extra: dict = field(default_factory=dict)
 
 
