@@ -15,7 +15,7 @@ CAP = 60          # most items a memory may hold or show at any read; more makes
 
 def window_log(log, n=WINDOW):
     """The comparison memory: holds and shows exactly the last n messages heard."""
-    return [dict(r, resident=r["heard"][-n:], shown=r["heard"][-n:]) for r in log]
+    return [dict(r, resident=r["heard"][-n:], shown=r["heard"][-n:], n_items=len(r["heard"][-n:])) for r in log]
 
 
 def over_cap(log, cap=CAP):
