@@ -1,0 +1,9 @@
+2026-12-23T18:15:29Z start P2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 35890.37it/s]
+{"run": "P2", "rows": 44, "cycles": {"XVZJX": 20, "KXBZM": 20}, "wmtm": "65cb77a", "pinned": "007ca48", "flags": {"bounded_stimulus": true, "composite_eviction": false}, "semantic": true}
+2026-12-23T18:15:42Z P2 exit 0
+2026-12-23T18:15:42Z start P5
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 39345.08it/s]
+{"run": "P5", "rows": 140, "cycles": {"CBWIO": 20, "KXBZM": 20, "XVZJX": 20, "FDDCU": 20, "ZNSPD": 20}, "wmtm": "65cb77a", "pinned": "007ca48", "flags": {"bounded_stimulus": true, "composite_eviction": false}, "semantic": true}
+2026-12-23T18:17:03Z P5 exit 0
+G1B DONE

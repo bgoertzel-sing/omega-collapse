@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 38857.84it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8616.98it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13186.30it/s]
+Fresh mode: randomly created 3 Agents, running 20 rounds...
+{"out": "/home/omegarunner/work/memgen_scratch/pilot2/P2", "arm": "R", "builder": "omega_harness.dthin.arm_r_config", "status": "ok", "records": 44, "rounds_done": 20, "err": null}

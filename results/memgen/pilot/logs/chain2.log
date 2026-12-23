@@ -1,0 +1,6 @@
+15:56:38 commit 2fecd46
+15:56:38 start P2
+/home/omegarunner/work/memgen_scratch/pilot2/P2 ok 44 records 605.5 s {'calls': 88, 'retries': 0, 'empty': 0, 'length_cut': 38, 'reasoning_tokens': 0, 'prompt_tokens': 202786, 'completion_tokens': 12270}
+16:06:46 start P5
+/home/omegarunner/work/memgen_scratch/pilot2/P5 ok 140 records 1957.9 s {'calls': 280, 'retries': 0, 'empty': 0, 'length_cut': 104, 'reasoning_tokens': 0, 'prompt_tokens': 821935, 'completion_tokens': 38552}
+16:39:26 CHAIN DONE
