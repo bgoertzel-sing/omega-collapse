@@ -82,13 +82,26 @@ def main(path):
                 n, rpr["worst"], rpr["dev6_low"], rpr["dev6_high"], gap["worst"], gap["dev6_low"], gap["dev6_high"],
                 rounds, b["last_callback_round"], b["fact_rounds_available"], b["max_pairs_facts_5_rounds_apart"],
                 b["a_reads_per_agent_dev6_low"], *b["heard_at_end_dev6_low_high"]))
-    print("\n## T6. Cost of the sealed set, 200 rounds (calls MEASURED per 3-agent run; scaling and s/call ASSUMED)\n")
-    print("| runs per group | runs | 3-agent-run equivalents | calls | sequential hours | replay core-hours off / on |")
-    print("|---|---|---|---|---|---|")
+    print("\n## T5b. Pilot (MEASURED, 20 rounds) against the ranges used for sizing\n")
+    P = d["pilot"]
+    print("Source: %s. dev6 per agent per round: records %s-%s, calls %s-%s; pooled %s s per call.\n" % (
+        P["source"], *P["dev6_records_per_agent_round"], *P["dev6_calls_per_agent_round"], P["pooled_seconds_per_call"]))
+    print("| agents | rounds | records | calls | seconds | records/round | records/agent/round | calls/agent/round | s/call | rounds for 80 records | inside dev6 records / calls / 3-10 s |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    for n, g in P["groups"].items():
+        print("| %s | %d | %d | %d | %d | %s | %s | %s | %s | %s | %s / %s / %s |" % (
+            n, g["rounds"], g["records"], g["calls"], g["seconds"], g["records_per_round"],
+            g["records_per_agent_round"], g["calls_per_agent_round"], g["seconds_per_call"],
+            L["groups"][n]["pilot_measured_20_rounds"]["rounds_for_80_records"],
+            g["inside_dev6_records_range"], g["inside_dev6_calls_range"], g["inside_3_10_s"]))
+    print("\n## T6. Cost of the sealed set, 200 rounds (calls MEASURED per 3-agent run; scaling ASSUMED, checked by the pilot; s/call MEASURED by the pilot)\n")
+    print("| runs per group | runs | 3-agent-run equivalents | calls | sequential hours at measured %s s/call | sequential hours at the earlier 3-10 s bracket | replay core-hours off / on |" % P["pooled_seconds_per_call"])
+    print("|---|---|---|---|---|---|---|")
     for c in d["cost"]:
         rp = c["replay_core_hours_per_memory_version"]
-        print("| %d | %d | %s | %d-%d | %s-%s | %s-%s / %s-%s |" % (
+        print("| %d | %d | %s | %d-%d | %s-%s | %s-%s | %s-%s / %s-%s |" % (
             c["runs_per_group"], c["runs"], c["three_agent_200_round_equivalents"], c["calls"][0], c["calls"][1],
+            *c["sequential_hours_at_measured_pilot_s_per_call"],
             *c["sequential_hours_at_assumed_3_to_10_s_per_call"], *rp["off"], *rp["on"]))
 
 

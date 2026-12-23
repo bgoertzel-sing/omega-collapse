@@ -34,6 +34,16 @@ def test_intercept_gives_the_mean_rate():
             assert abs(float((w * ss.expit(mu + s * x)).sum()) - p) < 1e-6
 
 
+def test_pilot_inside_the_sizing_ranges():
+    # the pilot's measured rates (hive record, t-2026-12-23-omega-collapse-memgen-pilot) leave the sizing unchanged
+    chk = ss.pilot_check()
+    assert set(chk["groups"]) == {"2", "5"}
+    for g in chk["groups"].values():
+        assert g["inside_dev6_records_range"] and g["inside_dev6_calls_range"] and g["inside_3_10_s"]
+    assert chk["groups"]["2"]["records_per_round"] == 2.2 and chk["groups"]["5"]["records_per_round"] == 7.0
+    assert abs(ss.pilot_sec_per_call() - 2568 / 368) < 1e-12
+
+
 def test_fewer_than_20_callbacks_cannot_pass():
     pp, total = ss.group_pass_b(np.random.default_rng(0), 2, 2, 8, 0.99, ss.SCENARIOS_B["independent"], 100)
     assert total == 16 and pp == 0.0

@@ -185,7 +185,7 @@ seed 20261223, 20000 simulated tests per cell, numpy 2.2.6
 
 ## T5. Length: rounds needed for the 80-record gap, and what a run length leaves
 
-ASSUMED: records per round scale with the number of agents (per agent 1.04-1.56, measured with 3 agents on dev6); worst case 1 record per agent per round
+Records per round per agent 1.04-1.56 MEASURED with 3 agents on dev6 (200 rounds); for 2 and 5 agents MEASURED by the 20-round pilot (2.2 and 7.0 per round, 1.1 and 1.4 per agent, inside the dev6 range); the dev6 per-agent range is used for 2 and 5 agents over 200 rounds; worst case 1 record per agent per round
 
 | agents | records/round worst / dev6 low / high | rounds for 80 records worst / low / high | rounds | last callback round | fact rounds available | max pairs, facts 5 rounds apart | (a) reads per agent | heard at end |
 |---|---|---|---|---|---|---|---|---|
@@ -199,12 +199,21 @@ ASSUMED: records per round scale with the number of agents (per agent 1.04-1.56,
 | 5 | 5.0 / 5.22 / 7.78 | 16 / 16 / 11 | 150 | 140 | 85 | 17 | 138 | 784-1168 |
 | 5 | 5.0 / 5.22 / 7.78 | 16 / 16 / 11 | 200 | 190 | 135 | 27 | 188 | 1045-1557 |
 
-## T6. Cost of the sealed set, 200 rounds (calls MEASURED per 3-agent run; scaling and s/call ASSUMED)
+## T5b. Pilot (MEASURED, 20 rounds) against the ranges used for sizing
 
-| runs per group | runs | 3-agent-run equivalents | calls | sequential hours | replay core-hours off / on |
-|---|---|---|---|---|---|
-| 2 | 12 | 13.33 | 16720-24907 | 13.9-69.2 | 0.9-1.8 / 5.6-8.9 |
-| 3 | 18 | 20.0 | 25080-37360 | 20.9-103.8 | 1.3-2.7 / 8.3-13.3 |
-| 4 | 24 | 26.67 | 33440-49813 | 27.9-138.4 | 1.8-3.6 / 11.1-17.8 |
-| 6 | 36 | 40.0 | 50160-74720 | 41.8-207.6 | 2.7-5.3 / 16.7-26.7 |
-| 8 | 48 | 53.33 | 66880-99627 | 55.7-276.7 | 3.6-7.1 / 22.2-35.6 |
+Source: t-2026-12-23-omega-collapse-memgen-pilot, hive record progress 7 and 9 (2026-12-23), MEASURED. dev6 per agent per round: records 1.045-1.557, calls 2.09-3.113; pooled 6.98 s per call.
+
+| agents | rounds | records | calls | seconds | records/round | records/agent/round | calls/agent/round | s/call | rounds for 80 records | inside dev6 records / calls / 3-10 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 20 | 44 | 88 | 608 | 2.2 | 1.1 | 2.2 | 6.91 | 37 | True / True / True |
+| 5 | 20 | 140 | 280 | 1960 | 7.0 | 1.4 | 2.8 | 7.0 | 12 | True / True / True |
+
+## T6. Cost of the sealed set, 200 rounds (calls MEASURED per 3-agent run; scaling ASSUMED, checked by the pilot; s/call MEASURED by the pilot)
+
+| runs per group | runs | 3-agent-run equivalents | calls | sequential hours at measured 6.98 s/call | sequential hours at the earlier 3-10 s bracket | replay core-hours off / on |
+|---|---|---|---|---|---|---|
+| 2 | 12 | 13.33 | 16720-24907 | 32.4-48.3 | 13.9-69.2 | 0.9-1.8 / 5.6-8.9 |
+| 3 | 18 | 20.0 | 25080-37360 | 48.6-72.4 | 20.9-103.8 | 1.3-2.7 / 8.3-13.3 |
+| 4 | 24 | 26.67 | 33440-49813 | 64.8-96.6 | 27.9-138.4 | 1.8-3.6 / 11.1-17.8 |
+| 6 | 36 | 40.0 | 50160-74720 | 97.2-144.8 | 41.8-207.6 | 2.7-5.3 / 16.7-26.7 |
+| 8 | 48 | 53.33 | 66880-99627 | 129.6-193.1 | 55.7-276.7 | 3.6-7.1 / 22.2-35.6 |

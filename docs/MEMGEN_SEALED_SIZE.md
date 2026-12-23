@@ -23,7 +23,9 @@ passes 23-50% of the time, because the mark is a single cut at 0.50, not a margi
 not of the size; if you want it smaller, the mark has to change, which is your call (see "Open for andy").
 
 Cost: about 1.5 times the old sealed set in generation (36 instead of 24 runs; the extra pairs cost no calls).
-The pilot has not posted, so the time per run is still the labelled estimate of MEMGEN_SPEC.md section 11.
+The pilot (t-2026-12-23-omega-collapse-memgen-pilot) measured about 7 s per call and 2.2 and 7.0 records per round
+with 2 and 5 agents, all inside the ranges assumed here, so the proposal does not move: generating the proposed set
+takes about 97-145 sequential hours at the measured speed (section 4).
 
 ## 1. The proposal and its reasons
 
@@ -166,9 +168,13 @@ What (b) needs in every group (s3, s7): a fact at least 80 records before its ca
 old for every agent), pairs in rounds 40-190, and two later reads of every scored agent after the callback.
 
 Records per round: MEASURED 3.13-4.67 with 3 agents (the four development-round-6 runs: 627, 688, 691, 934 records
-in 200 rounds; record counts only), i.e. 1.04-1.56 per agent per round. ASSUMED for 2 and 5 agents: the same per
-agent; the worst case is 1 record per agent per round (every agent has its main turn in every round). Rounds that
-80 records take, and what a run length leaves (T5):
+in 200 rounds; record counts only), i.e. 1.04-1.56 per agent per round. MEASURED for 2 and 5 agents by the pilot
+(20-round arm-R runs; hive record of t-2026-12-23-omega-collapse-memgen-pilot, progress 7 and 9): 2.2 per round
+with 2 agents (44 records) and 7.0 with 5 agents (140 records), i.e. 1.1 and 1.4 per agent, inside the dev6 range
+(T5b). The table below keeps the dev6 per-agent range for 2 and 5 agents over 200 rounds (still an assumption for
+rounds 21-200; the pilot ran 20); the worst case is 1 record per agent per round (every agent has its main turn in
+every round). At the pilot's rates 80 records take 37 rounds with 2 agents and 12 with 5, inside the ranges below.
+Rounds that 80 records take, and what a run length leaves (T5):
 
 | agents | rounds for 80 records (worst / dev6 range) | run length | fact rounds available | pairs that fit, facts 5 rounds apart | (a) reads per agent | heard at the end |
 |---|---|---|---|---|---|---|
@@ -193,21 +199,26 @@ The two-agent groups bind. At 200 rounds, 12 pairs put a fact about every 9-10 r
 Same cost, other shape: 8 runs of 150 rounds cost what 6 of 200 cost and would cut run-level luck further; I did not
 choose it for the last three reasons.
 
-Cost (T6; calls MEASURED per 3-agent 200-round run, 1254-1868, dev6 chat_stats.json via MEMGEN_SPEC.md s11; ASSUMED:
-calls scale with agents x rounds, 3-10 s per sequential call):
+Cost (T6; calls MEASURED per 3-agent 200-round run, 1254-1868, dev6 chat_stats.json via MEMGEN_SPEC.md s11, i.e.
+2.09-3.11 calls per agent per round; ASSUMED: calls scale with agents x rounds, which the pilot supports (2.2 and 2.8
+calls per agent per round with 2 and 5 agents, T5b); seconds per sequential call MEASURED by the pilot, 6.9 s with 2
+agents (88 calls, 608 s) and 7.0 s with 5 agents (280 calls, 1960 s), 6.98 s pooled; the earlier 3-10 s bracket of
+MEMGEN_SPEC.md s11 is kept as an outer range):
 
-| sealed runs per group | runs | DeepSeek calls | sequential hours | replay core-hours per memory version, off / on |
-|---|---|---|---|---|
-| 4 (before) | 24 | 33,440-49,813 | 27.9-138.4 | 1.8-3.6 / 11.1-17.8 |
-| 6 (proposed) | 36 | 50,160-74,720 | 41.8-207.6 | 2.7-5.3 / 16.7-26.7 |
-| 8 | 48 | 66,880-99,627 | 55.7-276.7 | 3.6-7.1 / 22.2-35.6 |
+| sealed runs per group | runs | DeepSeek calls | sequential hours at measured 6.98 s | at the earlier 3-10 s | replay core-hours per memory version, off / on |
+|---|---|---|---|---|---|
+| 4 (before) | 24 | 33,440-49,813 | 64.8-96.6 | 27.9-138.4 | 1.8-3.6 / 11.1-17.8 |
+| 6 (proposed) | 36 | 50,160-74,720 | 97.2-144.8 | 41.8-207.6 | 2.7-5.3 / 16.7-26.7 |
+| 8 | 48 | 66,880-99,627 | 129.6-193.1 | 55.7-276.7 | 3.6-7.1 / 22.2-35.6 |
 
 $0 on the hive endpoint either way. Planted pairs add no calls (the fact is an instruction inside an existing turn;
 the callback is a record the harness appends, s7). Replay times are the A3 measurements (3 agents, 4-CPU host),
-scaled by the same assumption. The pilot (t-2026-12-23-omega-collapse-memgen-pilot) had not posted when this was
-written (no branch of it on origin at the fetch of 2026-12-23), so no measured speed is compared; its numbers replace
-the 3-10 s assumption when they arrive. Runs are independent, so generation can run in parallel as far as the
-endpoint allows.
+scaled by the same assumption. Comparison with the pilot: its measured speed (about 7 s per call) sits inside the
+3-10 s bracket, and its records and calls per agent per round sit inside the dev6 ranges, so neither the length
+(section 4 table) nor the size (section 3) changes; the cost of the proposed set is about 97-145 sequential hours
+instead of the bracket's 42-208. The pilot's runs are 20 rounds and its numbers are from its progress reports on
+the hive record (no branch of it was on origin at the fetch of 2026-12-23); whether rates hold over 200 rounds is
+not measured. Runs are independent, so generation can run in parallel as far as the endpoint allows.
 
 ## 5. The arm
 

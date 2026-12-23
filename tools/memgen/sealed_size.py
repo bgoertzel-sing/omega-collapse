@@ -50,8 +50,12 @@ DEV6_RECORDS_PER_ROUND_3AG = (627 / 200, 688 / 200, 691 / 200, 934 / 200)
 CALLS_3AG_200 = (1254, 1868)
 # MEASURED (MEMGEN_SPEC.md s11, A3 file times, authoring 4-CPU host): replay minutes per 3-agent 200-round run.
 REPLAY_MIN_3AG_200 = {"off": (4, 8), "on": (25, 40)}
-# ASSUMED (MEMGEN_SPEC.md s11; no latency was measured): seconds per sequential call.
+# The earlier bracket of seconds per sequential call (MEMGEN_SPEC.md s11, ASSUMED before the pilot); kept as the
+# outer range of the cost table.
 SEC_PER_CALL = (3, 10)
+# MEASURED by the pilot (t-2026-12-23-omega-collapse-memgen-pilot, hive record progress 7 at 16:14Z and 9 at 16:58Z,
+# 2026-12-23): 20-round arm-R runs on the hive DeepSeek endpoint. agents: (rounds, records, chat calls, seconds).
+PILOT = {2: (20, 44, 88, 608), 5: (20, 140, 280, 1960)}
 GAP_RECORDS = 80  # MEMGEN_SPEC.md s7: at least 80 records between fact and callback.
 FIRST_ROUND, LAST_CALLBACK_ROUND = 40, 190  # s7: pairs spread over rounds 40-190.
 MIN_FACT_SPACING = 5  # a choice of this document, not a spec rule: facts at least 5 rounds apart.
@@ -166,8 +170,10 @@ def length_plan():
     """Rounds needed for the >= 80-record gap, per group, and what a run of a given length leaves for the pairs."""
     per_agent = [x / 3 for x in DEV6_RECORDS_PER_ROUND_3AG]
     lo, hi = min(per_agent), max(per_agent)
-    out = {"assumption": "ASSUMED: records per round scale with the number of agents (per agent %.2f-%.2f, measured "
-                         "with 3 agents on dev6); worst case 1 record per agent per round" % (lo, hi), "groups": {}}
+    out = {"assumption": "Records per round per agent %.2f-%.2f MEASURED with 3 agents on dev6 (200 rounds); for 2 and "
+                         "5 agents MEASURED by the 20-round pilot (2.2 and 7.0 per round, 1.1 and 1.4 per agent, inside "
+                         "the dev6 range); the dev6 per-agent range is used for 2 and 5 agents over 200 rounds; worst "
+                         "case 1 record per agent per round" % (lo, hi), "groups": {}}
     for n in AGENTS:
         rpr = {"worst": n * 1.0, "dev6_low": n * lo, "dev6_high": n * hi}
         gap = {key: math.ceil(GAP_RECORDS / v) for key, v in rpr.items()}
@@ -186,11 +192,16 @@ def length_plan():
         out["groups"][str(n)] = {"records_per_round": {k: round(v, 2) for k, v in rpr.items()},
                                  "rounds_for_80_records": gap,
                                  "first_round_with_60_heard": first_a_read, "by_run_length": lens}
+        if n in PILOT:
+            rpr_p = PILOT[n][1] / PILOT[n][0]
+            out["groups"][str(n)]["pilot_measured_20_rounds"] = {
+                "records_per_round": round(rpr_p, 2), "rounds_for_80_records": math.ceil(GAP_RECORDS / rpr_p)}
     return out
 
 
 def cost(runs_per_group, rounds=200):
-    """Generation calls and hours for the sealed set (ASSUMED: calls scale with agents x rounds; 3-10 s a call)."""
+    """Generation calls and hours for the sealed set (calls scale with agents x rounds, checked against the pilot;
+    hours at the measured pilot speed and at the earlier 3-10 s bracket)."""
     eq = len(LENGTHS) * runs_per_group * sum(AGENTS) / 3 * rounds / 200  # 3-agent 200-round run-equivalents
     calls = tuple(round(eq * c) for c in CALLS_3AG_200)
     hours = (round(calls[0] * SEC_PER_CALL[0] / 3600, 1), round(calls[1] * SEC_PER_CALL[1] / 3600, 1))
@@ -198,7 +209,34 @@ def cost(runs_per_group, rounds=200):
     return {"runs_per_group": runs_per_group, "rounds": rounds, "runs": len(LENGTHS) * 3 * runs_per_group,
             "three_agent_200_round_equivalents": round(eq, 2), "calls": calls,
             "sequential_hours_at_assumed_3_to_10_s_per_call": hours,
+            "sequential_hours_at_measured_pilot_s_per_call": tuple(round(c * pilot_sec_per_call() / 3600, 1)
+                                                                   for c in calls),
             "replay_core_hours_per_memory_version": rep}
+
+
+def pilot_sec_per_call():
+    """MEASURED: pooled seconds per sequential chat call over both pilot runs."""
+    return sum(v[3] for v in PILOT.values()) / sum(v[2] for v in PILOT.values())
+
+
+def pilot_check():
+    """The pilot's measured rates against the ranges the sizing used (dev6 per agent, 3-10 s per call)."""
+    per_agent_rec = [x / 3 for x in DEV6_RECORDS_PER_ROUND_3AG]
+    per_agent_calls = [c / (3 * 200) for c in CALLS_3AG_200]
+    rows = {}
+    for n, (rounds, rec, calls, sec) in PILOT.items():
+        rows[str(n)] = {"rounds": rounds, "records": rec, "calls": calls, "seconds": sec,
+                        "records_per_round": round(rec / rounds, 2),
+                        "records_per_agent_round": round(rec / rounds / n, 3),
+                        "calls_per_agent_round": round(calls / rounds / n, 3),
+                        "seconds_per_call": round(sec / calls, 2),
+                        "inside_dev6_records_range": min(per_agent_rec) <= rec / rounds / n <= max(per_agent_rec),
+                        "inside_dev6_calls_range": min(per_agent_calls) <= calls / rounds / n <= max(per_agent_calls),
+                        "inside_3_10_s": SEC_PER_CALL[0] <= sec / calls <= SEC_PER_CALL[1]}
+    return {"source": "t-2026-12-23-omega-collapse-memgen-pilot, hive record progress 7 and 9 (2026-12-23), MEASURED",
+            "dev6_records_per_agent_round": (round(min(per_agent_rec), 3), round(max(per_agent_rec), 3)),
+            "dev6_calls_per_agent_round": (round(min(per_agent_calls), 3), round(max(per_agent_calls), 3)),
+            "pooled_seconds_per_call": round(pilot_sec_per_call(), 2), "groups": rows}
 
 
 def main():
@@ -213,8 +251,10 @@ def main():
         "assumed_not_measured": ["SCENARIOS_B (correlation of callbacks within a run and within a pair)",
                                  "SCENARIOS_A (run-to-run and agent-to-agent spread of recency)",
                                  "groups independent of each other", "same model for short and long groups",
-                                 "records per round proportional to agents (2 and 5 agents)",
-                                 "calls proportional to agents x rounds (2 and 5 agents)", "3-10 s per call"],
+                                 "records and calls per agent per round over 200 rounds for 2 and 5 agents equal "
+                                 "to dev6's 3-agent range (the 20-round pilot measured both inside that range)"],
+        "measured_by_pilot": ["records per round with 2 and 5 agents (20 rounds)", "seconds per call (about 7 s)"],
+        "pilot": pilot_check(),
         "b": b, "b_whole_test": whole_test_b(b), "a": part_a(rng, a.reps), "length": length_plan(),
         "cost": [cost(k) for k in RUNS],
     }
