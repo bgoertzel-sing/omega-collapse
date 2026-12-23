@@ -112,11 +112,14 @@ Arm R runs: the harness's arm R output, the format wmtm tools/g1b_replay.py read
 arm, round, turn, speaker, text, move {kind, task, hide_current_round}), flags.json (topic, seed, rounds),
 omega_run.json.
 
-Harness for 2 and 5 agents (checked at base 43b0b76): three places fix the count at 3, so 2- and 5-agent runs
-need a harness change first, in the generation task: vendor/semantic-collapse-replication/simulation/runner.py:138-146
-(fresh mode creates exactly three names and agent_list), omega_harness/patch.py:139 (agent_models must have 3 ids),
-omega_harness/s1_run.py:185 (passes (model,) * 3). The memory provider (WMTMMemory) and replay.py already take any
-agent list.
+Harness for 2 and 5 agents: at base 43b0b76 three places fixed the count at 3:
+vendor/semantic-collapse-replication/simulation/runner.py:138-146 (fresh mode creates exactly three names),
+omega_harness/patch.py:139 (agent_models had to have 3 ids) and omega_harness/s1_run.py:185 (passed (model,) * 3).
+This task adds s1_run.py --agents N (2-5, default 3) and patch.py _install_agent_count, which cuts or extends the
+vendored fresh agent list to N (extra names from the same seeded random stream) and rewrites the mapping log for
+resume; the vendored code and the 3-agent path are unchanged (tests/test_agent_count.py). Offline mock arm R runs
+of 3 rounds (s1_run --mock reference --agents N) completed with 2 agents (12 records, 2 speakers) and 5 agents
+(75 records, 5 speakers). The memory provider (WMTMMemory) and replay.py already take any agent list.
 
 Commitments (acceptance 4): at generation time the holder draws a 32-byte salt (secrets.token_bytes) and keeps it in
 the sealed folder. For every sealed run it commits, in results/memgen/sealed/COMMITMENTS.json on the branch, before
