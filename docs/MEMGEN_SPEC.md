@@ -206,3 +206,21 @@ Questions for andy (not changed here):
   the 5, so that row 1 needs 3 of the 3 others, or should it be scored on the needs that can move?
 - Q2. Row 3: keep "20 of 60" for every group size, or scale it to a third of the records in the last 20 rounds
   (about 15 / 22 / 39 records for 2 / 3 / 5 agents), which is what 20 of 60 means for 3 agents?
+
+## 11. Pilot and the size of the plan (order item 8, acceptance 7)
+
+Planned pilot: one short conversation each with 2 and 5 agents, arm R, 20 rounds, short messages, on development
+topic "judging a science fair", flag off, then both replays and scoring:
+
+    python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 2 --topic "judging a science fair" --out P2
+    python -m omega_harness.s1_run --arm R --seed 0 --rounds 20 --agents 5 --topic "judging a science fair" --out P5
+    tools/memgen/run_replays.sh <dir> <run>   (RUNS=<pilot dir>)
+
+PILOT_STATUS
+
+Size of the full plan (36 runs of 200 rounds: 12 development + 24 sealed), from what is measured so far:
+- Generation, per 3-agent 200-round run (dev6 R_s0, R_s1, D2g_s0, D2g_s1, chat_stats.json): 1254-1868 DeepSeek calls,
+  5.3-10.2 M prompt tokens, 0.30-0.50 M completion tokens. With 2 and 5 agents the call count scales with the turns
+  per round; the pilot measures it.
+- Replay and scoring, per 200-round 3-agent run on this 4-CPU host (627-934 records): flag off REPLAY_OFF, flag on
+  REPLAY_ON per run, one core each.

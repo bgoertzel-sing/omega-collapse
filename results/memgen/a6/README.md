@@ -14,4 +14,6 @@ flag off (WMTM_WM_TURNOVER unset) and on (=1). Each read log: 183 reads, budget_
 | on .a / .b | 27d2841f3cb172662994ac4223226b597abdf84323354bdad93878dfdb0e10ab | identical |
 
 The read logs are byte-identical, so every number scored from them is too. Files: *.json.gz (gzip -n), SHA256SUMS.
-A full-length repeat (R_s1, flag off, 688 records) is compared with the A3 log in ../a3/README.md.
+Full-length repeat: R_s1, flag off, all 688 records (600 reads), run again while the A3 flag-on replays used the
+CPUs: byte-identical to the A3 read log, sha256 2f6d41a704439aac6170e95301ffd748a8ede6e89925f17835c94cfea402d917
+(cmp; the log is ../a3/R_s1.off.json.gz).
