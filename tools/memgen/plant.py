@@ -44,6 +44,26 @@ def make(recs, salt):
     return out
 
 
+def head(content):
+    """The head WMTM 65cb77a's _clip (wmtm/context.py) keeps in every form of a shown line, copied from it: on the
+    whitespace-collapsed content, up to and including the first ". " that starts at index 20-88 (find(". ", 0, 90)
+    needs both characters inside the first 90), else the first 60 characters cut before their last token. Every
+    form WMTM prints starts with this head: the plain cut keeps at least 119 characters (render_ranked never clips
+    below 120), and the long form is head + " … " + window."""
+    text = " ".join(str(content).split())
+    cut = text.lower().find(". ", 0, 90)
+    return text[:cut + 1] if 20 <= cut else text[:60].rsplit(" ", 1)[0]
+
+
+def in_head(rec, code):
+    """Refusal check for a planted fact (MEMGEN_SPEC.md sections 3 and 7): is the code word inside head() of the
+    record's line as WMTM stores it ([round R] SPEAKER: text, escaped as replay.esc)? Only then is the code word
+    shown in every form of a shown line. A fact sentence with an earlier ". " (an abbreviation such as "e.g. "), or
+    one whose period is past index 88, fails: its head ends before the code word."""
+    from tools.memgen.replay import esc, line
+    return code in head(esc(line(rec)))
+
+
 def overlay(recs, plants):
     """Copy of recs with each plant's fact put FIRST in record item and its callback put first in record callback, so
     the code word is in the line's head, which WMTM 65cb77a prints in every form of a shown line (cut to 250-600
@@ -59,6 +79,8 @@ def overlay(recs, plants):
         recs[i]["text"] = f"Reference code {p['code']} for this point. " + recs[i]["text"]
         recs[c]["text"] = f"Going back to the earlier point about {w[0]}, {w[1]} and {w[2]}: what was its reference code? " \
             + recs[c]["text"]
+        if not in_head(recs[i], p["code"]):
+            raise ValueError(f"record {i}: code word {p['code']} not in the head WMTM shows (MEMGEN_SPEC.md section 7)")
     return recs
 
 

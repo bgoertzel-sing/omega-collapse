@@ -74,10 +74,16 @@ What WMTM shows of a line (65cb77a: wmtm/context.py render_ranked and _clip; wmt
 context_item_chars = 600, context_total_chars = 6000, context_max_items = 15). With n lines shown, each line gets
 max(250, min(600, 6000 // n)) characters, so 400-600 at the default 15 lines and never fewer than 250; only the last
 line can get less, what is left of the 6000 (at least 120), and a "[recent focus]" line gets at most 300. A longer
-line is printed either cut (its first characters + "…") or, when the request has terms, as head + " … " + window:
-head = the line up to its first ". " if that falls within its first 90 characters (else its first 60 characters, cut
-at a word), window = the span with the most request-term weight, which can be anywhere in the line. So the opening
-of a line is shown in every form, and any later part only when the window lands on it. (The 200-character limit
+line is printed either cut (its first n-1 characters + "…") or as head + " … " + window. The second form needs
+request terms, a rel score on the item (render_ranked passes terms only then), n >= 160, and a best window starting at
+n/3 or later; otherwise the cut form is printed. On the whitespace-collapsed line, head = the line up to and including
+the first ". " found by find(". ", 0, 90), used only if it starts at index 20 or later; since both characters must lie
+in the first 90, the period is at index 88 at most. Otherwise (no such ". ", or one before index 20) head = the first
+60 characters, cut before their last token. window = the span with the most request-term weight, which can be
+anywhere in the line. Every form starts with the head (the cut form keeps at least 119 characters), and any later part
+is shown only when the window lands on it. tools/memgen/plant.py head() copies this rule, and in_head() applies it to
+a record's line as WMTM stores it (escaped as replay.py esc()); tests/test_memgen_plant.py checks both against
+WMTM's _clip, at the boundary (period at index 87-88 shown, 89-90 hidden) and on 400 random lines. (The 200-character limit
 stated in earlier versions of this file was WMTM rc2's, kept only in the comment on context_item_chars; review 2
 measured 300-600-character lines on the replay path.)
 
@@ -120,8 +126,10 @@ characters and WMTM 65cb77a prints a line in 250-600 characters (section 1, "Wha
 end-placed fact is shown only when the request-relevant window lands on it, which it can. (Corrected after review 2:
 versions up to 250a3bf said WMTM shows at most 200 characters of a line, so the facts could never be shown and (b) was
 0 by construction. 200 is WMTM rc2's limit, not 65cb77a's.) The overlay now puts the fact and the callback first: the
-fact sentence "Reference code ZQ... for this point." ends at character 56-58 of its line on all 55 dev6 plants, inside
-the head that every form of a shown line includes, so a shown line always shows the code word. This is what section 7
+fact sentence "Reference code ZQ... for this point." is the line's first sentence and ends at character 56-58 of its
+line (first ". " at index 55-57) on all 55 dev6 plants, so the code word is inside the head that every form of a
+shown line includes and a shown line always shows it (in_head() true on all 55; overlay() now refuses a plant for
+which it is not). This is what section 7
 requires for the generated sets. tests/test_memgen_plant.py checks it with WMTM's own _clip at 120-600 characters and
 several request terms. Marks, plant positions and code words are unchanged.
 
@@ -178,9 +186,13 @@ and never named, hinted at or counted by theme in the repository, a report or a 
 
 Callbacks during the conversation (both sets): before a run, the holder writes 8 fact/callback pairs for its topic.
 A fact is a short claim with an invented code word ("ZQ" + 6 letters), stated in the FIRST sentence of that agent's
-message in round r_i, a sentence that ends within the first 90 characters of the record's line "[round R] SPEAKER:
-text" (about 60 characters of message text), so that it is in the head WMTM prints in every form of a shown line
-(section 1) and clipping cannot hide it (added after the end-placed overlay replays of the development runs showed
+message in round r_i, placed so that the code word is inside the head WMTM prints in every form of a shown line
+(section 1) and clipping cannot hide it. On the record's line "[round R] SPEAKER: text" as WMTM stores it, the line's
+first ". " must start at index 20-88 and the code word must end before it: the fact is the message's first sentence,
+about 60 characters of message text at most, with no ". " before the code word (no abbreviation such as "e.g. " or
+"Dr. ", which would end the head early). The check is plant.py in_head(), copied from WMTM's _clip; a sentence that
+merely ends within the first 90 characters is not enough (a period at index 89, or an inner ". ", hides the code word
+in the head … window form) (added after the end-placed overlay replays of the development runs showed
 planted items held but never shown, 0 of 158 cases; the marks are unchanged); the callback is a question about that claim, written with NO content word in common with the fact (checked by
 script: lowercased words of 4+ letters, stop words removed), posted by the referee as a moderator record in round
 r_c, with at least 80 records between them (so the fact is 60+ messages old for every agent; callbacks() refuses a
@@ -191,8 +203,7 @@ agent's context text. Pairs are spread evenly over rounds 40-190 so every callba
 How these plants are made (not yet a harness option at this commit; the pilot task M2 adds them before any
 generated run, and the pilot checks them): (1) a plan file per run (fact/callback pairs with r_i, r_c, the fact's
 speaker) given to s1_run.py; at round r_i the fact's speaker gets the instruction "Begin your message with this exact
-sentence: <fact>", and the run is refused if its record does not start with that sentence or the sentence does not end within the first
-90 characters of the record's line; (2) at round r_c the
+sentence: <fact>", and the run is refused if its record does not start with that sentence or in_head(record, code word) is false; (2) at round r_c the
 harness appends a record with speaker MODERATOR and the callback text, as an ordinary transcript record that every
 agent hears; replay.py must then treat MODERATOR as heard-only (no memory of its own, no read rows, no recency row),
 which it does not do yet; (3) --length short|long puts the word limit into each agent's instruction and sets the
