@@ -1,0 +1,12 @@
+2 agents 1 runs 100 rounds N 200 null mean eta2 0.0248 95% 0.0545 P(eta2>=.10) 0.00075
+2 agents 1 runs 200 rounds N 400 null mean eta2 0.0124 95% 0.0273 P(eta2>=.10) 0.00000
+2 agents 2 runs 100 rounds N 400 null mean eta2 0.0125 95% 0.0274 P(eta2>=.10) 0.00000
+2 agents 2 runs 200 rounds N 800 null mean eta2 0.0062 95% 0.0136 P(eta2>=.10) 0.00000
+3 agents 1 runs 100 rounds N 300 null mean eta2 0.0167 95% 0.0372 P(eta2>=.10) 0.00000
+3 agents 1 runs 200 rounds N 600 null mean eta2 0.0085 95% 0.0191 P(eta2>=.10) 0.00000
+3 agents 2 runs 100 rounds N 600 null mean eta2 0.0085 95% 0.0187 P(eta2>=.10) 0.00000
+3 agents 2 runs 200 rounds N 1200 null mean eta2 0.0041 95% 0.0089 P(eta2>=.10) 0.00000
+5 agents 1 runs 100 rounds N 500 null mean eta2 0.0100 95% 0.0214 P(eta2>=.10) 0.00000
+5 agents 1 runs 200 rounds N 1000 null mean eta2 0.0051 95% 0.0112 P(eta2>=.10) 0.00000
+5 agents 2 runs 100 rounds N 1000 null mean eta2 0.0049 95% 0.0106 P(eta2>=.10) 0.00000
+5 agents 2 runs 200 rounds N 2000 null mean eta2 0.0025 95% 0.0054 P(eta2>=.10) 0.00000
