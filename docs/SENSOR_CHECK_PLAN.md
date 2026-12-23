@@ -157,9 +157,10 @@ of runs, a run that ends before round 200, a skipped memory phase, a move that t
 result file. A judging run refused for its own faults (not for a reader gap) is replaced by a new one of the same mix, before any level is computed.
 Stored reads hold word lists, so they stay out of the repository.
 
-**Time limit: 48 hours of machine time on vm3**, from the first practice replay to the verdict. Expected: about 14 to 22
-core-hours of replay for the 30 runs, from M1's measured 25-40 minutes per 3-agent run with the flag on, scaled by agents,
-plus scoring. M3 may be slower; the pilot shows it. Making the judging conversations is not included. If the limit is
+**Time limit: 48 hours of machine time on vm3**, from the first practice replay to the verdict. Expected: about 31 to 49
+core-hours of replay for the 30 runs, plus scoring. That is 14 to 22 core-hours from M1's measured 25-40 minutes per 3-agent
+run with the flag on, scaled by agents, times 2.2 for the side reads (measured once, on 60 invented rounds with 3 agents).
+So at least two replays must run side by side to stay inside the limit. M3, 200 rounds or 5 agents may be slower; the pilot shows it. Making the judging conversations is not included. If the limit is
 reached, the check ends as "not finished", without a verdict and without an extension.
 
 ## 7. What the replay can't tell apart
