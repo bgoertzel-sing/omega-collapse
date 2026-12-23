@@ -1,0 +1,67 @@
+"""Planted facts and callbacks for measure (b) on FINISHED transcripts (docs/MEMGEN_SPEC.md, "Overlay").
+
+A plant puts an invented code word into an old record i ("the fact") and, at least 80 records later, a callback into
+record c that asks for that code. Which earlier item matters at c is therefore known by construction, never judged by
+any embedder. The callback names three of record i's rarest long words, so it can be found by content, but it never
+contains the code word: a memory is credited only if the code word itself is in the context it shows.
+
+What an overlay cannot test: the agents never reacted to the callback (the transcript was written without it), and
+the cue shares words with the item, so it checks recall by content overlap, not by paraphrase. The generated sets
+plant callbacks during the conversation instead (MEMGEN_SPEC.md, "Conversations to generate").
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from collections import Counter
+
+FIRST, STEP, GAP, MIN_GAP = 130, 45, 80, 80
+WORD = re.compile(r"[a-z]{7,}")
+
+
+def code_word(k, salt):
+    h = hashlib.sha256(f"memgen-plant:{salt}:{k}".encode()).digest()
+    return "ZQ" + "".join(chr(65 + b % 26) for b in h[:6])
+
+
+def make(recs, salt):
+    """Deterministic plants for one transcript: one (item, callback) pair every STEP records from FIRST, scored for
+    every agent except the callback's speaker. salt = the transcript's sha256."""
+    freq = Counter(w for r in recs for w in WORD.findall(r["text"].lower()))
+    text = " ".join(r["text"] for r in recs)
+    agents = sorted({r["speaker"] for r in recs})
+    out, k = [], 0
+    while FIRST + STEP * k < len(recs) - 10:
+        c = FIRST + STEP * k
+        i = c - GAP - (k % 3) * 15
+        words = sorted(set(WORD.findall(recs[i]["text"].lower())), key=lambda w: (freq[w], w))[:3]
+        code = code_word(k, salt)
+        assert code not in text and len(words) == 3 and c - i >= MIN_GAP
+        for a in agents:
+            if a != recs[c]["speaker"]:
+                out.append({"agent": a, "item": i, "callback": c, "code": code, "cue": words})
+        k += 1
+    return out
+
+
+def overlay(recs, plants):
+    """Copy of recs with each plant's fact appended to record item and its callback appended to record callback."""
+    recs = [dict(r) for r in recs]
+    done = set()
+    for p in plants:
+        if p["item"] in done:
+            continue
+        done.add(p["item"])
+        i, c, w = p["item"], p["callback"], p["cue"]
+        recs[i]["text"] += f" For the record, the reference code for this point is {p['code']}."
+        recs[c]["text"] += f" Going back to the earlier point about {w[0]}, {w[1]} and {w[2]}: what was its reference code?"
+    return recs
+
+
+if __name__ == "__main__":                       # plant.py TRANSCRIPT.jsonl OUT.json
+    import json
+    import sys
+    from pathlib import Path
+    tp = Path(sys.argv[1])
+    rs = [json.loads(line) for line in tp.open(encoding="utf-8") if line.strip()]
+    Path(sys.argv[2]).write_text(json.dumps(make(rs, hashlib.sha256(tp.read_bytes()).hexdigest()), indent=1))

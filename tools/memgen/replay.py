@@ -1,0 +1,162 @@
+"""Replay a finished transcript through the WMTM provider and write the READ LOG that tools/memgen/measures.py scores
+(docs/MEMGEN_SPEC.md). Optionally overlays planted facts and callbacks first (tools/memgen/plant.py).
+
+Loop as in wmtm tools/omega_turnover_replay.py (65cb77a): a main turn is the first record of a speaker in a round; its
+query is move.task, else the previous record's text, else the topic; context_for(speaker, q[, hide_round]) is called,
+the read is logged, then every agent observes the record.
+
+Repeatable (order item 7): the wall clock is replaced by a counter before WMTM is used (time.time, time.monotonic,
+time.perf_counter and the journal's datetime all advance 1 ms per call), PYTHONHASHSEED must be 0, and torch runs on
+one thread. WMTM's 20 s time_budget and 15 s cycle_budget then count clock calls, not seconds, so machine load cannot
+change which phases run. Every budget check that answers "over budget" is counted; a replay with any such check is
+marked invalid (budget_trips > 0), so a result never rests on a skipped phase.
+
+Usage: replay.py --transcript T.jsonl --out read_log.json [--plants plants.json] [--max-records N]
+Flag on: WMTM_WM_TURNOVER=1 in the environment; off: unset. WMTM_PATH = the WMTM checkout (65cb77a).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[2]
+_CLOCK = [1.8e9]
+
+
+def install_clock():
+    for m in ("numpy", "pandas", "sklearn", "torch", "sentence_transformers"):   # import with the real clock first
+        try:
+            __import__(m)
+        except Exception:
+            pass
+    try:
+        import torch
+        torch.set_num_threads(1)
+    except Exception:
+        pass
+    import datetime as _dt
+    import time as _t
+    import types
+
+    def tick():
+        _CLOCK[0] += 0.001
+        return _CLOCK[0]
+    _t.time = _t.monotonic = _t.perf_counter = tick
+
+    class _DT(_dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return _dt.datetime.fromtimestamp(tick(), tz)
+
+        @classmethod
+        def utcnow(cls):
+            return _dt.datetime.utcfromtimestamp(tick())
+    import wmtm.journal as wj
+    wj.datetime = types.SimpleNamespace(datetime=_DT, timezone=_dt.timezone, timedelta=_dt.timedelta)
+
+
+def count_budget_trips():
+    """Wrap WMTM._budget_ok so every False (a phase skipped for time) is counted."""
+    import wmtm.api as api
+    trips = [0]
+    orig = api.WMTM._budget_ok
+
+    def ok(self, limit=None):
+        r = orig(self, limit)
+        trips[0] += (not r)
+        return r
+    api.WMTM._budget_ok = ok
+    return trips
+
+
+def key(round_, speaker, text, n=40):
+    return f"[round {round_}] {speaker}: {' '.join(text.split())[:n]}"
+
+
+def replay(recs, plants=None, topic=""):
+    from omega_collapse.memgoal.wmtm_memory import WMTMMemory
+    import tempfile
+    trips = count_budget_trips()
+    agents = sorted({r["speaker"] for r in recs})
+    codes = {p["item"]: p["code"] for p in (plants or [])}
+    keys = {}
+    for i, r in enumerate(recs):
+        keys.setdefault(key(r["round"], r["speaker"], r["text"]), []).append(i)
+    pos = {id(r): i for i, r in enumerate(recs)}
+    mem = WMTMMemory(Path(tempfile.mkdtemp(prefix="memgen_replay_")), agents)
+    seen, last, log = set(), None, []
+
+    def which(text):
+        """Record numbers whose '[round R] SPEAKER: <first 40 chars>' appears in text (whitespace normalised)."""
+        flat = " ".join(text.split())
+        return {i for k, ids in keys.items() if k in flat for i in ids}
+
+    for t, rec in enumerate(recs):
+        rnd, spk, mv = int(rec["round"]), rec["speaker"], rec.get("move") or {}
+        if (rnd, spk) not in seen:
+            seen.add((rnd, spk))
+            q = mv.get("task") or last or topic
+            ctx = mem.context_for(spk, q, hide_round=rnd) if mv.get("hide_current_round") else mem.context_for(spk, q)
+            ctx = ctx if isinstance(ctx, str) else ""
+            held = {pos[id(u)] for u in mem._pending[spk]}
+            items = [c for c, _ in mem.items(spk)]
+            itext = "\n".join(items)
+            resident = {i for c in items for i in which(c)}
+            shown = which(ctx)
+            for i, code in codes.items():          # planted records: only the code word itself counts
+                resident.discard(i)
+                shown.discard(i)
+                if code in itext:
+                    resident.add(i)
+                if code in ctx:
+                    shown.add(i)
+            log.append({"agent": spk, "round": rnd, "turn": t, "heard": [i for i in range(t) if i not in held],
+                        "resident": sorted(resident), "shown": sorted(shown), "n_items": len(items)})
+        for a in agents:
+            mem.observe(a, rec)
+        last = rec["text"]
+    mem.close()
+    return {"agents": agents, "n_records": len(recs), "budget_trips": trips[0], "valid": trips[0] == 0,
+            "wmtm_env": {k: v for k, v in sorted(os.environ.items()) if k.startswith("WMTM_") and k != "WMTM_PATH"},
+            "reads": log}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--transcript", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--plants", default=None)
+    ap.add_argument("--max-records", type=int, default=0)
+    a = ap.parse_args()
+    if os.environ.get("PYTHONHASHSEED") != "0":
+        sys.exit("refused: PYTHONHASHSEED must be 0")
+    os.environ.setdefault("OMEGA_ALLOW_WMTM_DRIFT", "1")
+    wpath = os.environ.get("WMTM_PATH")
+    if not wpath:
+        sys.exit("refused: set WMTM_PATH to the WMTM checkout")
+    sys.path[:0] = [str(HERE), wpath]
+    install_clock()
+    tp = Path(a.transcript)
+    recs = [json.loads(line) for line in tp.open(encoding="utf-8") if line.strip()]
+    if a.max_records:
+        recs = recs[:a.max_records]
+    plants = None
+    if a.plants:
+        from tools.memgen.plant import overlay
+        plants = [p for p in json.loads(Path(a.plants).read_text()) if p["callback"] < len(recs) - 8]
+        recs = overlay(recs, plants)
+    fl = tp.parent / "flags.json"
+    topic = json.loads(fl.read_text()).get("topic", "") if fl.exists() else ""
+    res = replay(recs, plants, topic)
+    res.update(transcript_sha256=hashlib.sha256(tp.read_bytes()).hexdigest(), plants=plants,
+               plants_sha256=hashlib.sha256(Path(a.plants).read_bytes()).hexdigest() if a.plants else None)
+    Path(a.out).write_text(json.dumps(res, sort_keys=True))
+    print("reads", len(res["reads"]), "budget_trips", res["budget_trips"], "valid", res["valid"])
+
+
+if __name__ == "__main__":
+    main()
