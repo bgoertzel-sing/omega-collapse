@@ -175,7 +175,46 @@ a replay with budget_trips > 0 is invalid. Shown: section 9.
 
 ## 9. Results on existing transcripts (acceptance 3, 6)
 
-(Filled in from the final runs.)
+(Filled in from the final runs: results/memgen/a3, commit 33b6e40, and results/memgen/a6.)
+
+Input: the four development-round-6 transcripts R_s0, R_s1, D2g_s0, D2g_s1, all records, with plants from
+tools/memgen/plant.py (overlay puts the planted fact and its callback first, 83dde31); WMTM 65cb77a, flag off and on.
+Development data, so only recency and relevant recall are reported (nothing by move kind). Each run is scored by the
+WMTM memory and by the last-60-items window (the reference: recency 1.0 by construction, never holds an old plant).
+Table made by `python tools/memgen/s9_table.py results/memgen/a3/scores.json`:
+
+| run | records | flag | scored | valid | budget_trips | recency min | over-cap reads | max items | callbacks | recalled | used_rate | held (diag.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D2g_s0 | 691 | off | WMTM 65cb77a | True | 0 | 0.1591 | 0 | 60 | 26 | 0.0385 | 0.0 | 0.1154 |
+| D2g_s0 | 691 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| D2g_s0 | 691 | on | WMTM 65cb77a | True | 0 | 0.8307 | 0 | 60 | 26 | 0.0 | 0.0 | 0.1923 |
+| D2g_s0 | 691 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| D2g_s1 | 934 | off | WMTM 65cb77a | True | 0 | 0.0884 | 0 | 60 | 36 | 0.0 | 0.0 | 0.0 |
+| D2g_s1 | 934 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 36 | 0.0 | 0.0 | 0.0 |
+| D2g_s1 | 934 | on | WMTM 65cb77a | True | 0 | 0.6675 | 15 | 60 | 36 | 0.1389 | 0.0556 | 0.1389 |
+| D2g_s1 | 934 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 36 | 0.0 | 0.0 | 0.0 |
+| R_s0 | 627 | off | WMTM 65cb77a | True | 0 | 0.108 | 0 | 60 | 22 | 0.0 | 0.0 | 0.0909 |
+| R_s0 | 627 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 22 | 0.0 | 0.0 | 0.0 |
+| R_s0 | 627 | on | WMTM 65cb77a | True | 0 | 0.847 | 0 | 60 | 22 | 0.0 | 0.0 | 0.1818 |
+| R_s0 | 627 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 22 | 0.0 | 0.0 | 0.0 |
+| R_s1 | 688 | off | WMTM 65cb77a | True | 0 | 0.0246 | 0 | 29 | 26 | 0.0 | 0.0 | 0.0769 |
+| R_s1 | 688 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| R_s1 | 688 | on | WMTM 65cb77a | True | 0 | 0.796 | 0 | 60 | 26 | 0.0 | 0.0 | 0.1538 |
+| R_s1 | 688 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+
+Reading (acceptance 3):
+- All 16 scored rows are valid; budget_trips 0 everywhere.
+- Recency: flag off, the lowest recency is 0.02-0.16 (the memory does not keep up); flag on, 0.67-0.85, better but
+  below the 0.90 mark in every run. The last-60 window is 1.0 by construction.
+- Relevant recall: about zero. The only nonzero recall with use is D2g_s1 flag on (recalled 0.139, used 0.056), the
+  same run that had 15 reads over the item cap. D2g_s0 flag off recalls 0.038 with no use. The held diagnostic (not
+  scored) shows the memory does hold some planted items (up to 0.19) at the callback, but they are not shown or not
+  used: they are clipped or forgotten before the callback is read.
+- So on existing transcripts neither setting passes; these numbers are development evidence for the marks, not results.
+
+Repeatability (acceptance 6, results/memgen/a6): R_s0, first 200 records, replayed twice per flag: both read logs
+byte-identical (off sha256 ad584efb…, on f62566cd…). A second full-length R_s1 flag-off replay is byte-identical to the
+A3 log (sha256 745260fd…). Identical read logs give identical scores.
 
 ## 10. G1 gate on R runs with 2 or 5 agents (order item 6, acceptance 5)
 
@@ -231,5 +270,5 @@ Size of the full plan (36 runs of 200 rounds: 12 development + 24 sealed), from 
 - Generation, per 3-agent 200-round run (dev6 R_s0, R_s1, D2g_s0, D2g_s1, chat_stats.json): 1254-1868 DeepSeek calls,
   5.3-10.2 M prompt tokens, 0.30-0.50 M completion tokens. With 2 and 5 agents the call count scales with the turns
   per round; the pilot measures it.
-- Replay and scoring, per 200-round 3-agent run on this 4-CPU host (627-934 records): flag off REPLAY_OFF, flag on
-  REPLAY_ON per run, one core each.
+- Replay and scoring, per 200-round 3-agent run on this 4-CPU host (627-934 records): flag off about 4-8 min, flag on
+  about 25-40 min per run, one core each (A3 file times, two replays at once on 4 CPUs).
