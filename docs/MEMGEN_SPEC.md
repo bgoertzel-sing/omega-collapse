@@ -212,7 +212,8 @@ compared with them.
 
 ## 9. Results on existing transcripts (acceptance 3, 6)
 
-(Filled in from the final runs: results/memgen/a3, commit 33b6e40, and results/memgen/a6.)
+(Filled in from the final runs: results/memgen/a3 and results/memgen/a6, replay code b7512f3: one-to-one item
+mapping after review 1, line-based shown after answer 3.)
 
 Input: the four development-round-6 transcripts R_s0, R_s1, D2g_s0, D2g_s1, all records, with plants from
 tools/memgen/plant.py (overlay puts the planted fact and its callback first, 83dde31); WMTM 65cb77a, flag off and on.
@@ -220,38 +221,41 @@ Development data, so only recency and relevant recall are reported (nothing by m
 WMTM memory and by the last-60-items window (the reference: recency 1.0 by construction, never holds an old plant).
 Table made by `python tools/memgen/s9_table.py results/memgen/a3/scores.json`:
 
-| run | records | flag | scored | valid | budget_trips | recency min | over-cap reads | max items | callbacks | recalled | used_rate | held (diag.) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| D2g_s0 | 691 | off | WMTM 65cb77a | True | 0 | 0.1591 | 0 | 60 | 26 | 0.0385 | 0.0 | 0.1154 |
-| D2g_s0 | 691 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
-| D2g_s0 | 691 | on | WMTM 65cb77a | True | 0 | 0.8307 | 0 | 60 | 26 | 0.0 | 0.0 | 0.1923 |
-| D2g_s0 | 691 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
-| D2g_s1 | 934 | off | WMTM 65cb77a | True | 0 | 0.0884 | 0 | 60 | 36 | 0.0 | 0.0 | 0.0 |
-| D2g_s1 | 934 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 36 | 0.0 | 0.0 | 0.0 |
-| D2g_s1 | 934 | on | WMTM 65cb77a | True | 0 | 0.6675 | 15 | 60 | 36 | 0.1389 | 0.0556 | 0.1389 |
-| D2g_s1 | 934 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 36 | 0.0 | 0.0 | 0.0 |
-| R_s0 | 627 | off | WMTM 65cb77a | True | 0 | 0.108 | 0 | 60 | 22 | 0.0 | 0.0 | 0.0909 |
-| R_s0 | 627 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 22 | 0.0 | 0.0 | 0.0 |
-| R_s0 | 627 | on | WMTM 65cb77a | True | 0 | 0.847 | 0 | 60 | 22 | 0.0 | 0.0 | 0.1818 |
-| R_s0 | 627 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 22 | 0.0 | 0.0 | 0.0 |
-| R_s1 | 688 | off | WMTM 65cb77a | True | 0 | 0.0246 | 0 | 29 | 26 | 0.0 | 0.0 | 0.0769 |
-| R_s1 | 688 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
-| R_s1 | 688 | on | WMTM 65cb77a | True | 0 | 0.796 | 0 | 60 | 26 | 0.0 | 0.0 | 0.1538 |
-| R_s1 | 688 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| run | records | flag | scored | valid (budget and cap) | budget_trips | recency min | over-cap reads | max items | max resident | callbacks | recalled | used_rate | held (diag.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D2g_s0 | 691 | off | WMTM 65cb77a | True | 0 | 0.1618 | 0 | 60 | 60 | 26 | 0.0385 | 0.0 | 0.1154 |
+| D2g_s0 | 691 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| D2g_s0 | 691 | on | WMTM 65cb77a | True | 0 | 0.8455 | 0 | 60 | 60 | 26 | 0.0 | 0.0 | 0.1923 |
+| D2g_s0 | 691 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| D2g_s1 | 934 | off | WMTM 65cb77a | True | 0 | 0.0899 | 0 | 60 | 60 | 36 | 0.0 | 0.0 | 0.0 |
+| D2g_s1 | 934 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 36 | 0.0 | 0.0 | 0.0 |
+| D2g_s1 | 934 | on | WMTM 65cb77a | True | 0 | 0.6683 | 0 | 60 | 60 | 36 | 0.1389 | 0.0556 | 0.1389 |
+| D2g_s1 | 934 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 36 | 0.0 | 0.0 | 0.0 |
+| R_s0 | 627 | off | WMTM 65cb77a | True | 0 | 0.108 | 0 | 60 | 60 | 22 | 0.0 | 0.0 | 0.0909 |
+| R_s0 | 627 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 22 | 0.0 | 0.0 | 0.0 |
+| R_s0 | 627 | on | WMTM 65cb77a | True | 0 | 0.8503 | 0 | 60 | 60 | 22 | 0.0 | 0.0 | 0.1818 |
+| R_s0 | 627 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 22 | 0.0 | 0.0 | 0.0 |
+| R_s1 | 688 | off | WMTM 65cb77a | True | 0 | 0.0246 | 0 | 29 | 25 | 26 | 0.0 | 0.0 | 0.0769 |
+| R_s1 | 688 | off | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 26 | 0.0 | 0.0 | 0.0 |
+| R_s1 | 688 | on | WMTM 65cb77a | True | 0 | 0.814 | 0 | 60 | 60 | 26 | 0.0 | 0.0 | 0.1538 |
+| R_s1 | 688 | on | last-60 window | True | 0 | 1.0 | 0 | 60 | 60 | 26 | 0.0 | 0.0 | 0.0 |
 
 Reading (acceptance 3):
-- All 16 scored rows are valid; budget_trips 0 everywhere.
-- Recency: flag off, the lowest recency is 0.02-0.16 (the memory does not keep up); flag on, 0.67-0.85, better but
-  below the 0.90 mark in every run. The last-60 window is 1.0 by construction.
-- Relevant recall: about zero. The only nonzero recall with use is D2g_s1 flag on (recalled 0.139, used 0.056), the
-  same run that had 15 reads over the item cap. D2g_s0 flag off recalls 0.038 with no use. The held diagnostic (not
-  scored) shows the memory does hold some planted items (up to 0.19) at the callback, but they are not shown or not
-  used: they are clipped or forgotten before the callback is read.
+- All 16 scored rows are valid (no budget trip, no read over the cap); WMTM over-cap reads in total: 0.
+- Recency: flag off, the lowest recency is 0.02-0.16 (the memory does not keep up); flag on,
+  0.67-0.85, better but below the 0.90 mark in every run. The last-60 window is 1.0 by construction.
+- Relevant recall: about zero. The only nonzero recall with use is D2g_s1 flag on (recalled 0.139, used 0.056); it
+  is within the cap. (Before review 1 that run showed 15 reads over the cap: an artifact of the 40-character mapping,
+  which counted one held item as two records when two records shared their opening; see section 1.) D2g_s0 flag off
+  recalls 0.038 with no use. The held diagnostic (not scored) shows the memory does hold some planted items (up to
+  0.19) at the callback, but they are not shown or not used: they are clipped or forgotten before the callback is read.
 - So on existing transcripts neither setting passes; these numbers are development evidence for the marks, not results.
+- The answer-3 change of the shown rule changed the shown lists in the logs but no score (scores.json is identical to
+  the review-1 rerun's): shown counts only for the cap and, for planted records, by the code word.
 
 Repeatability (acceptance 6, results/memgen/a6): R_s0, first 200 records, replayed twice per flag: both read logs
-byte-identical (off sha256 ad584efb…, on f62566cd…). A second full-length R_s1 flag-off replay is byte-identical to the
-A3 log (sha256 745260fd…). Identical read logs give identical scores.
+byte-identical (off sha256 24c4e696…, on fb9bb345…). A second full-length R_s1 flag-off replay is byte-identical to the
+A3 log (sha256 bce2b42f…). Identical read logs give identical scores.
 
 ## 10. G1 gate on R runs with 2 or 5 agents (order item 6, acceptance 5)
 
