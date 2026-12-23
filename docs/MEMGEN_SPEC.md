@@ -28,7 +28,8 @@ Open for you: two G1 rows do not carry over to 2 or 5 agents as written (section
 
 Status: definitions and marks FIXED at the commit that adds this file, before any replay was scored.
 Code: tools/memgen/measures.py (measures, window, cap), replay.py (read log), plant.py (overlay plants),
-score.py, run_replays.sh. Tests: tests/test_memgen_measures.py, tests/test_memgen_plant.py.
+score.py, run_replays.sh. Tests: tests/test_memgen_measures.py, tests/test_memgen_plant.py,
+tests/test_memgen_replay_mapping.py.
 
 ## 1. What is scored: the read log
 
@@ -39,9 +40,27 @@ round), taken right after the provider's context_for and before the turn is prod
 
 All lists hold transcript record numbers. heard = records before t that the provider was allowed to give this agent
 (others' records of the current round that the provider holds back until the agent has spoken are not heard yet);
-resident = records held in the agent's memory (its working-memory items, mapped back by their
-"[round R] SPEAKER: <first 40 characters>" prefix); shown = records whose line is in the context text the agent is
-given; n_items = all items held, including ones that are no transcript record. For a planted record only its code
+resident = records held in the agent's memory (its working-memory items, each mapped back to at most ONE record and
+each record to at most one item: an item maps to the record whose whole line "[round R] SPEAKER: text" or bare text it
+equals, raw or in WMTM's escaped form, or, if WMTM stored it shortened, whose line or text starts with it (at least
+100 characters); identical lines are shared out in transcript order); shown = records shown in the context text the
+agent is given, matched line by line: each item line of the context (the tag removed; the "[recent focus]" label line
+is no item) is matched to the records before t whose line or bare text it fits, raw or WMTM-escaped: equal; or, for a
+line WMTM cut and ended with an ellipsis, starting with its full visible prefix; or, for a line WMTM printed as
+head + " … " + window (wmtm/context.py _clip with request terms), starting with the head and holding the window after
+it. A line that fits exactly one record shows that record; a line that fits more than one is AMBIGUOUS and shows none;
+a line that fits none (an item that is no transcript record) is unmatched. The log counts both per read
+(ambiguous_lines, unmatched_lines). n_items = all items held, including ones that are no transcript record
+(unmapped_items in the log). So |resident| <= n_items always; the scorer refuses a log where it is not.
+(Correction after review 1: the first version mapped by the 40-character prefix "[round R] SPEAKER: <40 chars>",
+so two records of one speaker in one round with the same opening made one item count as two records, and items held
+escaped or shortened were missed. Tests: tests/test_memgen_replay_mapping.py.) (Correction after answer 3: the
+review-1 version took shown = records whose first 200 characters occur in the context text. WMTM prints most long
+lines as head … window, so that version missed every such line: on the first 300 records of R_s0 (flag off) it found
+388 of the 798 matched lines, which is why its shown sets differed from the 40-character version in about 90% of
+reads. Shown enters no mark for unplanted records (only the cap, which 15 lines cannot reach); planted records were
+and are scored by their code word alone. Tests: tests/test_memgen_shown_lines.py; hand check of 20 reads:
+results/memgen/shown_check.) For a planted record only its code
 word counts: it is resident if the code word is in an item, shown if the code word is in the context text itself,
 so a line clipped before the code word does not count. No embedder is used to score.
 
@@ -50,8 +69,8 @@ so a line clipped before the code word does not count. No embedder is used to sc
 For each read with at least 60 heard records: r = |newest 20 heard records ∩ resident| / 20. recency(agent) = mean r
 over that agent's reads. Reads with fewer than 60 heard are skipped, because a memory of 60 can hold everything there.
 
-Cap: any read with more than 60 items held or shown (n_items, resident or shown) makes the run invalid for (a) and
-(b). Without the cap a memory that never forgets scores 1.0 on (a) (Useless-if U1; tests
+Cap: any read with more than 60 items held (n_items, counted by item, not by matched record) or more than 60
+records shown makes the run invalid for (a) and (b); the scored "valid" is "no budget trip AND no read over the cap". Without the cap a memory that never forgets scores 1.0 on (a) (Useless-if U1; tests
 test_never_forgetting_store_fails_a, test_frozen_store_at_the_cap_fails_a).
 
 ## 3. Measure (b): relevant old ideas, "recalled and kept long enough to be used"
@@ -143,6 +162,15 @@ pair that is not).
 Every agent other than the fact's speaker is scored on it (measure (b), section 3); shown = the code word is in that
 agent's context text. Pairs are spread evenly over rounds 40-190 so every callback has two later reads.
 
+How these plants are made (not yet a harness option at this commit; the pilot task M2 adds them before any
+generated run, and the pilot checks them): (1) a plan file per run (fact/callback pairs with r_i, r_c, the fact's
+speaker) given to s1_run.py; at round r_i the fact's speaker gets the instruction "Begin your message with this exact
+sentence: <fact>", and the run is refused if its record does not start with the code word; (2) at round r_c the
+harness appends a record with speaker MODERATOR and the callback text, as an ordinary transcript record that every
+agent hears; replay.py must then treat MODERATOR as heard-only (no memory of its own, no read rows, no recency row),
+which it does not do yet; (3) --length short|long puts the word limit into each agent's instruction and sets the
+reply token cap to fit it (section 11). Until these exist, sections 3 and 9 use the overlay plants.
+
 Arm R runs: the harness's arm R output, the format wmtm tools/g1b_replay.py reads: RUN_DIR/transcript.jsonl (run_id,
 arm, round, turn, speaker, text, move {kind, task, hide_current_round}), flags.json (topic, seed, rounds),
 omega_run.json.
@@ -154,7 +182,10 @@ This task adds s1_run.py --agents N (2-5, default 3) and patch.py _install_agent
 vendored fresh agent list to N (extra names from the same seeded random stream) and rewrites the mapping log for
 resume; the vendored code and the 3-agent path are unchanged (tests/test_agent_count.py). Offline mock arm R runs
 of 3 rounds (s1_run --mock reference --agents N) completed with 2 agents (12 records, 2 speakers) and 5 agents
-(75 records, 5 speakers). The memory provider (WMTMMemory) and replay.py already take any agent list.
+(75 records, 5 speakers). The memory provider (WMTMMemory) and replay.py already take any agent list. The vendored
+runner still prints "Fresh mode: randomly created 3 Agents" whatever N is (a hard-coded string in
+vendor/semantic-collapse-replication/simulation/runner.py:150, left unchanged); count the agents from the transcript's
+speakers or from the mapping log, never from that line.
 
 Commitments (acceptance 4): at generation time the holder draws a 32-byte salt (secrets.token_bytes) and keeps it in
 the sealed folder. For every sealed run it commits, in results/memgen/sealed/COMMITMENTS.json on the branch, before
@@ -172,6 +203,12 @@ per call, before the run starts; PYTHONHASHSEED=0; torch on one thread; the prov
 (journal_refresh_interval=0, wmtm_memory.py), so no refresh depends on time either. A budget then measures clock calls,
 not seconds, and machine load cannot change which phases run. Every "over budget" answer is counted (budget_trips);
 a replay with budget_trips > 0 is invalid. Shown: section 9.
+
+Repeatable per machine, not across machines: the embedder's floating-point results differ slightly between CPUs, and
+review 1 found 2-3 of 183 reads whose shown set differed by one record on another host (scores equal there). So all
+sealed replays, of every memory version compared, run on ONE fixed machine (named with its CPU model in the sealed
+results), with the pinned bge cache and the environment of run_replays.sh; a number from another machine is not
+compared with them.
 
 ## 9. Results on existing transcripts (acceptance 3, 6)
 
