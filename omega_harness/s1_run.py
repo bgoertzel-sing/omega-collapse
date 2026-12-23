@@ -279,6 +279,7 @@ def main(argv=None):
         if plan is not None:
             from . import memgen
             memgen.RESULT["plan_sha256"] = plan_sha            # of the plan file's bytes, as in flags.json
+            memgen_flags["plant_retries"] = memgen.RESULT.get("plant_retries")
         if plan is not None and status == "ok":
             try:
                 memgen_flags["plants"] = len(memgen.write_run_files(out, plan, recs_m))
@@ -287,7 +288,8 @@ def main(argv=None):
         elif plan is not None:
             with open(os.path.join(out, "memgen.json"), "w", encoding="utf-8") as f:
                 json.dump({"plan_sha256": memgen.RESULT.get("plan_sha256"), "agents": memgen.RESULT.get("agents"),
-                           "pairs": memgen.RESULT.get("pairs"), "stopped": True}, f, indent=1)
+                           "pairs": memgen.RESULT.get("pairs"), "plant_retries": memgen.RESULT.get("plant_retries"),
+                           "stopped": True}, f, indent=1)
         if a.length:
             from .memgen import length_check
             lc = memgen_flags["length_check"] = length_check(recs_m, a.length)

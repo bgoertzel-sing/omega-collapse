@@ -16,6 +16,19 @@ Choices the order leaves open: topics in the order of section 7, two per group, 
 3 short, 3 long, 5 short, 5 long; seed 0 for a group's first run, 1 for its second; rounds by plan.sizing_rounds
 (facts in rounds 40, 50, ..., 150, each callback 40 rounds later); the speaker of pair j is agent j mod N.
 
+Launch order (cos note 12-23 on M2a): `runs.json` lists the first run of every group before any second run
+(D2s_1, D2l_1, D3s_1, D3l_1, D5s_1, D5l_1, then the `_2` runs), and the launcher starts runs in list order. The
+reorder was made in practice_plans.py before any generation; it changes no plan (the plans regenerate byte-identical).
+
+Re-asking a planted turn (cos note 12-23 on M2a, committed before the first of the 12 runs, so it holds for the
+sealed set too): when the reply to a planted turn does not start with the fact sentence (or its code word falls outside
+WMTM's head), the harness asks the same request again (same prompt, memory context and move; the model's reply is
+never edited), up to 3 tries in all. A failed try is not recorded. `memgen.json` gives the tries per pair and
+`plant_retries` per run; flags.json and the launcher log carry `plant_retries`. Three failed tries stop the run
+(PlantRefused), a technical fault under the rejection rule below.
+
+Scoring note: wmtm's g1b_replay.py takes the MODERATOR (callback) records as an agent; drop its MODERATOR rows there.
+
 | run | agents | length | seed | topic |
 |---|---|---|---|---|
 | D2s_1 | 2 | short | 0 | designing a fair exam for a programming course |
@@ -37,4 +50,11 @@ here with its reason and its replacement (same id with suffix r1, same arguments
 
 ## Generation
 
-Not started yet. This section is filled after generation.
+Settings (cos note 12-23): one thread per run (OMP_NUM_THREADS, MKL_NUM_THREADS, OPENBLAS_NUM_THREADS = 1; torch
+follows OMP), `tools/memgen/launch.py --jobs 2`; vm2 (proto-hive container, 4 CPUs). WMTM at the generation pin
+007ca489 (docs/PINS.md), bge-small from a local Hugging Face cache (HF_HUB_OFFLINE=1). Arm R's drive core is
+GoalChainer v2 pymetta-native.2 (5c6ecda; submodules OmegaClaw-Core 1a7624e, PeTTaChainer 38b1473; release asset
+sha256 90ae8da8...b330c checked; `native-wheels.py check` exit 0; CPython 3.13 via uv), installed outside the
+repository as in docs/RUNTIME_TRON.md and passed to the runs as GC_V2_PYTHON.
+
+Not finished yet. This section is filled after generation.

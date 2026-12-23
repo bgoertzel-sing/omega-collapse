@@ -267,6 +267,34 @@ def test_run_is_refused_when_the_model_does_not_write_the_fact(tmp_path, mode):
     assert json.loads((out / "memgen.json").read_text())["stopped"] is True
 
 
+
+def test_planted_turn_is_asked_again_up_to_three_tries(tmp_path):
+    """cos note 12-23 on M2a: a reply without the fact is not recorded; the same request is asked again (the reply is
+    never edited), up to 3 tries; the tries are counted per pair and per run."""
+    path, pl = small_plan(tmp_path)
+    fact = pl["pairs"][0]["fact"]
+    p, out = s1(tmp_path, "twice", "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path,
+                "--plan-range", "2,42", env={"OMEGA_MOCK_PLANT": "ignore_first_2"})
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+    recs = records(out)
+    assert sum(r["text"].startswith(fact) for r in recs) == 1
+    assert len([r for r in recs if r["round"] == 2 and r["speaker"] == recs[0]["speaker"] and r["move"] is None
+                and r["text"].startswith(fact)]) <= 1
+    mg = json.loads((out / "memgen.json").read_text())
+    assert mg["pairs"][0]["tries"] == 3 and mg["plant_retries"] == 2
+    fl = json.loads((out / "flags.json").read_text())
+    assert fl["status"] == "ok" and fl["memgen"]["plant_retries"] == 2 and fl["memgen"]["plants"] == 1
+    # a third failure stops the run, with the tries in the reason and no text
+    p, out = s1(tmp_path, "thrice", "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path,
+                "--plan-range", "2,42", env={"OMEGA_MOCK_PLANT": "ignore_first_3"})
+    assert p.returncode == 1
+    fl = json.loads((out / "flags.json").read_text())
+    assert fl["status"] == "failed" and fl["error"].endswith("(3 tries)") and fact not in fl["error"]
+    mg = json.loads((out / "memgen.json").read_text())
+    assert mg["stopped"] is True and mg["pairs"][0]["tries"] == 3 and mg["plant_retries"] == 2
+    assert not any(r["text"].startswith(fact) for r in records(out))
+
+
 def test_planned_mock_run_plants_fact_and_moderator_callback(tmp_path):
     path, pl = small_plan(tmp_path)
     p, out = s1(tmp_path, "ok", "--arm", "R", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,42",

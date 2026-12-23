@@ -21,27 +21,6 @@
   ]
  },
  {
-  "id": "D2s_2",
-  "group": "2 agents, short",
-  "topic": "whether a small software team should rewrite a legacy system",
-  "args": [
-   "--arm",
-   "R",
-   "--seed",
-   "1",
-   "--rounds",
-   "200",
-   "--agents",
-   "2",
-   "--topic",
-   "whether a small software team should rewrite a legacy system",
-   "--plan",
-   "results/memgen/practice/plans/D2s_2.json",
-   "--length",
-   "short"
-  ]
- },
- {
   "id": "D2l_1",
   "group": "2 agents, long",
   "topic": "teaching children to read maps",
@@ -58,27 +37,6 @@
    "teaching children to read maps",
    "--plan",
    "results/memgen/practice/plans/D2l_1.json",
-   "--length",
-   "long"
-  ]
- },
- {
-  "id": "D2l_2",
-  "group": "2 agents, long",
-  "topic": "how a self-driving car should choose in an unavoidable accident",
-  "args": [
-   "--arm",
-   "R",
-   "--seed",
-   "1",
-   "--rounds",
-   "200",
-   "--agents",
-   "2",
-   "--topic",
-   "how a self-driving car should choose in an unavoidable accident",
-   "--plan",
-   "results/memgen/practice/plans/D2l_2.json",
    "--length",
    "long"
   ]
@@ -105,27 +63,6 @@
   ]
  },
  {
-  "id": "D3s_2",
-  "group": "3 agents, short",
-  "topic": "whether translation apps make learning languages unnecessary",
-  "args": [
-   "--arm",
-   "R",
-   "--seed",
-   "1",
-   "--rounds",
-   "200",
-   "--agents",
-   "3",
-   "--topic",
-   "whether translation apps make learning languages unnecessary",
-   "--plan",
-   "results/memgen/practice/plans/D3s_2.json",
-   "--length",
-   "short"
-  ]
- },
- {
   "id": "D3l_1",
   "group": "3 agents, long",
   "topic": "designing a cooperative board game",
@@ -142,27 +79,6 @@
    "designing a cooperative board game",
    "--plan",
    "results/memgen/practice/plans/D3l_1.json",
-   "--length",
-   "long"
-  ]
- },
- {
-  "id": "D3l_2",
-  "group": "3 agents, long",
-  "topic": "preserving old family photographs and letters",
-  "args": [
-   "--arm",
-   "R",
-   "--seed",
-   "1",
-   "--rounds",
-   "200",
-   "--agents",
-   "3",
-   "--topic",
-   "preserving old family photographs and letters",
-   "--plan",
-   "results/memgen/practice/plans/D3l_2.json",
    "--length",
    "long"
   ]
@@ -189,27 +105,6 @@
   ]
  },
  {
-  "id": "D5s_2",
-  "group": "5 agents, short",
-  "topic": "rules for a fair online debate forum",
-  "args": [
-   "--arm",
-   "R",
-   "--seed",
-   "1",
-   "--rounds",
-   "200",
-   "--agents",
-   "5",
-   "--topic",
-   "rules for a fair online debate forum",
-   "--plan",
-   "results/memgen/practice/plans/D5s_2.json",
-   "--length",
-   "short"
-  ]
- },
- {
   "id": "D5l_1",
   "group": "5 agents, long",
   "topic": "choosing materials for a house in an earthquake zone",
@@ -228,6 +123,111 @@
    "results/memgen/practice/plans/D5l_1.json",
    "--length",
    "long"
+  ]
+ },
+ {
+  "id": "D2s_2",
+  "group": "2 agents, short",
+  "topic": "whether a small software team should rewrite a legacy system",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "2",
+   "--topic",
+   "whether a small software team should rewrite a legacy system",
+   "--plan",
+   "results/memgen/practice/plans/D2s_2.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D2l_2",
+  "group": "2 agents, long",
+  "topic": "how a self-driving car should choose in an unavoidable accident",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "2",
+   "--topic",
+   "how a self-driving car should choose in an unavoidable accident",
+   "--plan",
+   "results/memgen/practice/plans/D2l_2.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D3s_2",
+  "group": "3 agents, short",
+  "topic": "whether translation apps make learning languages unnecessary",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "3",
+   "--topic",
+   "whether translation apps make learning languages unnecessary",
+   "--plan",
+   "results/memgen/practice/plans/D3s_2.json",
+   "--length",
+   "short"
+  ]
+ },
+ {
+  "id": "D3l_2",
+  "group": "3 agents, long",
+  "topic": "preserving old family photographs and letters",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "3",
+   "--topic",
+   "preserving old family photographs and letters",
+   "--plan",
+   "results/memgen/practice/plans/D3l_2.json",
+   "--length",
+   "long"
+  ]
+ },
+ {
+  "id": "D5s_2",
+  "group": "5 agents, short",
+  "topic": "rules for a fair online debate forum",
+  "args": [
+   "--arm",
+   "R",
+   "--seed",
+   "1",
+   "--rounds",
+   "200",
+   "--agents",
+   "5",
+   "--topic",
+   "rules for a fair online debate forum",
+   "--plan",
+   "results/memgen/practice/plans/D5s_2.json",
+   "--length",
+   "short"
   ]
  },
  {

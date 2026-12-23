@@ -214,6 +214,9 @@ def build():
                      "args": ["--arm", "R", "--seed", str(t % 2), "--rounds", str(ROUNDS), "--agents", str(agents),
                               "--topic", topic, "--plan", f"results/memgen/practice/plans/{rid}.json",
                               "--length", length]})
+    # launch order (cos note 12-23 on M2a): the first run of every group before any second run; the code words are
+    # drawn above in topic order, so this order does not change any plan
+    runs = [r for r in runs if r["id"].endswith("_1")] + [r for r in runs if r["id"].endswith("_2")]
     return runs, plans
 
 
