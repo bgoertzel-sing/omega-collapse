@@ -121,22 +121,39 @@ def tables(recs):
     return full, clipped
 
 
-def map_items(items, full):
+def assign_items(items, full):
     """One-to-one: each held item -> at most one record (its whole content equals the record's line). A record line that
-    occurs twice is given to two items in transcript order, never one item to two records. Returns (records, unmapped)."""
-    used, out, unmapped = set(), set(), 0
+    occurs twice is given to two items in transcript order, never one item to two records. Returns, per item, its
+    record number or None (an item that is no transcript record)."""
+    used, out = set(), []
     for c in items:
         n = norm(c)
         i = next((i for i in full.get(n, []) if i not in used), None)
         if i is None and len(n) >= START:       # a shortened item (WMTM keeps 600 characters of a prompt): a record
             i = next((i for i in full.get(("", "start", n[:START]), []) if i not in used   # whose form starts with it
                       and any(f.startswith(n) for f in full[("", i)])), None)
-        if i is None:
-            unmapped += 1
-        else:
+        if i is not None:
             used.add(i)
-            out.add(i)
-    return out, unmapped
+        out.append(i)
+    return out
+
+
+def map_items(items, full):
+    """assign_items as (records, unmapped item count)."""
+    a = assign_items(items, full)
+    return {i for i in a if i is not None}, sum(i is None for i in a)
+
+
+def read_resident(items, full, codes):
+    """(resident, unmapped) of one read. codes: planted record -> its code word; a planted record is resident by its
+    code word only (MEMGEN_SPEC.md s1)."""
+    resident, unmapped = map_items(items, full)
+    itext = "\n".join(items)
+    for i, code in codes.items():
+        resident.discard(i)
+        if code in itext:
+            resident.add(i)
+    return resident, unmapped
 
 
 def map_shown(ctx, clipped, resident):
@@ -221,14 +238,10 @@ def replay(recs, plants=None, topic=""):
             ctx = ctx if isinstance(ctx, str) else ""
             held = {pos[id(u)] for u in mem._pending[spk]}
             items = [c for c, _ in mem.items(spk)]
-            itext = "\n".join(items)
-            resident, unmapped = map_items(items, full)
+            resident, unmapped = read_resident(items, full, codes)
             shown, amb, unm = map_shown_lines(ctx, rforms, t)
             for i, code in codes.items():          # planted records: only the code word itself counts
-                resident.discard(i)
                 shown.discard(i)
-                if code in itext:
-                    resident.add(i)
                 if code in ctx:
                     shown.add(i)
             log.append({"agent": spk, "round": rnd, "turn": t, "heard": [i for i in range(t) if i not in held],
