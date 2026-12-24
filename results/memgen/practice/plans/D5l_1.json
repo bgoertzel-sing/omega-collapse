@@ -1,0 +1,101 @@
+{
+ "agents": 5,
+ "pairs": [
+  {
+   "code": "ZQIIGWAW",
+   "fact": "The soil test from the site is report ZQIIGWAW today.",
+   "callback": "Moderator question: Which study analysed the ground at the plot?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQOHTXLC",
+   "fact": "Our steel frame quote is estimate ZQOHTXLC from the supplier.",
+   "callback": "Moderator question: Which pricing came from the metal skeleton vendor?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQUVONYL",
+   "fact": "The base isolator option is product ZQUVONYL in the catalog.",
+   "callback": "Moderator question: Which item decouples the foundation, as mentioned?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQEYXTDK",
+   "fact": "Timber framing samples arrived as batch ZQEYXTDK.",
+   "callback": "Moderator question: Which delivery brought the wood pieces, as noted?",
+   "speaker": 3,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQJPRCNL",
+   "fact": "The local building code section is clause ZQJPRCNL.",
+   "callback": "Moderator question: Which paragraph of the regional construction rules applies?",
+   "speaker": 4,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQHLBVNH",
+   "fact": "Reinforced masonry walls follow drawing ZQHLBVNH now.",
+   "callback": "Moderator question: Which plan shows the strengthened brick partitions?",
+   "speaker": 0,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQSMDCBZ",
+   "fact": "The shake table results are in dataset ZQSMDCBZ.",
+   "callback": "Moderator question: Where are the vibration rig findings stored?",
+   "speaker": 1,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQITOVRG",
+   "fact": "Our roof uses light panels from range ZQITOVRG.",
+   "callback": "Moderator question: Which product line covers the top of the house?",
+   "speaker": 2,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQGMWAUP",
+   "fact": "The engineer's retrofit memo is document ZQGMWAUP.",
+   "callback": "Moderator question: Which note from the structural specialist covers upgrades?",
+   "speaker": 3,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQIGLCYU",
+   "fact": "Flexible gas connectors are part ZQIGLCYU on the list.",
+   "callback": "Moderator question: Which component number covers bendable fuel joints?",
+   "speaker": 4,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQTVCAQC",
+   "fact": "Concrete mix design ZQTVCAQC adds extra fibre.",
+   "callback": "Moderator question: Which cement recipe includes more strands, per someone?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQEAUAMJ",
+   "fact": "The insurance discount form is number ZQEAUAMJ here.",
+   "callback": "Moderator question: Which paperwork lowers the cover premium, as stated?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

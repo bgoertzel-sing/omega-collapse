@@ -21,7 +21,8 @@ for the models and the embedder, the same parts each arm's own mock uses:
   with <fact> followed by the cue-phrase reply; a request whose system prompt holds the long length line gets the
   cue-phrase reply repeated to LONG_WORDS words. The harness only adds the instructions and checks the reply; the
   text is the (mock) model's. OMEGA_MOCK_PLANT=ignore (reply without the fact) or alter (the fact sentence changed)
-  plays a model that does not follow the instruction (tests of the refusal).
+  plays a model that does not follow the instruction (tests of the refusal); ignore_first_N ignores the first N
+  requests for each fact and then follows it (tests of the harness's re-asking).
 D-thin: dthin.LazyD with LazyD._build's WMTM memory and ThinD, the embedder and extractor swapped as above.
 D2: memgoal LazyD2 with LazyD2._build's WMTM memory and DriveD2 (calibrated NeedSensors on the run topic), the
 embedder, extractor and core swapped as in drive_controller.mock_run.
@@ -85,12 +86,18 @@ class PlanChat:
         if last.startswith(FACT_INSTRUCTION):
             fact = last[len(FACT_INSTRUCTION):]
             mode = os.environ.get("OMEGA_MOCK_PLANT", "comply")
+            if mode.startswith("ignore_first_"):
+                _ASKED[fact] = _ASKED.get(fact, 0) + 1
+                mode = "ignore" if _ASKED[fact] <= int(mode[len("ignore_first_"):]) else "comply"
             if mode == "comply":
                 out = fact + " " + out
             elif mode == "alter":
                 out = fact[:-1] + " today. " + out
         r.choices[0].message.content = out
         return r
+
+
+_ASKED: dict = {}          # OMEGA_MOCK_PLANT=ignore_first_N: requests seen per fact
 
 
 def describe(core):

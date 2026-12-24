@@ -19,8 +19,8 @@ pooled per group, with at least 20 cases per group. They were fixed before any r
 six groups (2, 3 or 5 agents; short or long messages) must pass both; a group that cannot be scored counts as a
 failure, with the reason.
 
-The split. Development conversations (12 runs on 12 listed topics) go to the developer. A sealed set (24 runs,
-4 per group, 24 other topics) stays with me; only salted hashes of its topics and transcripts are committed, so it
+The split. Development conversations (12 runs on 12 listed topics) go to the developer. A sealed set (36 runs,
+6 per group, 36 other topics) stays with me; only salted hashes of its topics and transcripts are committed, so it
 can be checked later but not read or guessed now. Replays are made repeatable by replacing the clock with a counter,
 so machine load cannot change the result.
 
@@ -63,11 +63,22 @@ lines as head … window, so that version missed every such line: on the first 3
 reads. Shown enters no mark for unplanted records (only the cap, which 15 lines cannot reach); planted records were
 and are scored by their code word alone. Tests: tests/test_memgen_shown_lines.py; hand check of 20 reads:
 results/memgen/shown_check.) For a planted record only its code
-word counts: it is resident if the code word is in an item, shown if the code word is in the context text itself,
-so a line clipped before the code word does not count. The code word may sit in an item WMTM derived (for example a
-"MemoryCluster wmtm-enrich" item), not in the record's own item: the planted record then counts resident while that
-item also counts in unmapped_items, so resident + unmapped_items can exceed n_items by one per such record (review 2
-found it in 13 reads each of R_s0 and D2g_s0 flag on). This touches only the held diagnostic (section 3). No embedder is used to
+word counts. It is resident if its own item (the item mapped to it) holds the code word; otherwise if an item mapped
+to NO record holds it (an item WMTM derived, for example a "MemoryCluster wmtm-enrich" item), each such item counting
+for at most one planted record, taken in transcript order; an item mapped to another record (for example a reply or
+an agent's own pending turn that quotes the code word) never makes it resident. So every resident record, planted or
+not, has an item of its own, and |resident| <= n_items holds. It is shown if the code word is in the context text
+itself, so a line clipped before the code word does not count. A planted record resident by a derived item lets that
+item count in unmapped_items too, so resident + unmapped_items can exceed n_items by one per such record (review 2
+found it in 13 reads each of R_s0 and D2g_s0 flag on). The planted rule touches the held diagnostic (section 3) and
+mark (a) (a planted record among the newest 20 heard counts there like any record); not mark (b), which uses shown
+only. (Correction of 2026-12-24, cos answer 1 on the practice batch-1 task: the earlier text made a planted record
+resident if its code word was in any item, and said this touched only the held diagnostic. An item quoting another
+record's code word, or a derived item holding two code words, then counted for two records, and measures.over_cap
+refused the read logs of practice runs D2s_1 and D3s_1 (more resident records than items in 9 and 199 reads). The new
+resident sets are subsets of the old ones, so (a) can only stay or go down; shown, the marks, the cap and
+measures.py are unchanged. No design had been scored on a practice run when the rule changed. Code:
+tools/memgen/replay.py planted_resident; tests: tests/test_memgen_planted_resident.py.) No embedder is used to
 score.
 
 What WMTM shows of a line (65cb77a: wmtm/context.py render_ranked and _clip; wmtm/runtime_config.py
@@ -169,13 +180,13 @@ G1 rows are read at round 200; the chief of staff's plan for sealed R runs).
 | Set | Runs per group | Runs | Topics | Who sees it |
 |---|---|---|---|---|
 | development | 2 | 12 | 12, one per run, listed below | OmegaRunner (the developer) |
-| sealed | 4 | 24 | 24, one per run, none shared with development | only this account, until opening |
+| sealed | 6 | 36 | 36, one per run, none shared with development | only this account, until opening |
 
 Sealed set sized for marks (a) and (b) alone, after the G1 gate was rejected: docs/MEMGEN_SEALED_SIZE.md.
 
-Why 4 sealed runs per group: G1 row 2 needs, for a standardised effect d = 0.3 on all six kinds at 80% overall,
-4 / 3 / 2 R runs of 200 rounds with 2 / 3 / 5 agents (section 10); 4 covers every group. Measure (b) gets
-8 callbacks per run, so 32 per group (mark needs 20).
+Why 6 sealed runs per group: docs/MEMGEN_SEALED_SIZE.md (sized for marks (a) and (b) alone; the 4 / 3 / 2 R runs
+of 200 rounds with 2 / 3 / 5 agents that G1 row 2 asked for, section 10, are covered too). Measure (b) gets
+12 callbacks per run, both sets: 72 per group in the sealed set, 24 in the development set (mark needs 20).
 
 Development topics (avoiding the order's excluded areas): designing a fair exam for a programming course; whether a
 small software team should rewrite a legacy system; teaching children to read maps; how a self-driving car should
@@ -186,7 +197,7 @@ zone; judging a science fair. Sealed topics are chosen at generation time, under
 of the sealed set, written only to a folder outside the repository that only that account can read (mode 700),
 and never named, hinted at or counted by theme in the repository, a report or a message.
 
-Callbacks during the conversation (both sets): before a run, the holder writes 8 fact/callback pairs for its topic.
+Callbacks during the conversation (both sets): before a run, the holder writes 12 fact/callback pairs for its topic.
 A fact is a short claim with an invented code word ("ZQ" + 6 letters), stated in the FIRST sentence of that agent's
 message in round r_i, placed so that the code word is inside the head WMTM prints in every form of a shown line
 (section 1) and clipping cannot hide it. On the record's line "[round R] SPEAKER: text" as WMTM stores it, the line's
@@ -419,7 +430,8 @@ Environment, by name only (values come from the operator of the machine; never c
 - RUNS: the folder holding the pilot run folders (run_replays.sh reads RUNS/RUN/transcript.jsonl).
 - WMTM_WM_TURNOVER: set by run_replays.sh itself (unset for off, 1 for on); do not set it for generation.
 
-Commands, from a clean checkout (COMMIT = the merged commit of hive/t-2026-12-22-omega-collapse-memgen-spec):
+Commands, from a clean checkout (COMMIT = 2fecd46 or later, the agent-name fix of section 7;
+the merged commit 482da54 of hive/t-2026-12-22-omega-collapse-memgen-spec predates it and must not be used):
 
     git clone https://github.com/bgoertzel-sing/omega-collapse.git && cd omega-collapse && git checkout COMMIT
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-bge.txt

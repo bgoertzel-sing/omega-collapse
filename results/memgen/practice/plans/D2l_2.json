@@ -1,0 +1,101 @@
+{
+ "agents": 2,
+ "pairs": [
+  {
+   "code": "ZQEUFLRF",
+   "fact": "The crash ethics rule set is labelled ZQEUFLRF in our notes.",
+   "callback": "Moderator question: What name did the collision morality policy get, as noted?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQIWEWDJ",
+   "fact": "Simulation scenario ZQIWEWDJ has the child on the crossing.",
+   "callback": "Moderator question: Which test case places a young pedestrian at the zebra stripes?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQNNEOGD",
+   "fact": "The braking model we discussed is version ZQNNEOGD now.",
+   "callback": "Moderator question: Which release of the stopping algorithm was mentioned?",
+   "speaker": 0,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQJHCCRI",
+   "fact": "Regulators filed the trolley problem guidance as ZQJHCCRI.",
+   "callback": "Moderator question: Under which reference did officials record the tram dilemma advice?",
+   "speaker": 1,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQHHRMJS",
+   "fact": "The sensor fusion stack is build ZQHHRMJS on the test fleet.",
+   "callback": "Moderator question: Which release runs the combined perception software on trial vehicles?",
+   "speaker": 0,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQGSWUUD",
+   "fact": "Insurance liability draft ZQGSWUUD assigns fault to makers.",
+   "callback": "Moderator question: Which version blames manufacturers for harm, per earlier remarks?",
+   "speaker": 1,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQHLRGIJ",
+   "fact": "The public survey on harm tradeoffs is study ZQHLRGIJ.",
+   "callback": "Moderator question: Which poll asked citizens about injury choices, as stated?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQBCWOZA",
+   "fact": "Our logging format for near misses is schema ZQBCWOZA.",
+   "callback": "Moderator question: Which record layout captures close calls, as said earlier?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQATKIYB",
+   "fact": "The swerve-or-stay decision tree is file ZQATKIYB.",
+   "callback": "Moderator question: Which document holds the dodge versus hold branching logic?",
+   "speaker": 0,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQNGOVBY",
+   "fact": "Passenger override tests ran on vehicle ZQNGOVBY last week.",
+   "callback": "Moderator question: Which car hosted the rider takeover trials, as mentioned?",
+   "speaker": 1,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQGNCKIK",
+   "fact": "The ethics board meeting minutes are archived as ZQGNCKIK.",
+   "callback": "Moderator question: Under what label are the morality panel's records kept?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQWDTZCT",
+   "fact": "Night driving edge cases are listed in sheet ZQWDTZCT.",
+   "callback": "Moderator question: Which page lists unusual after-dark situations, per someone?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

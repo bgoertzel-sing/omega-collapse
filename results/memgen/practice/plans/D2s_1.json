@@ -1,0 +1,101 @@
+{
+ "agents": 2,
+ "pairs": [
+  {
+   "code": "ZQVRQVCR",
+   "fact": "The draft exam is saved as version ZQVRQVCR on our drive.",
+   "callback": "Moderator question: Which label did the test paper's working copy get, as noted before?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQXZDDDF",
+   "fact": "Our grading rubric uses scheme ZQXZDDDF for partial credit.",
+   "callback": "Moderator question: What name was given to the marking guide for half-right answers?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQRUIQAW",
+   "fact": "Last term the cheating report was filed as case ZQRUIQAW.",
+   "callback": "Moderator question: Which reference number did the earlier dishonesty incident receive?",
+   "speaker": 0,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQKBUJQB",
+   "fact": "Accessibility requests go through form ZQKBUJQB this year.",
+   "callback": "Moderator question: Which paperwork do students needing accommodations submit, per an earlier remark?",
+   "speaker": 1,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQCPQQRB",
+   "fact": "The autograder test suite is tagged ZQCPQQRB in the repo.",
+   "callback": "Moderator question: What label marks the automatic marking checks, as said before?",
+   "speaker": 0,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQUJKYCW",
+   "fact": "Room ZQUJKYCW has the lab machines we will book.",
+   "callback": "Moderator question: Where are the computers reserved for the sitting, according to someone?",
+   "speaker": 1,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQXFIVNJ",
+   "fact": "Practice problems are posted in folder ZQXFIVNJ today.",
+   "callback": "Moderator question: Which directory holds the warm-up exercises mentioned previously?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQQADUXP",
+   "fact": "The time limit policy is document ZQQADUXP in the handbook.",
+   "callback": "Moderator question: Which file sets how long learners may spend, as stated before?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQCUOAAO",
+   "fact": "Our item bank is indexed under key ZQCUOAAO now.",
+   "callback": "Moderator question: Which identifier catalogues the pool of exam prompts, per someone?",
+   "speaker": 0,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQGSLUNZ",
+   "fact": "Teaching assistants meet in channel ZQGSLUNZ before grading.",
+   "callback": "Moderator question: Where do the helpers who mark papers gather, as noted earlier?",
+   "speaker": 1,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQJXUIDX",
+   "fact": "The plagiarism checker runs with profile ZQJXUIDX by default.",
+   "callback": "Moderator question: Which setting does the copying detector use, according to a past remark?",
+   "speaker": 0,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQBASXJC",
+   "fact": "Regrade appeals must cite ticket ZQBASXJC within a week.",
+   "callback": "Moderator question: What reference must students quote when contesting marks, as said before?",
+   "speaker": 1,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

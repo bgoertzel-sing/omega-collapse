@@ -121,22 +121,53 @@ def tables(recs):
     return full, clipped
 
 
-def map_items(items, full):
+def assign_items(items, full):
     """One-to-one: each held item -> at most one record (its whole content equals the record's line). A record line that
-    occurs twice is given to two items in transcript order, never one item to two records. Returns (records, unmapped)."""
-    used, out, unmapped = set(), set(), 0
+    occurs twice is given to two items in transcript order, never one item to two records. Returns, per item, its
+    record number or None (an item that is no transcript record)."""
+    used, out = set(), []
     for c in items:
         n = norm(c)
         i = next((i for i in full.get(n, []) if i not in used), None)
         if i is None and len(n) >= START:       # a shortened item (WMTM keeps 600 characters of a prompt): a record
             i = next((i for i in full.get(("", "start", n[:START]), []) if i not in used   # whose form starts with it
                       and any(f.startswith(n) for f in full[("", i)])), None)
-        if i is None:
-            unmapped += 1
-        else:
+        if i is not None:
             used.add(i)
-            out.add(i)
-    return out, unmapped
+        out.append(i)
+    return out
+
+
+def map_items(items, full):
+    """assign_items as (records, unmapped item count)."""
+    a = assign_items(items, full)
+    return {i for i in a if i is not None}, sum(i is None for i in a)
+
+
+def planted_resident(items, assign, codes):
+    """Planted records resident by their code word (MEMGEN_SPEC.md s1, correction of 12-24), each held item used for at
+    most one record: planted record i is resident if its own mapped item holds its code word; otherwise if an item
+    mapped to NO record (e.g. a MemoryCluster item) holds it, each such item counting for at most one planted record,
+    taken in transcript order; an item mapped to another record never counts. (The first version counted i when its
+    code word was anywhere in the held text, so an item quoting the code counted for two records.)"""
+    own = {r: k for k, r in enumerate(assign) if r is not None}
+    res = {i for i, code in codes.items() if i in own and code in items[own[i]]}
+    free = [k for k, r in enumerate(assign) if r is None]
+    for i in sorted(codes):
+        if i not in res:
+            k = next((k for k in free if codes[i] in items[k]), None)
+            if k is not None:
+                free.remove(k)
+                res.add(i)
+    return res
+
+
+def read_resident(items, full, codes):
+    """(resident, unmapped) of one read. codes: planted record -> its code word. Unplanted records by assign_items;
+    planted ones by planted_resident only. Every resident record has its own item, so |resident| <= len(items)."""
+    assign = assign_items(items, full)
+    resident = {i for i in assign if i is not None} - set(codes)
+    return resident | planted_resident(items, assign, codes), sum(i is None for i in assign)
 
 
 def map_shown(ctx, clipped, resident):
@@ -221,14 +252,10 @@ def replay(recs, plants=None, topic=""):
             ctx = ctx if isinstance(ctx, str) else ""
             held = {pos[id(u)] for u in mem._pending[spk]}
             items = [c for c, _ in mem.items(spk)]
-            itext = "\n".join(items)
-            resident, unmapped = map_items(items, full)
+            resident, unmapped = read_resident(items, full, codes)
             shown, amb, unm = map_shown_lines(ctx, rforms, t)
             for i, code in codes.items():          # planted records: only the code word itself counts
-                resident.discard(i)
                 shown.discard(i)
-                if code in itext:
-                    resident.add(i)
                 if code in ctx:
                     shown.add(i)
             log.append({"agent": spk, "round": rnd, "turn": t, "heard": [i for i in range(t) if i not in held],

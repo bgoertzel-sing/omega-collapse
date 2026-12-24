@@ -1,0 +1,101 @@
+{
+ "agents": 3,
+ "pairs": [
+  {
+   "code": "ZQEYIVCT",
+   "fact": "The barcode scanning pilot ran on ward ZQEYIVCT last spring.",
+   "callback": "Moderator question: Which unit trialled the label-reading devices, as noted?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQYJXAFD",
+   "fact": "Our near-miss reports are filed under code ZQYJXAFD now.",
+   "callback": "Moderator question: Which reference collects close-call incidents, as mentioned?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQAQJHFN",
+   "fact": "The high-alert drug list is document ZQAQJHFN in pharmacy.",
+   "callback": "Moderator question: Which paper names the riskiest medicines, per an earlier remark?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQCCICRV",
+   "fact": "Night nurses use the double-check form ZQCCICRV for insulin.",
+   "callback": "Moderator question: Which sheet do evening staff fill when verifying sugar-lowering doses?",
+   "speaker": 0,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQDVNJQP",
+   "fact": "The pump library update is release ZQDVNJQP this month.",
+   "callback": "Moderator question: Which version of the infusion device drug set came out?",
+   "speaker": 1,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQFFOGRK",
+   "fact": "Handover errors were tracked in audit ZQFFOGRK last year.",
+   "callback": "Moderator question: Which review counted mistakes during shift changes?",
+   "speaker": 2,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQHLODIH",
+   "fact": "Our pharmacist rounds schedule is roster ZQHLODIH today.",
+   "callback": "Moderator question: Which timetable sets when the dispensing expert visits patients?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQLYTCEF",
+   "fact": "Look-alike vials are stored on shelf ZQLYTCEF separately.",
+   "callback": "Moderator question: Where are the similar-looking bottles kept apart, as said before?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQAHTHHJ",
+   "fact": "The electronic order system flags alerts under ZQAHTHHJ.",
+   "callback": "Moderator question: Which category do the computerised prescribing warnings appear in?",
+   "speaker": 2,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQBGPKFL",
+   "fact": "Patient wristbands from supplier ZQBGPKFL smudge easily.",
+   "callback": "Moderator question: Which vendor's identity bracelets blur, as someone noted?",
+   "speaker": 0,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQEFMJDK",
+   "fact": "Training module ZQEFMJDK covers pediatric dose math.",
+   "callback": "Moderator question: Which course teaches calculating amounts for kids?",
+   "speaker": 1,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQMLCIJX",
+   "fact": "Root cause analysis ZQMLCIJX examined the morphine incident.",
+   "callback": "Moderator question: Which investigation looked into the opioid event, per earlier remarks?",
+   "speaker": 2,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

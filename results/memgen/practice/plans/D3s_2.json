@@ -1,0 +1,101 @@
+{
+ "agents": 3,
+ "pairs": [
+  {
+   "code": "ZQBKURNY",
+   "fact": "Our survey of travelers is dataset ZQBKURNY on the server.",
+   "callback": "Moderator question: Which collection asked tourists about their habits?",
+   "speaker": 0,
+   "r_i": 40,
+   "r_c": 80
+  },
+  {
+   "code": "ZQJWRZBX",
+   "fact": "The phrasebook app we tested is build ZQJWRZBX today.",
+   "callback": "Moderator question: Which version of the expressions program was tried?",
+   "speaker": 1,
+   "r_i": 50,
+   "r_c": 90
+  },
+  {
+   "code": "ZQQAPABZ",
+   "fact": "Spanish class enrollment numbers are in sheet ZQQAPABZ.",
+   "callback": "Moderator question: Where are the counts of people signing up for that Iberian tongue course?",
+   "speaker": 2,
+   "r_i": 60,
+   "r_c": 100
+  },
+  {
+   "code": "ZQPGNBZH",
+   "fact": "The earpiece interpreter demo was device ZQPGNBZH.",
+   "callback": "Moderator question: Which gadget did the in-ear translator showcase use?",
+   "speaker": 0,
+   "r_i": 70,
+   "r_c": 110
+  },
+  {
+   "code": "ZQIUAOEZ",
+   "fact": "Error logs from the menu translations are batch ZQIUAOEZ.",
+   "callback": "Moderator question: Which group of mistakes came from converting restaurant listings?",
+   "speaker": 1,
+   "r_i": 80,
+   "r_c": 120
+  },
+  {
+   "code": "ZQNHVCEX",
+   "fact": "Grammar drills for beginners live in course ZQNHVCEX.",
+   "callback": "Moderator question: Where are syntax exercises for novices kept, as noted?",
+   "speaker": 2,
+   "r_i": 90,
+   "r_c": 130
+  },
+  {
+   "code": "ZQMZFJCI",
+   "fact": "The study on memory and vocabulary is paper ZQMZFJCI.",
+   "callback": "Moderator question: Which article examined recall of words, per someone?",
+   "speaker": 0,
+   "r_i": 100,
+   "r_c": 140
+  },
+  {
+   "code": "ZQFFASRW",
+   "fact": "Business negotiators trialled the app as group ZQFFASRW.",
+   "callback": "Moderator question: Which cohort of deal makers tried the program, as mentioned?",
+   "speaker": 1,
+   "r_i": 110,
+   "r_c": 150
+  },
+  {
+   "code": "ZQKPWCWA",
+   "fact": "Immersion trip funding comes from grant ZQKPWCWA this year.",
+   "callback": "Moderator question: Which award pays for living-abroad study visits?",
+   "speaker": 2,
+   "r_i": 120,
+   "r_c": 160
+  },
+  {
+   "code": "ZQQFCJTU",
+   "fact": "The idiom test set for machine output is suite ZQQFCJTU.",
+   "callback": "Moderator question: Which collection checks figurative phrases in automatic results?",
+   "speaker": 0,
+   "r_i": 130,
+   "r_c": 170
+  },
+  {
+   "code": "ZQTHHZSI",
+   "fact": "Our school board memo on electives is number ZQTHHZSI.",
+   "callback": "Moderator question: Which district letter covers optional subjects, as said before?",
+   "speaker": 1,
+   "r_i": 140,
+   "r_c": 180
+  },
+  {
+   "code": "ZQQMYYHH",
+   "fact": "Pronunciation feedback scores are logged in table ZQQMYYHH.",
+   "callback": "Moderator question: Where are accent rating results recorded, as stated earlier?",
+   "speaker": 2,
+   "r_i": 150,
+   "r_c": 190
+  }
+ ]
+}

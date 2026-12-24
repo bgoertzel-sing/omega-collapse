@@ -26,7 +26,7 @@ Privacy: the run list holds topics and plan paths, and the runs write conversati
 launcher's screen output or its log: each run's console output goes to DIR/<id>.console.log (inside DIR, next to
 the run), and the log holds per run only: id, event, time, wall_s, exit code, status, rounds_done, records and the
 usage counters of the run's chat_stats.json (calls, retries, empty, length_cut, prompt_tokens, completion_tokens,
-reasoning_tokens, rate_limited; null in mock runs, which make no endpoint call). No error string (it could quote text), no
+reasoning_tokens, rate_limited; null in mock runs, which make no endpoint call), and plant_retries (flags.json memgen). No error string (it could quote text), no
 argument, no topic, no path from the run list.
 """
 from __future__ import annotations
@@ -71,6 +71,7 @@ def summary(out):
         with open(fp, encoding="utf-8") as f:
             fl = json.load(f)
         row["status"] = fl.get("status")
+        row["plant_retries"] = (fl.get("memgen") or {}).get("plant_retries")   # re-asked planted turns (a count)
     gp = os.path.join(out, "gate.json")
     if os.path.exists(gp):
         with open(gp, encoding="utf-8") as f:

@@ -7,8 +7,11 @@ Plan (tools/memgen/plan.py format; s1_run --plan checks it before the run starts
   line "Begin your message with this exact sentence: <fact>" appended to the last user message of its request (after
   any move task; a move-hook redo gets it too). The model writes the message; nothing here edits it. The reply is
   then checked: it must start with the fact sentence and the code word must lie inside WMTM's head on the record's
-  line (tools/memgen/plant.py in_head). Otherwise the run stops with PlantRefused and a technical reason (pair, round,
-  which check failed; never the text), before the reply is recorded.
+  line (tools/memgen/plant.py in_head). Otherwise the same request is asked again (the same prompt, memory context
+  and move as the first try; the model's new reply is never edited), up to PLANT_TRIES tries in all; a failed try is
+  never recorded (only the vendored per-agent log keeps it, as main_output). memgen.json counts the tries per pair
+  and plant_retries per run. When all tries fail the run stops with PlantRefused and a technical reason (pair, round,
+  which check failed, tries; never the text), before any reply of that turn is recorded (cos note 12-23 on M2a).
 - callback: at the END of round r_c (after every agent's turns of that round) the harness appends one transcript
   record with speaker MODERATOR and the callback text, through the same record path as every turn (transcript.jsonl,
   memory_provider.observe for every agent, move_hook.after_utterance), puts it into every agent's vendored memory as
@@ -38,6 +41,7 @@ from tools.memgen.plan import MIN_RECORDS, MODERATOR  # noqa: E402
 from tools.memgen.plant import in_head  # noqa: E402
 
 FACT_INSTRUCTION = "Begin your message with this exact sentence: "
+PLANT_TRIES = 3            # tries of one planted main turn before PlantRefused (cos note 12-23 on M2a)
 # Token caps: about 1.3 tokens per English word (an assumption, not measured on the endpoint) plus headroom, so the cap
 # does not cut a message that keeps to the word limit; the pilot reads chat_stats.json length_cut to check it.
 LENGTHS = {
@@ -101,8 +105,9 @@ def install(cfg, agents, environment):
     calls = {}
     for k, p in enumerate(pairs):
         calls.setdefault(p["r_c"], []).append(k)
-    state = [{"pair": k, "fact_turn": None, "callback_turn": None, "records_between": None} for k in range(len(pairs))]
-    RESULT.update(plan_sha256=None, pairs=state, agents=None)      # s1_run sets plan_sha256 (the file's bytes)
+    state = [{"pair": k, "fact_turn": None, "callback_turn": None, "records_between": None, "tries": None}
+             for k in range(len(pairs))]
+    RESULT.update(plan_sha256=None, pairs=state, agents=None, plant_retries=0)      # s1_run sets plan_sha256 (the file's bytes)
     _S.update(orig_next=FA.decide_next, orig_llm=agents.call_llm, orig_round=Env.run_round, active=None, env=None,
               agents_mod=agents, env_cls=Env)
 
@@ -120,14 +125,24 @@ def install(cfg, agents, environment):
         k = facts.get((int(current_round), names.index(self.name)))
         if k is None:
             return _S["orig_next"](self, current_round, context_info)
-        _S["active"] = k
-        try:
-            text = _S["orig_next"](self, current_round, context_info)
-        finally:
-            _S["active"] = None
-        why = check_planted(text, current_round, self.name, pairs[k], k)
-        if why:
-            raise PlantRefused(why)
+        pending = shared._STATE.get("pending")
+        first = dict(pending) if pending is not None else None      # the request as shared prepared it, before a try
+        for t in range(1, PLANT_TRIES + 1):
+            if t > 1:
+                RESULT["plant_retries"] += 1
+                if first is not None:                               # the same request again: same move, same context
+                    shared._STATE["pending"] = dict(first)
+            _S["active"] = k
+            try:
+                text = _S["orig_next"](self, current_round, context_info)
+            finally:
+                _S["active"] = None
+            state[k]["tries"] = t
+            why = check_planted(text, current_round, self.name, pairs[k], k)
+            if not why:
+                break
+        else:
+            raise PlantRefused(f"{why} ({PLANT_TRIES} tries)")
         state[k]["fact_turn"] = shared._STATE["turn"]      # shared records this reply next, as this turn number
         return text
 
@@ -175,7 +190,7 @@ def write_run_files(out, plan, recs):
     record is missing, e.g. a run that stopped early)."""
     from tools.memgen.plan import plants_from_transcript
     meta = {"plan_sha256": RESULT.get("plan_sha256"), "agents": RESULT.get("agents"),
-            "pairs": RESULT.get("pairs"), "moderator": MODERATOR}
+            "pairs": RESULT.get("pairs"), "plant_retries": RESULT.get("plant_retries"), "moderator": MODERATOR}
     with open(os.path.join(out, "memgen.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1)
     plants = plants_from_transcript(recs, plan, RESULT["agents"])
