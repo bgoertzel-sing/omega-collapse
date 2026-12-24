@@ -22,6 +22,17 @@ restore a plan's state, so a killed run is not continued; this holds for 2 to 5 
 A lock file DIR/.launch.lock (holding the launcher's pid) refuses a second launcher on the same DIR while the first
 is alive.
 
+Memory (cos note 12-24 01:25Z): before each start of a run that is not --mock, the launcher waits on the machine-wide
+memory gate (tools/memgen/memgate.py: at most 2 heavy jobs of this user, a third only while 3 GB would still be
+available after it has grown to its full size; replays, load checks and test suites count as jobs; one lock file for
+all launchers and scripts). It logs "memory_wait" once when it starts waiting and "memory_ok" when it starts the run,
+with counts only (units, avail_gb, growth_gb, new_gb, headroom_gb). --no-memgate turns this off.
+Adopt: a run folder without flags.json whose run is still alive (an s1_run process with --out that folder, e.g. left
+by a launcher that was replaced) is not moved aside: the launcher logs "adopt", waits for that process to end and then
+logs its "done" row as usual (exit null: it was not this launcher's child).
+--repo DIR runs s1_run from DIR (default: this file's repository), so a launcher can drive runs pinned at another
+worktree's commit.
+
 Privacy: the run list holds topics and plan paths, and the runs write conversation text. None of it reaches the
 launcher's screen output or its log: each run's console output goes to DIR/<id>.console.log (inside DIR, next to
 the run), and the log holds per run only: id, event, time, wall_s, exit code, status, rounds_done, records and the
@@ -40,6 +51,9 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import memgate  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 USAGE = ("calls", "retries", "empty", "length_cut", "prompt_tokens", "completion_tokens", "reasoning_tokens",
@@ -120,20 +134,61 @@ def move_aside(root, rid):
     return k
 
 
-def run_one(r, root, py, log_path):
+def live_run_pid(out, procs=None):
+    """pid of a live s1_run writing to the folder out, or None."""
+    procs = memgate.read_procs() if procs is None else procs
+    want = os.path.abspath(out)
+    for pid, (_pp, argv, cwd, _rss) in procs.items():
+        if "omega_harness.s1_run" in argv and "--out" in argv[:-1]:
+            o = argv[argv.index("--out") + 1]
+            if os.path.abspath(os.path.join(cwd, o)) == want:
+                return pid
+    return None
+
+
+def run_one(r, root, py, log_path, repo=None, gate=True):
     rid = r["id"]
     out = os.path.join(root, rid)
     if os.path.exists(os.path.join(out, "flags.json")):
         emit(log_path, dict(id=rid, event="skip", t=_now(), **summary(out)))
         return
+    pid = live_run_pid(out) if os.path.lexists(out) else None
+    if pid:
+        emit(log_path, {"id": rid, "event": "adopt", "t": _now()})
+        t0 = time.monotonic()
+        while os.path.exists(f"/proc/{pid}") and live_run_pid(out) == pid:
+            time.sleep(30)
+        emit(log_path, dict(id=rid, event="done", t=_now(), wall_s=round(time.monotonic() - t0, 1), exit=None,
+                            adopted=True, **summary(out)))
+        return
+    if gate and "--mock" not in r["args"]:
+        ag = r["args"][r["args"].index("--agents") + 1] if "--agents" in r["args"][:-1] else 2
+        rep = lambda ev, f: emit(log_path, {"id": rid, "event": ev, "t": _now(), **f})
+        g = memgate.Gate(memgate.run_size_gb(ag), rep)
+    else:
+        g = None
+    if g:
+        g.__enter__()
+    try:
+        _start_and_wait(r, root, py, log_path, out, repo or REPO, g)
+    finally:
+        if g:
+            g.__exit__(None, None, None)
+
+
+def _start_and_wait(r, root, py, log_path, out, repo, g):
+    rid = r["id"]
     if os.path.lexists(out):
         k = move_aside(root, rid)
         emit(log_path, {"id": rid, "event": "moved_killed", "t": _now(), "to": f"{rid}.killed-{k}"})
     emit(log_path, {"id": rid, "event": "start", "t": _now()})
     t0 = time.monotonic()
     with open(os.path.join(root, f"{rid}.console.log"), "a", encoding="utf-8") as con:
-        p = subprocess.run([py, "-m", "omega_harness.s1_run", *r["args"], "--out", out], cwd=REPO,
-                           stdout=con, stderr=subprocess.STDOUT)
+        p = subprocess.Popen([py, "-m", "omega_harness.s1_run", *r["args"], "--out", out], cwd=repo,
+                             stdout=con, stderr=subprocess.STDOUT)
+        if g:
+            g.__exit__(None, None, None)                # release the gate once the run is on /proc
+        p.wait()
     emit(log_path, dict(id=rid, event="done", t=_now(), wall_s=round(time.monotonic() - t0, 1), exit=p.returncode,
                         **summary(out)))
 
@@ -161,6 +216,8 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=DEFAULT_JOBS)
     ap.add_argument("--log", default=None)
     ap.add_argument("--python", default=sys.executable)
+    ap.add_argument("--repo", default=REPO)
+    ap.add_argument("--no-memgate", action="store_true")
     a = ap.parse_args(argv)
     with open(a.runs, encoding="utf-8") as f:
         runs = json.load(f)
@@ -176,7 +233,8 @@ def main(argv=None):
         emit(log_path, {"event": "launch", "t": _now(), "runs": len(runs), "jobs": a.jobs})
         t0 = time.monotonic()
         with ThreadPoolExecutor(max_workers=a.jobs) as ex:
-            list(ex.map(lambda r: run_one(r, root, a.python, log_path), runs))
+            list(ex.map(lambda r: run_one(r, root, a.python, log_path, os.path.abspath(a.repo),
+                                          not a.no_memgate), runs))
         emit(log_path, {"event": "end", "t": _now(), "wall_s": round(time.monotonic() - t0, 1)})
     finally:
         os.remove(lk)
