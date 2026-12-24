@@ -17,7 +17,11 @@ run of every group first). Spec edit 06a578f (2026-12-23T20:22:38Z); run list an
 and the list in launch order 9f37d30 (2026-12-23T22:55:36Z; it changes no run's arguments). The short runs were launched at
 2026-12-23T22:56:06Z by `tools/memgen/launch.py <short runs> --jobs 2` from a clean detached worktree at 9f37d30, the six
 short runs in list order (D2s_1, D3s_1, D5s_1, D2s_2, D3s_2, D5s_2); each launched entry is identical to its entry in runs.json. No
-run was chosen, dropped or repeated; none was rejected under the rejection rule in README.md.
+run was chosen or dropped, and none was rejected under the rejection rule in README.md. D5s_1 was started a
+second time, for a technical reason only: its first attempt (start 2026-12-24T00:04:35Z) was killed by the kernel's
+out-of-memory killer near round 79 (launch_log.jsonl line 13: event done, exit null, 01:39:29Z; line 24: moved_killed
+to D5s_1.killed-1, 03:51:54Z). The second attempt started 03:51:54Z with the same runs.json entry and is the one
+committed here; the killed attempt was not replayed, scored or used.
 
 Settings: arm R, 200 rounds, --length short (max output tokens 160), one thread per run, WMTM at the generation pin
 007ca489, bge-small from a local cache, GoalChainer v2 pymetta-native.2 (README.md, Generation). Every run's
