@@ -63,11 +63,22 @@ lines as head … window, so that version missed every such line: on the first 3
 reads. Shown enters no mark for unplanted records (only the cap, which 15 lines cannot reach); planted records were
 and are scored by their code word alone. Tests: tests/test_memgen_shown_lines.py; hand check of 20 reads:
 results/memgen/shown_check.) For a planted record only its code
-word counts: it is resident if the code word is in an item, shown if the code word is in the context text itself,
-so a line clipped before the code word does not count. The code word may sit in an item WMTM derived (for example a
-"MemoryCluster wmtm-enrich" item), not in the record's own item: the planted record then counts resident while that
-item also counts in unmapped_items, so resident + unmapped_items can exceed n_items by one per such record (review 2
-found it in 13 reads each of R_s0 and D2g_s0 flag on). This touches only the held diagnostic (section 3). No embedder is used to
+word counts. It is resident if its own item (the item mapped to it) holds the code word; otherwise if an item mapped
+to NO record holds it (an item WMTM derived, for example a "MemoryCluster wmtm-enrich" item), each such item counting
+for at most one planted record, taken in transcript order; an item mapped to another record (for example a reply or
+an agent's own pending turn that quotes the code word) never makes it resident. So every resident record, planted or
+not, has an item of its own, and |resident| <= n_items holds. It is shown if the code word is in the context text
+itself, so a line clipped before the code word does not count. A planted record resident by a derived item lets that
+item count in unmapped_items too, so resident + unmapped_items can exceed n_items by one per such record (review 2
+found it in 13 reads each of R_s0 and D2g_s0 flag on). The planted rule touches the held diagnostic (section 3) and
+mark (a) (a planted record among the newest 20 heard counts there like any record); not mark (b), which uses shown
+only. (Correction of 2026-12-24, cos answer 1 on the practice batch-1 task: the earlier text made a planted record
+resident if its code word was in any item, and said this touched only the held diagnostic. An item quoting another
+record's code word, or a derived item holding two code words, then counted for two records, and measures.over_cap
+refused the read logs of practice runs D2s_1 and D3s_1 (more resident records than items in 9 and 199 reads). The new
+resident sets are subsets of the old ones, so (a) can only stay or go down; shown, the marks, the cap and
+measures.py are unchanged. No design had been scored on a practice run when the rule changed. Code:
+tools/memgen/replay.py planted_resident; tests: tests/test_memgen_planted_resident.py.) No embedder is used to
 score.
 
 What WMTM shows of a line (65cb77a: wmtm/context.py render_ranked and _clip; wmtm/runtime_config.py
