@@ -144,16 +144,30 @@ def map_items(items, full):
     return {i for i in a if i is not None}, sum(i is None for i in a)
 
 
+def planted_resident(items, assign, codes):
+    """Planted records resident by their code word (MEMGEN_SPEC.md s1, correction of 12-24), each held item used for at
+    most one record: planted record i is resident if its own mapped item holds its code word; otherwise if an item
+    mapped to NO record (e.g. a MemoryCluster item) holds it, each such item counting for at most one planted record,
+    taken in transcript order; an item mapped to another record never counts. (The first version counted i when its
+    code word was anywhere in the held text, so an item quoting the code counted for two records.)"""
+    own = {r: k for k, r in enumerate(assign) if r is not None}
+    res = {i for i, code in codes.items() if i in own and code in items[own[i]]}
+    free = [k for k, r in enumerate(assign) if r is None]
+    for i in sorted(codes):
+        if i not in res:
+            k = next((k for k in free if codes[i] in items[k]), None)
+            if k is not None:
+                free.remove(k)
+                res.add(i)
+    return res
+
+
 def read_resident(items, full, codes):
-    """(resident, unmapped) of one read. codes: planted record -> its code word; a planted record is resident by its
-    code word only (MEMGEN_SPEC.md s1)."""
-    resident, unmapped = map_items(items, full)
-    itext = "\n".join(items)
-    for i, code in codes.items():
-        resident.discard(i)
-        if code in itext:
-            resident.add(i)
-    return resident, unmapped
+    """(resident, unmapped) of one read. codes: planted record -> its code word. Unplanted records by assign_items;
+    planted ones by planted_resident only. Every resident record has its own item, so |resident| <= len(items)."""
+    assign = assign_items(items, full)
+    resident = {i for i in assign if i is not None} - set(codes)
+    return resident | planted_resident(items, assign, codes), sum(i is None for i in assign)
 
 
 def map_shown(ctx, clipped, resident):
