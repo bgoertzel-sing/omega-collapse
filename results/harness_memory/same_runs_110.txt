@@ -1,0 +1,75 @@
+== a2: exit codes before 0, after 0
+3agents_models.txt: same
+KXBZM_log.txt: same
+XVZJX_log.txt: same
+controller_log.jsonl: same
+flags.json: same
+gate.json: same
+omega_run.json: same
+transcript.jsonl: same
+transcript.txt: same
+9 files, 0 different
+== a2_plan: exit codes before 0, after 0
+3agents_models.txt: same
+KXBZM_log.txt: same
+XVZJX_log.txt: same
+controller_log.jsonl: same
+flags.json: same
+gate.json: same
+omega_run.json: same
+transcript.jsonl: same
+transcript.txt: same
+9 files, 0 different
+== a3: exit codes before 0, after 0
+3agents_models.txt: same
+FDDCU_log.txt: same
+KXBZM_log.txt: same
+XVZJX_log.txt: same
+controller_log.jsonl: same
+flags.json: same
+gate.json: same
+omega_run.json: same
+transcript.jsonl: same
+transcript.txt: same
+10 files, 0 different
+== a3_plan: exit codes before 0, after 0
+3agents_models.txt: same
+FDDCU_log.txt: same
+KXBZM_log.txt: same
+XVZJX_log.txt: same
+controller_log.jsonl: same
+flags.json: same
+gate.json: same
+omega_run.json: same
+transcript.jsonl: same
+transcript.txt: same
+10 files, 0 different
+== a5: exit codes before 0, after 0
+3agents_models.txt: same
+CBWIO_log.txt: same
+FDDCU_log.txt: same
+KXBZM_log.txt: same
+XVZJX_log.txt: same
+ZNSPD_log.txt: same
+controller_log.jsonl: same
+flags.json: same
+gate.json: same
+omega_run.json: same
+transcript.jsonl: same
+transcript.txt: same
+12 files, 0 different
+== a5_plan: exit codes before 0, after 0
+3agents_models.txt: same
+CBWIO_log.txt: same
+FDDCU_log.txt: same
+KXBZM_log.txt: same
+XVZJX_log.txt: same
+ZNSPD_log.txt: same
+controller_log.jsonl: same
+flags.json: same
+gate.json: same
+omega_run.json: same
+transcript.jsonl: same
+transcript.txt: same
+12 files, 0 different
+6 cases, 0 failed or different

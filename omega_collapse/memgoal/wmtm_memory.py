@@ -63,6 +63,12 @@ def _embedder_ranker(embedder):
 def _bge_ranker(state_dir, wpath):
     _import_wmtm(wpath)
     from wmtm import embed_index
+    if embed_index._model is None and not embed_index._model_failed:
+        from .embed import shared_model
+        try:                                      # same model and revision as WMTM would load itself, one copy
+            embed_index._model = shared_model(embed_index.MODEL_NAME, embed_index.MODEL_REVISION)
+        except Exception:  # noqa: BLE001 - WMTM's own loader then tries, and records the failure
+            pass
     if not embed_index.available():
         return None
     return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz")
@@ -112,6 +118,13 @@ class WMTMMemory:
                 super()._ensure_journal_ready()
                 if self._recall_bridge is not None and self.ranker is not None:
                     self._recall_bridge._semantic_ranker = self.ranker
+
+            def context_for(self, *a, **k):
+                # refresh interval 0: every use parses the journal again first, so the parsed copy only costs memory
+                try:
+                    return super().context_for(*a, **k)
+                finally:
+                    self._recall_bridge = self._journal_clusters = None
 
         self.mem, self.state_dirs, self._indices = {}, {}, {}
         for a in self.agents:

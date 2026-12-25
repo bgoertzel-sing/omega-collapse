@@ -32,6 +32,18 @@ class HashEmbedder:
         return np.stack([self._vec(t) for t in texts]) if texts else np.zeros((0, self.dim))
 
 
+_MODELS = {}    # (model name, revision) -> the one SentenceTransformer of this process
+
+
+def shared_model(model_name: str, revision: str):
+    """The local model, loaded once per process and model+revision (each copy costs memory; encoding keeps no state)."""
+    key = (model_name, revision)
+    if key not in _MODELS:
+        from sentence_transformers import SentenceTransformer
+        _MODELS[key] = SentenceTransformer(model_name, device="cpu", revision=revision, local_files_only=True)
+    return _MODELS[key]
+
+
 class BgeEmbedder:
     """Local BAAI/bge-small-en-v1.5 (the model WMTM pins). Loaded lazily, local files only: never downloads."""
     name = "bge-small-en-v1.5"
@@ -57,9 +69,7 @@ class BgeEmbedder:
 
     def _encode(self, texts):
         if self._m is None:
-            from sentence_transformers import SentenceTransformer
-            self._m = SentenceTransformer(self.model_name, device="cpu", revision=self.revision,
-                                          local_files_only=True)
+            self._m = shared_model(self.model_name, self.revision)
         if not texts:
             return np.zeros((0, 384))
         return np.asarray(self._m.encode(list(texts), normalize_embeddings=True, show_progress_bar=False))
