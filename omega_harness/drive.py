@@ -277,9 +277,14 @@ class V2NativeCore:
     Each stream gets its own runner, started on open() and killed on close(), so a run never shares
     v2 state across agents or across runs. The host side translates the adapter's operations into
     v2 public requests: observe/attempt/status -> run_motivation_request, review -> run_request.
-    v2 refusals (ok=False) raise RuntimeError: a run must never continue on a silently failed call."""
+    v2 refusals (ok=False) raise RuntimeError: a run must never continue on a silently failed call.
+
+    A v2 process grows with every request, and its lasting state is in its store file. So the process is
+    replaced after RECYCLE_REQUESTS requests, only before an observe (the start of a round): replies stay
+    the same except v2's own work counters ("inferences") in the first requests of a new process."""
 
     name = "v2_native"
+    RECYCLE_REQUESTS = 200   # 0 = never
 
     def __init__(self, domain=DOMAIN_PATH, store_dir=None, v2_python=None, mem_mb=1536,
                  inferences=20_000_000, timeout_seconds=120.0, stderr_dir=None, **_):
@@ -295,6 +300,7 @@ class V2NativeCore:
         self.peak_rss: dict = {}  # stream -> peak runner RSS (MB) seen on any response
         self.runner_info: dict = {}  # stream -> {pid, protocol, versions, start_s}
         self.runner_log: list = []   # one text line per runner start, for the run log (A2 evidence)
+        self.since_start: dict = {}  # stream -> requests sent to its current runner
 
     def _runner(self, stream):
         from omega_harness.gc_runner import GCRunner  # stdlib-only; lazy so --serve never needs it
@@ -302,8 +308,12 @@ class V2NativeCore:
         return GCRunner(self.python, stderr_path=err, **self.runner_kw)
 
     def _call(self, stream, request):
+        if (self.RECYCLE_REQUESTS and request.get("operation") == "observe"
+                and self.since_start.get(stream, 0) >= self.RECYCLE_REQUESTS):
+            self._recycle(stream)
         rn = self.streams[stream][0]
         self.calls += 1
+        self.since_start[stream] = self.since_start.get(stream, 0) + 1
         try:
             res, secs = rn.call(request)
         except Exception:
@@ -321,14 +331,27 @@ class V2NativeCore:
         if stream in self.streams:
             raise ValueError(f"stream {stream!r} already open")
         sel = {"store": os.path.join(self.store_dir, f"{stream}.sqlite3"), "stream": stream}
+        self.streams[stream] = [self._start(stream), sel, False]
+
+    def _recycle(self, stream):
+        """Close the stream's process, then start a new one on the same store; the versions must not change."""
+        old = self.streams[stream][0]
+        old.close()
+        rn = self._start(stream)
+        self.streams[stream][0] = rn
+        if rn.versions != old.versions:
+            raise RuntimeError(f"v2 versions changed at restart for {stream}: {old.versions} -> {rn.versions}")
+
+    def _start(self, stream):
         rn = self._runner(stream)
-        self.streams[stream] = [rn, sel, False]
+        self.since_start[stream] = 0
         v = rn.versions or {}
         self.runner_info[stream] = {"pid": rn.pid, "protocol": v.get("protocol"), "versions": v,
                                     "start_s": rn.start_s}
         self.runner_log.append(f"gc_runner.GCRunner started stream={stream} pid={rn.pid} "
                                f"protocol={v.get('protocol')} goalchainer={v.get('omegaclaw-goalchainer')} "
                                f"pymetta={v.get('pymetta')} python={v.get('python')} start_s={rn.start_s}")
+        return rn
 
     def observe(self, stream, observations):
         _, sel, _ = self.streams[stream]

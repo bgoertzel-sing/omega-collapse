@@ -124,5 +124,56 @@ class TestParsedJournalIsDropped(unittest.TestCase):
         self.assertEqual(kept, dropped)
 
 
+class FakeRunner:
+    made = []
+
+    def __init__(self, versions):
+        self.versions, self.pid, self.start_s = versions, len(FakeRunner.made) + 1, 0.0
+        self.ops, self.closed = [], False
+        FakeRunner.made.append(self)
+
+    def call(self, request):
+        assert not self.closed
+        self.ops.append(request["operation"])
+        return {"ok": True, "result": {}, "rss_mb": 1.0}, 0.0
+
+    def close(self):
+        self.closed = True
+
+
+class TestChildReplacement(unittest.TestCase):
+    def core(self, every, versions=lambda n: {"python": "x"}):
+        from omega_harness import drive
+        FakeRunner.made = []
+        c = drive.V2NativeCore(store_dir=tempfile.mkdtemp())
+        c.RECYCLE_REQUESTS = every
+        c._runner = lambda stream: FakeRunner(versions(len(FakeRunner.made)))
+        c.open("a")
+        return c
+
+    def rounds(self, c, n):
+        for _ in range(n):
+            for op in ("observe", "attempt", "review", "attempt"):
+                c._call("a", {"operation": op})
+
+    def test_replaced_only_before_observe(self):
+        c = self.core(6)
+        self.rounds(c, 6)
+        self.assertEqual([len(r.ops) for r in FakeRunner.made], [8, 8, 8])
+        self.assertTrue(all(r.ops[0] == "observe" for r in FakeRunner.made))
+        self.assertEqual([r.closed for r in FakeRunner.made], [True, True, False])
+        self.assertEqual(c.calls, 24)
+        self.assertEqual(len(c.runner_log), 3)
+
+    def test_zero_means_never(self):
+        self.rounds(self.core(0), 6)
+        self.assertEqual(len(FakeRunner.made), 1)
+
+    def test_changed_versions_stop_the_run(self):
+        c = self.core(4, lambda n: {"python": str(n)})
+        with self.assertRaises(RuntimeError):
+            self.rounds(c, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
