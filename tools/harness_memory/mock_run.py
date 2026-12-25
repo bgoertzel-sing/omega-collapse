@@ -73,4 +73,7 @@ def patch():
 if __name__ == "__main__":
     from omega_harness import s1_run
     patch()
+    if os.environ.get("HEAP_PROBE"):
+        from tools.harness_memory import heap_probe
+        heap_probe.start(os.environ["HEAP_PROBE"])
     sys.exit(s1_run.main(sys.argv[1:]))
