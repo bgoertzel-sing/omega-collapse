@@ -1,7 +1,8 @@
 """Per-round memory table from sample.py files: the last sample of each round, one column group per run.
 Usage: python tools/harness_memory/table.py NAME=FILE.tsv [NAME=FILE.tsv ...] [--every 10]
 MB. main = main process RSS, children = sum of children RSS, total = main + children RSS (shared pages counted
-once per process), s = seconds since start. The last line gives the peak over all samples, not only those shown."""
+once per process), s = seconds since start. The last line gives the peak over the
+per-round rows; the peak over all 1 s samples is in FILE.tsv.peak.json, written when the run ends."""
 import argparse
 import csv
 
