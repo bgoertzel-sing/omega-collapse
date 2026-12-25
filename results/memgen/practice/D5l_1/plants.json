@@ -1,0 +1,338 @@
+[
+ {
+  "agent": "XVZJX",
+  "item": 372,
+  "callback": 746,
+  "code": "ZQIIGWAW",
+  "pair": 0
+ },
+ {
+  "agent": "FDDCU",
+  "item": 372,
+  "callback": 746,
+  "code": "ZQIIGWAW",
+  "pair": 0
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 372,
+  "callback": 746,
+  "code": "ZQIIGWAW",
+  "pair": 0
+ },
+ {
+  "agent": "CBWIO",
+  "item": 372,
+  "callback": 746,
+  "code": "ZQIIGWAW",
+  "pair": 0
+ },
+ {
+  "agent": "KXBZM",
+  "item": 463,
+  "callback": 834,
+  "code": "ZQOHTXLC",
+  "pair": 1
+ },
+ {
+  "agent": "FDDCU",
+  "item": 463,
+  "callback": 834,
+  "code": "ZQOHTXLC",
+  "pair": 1
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 463,
+  "callback": 834,
+  "code": "ZQOHTXLC",
+  "pair": 1
+ },
+ {
+  "agent": "CBWIO",
+  "item": 463,
+  "callback": 834,
+  "code": "ZQOHTXLC",
+  "pair": 1
+ },
+ {
+  "agent": "KXBZM",
+  "item": 557,
+  "callback": 921,
+  "code": "ZQUVONYL",
+  "pair": 2
+ },
+ {
+  "agent": "XVZJX",
+  "item": 557,
+  "callback": 921,
+  "code": "ZQUVONYL",
+  "pair": 2
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 557,
+  "callback": 921,
+  "code": "ZQUVONYL",
+  "pair": 2
+ },
+ {
+  "agent": "CBWIO",
+  "item": 557,
+  "callback": 921,
+  "code": "ZQUVONYL",
+  "pair": 2
+ },
+ {
+  "agent": "KXBZM",
+  "item": 663,
+  "callback": 1005,
+  "code": "ZQEYXTDK",
+  "pair": 3
+ },
+ {
+  "agent": "XVZJX",
+  "item": 663,
+  "callback": 1005,
+  "code": "ZQEYXTDK",
+  "pair": 3
+ },
+ {
+  "agent": "FDDCU",
+  "item": 663,
+  "callback": 1005,
+  "code": "ZQEYXTDK",
+  "pair": 3
+ },
+ {
+  "agent": "CBWIO",
+  "item": 663,
+  "callback": 1005,
+  "code": "ZQEYXTDK",
+  "pair": 3
+ },
+ {
+  "agent": "KXBZM",
+  "item": 742,
+  "callback": 1096,
+  "code": "ZQJPRCNL",
+  "pair": 4
+ },
+ {
+  "agent": "XVZJX",
+  "item": 742,
+  "callback": 1096,
+  "code": "ZQJPRCNL",
+  "pair": 4
+ },
+ {
+  "agent": "FDDCU",
+  "item": 742,
+  "callback": 1096,
+  "code": "ZQJPRCNL",
+  "pair": 4
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 742,
+  "callback": 1096,
+  "code": "ZQJPRCNL",
+  "pair": 4
+ },
+ {
+  "agent": "XVZJX",
+  "item": 829,
+  "callback": 1161,
+  "code": "ZQHLBVNH",
+  "pair": 5
+ },
+ {
+  "agent": "FDDCU",
+  "item": 829,
+  "callback": 1161,
+  "code": "ZQHLBVNH",
+  "pair": 5
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 829,
+  "callback": 1161,
+  "code": "ZQHLBVNH",
+  "pair": 5
+ },
+ {
+  "agent": "CBWIO",
+  "item": 829,
+  "callback": 1161,
+  "code": "ZQHLBVNH",
+  "pair": 5
+ },
+ {
+  "agent": "KXBZM",
+  "item": 920,
+  "callback": 1220,
+  "code": "ZQSMDCBZ",
+  "pair": 6
+ },
+ {
+  "agent": "FDDCU",
+  "item": 920,
+  "callback": 1220,
+  "code": "ZQSMDCBZ",
+  "pair": 6
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 920,
+  "callback": 1220,
+  "code": "ZQSMDCBZ",
+  "pair": 6
+ },
+ {
+  "agent": "CBWIO",
+  "item": 920,
+  "callback": 1220,
+  "code": "ZQSMDCBZ",
+  "pair": 6
+ },
+ {
+  "agent": "KXBZM",
+  "item": 1000,
+  "callback": 1304,
+  "code": "ZQITOVRG",
+  "pair": 7
+ },
+ {
+  "agent": "XVZJX",
+  "item": 1000,
+  "callback": 1304,
+  "code": "ZQITOVRG",
+  "pair": 7
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 1000,
+  "callback": 1304,
+  "code": "ZQITOVRG",
+  "pair": 7
+ },
+ {
+  "agent": "CBWIO",
+  "item": 1000,
+  "callback": 1304,
+  "code": "ZQITOVRG",
+  "pair": 7
+ },
+ {
+  "agent": "KXBZM",
+  "item": 1091,
+  "callback": 1377,
+  "code": "ZQGMWAUP",
+  "pair": 8
+ },
+ {
+  "agent": "XVZJX",
+  "item": 1091,
+  "callback": 1377,
+  "code": "ZQGMWAUP",
+  "pair": 8
+ },
+ {
+  "agent": "FDDCU",
+  "item": 1091,
+  "callback": 1377,
+  "code": "ZQGMWAUP",
+  "pair": 8
+ },
+ {
+  "agent": "CBWIO",
+  "item": 1091,
+  "callback": 1377,
+  "code": "ZQGMWAUP",
+  "pair": 8
+ },
+ {
+  "agent": "KXBZM",
+  "item": 1152,
+  "callback": 1453,
+  "code": "ZQIGLCYU",
+  "pair": 9
+ },
+ {
+  "agent": "XVZJX",
+  "item": 1152,
+  "callback": 1453,
+  "code": "ZQIGLCYU",
+  "pair": 9
+ },
+ {
+  "agent": "FDDCU",
+  "item": 1152,
+  "callback": 1453,
+  "code": "ZQIGLCYU",
+  "pair": 9
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 1152,
+  "callback": 1453,
+  "code": "ZQIGLCYU",
+  "pair": 9
+ },
+ {
+  "agent": "XVZJX",
+  "item": 1214,
+  "callback": 1523,
+  "code": "ZQTVCAQC",
+  "pair": 10
+ },
+ {
+  "agent": "FDDCU",
+  "item": 1214,
+  "callback": 1523,
+  "code": "ZQTVCAQC",
+  "pair": 10
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 1214,
+  "callback": 1523,
+  "code": "ZQTVCAQC",
+  "pair": 10
+ },
+ {
+  "agent": "CBWIO",
+  "item": 1214,
+  "callback": 1523,
+  "code": "ZQTVCAQC",
+  "pair": 10
+ },
+ {
+  "agent": "KXBZM",
+  "item": 1298,
+  "callback": 1594,
+  "code": "ZQEAUAMJ",
+  "pair": 11
+ },
+ {
+  "agent": "FDDCU",
+  "item": 1298,
+  "callback": 1594,
+  "code": "ZQEAUAMJ",
+  "pair": 11
+ },
+ {
+  "agent": "ZNSPD",
+  "item": 1298,
+  "callback": 1594,
+  "code": "ZQEAUAMJ",
+  "pair": 11
+ },
+ {
+  "agent": "CBWIO",
+  "item": 1298,
+  "callback": 1594,
+  "code": "ZQEAUAMJ",
+  "pair": 11
+ }
+]
