@@ -51,6 +51,13 @@ def record(path, args):
     runpy.run_module("omega_harness.s1_run" if plain else "tools.harness_memory.mock_run", run_name="__main__")
 
 
+def without_used(x, key=None):
+    """The answer without the engine's count of inferences used; the budget stays in."""
+    if isinstance(x, dict):
+        return {k: without_used(v, k) for k, v in x.items() if k != "inferences" or key == "budget"}
+    return [without_used(v) for v in x] if isinstance(x, list) else x
+
+
 def replay(path, store, settings):
     from omega_harness import gc_runner
     os.makedirs(store, exist_ok=True)
@@ -76,7 +83,7 @@ def replay(path, store, settings):
         rn = gc_runner.GCRunner(os.environ["GC_V2_PYTHON"])
     finally:
         gc_runner.subprocess.Popen = popen
-    h, last, failed = hashlib.sha256(), 0.0, 0
+    h, h2, last, failed = hashlib.sha256(), hashlib.sha256(), 0.0, 0
     print("request\toperation\trss_mb")
     with rn:
         for i, q in enumerate(rows, 1):
@@ -84,12 +91,14 @@ def replay(path, store, settings):
                 q["motivation"]["store"] = os.path.join(store, os.path.basename(q["motivation"]["store"]))
             res, _ = rn.call(q)
             failed += not res.get("ok")
-            h.update(json.dumps([res.get("ok"), res.get("result"), res.get("error")], sort_keys=True)
-                     .replace(store, "STORE").encode())
+            answer = [res.get("ok"), res.get("result"), res.get("error")]
+            h.update(json.dumps(answer, sort_keys=True).replace(store, "STORE").encode())
+            h2.update(json.dumps(without_used(answer), sort_keys=True).replace(store, "STORE").encode())
             if i % 25 == 0 or i == len(rows) or res["rss_mb"] - last >= 2:
                 print(f"{i}\t{q.get('operation')}\t{res['rss_mb']}", flush=True)
             last = res["rss_mb"]
-    print(f"# requests {len(rows)} failed {failed} settings {extra} cpu_count {cpus} answers {h.hexdigest()[:16]}")
+    print(f"# requests {len(rows)} failed {failed} settings {extra} cpu_count {cpus} answers {h.hexdigest()[:16]} "
+          f"without_used_inferences {h2.hexdigest()[:16]}")
 
 
 if __name__ == "__main__":
