@@ -63,6 +63,12 @@ def _embedder_ranker(embedder):
 def _bge_ranker(state_dir, wpath):
     _import_wmtm(wpath)
     from wmtm import embed_index
+    if embed_index._model is None and not embed_index._model_failed:
+        from .embed import shared_model
+        try:                                      # same model and revision as WMTM would load itself, one copy
+            embed_index._model = shared_model(embed_index.MODEL_NAME, embed_index.MODEL_REVISION)
+        except Exception:  # noqa: BLE001 - WMTM's own loader then tries, and records the failure
+            pass
     if not embed_index.available():
         return None
     return embed_index.EmbedIndex(cache_path=Path(state_dir) / "_embed_cache.npz")

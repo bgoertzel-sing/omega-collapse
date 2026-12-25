@@ -147,6 +147,8 @@ class GCRunner:
         args = [python, "-I", "-B", self.script, "serve", "--inferences", str(int(inferences)),
                 "--timeout-seconds", str(float(timeout_seconds)), "--mem-mb", str(int(mem_mb))]
         env = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": os.environ.get("HOME", "/tmp"), "TZ": "UTC"}
+        # glibc allocator settings only (memory use, never results); absent unless the run's environment sets them
+        env.update({k: v for k, v in os.environ.items() if k.startswith("MALLOC_")})
         self._err = open(stderr_path, "ab") if stderr_path else subprocess.DEVNULL
         self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._err,
                                      cwd=cwd, env=env, start_new_session=True)
