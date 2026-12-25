@@ -1,6 +1,7 @@
 """Memory fix of the harness: one embedding model per process, and MALLOC_* settings (only those) reach the v2 child.
 
 Stand-ins only: no real model and no GoalChainer runtime is loaded."""
+import datetime
 import os
 import re
 import sys
@@ -82,13 +83,29 @@ class TestChildEnvironment(unittest.TestCase):
             self.assertEqual(r.versions["x"].get("cpu_count"), "1")
 
 
+def ticking_clock():
+    """Stand-in for the datetime module: every now() is 1 s after the last one, from a fixed start today."""
+    start = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+    calls = []
+
+    class Clock(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            calls.append(1)
+            return start + datetime.timedelta(seconds=len(calls))
+    return types.SimpleNamespace(datetime=Clock, timezone=datetime.timezone, timedelta=datetime.timedelta)
+
+
 class TestParsedJournalIsDropped(unittest.TestCase):
-    """The parsed journal is dropped after each context_for; the contexts stay the same as when it is kept."""
+    """The parsed journal is dropped after each context_for; the contexts stay the same as when it is kept.
+
+    WMTM's note ids and times have 1 s resolution and decide ties in recall, so both runs get the same clock."""
 
     def contexts(self, keep):
         from omega_collapse.memgoal import wmtm_memory as W
         try:
             W._import_wmtm(W.wmtm_path())
+            import wmtm.journal
             from wmtm.api import WMTM
         except Exception as e:  # noqa: BLE001
             self.skipTest("WMTM not available: %s" % e)
@@ -101,7 +118,8 @@ class TestParsedJournalIsDropped(unittest.TestCase):
             orig(m)
             parsed.append(len(m._journal_clusters))
         words = "copper river lantern orchard violin glacier".split()
-        with mock.patch.object(WMTM, "_ensure_journal_ready", spy):
+        with mock.patch.object(WMTM, "_ensure_journal_ready", spy), \
+                mock.patch.object(wmtm.journal, "datetime", ticking_clock()):
             for r in range(1, 13):
                 for who in ("A", "B"):
                     utt = {"round": r, "turn": 0, "speaker": who,
