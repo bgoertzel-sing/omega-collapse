@@ -8,6 +8,7 @@ Both use this file's mock_run.py if the checkout has it, so commit it in both. E
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -18,6 +19,16 @@ for p in (REPO, REPO / "tests"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 TOPIC = "organising a research lab's shared data"
+
+
+def finished(run, code, rounds):
+    """True if the run did all its rounds and ended ok with exit code 0."""
+    try:
+        flags = json.loads((run / "flags.json").read_text(encoding="utf-8"))
+        done = json.loads((run / "gate.json").read_text(encoding="utf-8")).get("rounds_done")
+    except (OSError, ValueError):
+        return False
+    return done == rounds and (code, flags.get("status"), flags.get("error")) == (0, "ok", None)
 
 
 def main(argv=None):
@@ -63,7 +74,8 @@ def main(argv=None):
             procs.append(subprocess.Popen(cmd, cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT))
         rc = [p.wait() for p in procs]
         print(f"== {name}: exit codes before {rc[0]}, after {rc[1]}", flush=True)
-        if any(rc):
+        if not all(finished(out / side / name, c, a.rounds) for side, c in zip(("before", "after"), rc)):
+            print("   not finished properly, not compared")
             failed += 1
             continue
         failed += subprocess.run([sys.executable, str(REPO / "tools/memgen/same_output.py"),
