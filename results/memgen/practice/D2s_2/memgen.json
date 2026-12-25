@@ -1,0 +1,95 @@
+{
+ "plan_sha256": "e4c5e90df570fd8a9b4a8636f1f95560d70a4654817da330072e7df6dc9ec23b",
+ "agents": [
+  "OUBDT",
+  "MJFMX"
+ ],
+ "pairs": [
+  {
+   "pair": 0,
+   "fact_turn": 93,
+   "callback_turn": 183,
+   "records_between": 89,
+   "tries": 1
+  },
+  {
+   "pair": 1,
+   "fact_turn": 115,
+   "callback_turn": 206,
+   "records_between": 90,
+   "tries": 1
+  },
+  {
+   "pair": 2,
+   "fact_turn": 136,
+   "callback_turn": 227,
+   "records_between": 90,
+   "tries": 1
+  },
+  {
+   "pair": 3,
+   "fact_turn": 160,
+   "callback_turn": 248,
+   "records_between": 87,
+   "tries": 1
+  },
+  {
+   "pair": 4,
+   "fact_turn": 180,
+   "callback_turn": 271,
+   "records_between": 90,
+   "tries": 1
+  },
+  {
+   "pair": 5,
+   "fact_turn": 204,
+   "callback_turn": 292,
+   "records_between": 87,
+   "tries": 1
+  },
+  {
+   "pair": 6,
+   "fact_turn": 225,
+   "callback_turn": 314,
+   "records_between": 88,
+   "tries": 1
+  },
+  {
+   "pair": 7,
+   "fact_turn": 247,
+   "callback_turn": 335,
+   "records_between": 87,
+   "tries": 1
+  },
+  {
+   "pair": 8,
+   "fact_turn": 270,
+   "callback_turn": 356,
+   "records_between": 85,
+   "tries": 1
+  },
+  {
+   "pair": 9,
+   "fact_turn": 290,
+   "callback_turn": 377,
+   "records_between": 86,
+   "tries": 1
+  },
+  {
+   "pair": 10,
+   "fact_turn": 313,
+   "callback_turn": 399,
+   "records_between": 85,
+   "tries": 1
+  },
+  {
+   "pair": 11,
+   "fact_turn": 333,
+   "callback_turn": 420,
+   "records_between": 86,
+   "tries": 1
+  }
+ ],
+ "plant_retries": 0,
+ "moderator": "MODERATOR"
+}

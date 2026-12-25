@@ -1,0 +1,170 @@
+[
+ {
+  "agent": "MJFMX",
+  "item": 134,
+  "callback": 263,
+  "code": "ZQGCOZSU",
+  "pair": 0
+ },
+ {
+  "agent": "KPTSG",
+  "item": 134,
+  "callback": 263,
+  "code": "ZQGCOZSU",
+  "pair": 0
+ },
+ {
+  "agent": "OUBDT",
+  "item": 167,
+  "callback": 294,
+  "code": "ZQSRPZAN",
+  "pair": 1
+ },
+ {
+  "agent": "KPTSG",
+  "item": 167,
+  "callback": 294,
+  "code": "ZQSRPZAN",
+  "pair": 1
+ },
+ {
+  "agent": "OUBDT",
+  "item": 198,
+  "callback": 327,
+  "code": "ZQFRMNPF",
+  "pair": 2
+ },
+ {
+  "agent": "MJFMX",
+  "item": 198,
+  "callback": 327,
+  "code": "ZQFRMNPF",
+  "pair": 2
+ },
+ {
+  "agent": "MJFMX",
+  "item": 226,
+  "callback": 358,
+  "code": "ZQGGQUVP",
+  "pair": 3
+ },
+ {
+  "agent": "KPTSG",
+  "item": 226,
+  "callback": 358,
+  "code": "ZQGGQUVP",
+  "pair": 3
+ },
+ {
+  "agent": "OUBDT",
+  "item": 262,
+  "callback": 391,
+  "code": "ZQCYHTUT",
+  "pair": 4
+ },
+ {
+  "agent": "KPTSG",
+  "item": 262,
+  "callback": 391,
+  "code": "ZQCYHTUT",
+  "pair": 4
+ },
+ {
+  "agent": "OUBDT",
+  "item": 292,
+  "callback": 422,
+  "code": "ZQFWERJW",
+  "pair": 5
+ },
+ {
+  "agent": "MJFMX",
+  "item": 292,
+  "callback": 422,
+  "code": "ZQFWERJW",
+  "pair": 5
+ },
+ {
+  "agent": "MJFMX",
+  "item": 326,
+  "callback": 453,
+  "code": "ZQSBTCJB",
+  "pair": 6
+ },
+ {
+  "agent": "KPTSG",
+  "item": 326,
+  "callback": 453,
+  "code": "ZQSBTCJB",
+  "pair": 6
+ },
+ {
+  "agent": "OUBDT",
+  "item": 357,
+  "callback": 484,
+  "code": "ZQHVYVPP",
+  "pair": 7
+ },
+ {
+  "agent": "KPTSG",
+  "item": 357,
+  "callback": 484,
+  "code": "ZQHVYVPP",
+  "pair": 7
+ },
+ {
+  "agent": "OUBDT",
+  "item": 389,
+  "callback": 515,
+  "code": "ZQECFWLA",
+  "pair": 8
+ },
+ {
+  "agent": "MJFMX",
+  "item": 389,
+  "callback": 515,
+  "code": "ZQECFWLA",
+  "pair": 8
+ },
+ {
+  "agent": "MJFMX",
+  "item": 421,
+  "callback": 546,
+  "code": "ZQEDUCPK",
+  "pair": 9
+ },
+ {
+  "agent": "KPTSG",
+  "item": 421,
+  "callback": 546,
+  "code": "ZQEDUCPK",
+  "pair": 9
+ },
+ {
+  "agent": "OUBDT",
+  "item": 451,
+  "callback": 577,
+  "code": "ZQBHQZQE",
+  "pair": 10
+ },
+ {
+  "agent": "KPTSG",
+  "item": 451,
+  "callback": 577,
+  "code": "ZQBHQZQE",
+  "pair": 10
+ },
+ {
+  "agent": "OUBDT",
+  "item": 483,
+  "callback": 608,
+  "code": "ZQQVVVKJ",
+  "pair": 11
+ },
+ {
+  "agent": "MJFMX",
+  "item": 483,
+  "callback": 608,
+  "code": "ZQQVVVKJ",
+  "pair": 11
+ }
+]
