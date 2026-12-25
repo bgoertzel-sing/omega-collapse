@@ -2,6 +2,7 @@
 
 Stand-ins only: no real model and no GoalChainer runtime is loaded."""
 import os
+import re
 import sys
 import tempfile
 import types
@@ -79,6 +80,48 @@ class TestChildEnvironment(unittest.TestCase):
         script.write_text(CHILD)
         with GCRunner(sys.executable, script=str(script), start_timeout=30) as r:
             self.assertEqual(r.versions["x"].get("cpu_count"), "1")
+
+
+class TestParsedJournalIsDropped(unittest.TestCase):
+    """The parsed journal is dropped after each context_for; the contexts stay the same as when it is kept."""
+
+    def contexts(self, keep):
+        from omega_collapse.memgoal import wmtm_memory as W
+        try:
+            W._import_wmtm(W.wmtm_path())
+            from wmtm.api import WMTM
+        except Exception as e:  # noqa: BLE001
+            self.skipTest("WMTM not available: %s" % e)
+        mem = W.WMTMMemory(tempfile.mkdtemp(), ["A", "B"], embedder=embed.HashEmbedder(), capacity=5)
+        if keep:                                   # WMTM's own context_for, which keeps the parsed journal
+            del type(mem.mem["A"]).context_for
+        parsed, out, orig = [], [], WMTM._ensure_journal_ready
+
+        def spy(m):
+            orig(m)
+            parsed.append(len(m._journal_clusters))
+        words = "copper river lantern orchard violin glacier".split()
+        with mock.patch.object(WMTM, "_ensure_journal_ready", spy):
+            for r in range(1, 13):
+                for who in ("A", "B"):
+                    utt = {"round": r, "turn": 0, "speaker": who,
+                           "text": "The %s idea number %d needs a %s test." % (words[r % 6], r, words[(r + 2) % 6])}
+                    mem.observe_all(utt)
+                for who in ("A", "B"):
+                    m = mem.mem[who]
+                    q = "What about the %s idea?" % words[(r + 3) % 6]
+                    out.append(mem.context_for(who, q))
+                    self.assertEqual(m._recall_bridge is None, not keep)
+                    self.assertEqual(m._journal_clusters is None, not keep)
+        mem.close()
+        self.assertEqual(len(parsed), 24)          # parsed again on every call, kept or not
+        self.assertGreater(parsed[-1], 5)          # more notes than the store holds, so recall has work to do
+        return [re.sub(r"ep-note-[0-9A-Za-z_:.-]+", "ID", x or "") for x in out]
+
+    def test_same_contexts(self):
+        kept, dropped = self.contexts(True), self.contexts(False)
+        self.assertTrue(any(kept))
+        self.assertEqual(kept, dropped)
 
 
 if __name__ == "__main__":

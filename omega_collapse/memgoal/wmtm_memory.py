@@ -119,6 +119,13 @@ class WMTMMemory:
                 if self._recall_bridge is not None and self.ranker is not None:
                     self._recall_bridge._semantic_ranker = self.ranker
 
+            def context_for(self, *a, **k):
+                # refresh interval 0: every use parses the journal again first, so the parsed copy only costs memory
+                try:
+                    return super().context_for(*a, **k)
+                finally:
+                    self._recall_bridge = self._journal_clusters = None
+
         self.mem, self.state_dirs, self._indices = {}, {}, {}
         for a in self.agents:
             sd = self.run_dir / "agents" / a / "wmtm"
