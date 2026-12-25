@@ -13,7 +13,7 @@ from omega_collapse.memgoal import embed
 from omega_harness.gc_runner import GCRunner
 
 CHILD = """import json, os, sys
-print(json.dumps({"ready": True, "versions": {"env": dict(os.environ)}}), flush=True)
+print(json.dumps({"ready": True, "versions": {"env": dict(os.environ), "x": sys._xoptions}}), flush=True)
 sys.stdin.readline()
 """
 
@@ -73,6 +73,12 @@ class TestChildEnvironment(unittest.TestCase):
         self.assertNotIn("SOME_TOKEN", base)
         got = self.child_env({"SOME_TOKEN": "x", "MALLOC_ARENA_MAX": "1"})
         self.assertEqual(got, {**base, "MALLOC_ARENA_MAX": "1"})
+
+    def test_child_sees_one_cpu(self):
+        script = Path(tempfile.mkdtemp()) / "child.py"
+        script.write_text(CHILD)
+        with GCRunner(sys.executable, script=str(script), start_timeout=30) as r:
+            self.assertEqual(r.versions["x"].get("cpu_count"), "1")
 
 
 if __name__ == "__main__":

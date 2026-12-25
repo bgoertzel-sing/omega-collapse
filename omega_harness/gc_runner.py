@@ -144,7 +144,8 @@ class GCRunner:
         self.python = python
         self.script = script or os.path.abspath(__file__)
         self.timeout_seconds = float(timeout_seconds)
-        args = [python, "-I", "-B", self.script, "serve", "--inferences", str(int(inferences)),
+        # v2 starts one evaluation worker per CPU it sees, each with its own memory; requests come one at a time
+        args = [python, "-I", "-B", "-X", "cpu_count=1", self.script, "serve", "--inferences", str(int(inferences)),
                 "--timeout-seconds", str(float(timeout_seconds)), "--mem-mb", str(int(mem_mb))]
         env = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": os.environ.get("HOME", "/tmp"), "TZ": "UTC"}
         # glibc allocator settings only (memory use, never results); absent unless the run's environment sets them
