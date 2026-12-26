@@ -20,7 +20,7 @@ vm2: setsid nohup $PY -m tools.direct_test.launch --machine vm2 --batch 1 --out-
 
 The launcher holds the run list, the settings, the 3 GB rule and the first-R-run rule. If seed 13 does not fit on vm2, do not start it there: give vm3 `--seeds 11,12,13` (batch 2: `--seeds 14,15,16`). Never split a seed.
 
-**3. While runs are going, read only:** launch.log, `NAME.check` (faults and the memory mark), `NAME.peak`, the round number in `NAME.log`, 429 counts, free memory. No transcript, no score.
+**3. While runs are going, read only:** launch.log, `NAME.check` (faults and the memory mark), `NAME.peak`, the round number in `NAME.log`, 429 counts, free memory (memory.max - memory.current + inactive_file of the container). No transcript, no score.
 
 - Lasting 429s on vm3: `echo 1 > runs/direct/slots`.
 - Launcher gone, runs still going: start it again with the same command; it picks them up.
