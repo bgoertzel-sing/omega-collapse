@@ -44,6 +44,25 @@ def test_free_bytes_counts_reclaimable_cache(tmp_path):
         L.free_bytes(tmp_path)
 
 
+def test_memory_of_a_run_includes_workers_in_their_own_session():
+    import subprocess
+    import time
+    worker = "x = bytearray(60_000_000); print('up', flush=True); import time; time.sleep(30)"
+    code = (f"import subprocess, sys; w = subprocess.Popen([sys.executable, '-c', {worker!r}], "
+            "start_new_session=True, stdout=subprocess.PIPE); w.stdout.readline(); print(w.pid, flush=True); w.wait()")
+    p = subprocess.Popen([sys.executable, "-c", code], start_new_session=True, stdout=subprocess.PIPE)
+    w = int(p.stdout.readline())
+    try:
+        assert L.run_rss(p.pid) > 60_000_000 + 5_000_000
+    finally:
+        import os
+        os.kill(w, 9)
+        p.wait()
+        p.stdout.close()
+    time.sleep(0.1)
+    assert L.run_rss(p.pid) == 0
+
+
 def test_command_has_the_fixed_settings(tmp_path):
     c = L.command("D2", 11, tmp_path, False, L.ROUNDS)
     assert c[c.index("--max-tokens") + 1] == "512" and c[c.index("--rounds") + 1] == "200" and "--mock" not in c

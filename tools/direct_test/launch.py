@@ -73,18 +73,25 @@ def next_run(pending, running, slots, free, total, r_peak):
     return None
 
 
-def session_rss(sid):
-    """Resident bytes of all processes of a run (each run is its own session)."""
-    total = 0
+def run_rss(pid):
+    """Resident bytes of a run: its process and all descendants. The GoalChainer workers start their own sessions, so
+    neither the session nor the process group finds them. 0 once the run's own process is gone."""
+    procs = {}
     for p in Path("/proc").iterdir():
         if p.name.isdigit():
             try:
                 f = (p / "stat").read_text().rsplit(")", 1)[1].split()
             except OSError:
                 continue
-            if int(f[3]) == sid and f[0] != "Z":
-                total += int(f[21]) * os.sysconf("SC_PAGE_SIZE")
-    return total
+            if f[0] != "Z":
+                procs[int(p.name)] = (int(f[1]), int(f[3]), int(f[21]) * os.sysconf("SC_PAGE_SIZE"))
+    if pid not in procs or procs[pid][1] != pid:        # gone, or the number now belongs to another process
+        return 0
+    tree, new = {pid}, {pid}
+    while new:
+        new = {q for q, (parent, _, _) in procs.items() if parent in new} - tree
+        tree |= new
+    return sum(procs[q][2] for q in tree)
 
 
 def finished(run_dir):
@@ -100,7 +107,7 @@ def restart(root, name):
     d = root / name
     if not d.exists() or finished(d):
         raise Refuse(f"REFUSE: {name} is finished or was never started; no run is repeated for its content")
-    if session_rss(int((root / f"{name}.pid").read_text())):
+    if run_rss(int((root / f"{name}.pid").read_text())):
         raise Refuse(f"REFUSE: {name} is still running")
     n = len(list(root.glob(f"stopped*_{name}"))) + 1
     if n > MAX_RESTARTS:
@@ -146,7 +153,7 @@ def loop(root, runs, slots, mock, rounds, poll):
                 continue
             if name in children:
                 children[name].poll()
-            rss = session_rss(int(pid_file.read_text()))
+            rss = run_rss(int(pid_file.read_text()))
             if rss:
                 running.append(arm)
                 if rss > peaks.get(name, 0):
