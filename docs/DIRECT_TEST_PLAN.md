@@ -1,10 +1,10 @@
-# Direct test plan: does our mechanism collapse less than plain agents?
+# Direct test plan: does our mechanism collapse less than the same agents without it?
 
 PLAN ONLY. Nothing here has been run. andy approves or refuses the runs. Every rule below is fixed before any run.
 
 ## For andy: the half page
 
-**Questions.** Q1 (main): do agents with our mechanism (memory plus varied moves, arm R) stay more diverse late in a run than plain agents (arm B)? Q2: does letting GoalChainer pick the move (arm D2g) beat picking it at random (arm R)?
+**Questions.** Q1 (main): do agents with our mechanism (memory plus varied moves, arm R) stay more diverse late in a run than the same agents without it (arm B)? Q2: does letting GoalChainer pick the move (arm D2g) beat picking it at random (arm R)?
 
 **Test.** Four arms, 3 new runs each, 200 rounds, one topic, DeepSeek on the hive endpoint, no paid call.
 
@@ -49,7 +49,7 @@ Statistic: difference of arm means over runs; one-sided pooled t test, run as th
 
 | mean difference | shown above 0 | R within guards | conclusion |
 |---|---|---|---|
-| >= 0.03 | yes | yes | PASS: R more diverse than plain agents (wording: section 4) |
+| >= 0.03 | yes | yes | PASS: R more diverse than B (wording: section 4) |
 | >= 0.03 | yes | no | "diverse, but by jumping"; not a pass |
 | >= 0.03 | no | any | not shown: too much spread for this many runs |
 | between 0 and 0.03 | yes | any | a difference, smaller than the margin; not a pass |
@@ -66,7 +66,7 @@ Everything else is secondary and cannot change an answer: every comparison with 
 
 Fixed measure: rarefied normalized Vendi (omega_collapse/metrics/vendi.py) in B, per run, mean of windows 2-5 (rounds 11-50) minus mean of windows 17-20 (rounds 161-200), equal-utterance view. B "declines" if the mean over B runs is above 0 by a one-sided one-sample t test over runs (5%).
 
-- B declines and Q1 passes: "R stayed more diverse than plain agents, which did lose diversity."
+- B declines and Q1 passes: "R stayed more diverse than B, the same agents without our mechanism, which did lose diversity."
 - B does not decline and Q1 passes: only "R was more diverse". The words "avoids collapse" and "less collapse" are then not used.
 
 DeepSeek failed the earlier S1 plateau gate (results/s1/RESULT_s1_pilots_v2.md). That gate was measured on arm A0, agents with no topic and no added prompt, not on B: the late slope was 0.036 and 0.037 per 100 rounds against a limit of 0.02, so the scores were still moving. B may behave the same way. So rounds 101-200 may not be a finished state, and any answer here is about 200 rounds, not about where the runs would end up.
@@ -147,4 +147,4 @@ Scores are computed **once, after all runs have finished** and the memory check 
 
 Q2 will probably fail: the need sensors do not respond reliably to moves, so GoalChainer has little to choose by. Q1 is uncertain: the look's equal-view difference was below the margin and R was far over the jump guard. "Diverse, but by jumping" or "not shown" would not surprise me.
 
-A pass on Q1 supports "memory plus varied moves" against plain agents. It says nothing about goals, does not separate memory from moves, and is not confirmed until repeated on new topics. If R does not also beat P (secondary), the report says that the paper's diversity-oriented memory selection may do as well. Nothing here compares with bare agents.
+A pass on Q1 supports "memory plus varied moves" against arm B. It says nothing about goals, does not separate memory from moves, and is not confirmed until repeated on new topics. If R does not also beat P (secondary), the report says that the paper's diversity-oriented memory selection may do as well. Nothing here compares with bare agents.
