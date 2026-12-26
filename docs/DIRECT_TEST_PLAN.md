@@ -6,7 +6,9 @@ PLAN ONLY. Nothing here has been run. andy approves or refuses the runs. Every r
 
 **Questions.** Q1 (main): do agents with our mechanism (memory plus varied moves, arm R) stay more diverse late in a run than plain agents (arm B)? Q2: does letting GoalChainer pick the move (arm D2g) beat picking it at random (arm R)?
 
-**Test.** Four arms (B plain, P diversity prompt, R, D2g), 3 new runs each, 200 rounds, one topic, DeepSeek on the hive endpoint, no paid call.
+**Test.** Four arms, 3 new runs each, 200 rounds, one topic, DeepSeek on the hive endpoint, no paid call.
+
+**What the arms really are.** In the code all four arms get the same prompt: the topic, Ben's "say something new" sentence and the paper's strict anti-repetition text. So B is "plain" only in having no mechanism of ours; it is not a bare agent. P has no extra prompt: it is B with the paper's diversity-oriented choice of which memories to show. R and D2g replace the paper's memory with ours and add moves. "Plain agents" below always means B in this sense.
 
 **Rule, the same for both questions.** Using the same number of utterances from every run, the arm-mean difference must be at least 0.03 AND shown above 0 (one-sided t test, 5%). The better arm must also stay on the thread: at most 8% jumps, and continuity no more than 0.05 below B. Diverse but over a guard is called "diverse, but by jumping" and is not a pass.
 
@@ -18,7 +20,7 @@ PLAN ONLY. Nothing here has been run. andy approves or refuses the runs. Every r
 
 **What a pass would mean.** Support for "memory plus varied moves" on one topic, in development. It would not be a result about goals, and not a confirmed one.
 
-**Your choices.** (1) Runs per arm: 3 as you fixed, or 6, which I recommend (about 133 run-hours, about two days). It must be settled before the first run. (2) Approve the small code list in section 10. (3) Approve the runs.
+**Your choices.** (0) Is B, as described, the baseline you want? I recommend yes: it is the look's B and the harder comparison. A bare arm (topic only, arm A in the code) would be a fifth arm and is not planned here. (1) Runs per arm: 3 as you fixed, or 6, which I recommend (about 133 run-hours, about two days). It must be settled before the first run. (2) Approve the small code list in section 10. (3) Approve the runs.
 
 ## 1. What is already known, and what I have seen
 
@@ -67,7 +69,7 @@ Fixed measure: rarefied normalized Vendi (omega_collapse/metrics/vendi.py) in B,
 - B declines and Q1 passes: "R stayed more diverse than plain agents, which did lose diversity."
 - B does not decline and Q1 passes: only "R was more diverse". The words "avoids collapse" and "less collapse" are then not used.
 
-DeepSeek plain agents failed the earlier S1 plateau gate (results/s1/RESULT_s1_pilots_v2.md): their late scores were still moving, not settled. So rounds 101-200 may not be a finished state, and any answer here is about 200 rounds, not about where the runs would end up.
+DeepSeek failed the earlier S1 plateau gate (results/s1/RESULT_s1_pilots_v2.md). That gate was measured on arm A0, agents with no topic and no added prompt, not on B: the late slope was 0.036 and 0.037 per 100 rounds against a limit of 0.02, so the scores were still moving. B may behave the same way. So rounds 101-200 may not be a finished state, and any answer here is about 200 rounds, not about where the runs would end up.
 
 ## 5. Guards
 
@@ -145,4 +147,4 @@ Scores are computed **once, after all runs have finished** and the memory check 
 
 Q2 will probably fail: the need sensors do not respond reliably to moves, so GoalChainer has little to choose by. Q1 is uncertain: the look's equal-view difference was below the margin and R was far over the jump guard. "Diverse, but by jumping" or "not shown" would not surprise me.
 
-A pass on Q1 supports "memory plus varied moves" against plain agents. It says nothing about goals, does not separate memory from moves, and is not confirmed until repeated on new topics. If R does not also beat P (secondary), the report says that a simple diversity prompt may do as well.
+A pass on Q1 supports "memory plus varied moves" against plain agents. It says nothing about goals, does not separate memory from moves, and is not confirmed until repeated on new topics. If R does not also beat P (secondary), the report says that the paper's diversity-oriented memory selection may do as well. Nothing here compares with bare agents.
