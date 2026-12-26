@@ -87,3 +87,14 @@ def test_launcher_adopt_check(tmp_path):
     assert L.live_run_pid(str(out), procs) == 7
     assert L.live_run_pid(str(tmp_path / "D3s_2"), procs) == 8                 # relative --out, resolved by cwd
     assert L.live_run_pid(str(tmp_path / "D5s_2"), procs) is None
+
+
+def test_default_lock_path_exists_on_any_checkout(monkeypatch):
+    """Review 1 (t-2026-12-23-omega-collapse-memgen-practice): the default lock lay in one worker's private folder."""
+    monkeypatch.delenv("MEMGATE_LOCK", raising=False)
+    spec = importlib.util.spec_from_file_location("memgate_fresh", os.path.join(HERE, "tools", "memgen", "memgate.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert os.path.isdir(os.path.dirname(m.LOCK_PATH)) and not m.LOCK_PATH.startswith("/hive/")
+    with m.Gate(0.1, poll_s=0, probe=lambda: ([], int(8 * GB)), settle_s=0):
+        pass

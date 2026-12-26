@@ -29,6 +29,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 
 GB = 1024 ** 3
@@ -36,7 +37,10 @@ FLOOR_GB = 1.0
 THIRD_GB = 3.0
 MAX_UNITS = 3
 POLL_S = 60
-LOCK_PATH = os.environ.get("MEMGATE_LOCK", "/hive/protocosmo/work/.memgate.lock")
+# One lock per user and machine. MEMGATE_LOCK overrides; the default lies in the system temporary directory, which
+# exists on every checkout (review 1 of t-2026-12-23-omega-collapse-memgen-practice: the earlier default was a
+# folder private to one worker, so the launcher failed elsewhere).
+LOCK_PATH = os.environ.get("MEMGATE_LOCK") or os.path.join(tempfile.gettempdir(), f"memgate-{os.getuid()}.lock")
 SIZES_GB = {"replay": 0.9, "score": 0.6, "suite": 1.0}
 
 

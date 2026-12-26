@@ -115,7 +115,7 @@ json.dump({"status": "ok"}, open(os.path.join(out, "flags.json"), "w"))
 """
 
 
-def _launch(tmp_path, runs, env_extra, jobs=None):
+def _launch(tmp_path, runs, env_extra, jobs=None, memgate=False):
     stub = tmp_path / "stub_python"
     stub.write_text(STUB)
     stub.chmod(0o700)
@@ -125,7 +125,12 @@ def _launch(tmp_path, runs, env_extra, jobs=None):
     cmd = [sys.executable, "tools/memgen/launch.py", str(rl), "--root", str(root), "--python", str(stub)]
     if jobs is not None:
         cmd += ["--jobs", str(jobs)]
-    env = {k: v for k, v in os.environ.items() if k not in ("EMBEDDING_BASE_URL", "EMBEDDING_API_KEY")}
+    if not memgate:
+        # the launcher's own cap (--jobs) is tested here; the memory gate is tested in tests/test_memgate.py. With the
+        # gate on, its 2 s settle under the lock serialises 1 s stub runs and its answer depends on this machine's memory.
+        cmd += ["--no-memgate"]
+    env = {k: v for k, v in os.environ.items() if k not in ("EMBEDDING_BASE_URL", "EMBEDDING_API_KEY", "MEMGATE_LOCK")}
+    env["MEMGATE_LOCK"] = str(tmp_path / "memgate.lock")
     env.update(env_extra)
     p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
     return p, root
