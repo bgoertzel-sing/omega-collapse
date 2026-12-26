@@ -18,6 +18,8 @@ vm3: setsid nohup $PY -m tools.direct_test.launch --machine vm3 --batch 1 --out-
 vm2: setsid nohup $PY -m tools.direct_test.launch --machine vm2 --batch 1 --out-root runs/direct >> launch.log 2>&1 &
 ```
 
+Before starting, remove finished test files from /dev/shm: they count as used memory. vm3 needs room for two runs at once; with one at a time the whole test takes about 3.7 days instead of about 2, so tell cos if the second run does not start.
+
 The launcher holds the run list, the settings, the 3 GB rule and the first-R-run rule. If seed 13 does not fit on vm2, do not start it there: give vm3 `--seeds 11,12,13` (batch 2: `--seeds 14,15,16`). Never split a seed.
 
 **3. While runs are going, read only:** launch.log, `NAME.check` (faults and the memory mark), `NAME.peak`, the round number in `NAME.log`, 429 counts, free memory (memory.max - memory.current + inactive_file of the container). No transcript, no score.

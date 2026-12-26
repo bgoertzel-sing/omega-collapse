@@ -1,0 +1,67 @@
+{
+ "frozen": {
+  "embedder": {
+   "model": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "files": {
+   "omega_collapse/memgoal/__init__.py": "60ad36a130457c4b2ff33a30f2885bdac0c7f733720d73924d937b6da9d5e91a",
+   "omega_collapse/memgoal/agenda.py": "de6b820967bb9816f8400e7306fe7b813946a70c7826d176da2962c976972ff0",
+   "omega_collapse/memgoal/controller.py": "2c218f95ced5035ab82cfea8ea385bdcf46798070ccc648fbe1583bf9979e69b",
+   "omega_collapse/memgoal/drive_controller.py": "96da4f31fc6c0f6230636620b3238cfd460ef1c360e86790a1e3358da2533235",
+   "omega_collapse/memgoal/embed.py": "71144ad97dc7cb989674fd794a2cc5f7bb730da68b3547b406aef3a4337fb81e",
+   "omega_collapse/memgoal/extractor.py": "30e14964571f5cc473016f3eb0044e67022d3f3b493e3dc82778b8ee774bdb07",
+   "omega_collapse/memgoal/gc_domain/omega_d2.metta": "d241f6bbc958ec250247d311f5a5d01145ac5d712f4104d93aa81ca6bcf3ba57",
+   "omega_collapse/memgoal/gc_domain/probe.py": "65ee4334cddc1ed56d8bdbe03ef22e4beee27232af57e5b16103265f3a514836",
+   "omega_collapse/memgoal/moves.py": "e06f53f1be765138f416553d3a496f828a2b0e4fd605cff228d295ee640058e3",
+   "omega_collapse/memgoal/scores.py": "8b6783be06e73824b8e5c4d8cbe03a287f0160fae6795aae6f2779d8c4cd500f",
+   "omega_collapse/memgoal/sensors.py": "24a4091f2f3bb821ac6f5baeaccd33e508a63f75dd54ec037ba7a6a6ad82145d",
+   "omega_collapse/memgoal/smoke.py": "d3302a37f57ef7fe0e104062c4ec56658c17187f16b6d9d0f4a5ee3d454517af",
+   "omega_collapse/memgoal/wmtm_memory.py": "06d5e91e20c915f8c2ee29ebf7c9cfbbe809da092ef499a18ddd363d00a4a9df",
+   "omega_harness/__init__.py": "a00598a038a4c7d734ee61473a371c5c9eaa58c8c57b0e209d41208dabd371c9",
+   "omega_harness/arms.py": "c6a69bd8a39899f15680893ee62912660738c73a4f68501ec0a4d8d836b204a5",
+   "omega_harness/config.py": "c88730840f1537a3e503d9559aee921ac5bc621438e8dcea625bd958791641a7",
+   "omega_harness/diversity_pack.py": "2532d3172c22379f8b21aee256ba57ba43a3ed8896a8a12e9cd02a7fc9ca8c45",
+   "omega_harness/drive.py": "e758b9f177cfe371d5043b458a9a160631e5598513edb8b357c1375f8765492a",
+   "omega_harness/drive_hook.py": "64799eae3780e58cc8e86f73049dc7885df8d5dd1af4e1fa897bd108b49b8a9c",
+   "omega_harness/dthin.py": "ec1ca233e9699318ad7be964532b8e896a7d57ff9d84ab8d66f8832c64496373",
+   "omega_harness/gate.py": "0a89eee72c09ccad759ea53aadb08fd438b710a223c078d0932c885e8ccc2d65",
+   "omega_harness/gc_runner.py": "f4362d18521abecd2507c2a0bcbedad154fa9074068771115438d05d08fea820",
+   "omega_harness/guard.py": "b68eb156b5e5248bf75830abbc62f392e9c39ece2e947806f6e34388aa71afb6",
+   "omega_harness/hive_endpoint.py": "eec5b7dd1ae611d85a5e1700c35f6b6572457405fff06cca912191a9f8595418",
+   "omega_harness/memgen.py": "06771f4cfa4084701a1ffb4ecb88f57417c90c2bd42e3706bcf76cdd3345791a",
+   "omega_harness/patch.py": "358d3d7ecebd54ab829a7616ed135a2d74b423398a225d993a8f4634d98b2560",
+   "omega_harness/prompts/ben_goal.txt": "73ffb88c3678f8f16bcb89178f6106ab434497ba0dd2b7325709b4f571dcfc6e",
+   "omega_harness/prompts/diversified.txt": "1b39a9aeef5f2ab94bbceca0174aeebfd1e2f0250546ec438b8145ac86fcb5b6",
+   "omega_harness/run.py": "7e3101dbf3365a552c1667cffc97bff20c959cdac33d17f92c5bf43c3d08b1c9",
+   "omega_harness/runmeta.py": "f8beadc8f9f991d295e6e058045f7cd52e8b38d44da4ffce1efa498ba4b7e5d7",
+   "omega_harness/s1_oa.py": "59f6e52e1fa2758b6eabc381dc13c794405fc06441f41572a852e1bebb509794",
+   "omega_harness/s1_oa_score.py": "8cd29495ecc2aae9c67ca3a2a6942d77248ec4d60f7ebb6c0d77771c74c90238",
+   "omega_harness/s1_run.py": "486abfd521d940d72e4b71192eb9fbe14001e276d846a4437038f45cd5c59714",
+   "omega_harness/s2_eval.py": "e88103166b50d8adee7ee0bab168596d8ce907e22ba2cb56e1aca34c96118497",
+   "omega_harness/shared.py": "4fbcacbfd34e4900b67ca30044a1e7c152dee3ac375facb5476de116cb05e3de",
+   "results/sensor_calib/thresholds.json": "68bbfee20869784403de6a2f64b18402a45baf5311e299a8a409134103ac3ec8",
+   "vendor/semantic-collapse-replication/simulation/__init__.py": "140731c2753fef23bf04a6864ab288a7ad771e9b0cbc68a783b7d0f0fc7579d1",
+   "vendor/semantic-collapse-replication/simulation/agents.py": "128480a98c1edc69412ca3629b4d23baa927f266fbaf3b15b25bdb61a02fbf36",
+   "vendor/semantic-collapse-replication/simulation/config.py": "2f837f1cd6ef8211bec68fb027f541f65d7f521992b1b9f005fe02275250dd61",
+   "vendor/semantic-collapse-replication/simulation/environment.py": "3365edd43911dc63618cfddd5c7712450e2190466138081a2be5b23130446a3e",
+   "vendor/semantic-collapse-replication/simulation/llm_clients.py": "620c93c2f962458293b229392b4c6d483e42239c13976bd9c8709a3317dc5e0f",
+   "vendor/semantic-collapse-replication/simulation/memory.py": "abc6bf48e27bf1bc93b28f67eb16fe2a2bd222c7f44f49fff3bcd4da58eb9452",
+   "vendor/semantic-collapse-replication/simulation/referee.py": "0ab9fcf5dea4ca3b14f1f9e49f14251539e10113c1edef962608bfeaacea3311",
+   "vendor/semantic-collapse-replication/simulation/retrieval.py": "3ca3192b8e7531a93e21225ded94f43c09c83ade0e14e030a7d8540e82b09a89",
+   "vendor/semantic-collapse-replication/simulation/runner.py": "0313bc24b347f71ceaa2acb7ca46c3ab4b7f3819147aa285673a87abe59ecfbe",
+   "vendor/semantic-collapse-replication/simulation/standard_simulation_runner.py": "921abda32a15269490b00bfafa1e1e0641b6d8984a0e7a56ca034334962f6df7",
+   "vendor/semantic-collapse-replication/simulation/token_utils.py": "e22ab721720e57f2bfbb0d3ccb06268b970b34cbac18d3c46d007ccbd71a2940"
+  },
+  "goalchainer": {
+   "omegaclaw-goalchainer": "0.1.0",
+   "pymetta": "0.9.4+goalchainer.native.2",
+   "src_commit": "5c6ecda6a646b8045bebb9080c842f03d3a29def"
+  },
+  "wmtm": {
+   "commit": "8bfbef9a9771656d21e4eb87347ab376ff534a68"
+  }
+ },
+ "manifest_sha": "f21b356fb9e29b23b91993676efb75880c1087f2044bc8739a50e2e39614b081",
+ "start_commit": "6bc8e17a6643a369477c00afd49159137a8ec411"
+}
