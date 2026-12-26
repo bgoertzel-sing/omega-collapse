@@ -110,7 +110,7 @@ R and D2g use the same code and differ only in how the move kind is chosen. **No
 
 Mark, for every agent: (a) WMTM itself reports `wm_turnover` on; (b) at the end, at least 10 of the up to 60 held items come from messages after round 100, and at least one from the last 10 rounds. A memory that fills early and freezes gives 0. The 10 is a chosen low bar. Before launch the checker must fail a mock run with the flag off and pass one with it on; if not, stop and ask.
 
-Checked as each run ends. A failure stops new launches and goes to cos. The failed run is kept and not repeated, and the question it belongs to (Q1 for R, both for R; Q2 for D2g) gets "no answer: memory did not work as intended".
+Checked as each run ends. A failure stops new launches and goes to cos. The failed run is kept and not repeated, and every question that uses its arm (R: Q1 and Q2; D2g: Q2) gets "no answer: memory did not work as intended".
 
 ## 9. Runs
 
