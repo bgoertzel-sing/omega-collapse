@@ -31,6 +31,7 @@ R: dthin.LazyR with embedder_factory / memory_factory / llm_factory, as tools/s2
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -75,16 +76,21 @@ class PlanChat:
     def create(self, *a, **kw):
         r = self.cue.create(*a, **kw)
         text = self.cue.inner.calls[-1]
-        if text.startswith("You are Referee") or ("Begin your message with" not in text and "Length: write" not in text):
+        from omega_harness.memgen import FACT_INSTRUCTION, FACT_INSTRUCTION_LONG, LENGTHS
+        if text.startswith("You are Referee") or (FACT_INSTRUCTION not in text and FACT_INSTRUCTION_LONG not in text
+                                                   and "Length: write" not in text):
             return r
-        from omega_harness.memgen import FACT_INSTRUCTION, LENGTHS
         out = r.choices[0].message.content
         if LENGTHS["long"]["instruction"] in text:
             words = out.split()
             out = " ".join((words * (LONG_WORDS // len(words) + 1))[:LONG_WORDS])
         last = text.rsplit("\n", 1)[-1]
-        if last.startswith(FACT_INSTRUCTION):
-            fact = last[len(FACT_INSTRUCTION):]
+        instr = next((i for i in (FACT_INSTRUCTION_LONG, FACT_INSTRUCTION) if last.startswith(i)), None)
+        if instr is not None:
+            fact = last[len(instr):]
+            if os.environ.get("OMEGA_MOCK_REQLOG"):        # tests: which fact line the harness sent (no reply text)
+                with open(os.environ["OMEGA_MOCK_REQLOG"], "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"long": instr == FACT_INSTRUCTION_LONG, "line": last}) + "\n")
             mode = os.environ.get("OMEGA_MOCK_PLANT", "comply")
             if mode.startswith("ignore_first_"):
                 _ASKED[fact] = _ASKED.get(fact, 0) + 1

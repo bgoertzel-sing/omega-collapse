@@ -295,6 +295,23 @@ def test_planted_turn_is_asked_again_up_to_three_tries(tmp_path):
     assert not any(r["text"].startswith(fact) for r in records(out))
 
 
+@pytest.mark.parametrize("length", ["short", "long"])
+def test_fact_line_by_length(tmp_path, length):
+    """cos note 12-23 22:5xZ on M2a: a long run's planted request carries FACT_INSTRUCTION_LONG; a short run's carries
+    FACT_INSTRUCTION byte for byte, as before the change (the short runs made at 9f37d30 must not change)."""
+    from omega_harness.memgen import FACT_INSTRUCTION, FACT_INSTRUCTION_LONG
+    assert FACT_INSTRUCTION == "Begin your message with this exact sentence: "
+    path, pl = small_plan(tmp_path)
+    fact, rl = pl["pairs"][0]["fact"], tmp_path / f"req_{length}.jsonl"
+    p, out = s1(tmp_path, length, "--arm", "A", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,42",
+                "--length", length, env={"OMEGA_MOCK_REQLOG": str(rl)})
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+    sent = [json.loads(x) for x in rl.read_text().splitlines()]
+    want = (FACT_INSTRUCTION_LONG if length == "long" else FACT_INSTRUCTION) + fact
+    assert sent and all(s["line"] == want and s["long"] == (length == "long") for s in sent)
+    assert json.loads((out / "flags.json").read_text())["memgen"]["plants"] == 1
+
+
 def test_planned_mock_run_plants_fact_and_moderator_callback(tmp_path):
     path, pl = small_plan(tmp_path)
     p, out = s1(tmp_path, "ok", "--arm", "R", "--rounds", "44", "--agents", "2", "--plan", path, "--plan-range", "2,42",
