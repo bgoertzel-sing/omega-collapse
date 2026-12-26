@@ -160,6 +160,8 @@ def main(argv=None):
                     help="offline mock run (tests/s1_mock.py; no network, $0) with this drive core for D2 and R")
     ap.add_argument("--mock-memory", default="recency", choices=("recency", "wmtm"),
                     help="with --mock: memory of C/D/D2/R (recency: deterministic; wmtm: real WMTM, wall-clock dependent)")
+    ap.add_argument("--mock-wm-turnover", default="on", choices=("on", "off"),
+                    help="with --mock: WMTM wm_turnover in D2/R (off only to test the memory check; real runs: always on)")
     ap.add_argument("--resume", action="store_true", help="continue an existing run dir up to --rounds (vendored CONTINUE_MODE)")
     ap.add_argument("--plan", default=None, help="M1 plan file: planted fact/callback pairs (tools/memgen/plan.py)")
     ap.add_argument("--plan-range", default=None, help="LO,HI rounds for the plan check (default 40,190)")
@@ -193,6 +195,8 @@ def main(argv=None):
         a.max_tokens = LENGTHS[a.length]["max_tokens"]
     if a.mock_memory != "recency" and not a.mock:
         raise SystemExit("--mock-memory needs --mock")
+    if a.mock_wm_turnover != "on" and not a.mock:
+        raise SystemExit("--mock-wm-turnover needs --mock")
     arm = a.arm.upper()
     if arm not in ARMS:
         raise SystemExit(f"unknown arm {a.arm!r}: one of {', '.join(ARMS)}")
@@ -211,7 +215,7 @@ def main(argv=None):
         if tests_dir not in sys.path:
             sys.path.insert(0, tests_dir)
         import s1_mock as mock
-        url = mock.install(memory=a.mock_memory)
+        url = mock.install(memory=a.mock_memory, turnover=a.mock_wm_turnover == "on")
         kw = dict(seed=a.seed, total_rounds=a.rounds, out_dir=out)          # the vendored clients, faked
         if a.agents != 3:
             kw["agent_models"] = ("gpt-4o-mini",) * a.agents                  # the vendored default id, faked
@@ -269,6 +273,9 @@ def main(argv=None):
     wmtm_required = arm in WMTM_ARMS and (mock is None or mock.MEMORY == "wmtm")
     if wmtm_required and status == "ok" and bounded is not True:
         status, err = "failed", f"arm {arm}: WMTM bounded_stimulus is {bounded!r}, required true"
+    turnover = pf.get("wm_turnover") if pf else None
+    if arm in SENSOR_ARMS and mock is None and status == "ok" and turnover is not True:
+        status, err = "failed", f"arm {arm}: WMTM wm_turnover is {turnover!r}, required true"
     memgen_flags = None
     if plan is not None or a.length:
         memgen_flags = {"plan_sha256": plan_sha, "length": a.length}
@@ -313,7 +320,8 @@ def main(argv=None):
              "start_commit": start_commit, "end_commit": _commit(), "rounds": a.rounds,
              "elapsed_s": round(time.time() - t0, 1),
              "chat_stats": None if mock else dict(he.STATS), "status": status, "error": err,
-             "bounded_stimulus": bounded, "sensor_thresholds_sha256": thr,
+             "bounded_stimulus": bounded, "wm_turnover": turnover,
+             "wmtm_commit": pf.get("wmtm_commit") if pf else None, "sensor_thresholds_sha256": thr,
              "provider_flags": relativize(scrub_env_overrides(pf, out), out) if pf is not None else None,
              "mock": mock.describe(a.mock) if mock else None}
     if memgen_flags is not None:                # M1 options only; absent keys = the run used none of them
