@@ -64,7 +64,7 @@ Everything else is secondary and cannot change an answer: every comparison with 
 
 Fixed measure: rarefied normalized Vendi (omega_collapse/metrics/vendi.py) in B, per run, mean of windows 2-5 (rounds 11-50) minus mean of windows 17-20 (rounds 161-200), equal-utterance view. B "declines" if the mean over B runs is above 0 by a one-sided one-sample t test over runs (5%).
 
-- B declines and Q1 passes: "R stayed more diverse than plain agents, which did lose diversity." 
+- B declines and Q1 passes: "R stayed more diverse than plain agents, which did lose diversity."
 - B does not decline and Q1 passes: only "R was more diverse". The words "avoids collapse" and "less collapse" are then not used.
 
 DeepSeek plain agents failed the earlier S1 plateau gate (results/s1/RESULT_s1_pilots_v2.md): their late scores were still moving, not settled. So rounds 101-200 may not be a finished state, and any answer here is about 200 rounds, not about where the runs would end up.
@@ -96,7 +96,7 @@ Three is too few. If the true difference is only 0.02, about what the look showe
 
 ## 7. What differs from the look
 
-**wmtm: use main 8bfbef9 with `wm_turnover` on, not a backport.** It is the merged, reviewed version. From reading the diff 007ca489..8bfbef9, its other changes sit behind settings that are off by default; this was read, not tested by a replay. With the flag on, conversations change through: which new messages enter memory, how recall searches and what it shows, what is protected from removal, multi-line notes kept whole.
+**wmtm: use main 8bfbef9 with `wm_turnover` on, not a backport.** It is the merged, reviewed version. From reading the diff 007ca489..8bfbef9, its other changes either sit behind settings that are off by default or are in parser, reasoner and goal code that these arms should not reach (the harness runs wmtm with its reasoner off). This was read, not tested by a replay. With the flag on, conversations change through: which new messages enter memory, how recall searches and what it shows, what is protected from removal, multi-line notes kept whole.
 
 **Harness, dd41be2 to 3ae9eda.** Can reach a conversation: a topic check on far-recall moves in D2g (b48851b; R already had it in the look); a wait after HTTP 429; one shared embedding model per process; GoalChainer child processes replaced after 200 requests and started with one worker; the parsed journal dropped after each memory call. The last three are meant to save memory only. No effect without their options: planted facts, reply length, number of agents. Scoring only: continuity code, judge fix.
 
