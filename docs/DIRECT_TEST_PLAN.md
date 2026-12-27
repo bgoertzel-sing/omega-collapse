@@ -150,7 +150,7 @@ Batch 1 is seeds 11-13, batch 2 seeds 14-16. The two seeds on vm3 take turns dow
 
 The 16% is a fixed rule, not a proof that R would fail: a jump is measured against the arm's other runs, and those change when there are six.
 
-No primary score, Vendi, lexical score or judge result is computed or read before that decision. If batch 2 runs, none is computed before all 24 runs have finished. Until then only status, round, memory, 429 counts, faults and the section 8 mark are read, plus the guard step's output.
+No primary score, Vendi, lexical score or judge result is computed or read before that decision. If batch 2 runs, none is computed before all 24 runs have finished, or, if an invalid run has ended the test, before the runs already going have finished. Until then only status, round, memory, 429 counts, faults and the section 8 mark are read, plus the guard step's output.
 
 **Final step, once:** `python -m tools.direct_test.decide` computes the primary score, Vendi and lexical measures in both views, the guards over all six runs, the section 4 decline and the length check, and applies sections 2 to 5. It refuses to run a second time. omega_harness.s2_eval's own D2-based verdict is not used.
 
