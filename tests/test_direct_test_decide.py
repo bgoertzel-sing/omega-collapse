@@ -146,3 +146,22 @@ def test_command_refuses(tmp_path, monkeypatch, seeds, jumps, decision):
     monkeypatch.setattr(D, "measure", lambda *a: pytest.fail("computed"))
     args, out = command(tmp_path, seeds, jumps, decision)
     assert D.main(args) == 2 and not out.exists()
+
+
+def test_no_valid_b_run_gives_no_answer_and_no_error():
+    m = numbers(invalid={("B", s): ["gate: x"] for s in D.SEEDS})
+    del m["guards"]["B"]
+    m["decline"] = {}
+    a = D.answers(m)
+    assert all(rules.NO_ANSWER in a[q]["headline"] for q in ("Q1", "Q2"))
+    assert a["B_decline"]["declines"] is False and "not_computed" in a["secondary"]["B - P"]
+    assert "equal" in a["secondary"]["R - P"]
+
+
+def test_command_when_every_b_run_is_invalid(tmp_path):
+    args, out = command(tmp_path, D.SEEDS, 0.05)
+    for s in D.SEEDS:
+        (tmp_path / "runs" / f"B_s{s}" / "gate.json").unlink()
+    assert D.main(args) == 0
+    res = json.loads(out.read_text())
+    assert all(rules.NO_ANSWER in res[q]["headline"] for q in ("Q1", "Q2"))

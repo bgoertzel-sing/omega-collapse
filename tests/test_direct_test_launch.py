@@ -98,10 +98,10 @@ def test_whole_batch_runs_and_a_second_start_repeats_nothing(quick, tmp_path, ca
 
 def test_failed_check_ends_all_starts(quick, tmp_path, capsys):
     quick.add("R_s11")
-    assert go(tmp_path) == 4
+    assert go(tmp_path) == 5                            # the stand-in leaves no gate.json, so it counts as killed
     started = capsys.readouterr().out.count("START")
     assert started < 8
-    assert go(tmp_path) == 4 and "START" not in capsys.readouterr().out
+    assert go(tmp_path) == 5 and "START" not in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("arm,bad,done,ends", [
@@ -163,3 +163,32 @@ def test_versions_differences():
     b = {"python": "3.11.2", "packages": {"torch": "1", "extra": "3"}}
     assert versions.compare(a, b) == ["packages extra: want None, have 3", "packages numpy: want 2, have None",
                                       "python: want 3.10.12, have 3.11.2"]
+
+
+def test_a_killed_run_gives_5_and_a_failed_finished_run_4(quick, tmp_path):
+    quick.add("R_s11")
+    assert go(tmp_path) == 5                            # no gate.json: it died
+    (tmp_path / "R_s11" / "gate.json").write_text('{"status": "ok", "rounds_done": 200, "rounds_target": 200}')
+    assert go(tmp_path) == 4
+
+
+def test_missing_pid_file_is_explained(quick, tmp_path):
+    d = tmp_path / "R_s11"
+    d.mkdir()
+    for extra in ((), ("--restart", "R_s11")):
+        with pytest.raises(SystemExit, match="R_s11.pid is missing or holds no process number"):
+            go(tmp_path, *extra)
+    (tmp_path / "R_s11.pid").write_text("0")
+    L.restart(tmp_path, "R_s11")
+    assert (tmp_path / "stopped1_R_s11").is_dir()
+
+
+def test_vm2_gives_up_a_seed_that_does_not_fit(quick, tmp_path, monkeypatch, capsys):
+    assert L.GIVE_UP == {"vm3": None, "vm2": 3600}
+    monkeypatch.setattr(L, "free_bytes", lambda: (2 * GB, 10 * GB))
+    monkeypatch.setitem(L.GIVE_UP, "vm2", 0.2)
+    args = ["--machine", "vm2", "--batch", "1", "--out-root", str(tmp_path), "--poll", "0.05"]
+    assert L.main(args) == 6 and "START" not in capsys.readouterr().out
+    assert not list(tmp_path.glob("*.pid"))
+    (tmp_path / "R_s13.pid").write_text("0")            # the seed has begun: it stays here
+    assert not L.nothing_ran(tmp_path, L.run_list((13,)))

@@ -112,7 +112,14 @@ R and D2g use the same code and differ only in how the move kind is chosen. **No
 
 ## 8. Memory check (every R and D2g run, no scores involved)
 
-Mark, for every agent: (a) WMTM itself reports `wm_turnover` on; (b) at the end, at least 25 of the up to 60 held items come from messages after round 100, and at least 10 from the last 10 rounds. Both numbers come from two 200-round mock runs, one per setting, and lie between them: with the flag off the agents held 16-20 and 2-3 such items, with it on 38-40 and 30-31. So a memory without the fix still takes in some late items; it does not give 0. Before launch the checker must fail a mock run with the flag off and pass one with it on; if not, stop and ask.
+Mark, for every agent: (a) WMTM itself reports `wm_turnover` on; (b) at the end, at least 25 of the up to 60 held items come from messages after round 100, and at least 10 from the last 10 rounds. Four 200-round mock runs, two per setting, show what the two numbers separate:
+
+| mock run | after round 100, off | on | last 10 rounds, off | on |
+|---|---|---|---|---|
+| OmegaRunner's | 16-20 | 38-40 | 2-3 | 30-31 |
+| the reviewer's | 24-28 | 42-45 | 1-2 | 30-33 |
+
+The second count separates off from on clearly. The first does so only just: an agent with the flag off reached 28, above the mark of 25, so the first count alone would not catch every such run. A memory without the fix still takes in some late items; it does not give 0. Before launch the checker must fail a mock run with the flag off and pass one with it on; if not, stop and ask.
 
 Checked as each run ends. A failure stops new launches and goes to cos. The failed run is kept and not repeated, and every question that uses its arm (R: Q1 and Q2; D2g: Q2) gets "no answer: memory did not work as intended".
 
@@ -135,7 +142,7 @@ Checked as each run ends. A failure stops new launches and goes to cos. The fail
 
 Batch 1 is seeds 11-13, batch 2 seeds 14-16. The two seeds on vm3 take turns down their lists. Seed 11 starts with R and seed 12 with P so that the first R run is measured alone among the memory arms: no second R or D2g run starts beside another until a finished R run has given the peak memory with the memory fix on, and then only if two such peaks and 3 GB fit. A B or P run may go beside it.
 
-**vm2** runs one at a time, only with 3 GB free inside its 10 GB container; its live bots come first. If that does not fit, the whole seed moves to vm3 before it starts. A seed is never split.
+**vm2** runs one at a time, only with 3 GB free inside its 10 GB container; its live bots come first. If the first run of a seed has not started after 60 minutes of waiting for 3 GB, the seed does not fit: nothing of it has run, and cos moves the whole seed to vm3. A seed is never split.
 
 **Load.** Hours per run in the look: B 6.8, 6.5; P 5.1, 3.4; R 5.7, 6.2; D2g 6.3, 4.3. Memory: a 200-round run peaked at 1.8 GB after the harness fixes (results/harness_memory/final_tables.md); wm_turnover's own use is not measured there. At most two at once on vm3 (15 GB) and one on vm2 (10 GB container), start only with 3 GB free, `MALLOC_ARENA_MAX=1`, and `MALLOC_TRIM_THRESHOLD_` and `MALLOC_MMAP_THRESHOLD_` both 131072, for every arm, as the harness fix was measured. Free memory is memory.max - memory.current + inactive_file of the container, since the kernel can reclaim that file cache. After a 429 the run waits, longer each time; if 429s persist, vm3 drops to one at a time.
 
@@ -143,7 +150,7 @@ Batch 1 is seeds 11-13, batch 2 seeds 14-16. The two seeds on vm3 take turns dow
 
 ## 10. Analysis, fixed
 
-**Guard step, once, after batch 1 has finished and passed the memory check:** `python -m tools.direct_test.guard` computes jumps and continuity for all four arms in the equal-utterance view and nothing else. It applies the validity rules without computing a score, and needs three valid R and three valid B runs; otherwise it refuses, and that goes to cos. It leaves out invalid D2g and P runs, names them, and reports what the others give (a jump rate needs two valid runs of the arm). A D2g or P run may be missing only if a failed memory check had stopped the launches.
+**Guard step, once, after batch 1 has finished and passed the memory check:** `python -m tools.direct_test.guard` computes jumps and continuity for all four arms in the equal-utterance view and nothing else. It applies the gate, the 2% rule on failed controller turns and the memory check; the Vendi quality check comes only in the final step. It needs three valid R and three valid B runs; otherwise it refuses, and that goes to cos. It leaves out invalid D2g and P runs, names them, and reports what the others give (a jump rate needs two valid runs of the arm). A D2g or P run may be missing only if a failed memory check had stopped the launches.
 
 - Mean jump rate of R above 16%: stop. Q1 is "not a pass: too much jumping", Q2 is "no answer". The batch-1 scores are then computed once and are descriptive only.
 - Otherwise batch 2 runs, whatever the numbers. No early pass is possible.
@@ -163,9 +170,11 @@ No primary score, Vendi, lexical score or judge result is computed or read befor
 - P: only the secondary comparisons are affected; they use the valid P runs. The rest goes on.
 - A failed memory check in R or D2g always stops new launches and goes to cos (section 8).
 
-If B is short of runs, Q2's continuity guard uses the valid B runs.
+If B is short of runs, Q2's continuity guard uses the valid B runs. If no B run is valid, that guard cannot be applied and Q2 gets "no answer" too.
 
-**Valid runs.** The gate, the Vendi quality check and the existing 2% limit on failed controller turns. For D2g the failed moves are read from its own log (d2/controller_log.jsonl), where a failed move is marked by its disposition; the older evaluation code did not count those. The limit is unchanged. A question that uses the arm of an invalid run gets "no answer".
+**A run that dies before its last round**, in any arm, stops new starts while a restart is still allowed, so that someone looks at the cause. After two restarts it counts as invalid: a dead R or B run ends the test; a dead D2g or P run no longer stops the others. The two memory counts are not applied to such a run, because it did not reach the rounds they count; if WMTM reported `wm_turnover` off, that is still a failed memory check.
+
+**Valid runs.** The gate, the existing 2% limit on failed controller turns, for R and D2g the memory check (section 8) and, in the final step only, the Vendi quality check. For D2g the failed moves are read from its own log (d2/controller_log.jsonl), where a failed move is marked by its disposition; the older evaluation code did not count those. The limit is unchanged. A question that uses the arm of an invalid run gets "no answer".
 
 **Judge step:** write the equal-utterance folders with `omega_harness.s2_eval --write-equalized DIR`, after the final step because that command also computes scores, then `python -m omega_collapse.eval.judge_runs` on them, arguments as in results/prefreeze/final/eval_final.sh plus `--model minimax/minimax-m3`.
 

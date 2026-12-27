@@ -146,3 +146,40 @@ def test_memory_mark_is_25_and_10(tmp_path, late, last, ok):
     for f in d.glob("mem/agents/*/wmtm/_wmtm_state.json"):
         f.write_text(json.dumps({"store": {"items": [{"content": f"[round {r}] ada: hello"} for r in rounds]}}))
     assert memcheck.check(str(d))["ok"] is ok
+
+
+def test_the_counts_are_judged_only_at_200_rounds(tmp_path):
+    d = make_run(tmp_path, "R", 1, held_from=1)
+    assert not memcheck.check(str(d))["ok"] and memcheck.check(str(d), rounds=12)["ok"]
+    assert guard.run_problems(d, "R") and guard.run_problems(d, "R", rounds=12) == []
+    off = make_run(tmp_path, "R", 2, turnover=False)
+    assert not memcheck.check(str(off), rounds=12)["ok"]        # the setting is still checked
+
+
+def die(d, done=50):
+    g = json.loads((d / "gate.json").read_text())
+    (d / "gate.json").write_text(json.dumps({**g, "status": "failed", "rounds_done": done}))
+
+
+def test_a_dead_run_is_invalid_but_not_a_failed_memory_check(tmp_path):
+    d = make_run(tmp_path, "D2", 11, held_from=1)
+    die(d)
+    bad = guard.run_problems(d, "D2")
+    assert bad and not guard.ends_launches("D2", bad) and guard.ends_launches("R", bad)
+    off = make_run(tmp_path, "D2", 12, turnover=False)
+    die(off)
+    assert guard.ends_launches("D2", guard.run_problems(off, "D2"))
+
+
+def test_guard_step_names_a_dead_run_without_closing_files(batch1, tmp_path):
+    for f in ("gate.json", "flags.json"):
+        (batch1 / "P_s12" / f).unlink()
+    code, out = run_guard(batch1, tmp_path)
+    assert code in (0, 3) and set(json.loads(out.read_text())["left_out"]) == {"P seed 12"}
+
+
+@pytest.mark.parametrize("arm", ["R", "B"])
+def test_guard_step_refuses_an_invalid_r_or_b_run(batch1, tmp_path, arm):
+    die(batch1 / f"{arm}_s12")
+    code, out = run_guard(batch1, tmp_path)
+    assert code == 2 and not out.exists()

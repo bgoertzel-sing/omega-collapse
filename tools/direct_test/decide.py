@@ -24,7 +24,7 @@ from omega_harness import s2_eval
 
 from . import guard, rules
 
-SEEDS = (11, 12, 13, 14, 15, 16)
+SEEDS = guard.ALL_SEEDS
 TRIM_WORDS = 250                        # lower quartile (249) of R and D2g utterance lengths in the 12-21 look
 EARLY, LATE = (2, 3, 4, 5), (17, 18, 19, 20)
 QUESTIONS = {"Q1": ("R", "B"), "Q2": ("D2", "R")}
@@ -33,12 +33,7 @@ SECONDARY = (("R", "P"), ("D2", "P"), ("B", "P"), ("D2", "B"))
 
 def collect(results, seeds):
     """({(arm, seed): folder}, [planned runs not there]); ValueError for doubled or unplanned runs."""
-    seen, bad = {}, []
-    for d in s2_eval.find_runs(Path(results)):
-        key = (continuity_eval.run_arm(d), json.loads((d / "flags.json").read_text(encoding="utf-8"))["seed"])
-        if key in seen:
-            bad.append(f"two folders for {key[0]} seed {key[1]}")
-        seen[key] = d
+    seen, bad = guard.find(results)
     want = {(a, s) for a in guard.ARMS for s in seeds}
     bad += [f"not a planned run: {a} seed {s}" for a, s in sorted(set(seen) - want)]
     if bad:
@@ -140,6 +135,9 @@ def answers(m):
             memory = any(w.startswith("memory: ") for why in bad.values() for w in why)
             reason = "memory did not work as intended" if memory else "a run is invalid or cannot be scored"
             out[q] = {"headline": f"{q}: {rules.NO_ANSWER}: {reason}.", "runs": bad}
+            continue
+        if x not in out["arms"]:            # every B run is invalid: nothing to hold the continuity of this arm against
+            out[q] = {"headline": f"{q}: {rules.NO_ANSWER}: no valid B run for the continuity guard."}
             continue
         c = _compare(m, x, y)
         v = rules.with_views(c["equal"], c["full"], out["arms"][x]["ok"])
