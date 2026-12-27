@@ -47,15 +47,16 @@ CHAT_KEY = "stable"
 MEMORIES = ("recency", "wmtm")
 CHAT = None
 MEMORY = "recency"
+TURNOVER = True          # WMTM wm_turnover in the mock R and D2, as in real runs; False only to test the memory check
 TIMING_KEYS = ("decide_s",)          # D2's controller log: wall-clock seconds per decision, not behaviour
 
 
-def install(key=None, memory="recency"):
+def install(key=None, memory="recency", turnover=True):
     """Fake OpenAI clients with the cue-phrase agent, and the mock memory; returns the endpoint label for flags.json."""
-    global CHAT, MEMORY
+    global CHAT, MEMORY, TURNOVER
     if memory not in MEMORIES:
         raise ValueError(f"mock memory {memory!r}: one of {MEMORIES}")
-    MEMORY = memory
+    MEMORY, TURNOVER = memory, bool(turnover)
     from simulation import llm_clients
     import dthin_golden as G
     CHAT, _ = G.install_cue_chat(llm_clients, key=key or CHAT_KEY)
@@ -136,7 +137,8 @@ def memory_factory(subdir):
             return G.RecencyMemory(names)
         from omega_collapse.memgoal.embed import HashEmbedder
         from omega_collapse.memgoal.wmtm_memory import WMTMMemory
-        return WMTMMemory(Path(run_dir) / subdir, names, embedder=HashEmbedder())
+        return WMTMMemory(Path(run_dir) / subdir, names, embedder=HashEmbedder(),
+                          wm_turnover=TURNOVER and subdir in ("armr", "d2"))
     return make
 
 

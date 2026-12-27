@@ -159,8 +159,8 @@ class TestBoundedStimulusMandatory(unittest.TestCase):
             fl = m.run_flags()
             self.assertIs(fl["bounded_stimulus"], True)
             self.assertIs(fl["composite_eviction"], False)
-            self.assertEqual(fl["wmtm_effective"], {"a": {"bounded_stimulus": True, "composite_eviction": False},
-                                                    "b": {"bounded_stimulus": True, "composite_eviction": False}})
+            self.assertEqual(fl["wmtm_effective"], {"a": {"bounded_stimulus": True, "composite_eviction": False, "wm_turnover": False},
+                                                    "b": {"bounded_stimulus": True, "composite_eviction": False, "wm_turnover": False}})
             sys.path.insert(0, str(wmtm_path()))
             from wmtm import runtime_config
             for a in ("a", "b"):
@@ -174,6 +174,21 @@ class TestBoundedStimulusMandatory(unittest.TestCase):
                 self.assertFalse(eff["composite_eviction"])
         finally:
             m.close()
+
+    def test_wm_turnover_on_is_what_wmtm_resolves(self):
+        m = WMTMMemory(Path(tempfile.mkdtemp()), ["a"], embedder=HashEmbedder(), wm_turnover=True)
+        try:
+            fl = m.run_flags()
+            self.assertIs(fl["wm_turnover"], True)
+            self.assertIs(fl["wmtm_effective"]["a"]["wm_turnover"], True)
+        finally:
+            m.close()
+
+    def test_refuses_env_that_undoes_wm_turnover(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"WMTM_WM_TURNOVER": "0"}):
+            with self.assertRaises(RuntimeError):
+                WMTMMemory(Path(tempfile.mkdtemp()), ["a"], embedder=HashEmbedder(), wm_turnover=True)
 
     def test_refuses_without_bounded_stimulus(self):
         with self.assertRaises(RuntimeError):

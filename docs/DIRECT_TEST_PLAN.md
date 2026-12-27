@@ -1,26 +1,30 @@
 # Direct test plan: does our mechanism collapse less than the same agents without it?
 
-PLAN ONLY. Nothing here has been run. andy approves or refuses the runs. Every rule below is fixed before any run.
+Nothing here has been run. Every rule below is fixed before any run.
 
 ## For andy: the half page
 
 **Questions.** Q1 (main): do agents with our mechanism (memory plus varied moves, arm R) stay more diverse late in a run than the same agents without it (arm B)? Q2: does letting GoalChainer pick the move (arm D2g) beat picking it at random (arm R)?
 
-**Test.** Four arms, 3 new runs each, 200 rounds, one topic, DeepSeek on the hive endpoint, no paid call.
+**Read this first.** Our baseline B already has Ben's "say something new" sentence and the paper's anti-repetition text. Bare agents were not tested. Every report on this test says so near the top.
+
+**Test.** Four arms, 6 new runs each in two batches of 3, 200 rounds, one topic, DeepSeek on the hive endpoint, no paid call.
 
 **What the arms really are.** In the code all four arms get the same prompt: the topic, Ben's "say something new" sentence and the paper's strict anti-repetition text. So B is "plain" only in having no mechanism of ours; it is not a bare agent. P has no extra prompt: it is B with the paper's diversity-oriented choice of which memories to show. R and D2g replace the paper's memory with ours and add moves. "Plain agents" below always means B in this sense.
 
 **Rule, the same for both questions.** Using the same number of utterances from every run, the arm-mean difference must be at least 0.03 AND shown above 0 (one-sided t test, 5%). The better arm must also stay on the thread: at most 8% jumps, and continuity no more than 0.05 below B. Diverse but over a guard is called "diverse, but by jumping" and is not a pass.
 
-**Chance to detect.** Three runs per arm are too few unless the effect is large. If runs of one arm differ by about 0.03 (standard deviation), a true difference of 0.058 passes 61% of the time and one of 0.03 passes 25%. With 6 runs per arm: 92% and 43%. These chances ignore the guards, so the real ones are lower.
+**Stop rule.** After the first 3 runs per arm, only jumps and continuity are computed. If R jumps in more than 16% of late utterances, the test stops: Q1 is "not a pass: too much jumping", Q2 "no answer". Otherwise the second batch runs, whatever the numbers. The first batch can never give an early pass.
 
-**Main risk.** In the 12-21 look R jumped in 17% and 27% of late utterances. If that repeats, Q1 cannot pass however diverse R is.
+**Chance to detect.** Three runs per arm would be too few unless the effect is large. If runs of one arm differ by about 0.03 (standard deviation), a true difference of 0.058 passes 61% of the time and one of 0.03 passes 25%. With 6 runs per arm: 92% and 43%. These chances ignore the guards, so the real ones are lower.
 
-**Machine time.** 12 runs are about 66 run-hours, about a day with three at once. Each further run per arm adds about 22 run-hours.
+**Main risk.** In the 12-21 look R jumped in 17% and 27% of late utterances (figures from the 12-21 scope work; no committed file holds them). If that repeats, Q1 cannot pass however diverse R is.
+
+**Machine time.** 24 runs are about 133 run-hours; batch 1 alone is about 66, about a day with three at once.
 
 **What a pass would mean.** Support for "memory plus varied moves" on one topic, in development. It would not be a result about goals, and not a confirmed one.
 
-**Your choices.** (0) Is B, as described, the baseline you want? I recommend yes: it is the look's B and the harder comparison. A bare arm (topic only, arm A in the code) would be a fifth arm and is not planned here. (1) Runs per arm: 3 as you fixed, or 6, which I recommend (about 133 run-hours, about two days). It must be settled before the first run. (2) Approve the small code list in section 10. (3) Approve the runs.
+**Settled.** B as described is the baseline; a bare arm (topic only, arm A in the code) is not part of this test. Six runs per arm in two batches, with the stop rule above.
 
 ## 1. What is already known, and what I have seen
 
@@ -43,7 +47,7 @@ If the views disagree: equal passes and full does not, the answer is a pass, rep
 
 ## 3. The two comparisons
 
-Statistic: difference of arm means over runs; one-sided pooled t test, run as the unit, alpha 0.05 for each question. Q1 is the main question; Q2 is separate and cannot rescue Q1.
+Statistic: difference of arm means over runs; one-sided pooled t test, run as the unit, alpha 0.05 for each question. The test is unpaired because a seed number does not give two arms the same conversation: runs with the same seed share only the topic and the machine. Q1 is the main question; Q2 is separate and cannot rescue Q1.
 
 **Q1 = R - B.**
 
@@ -104,7 +108,7 @@ Three is too few. If the true difference is only 0.02, about what the look showe
 
 R and D2g use the same code and differ only in how the move kind is chosen. **No comparison with the look's runs counts as evidence for or against the memory fix.**
 
-**Known unevenness.** Replies are cut at 512 tokens, as in the look. There the cut hit 44-47% of B and P calls but 11-26% of R and D2g calls. This can affect the score, and the report must give the shares.
+**Known unevenness.** Replies are cut at 512 tokens, as in the look. There the cut hit 43-47% of B and P calls but 11-26% of R and D2g calls. This can affect the score, and the report must give the shares.
 
 ## 8. Memory check (every R and D2g run, no scores involved)
 
@@ -116,32 +120,51 @@ Checked as each run ends. A failure stops new launches and goes to cos. The fail
 
 **Topic:** the pilot topic (results/s2_ready/pilot_topic.txt), because the look, its hours and its spread are on it. That also makes this a **development result, to be confirmed on new topics**. The S2 topics are not used.
 
-**Seeds:** 11, 12, 13 (14, 15, 16 if 6 per arm); not found in any committed run's flags.json. **Settings:** as results/prefreeze/run_logs/run1.sh, 200 rounds, `--max-tokens 512`.
+**Seeds:** 11 to 16; not found in any committed run's flags.json. **Settings:** as results/prefreeze/run_logs/run1.sh, 200 rounds, `--max-tokens 512`.
 
 **Order and machine.** Each seed runs all four arms on one machine, so machine differences fall on all arms alike.
 
 | seed | machine | order |
 |---|---|---|
-| 11 | vm3 | B, R, D2g, P |
-| 12 | vm3 | D2g, P, B, R |
+| 11 | vm3 | R, B, D2g, P |
+| 12 | vm3 | P, D2g, B, R |
 | 13 | vm2 | R, B, P, D2g |
-| 14, 15 / 16 (if 6) | vm3 / vm2 | P, D2g, R, B / B, P, D2g, R / D2g, R, B, P |
+| 14 | vm3 | P, D2g, R, B |
+| 15 | vm3 | B, P, D2g, R |
+| 16 | vm2 | D2g, R, B, P |
 
-**Load.** Hours per run in the look: B 6.8, 6.5; P 5.1, 3.4; R 5.7, 6.2; D2g 6.3, 4.3. Memory: a 200-round run peaked at 1.8 GB after the harness fixes (results/harness_memory/final_tables.md); wm_turnover's own use is not measured there. At most two at once on vm3 (15 GB) and one on vm2 (10 GB container), start only with 3 GB free, `MALLOC_TRIM_THRESHOLD_` and `MALLOC_MMAP_THRESHOLD_` both 131072 for every arm. After a 429 the run waits, longer each time; if 429s persist, vm3 drops to one at a time.
+Batch 1 is seeds 11-13, batch 2 seeds 14-16. The two seeds on vm3 take turns down their lists. Seed 11 starts with R and seed 12 with P so that the first R run is measured alone among the memory arms: no second R or D2g run starts beside another until a finished R run has given the peak memory with the memory fix on, and then only if two such peaks and 3 GB fit. A B or P run may go beside it.
+
+**vm2** runs one at a time, only with 3 GB free inside its 10 GB container; its live bots come first. If that does not fit, the whole seed moves to vm3 before it starts. A seed is never split.
+
+**Load.** Hours per run in the look: B 6.8, 6.5; P 5.1, 3.4; R 5.7, 6.2; D2g 6.3, 4.3. Memory: a 200-round run peaked at 1.8 GB after the harness fixes (results/harness_memory/final_tables.md); wm_turnover's own use is not measured there. At most two at once on vm3 (15 GB) and one on vm2 (10 GB container), start only with 3 GB free, `MALLOC_ARENA_MAX=1`, and `MALLOC_TRIM_THRESHOLD_` and `MALLOC_MMAP_THRESHOLD_` both 131072, for every arm, as the harness fix was measured. Free memory is memory.max - memory.current + inactive_file of the container, since the kernel can reclaim that file cache. After a 429 the run waits, longer each time; if 429s persist, vm3 drops to one at a time.
 
 **Restart allowed** only for: process killed, machine or container down, endpoint outage or error exit before round 200. Same seed, from round 0, old folder kept, at most two restarts. **No run is dropped or repeated because of its content or score.** A finished run that is invalid or cannot be scored stays, and its comparison gets "no answer".
 
 ## 10. Analysis, fixed
 
-Scores are computed **once, after all runs have finished** and the memory check is done. Until then only status, round, memory, 429 counts and the section 8 mark are read.
+**Guard step, once, after batch 1 has finished and passed the memory check:** `python -m tools.direct_test.guard` computes jumps and continuity for all four arms in the equal-utterance view and nothing else. It applies the validity rules without computing a score, and refuses if any batch-1 run is missing or invalid; that goes to cos.
 
-1. Primary, Vendi, lexical, both views: `python -m omega_harness.s2_eval` with the arguments in results/prefreeze/final/eval_step3b.sh and the new run folders. Its built-in D2-based verdict is not used.
-2. Guards: `python -m omega_collapse.eval.continuity_eval --validity s2` with the embedding arguments in results/continuity_ref/README.md.
-3. Judge: first write the equal-utterance folders with `omega_harness.s2_eval --write-equalized DIR`, then `python -m omega_collapse.eval.judge_runs` on them, arguments as in results/prefreeze/final/eval_final.sh plus `--model minimax/minimax-m3`.
+- Mean jump rate of R above 16%: stop. Q1 is "not a pass: too much jumping", Q2 is "no answer". The batch-1 scores are then computed once and are descriptive only.
+- Otherwise batch 2 runs, whatever the numbers. No early pass is possible.
+
+The 16% is a fixed rule, not a proof that R would fail: a jump is measured against the arm's other runs, and those change when there are six.
+
+No primary score, Vendi, lexical score or judge result is computed or read before that decision. If batch 2 runs, none is computed before all 24 runs have finished, or, if an invalid run has ended the test, before the runs already going have finished. Until then only status, round, memory, 429 counts, faults and the section 8 mark are read, plus the guard step's output.
+
+**Final step, once:** `python -m tools.direct_test.decide` computes the primary score, Vendi and lexical measures in both views, the guards over all six runs, the section 4 decline and the length check, and applies sections 2 to 5. It refuses to run a second time. omega_harness.s2_eval's own D2-based verdict is not used.
+
+**Length check (secondary, changes no pass or fail).** The primary score again in the equal-utterance view, with every utterance cut to its first **250 words**. Rule for the number: the lower quartile of the utterance lengths of the R and D2g runs in the 12-21 look, rounded to the nearest 10 (it is 249 over 2,940 utterances). It was chosen without computing any score. If the trimmed R - B is below 0.03, a Q1 pass is reported with "may partly come from reply length".
+
+**An invalid run ends the test.** Nothing new starts on either machine, runs already going finish, and cos is told. Q1 and Q2 are answered only if both arms of the question have six valid runs; otherwise "no answer". So an invalid run in batch 1 means no batch 2 and "no answer" to both. If B is short of runs, Q2's continuity guard uses the valid B runs.
+
+**Valid runs.** The gate, the Vendi quality check and the existing 2% limit on failed controller turns. For D2g the failed moves are read from its own log (d2/controller_log.jsonl), where a failed move is marked by its disposition; the older evaluation code did not count those. The limit is unchanged. A question that uses the arm of an invalid run gets "no answer".
+
+**Judge step:** write the equal-utterance folders with `omega_harness.s2_eval --write-equalized DIR`, after the final step because that command also computes scores, then `python -m omega_collapse.eval.judge_runs` on them, arguments as in results/prefreeze/final/eval_final.sh plus `--model minimax/minimax-m3`.
 
 **Judge.** Secondary only. minimax-m3 because the agents are DeepSeek, and it judged the S1-DeepSeek runs. The truncation fix (reasoning effort none) stays on. If more than 2% of judge calls end cut off, or the endpoint no longer serves minimax-m3, there is no judge result; DeepSeek is not used instead.
 
-**Code to write after approval, reviewed before launch:** (a) new wmtm pin, and `wm_turnover` on in the memory flags, logged in flags.json; (b) the memory check; (c) a small script for the section 3 rules and the section 4 decline, tested on made-up numbers for every table row; (d) the run list, and a check that vm2 has the same code, models and package versions. Then one short mock run per arm.
+**Code:** tools/direct_test (guard, decide, rules, memcheck, launch, versions). Commands: docs/DIRECT_TEST_RUNBOOK.md.
 
 ## 11. What I expect
 

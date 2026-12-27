@@ -153,7 +153,7 @@ class LazyDrive(LazyD):
             self.mem = self.memory_factory(self.run_dir, names)
         else:
             from omega_collapse.memgoal.wmtm_memory import WMTMMemory
-            self.mem = WMTMMemory(self.run_dir / f"arm{self.ARM.lower()}", names)
+            self.mem = WMTMMemory(self.run_dir / f"arm{self.ARM.lower()}", names, wm_turnover=True)
         self.hook = DriveHook(names, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem,
                               arm=self.ARM, seed=self.seed, drive_config=self.drive_config, sensors=sensors,
                               thresholds=thr, embedder=emb)

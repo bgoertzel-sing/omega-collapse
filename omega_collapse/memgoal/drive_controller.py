@@ -422,7 +422,7 @@ class LazyD2:
         emb = calibration_bge()                        # the calibration's model and revision (sensor vectors)
         require_calibration_embedder(emb)
         self.llm = self.llm_factory(self.model) if self.llm_factory else HiveChatLLM(self.model)
-        self.mem = WMTMMemory(self.run_dir / "d2", names)
+        self.mem = WMTMMemory(self.run_dir / "d2", names, wm_turnover=True)
         self.hook = DriveD2(names, emb, AgendaExtractor(self.llm, Agenda(), embedder=emb), memory=self.mem,
                             core_config=self.core_config, seed=self.seed, explore_rate=self.explore_rate,
                             sensors=self.sensors, topic=self.topic)

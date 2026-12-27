@@ -39,6 +39,7 @@ def test_flags_json_records_bounded_stimulus(tmp_path):
     try:
         f = memory_flags_for(lazy)
         assert f["bounded_stimulus"] is True and f["composite_eviction"] is False
-        assert f["provider_flags"]["wmtm_effective"]["a"] == {"bounded_stimulus": True, "composite_eviction": False}
+        assert f["provider_flags"]["wmtm_effective"]["a"] == {"bounded_stimulus": True, "composite_eviction": False,
+                                                             "wm_turnover": False}
     finally:
         lazy.mem.close()

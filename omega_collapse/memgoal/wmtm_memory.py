@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PINNED_WMTM = "007ca489991dc2ef4f18c72dd803383178a177cb"
+PINNED_WMTM = "8bfbef9a9771656d21e4eb87347ab376ff534a68"
 DEFAULT_WMTM_PATH = Path(__file__).resolve().parents[3] / "deps" / "wmtm"
 
 
@@ -78,7 +78,8 @@ class WMTMMemory:
     """MemoryProvider for arms C and D. embedder=None means the real local bge model (WMTM's pinned one)."""
 
     def __init__(self, run_dir, agents, embedder=None, capacity=60, reasoner="off", semantic=True,
-                 min_sim=0.6, path=None, check_pin=True, allow_keyword_only=False, bounded_stimulus=True):
+                 min_sim=0.6, path=None, check_pin=True, allow_keyword_only=False, bounded_stimulus=True,
+                 wm_turnover=False):
         # Order 2026-12-14 Do 2: a memory run without WMTM bounded_stimulus is refused. Without it the relevance
         # stimulus feeds STI back into itself (STI ~1e39 by round 400) and eviction drops new items (pilot finding).
         # composite_eviction stays off (pre-M-05 eviction rules, as in every earlier run).
@@ -91,6 +92,7 @@ class WMTMMemory:
             raise RuntimeError(f"WMTM memory run refused: env WMTM_BOUNDED_STIMULUS={env_bs!r} / "
                                f"WMTM_COMPOSITE_EVICTION={env_ce!r} would override bounded_stimulus=true/composite_eviction=false")
         self.bounded_stimulus, self.composite_eviction = True, False
+        self.wm_turnover = bool(wm_turnover)      # WMTM memory fix; on in arms R and D2 (docs/DIRECT_TEST_PLAN.md)
         self.path = Path(path or wmtm_path())
         self.commit = pin_check(self.path) if check_pin else wmtm_commit(self.path)
         WMTM, WMTMConfig, PettaJournal = _import_wmtm(self.path)
@@ -132,7 +134,7 @@ class WMTMMemory:
             sd.mkdir(parents=True, exist_ok=True)
             (sd / "_wmtm_flags.json").write_text(json.dumps(
                 {"recall_semantic": bool(semantic), "recall_semantic_min_sim": float(min_sim),
-                 "bounded_stimulus": True, "composite_eviction": False}))
+                 "bounded_stimulus": True, "composite_eviction": False, "wm_turnover": self.wm_turnover}))
             cfg = WMTMConfig(state_dir=sd, journal=PettaJournal(sd / "_journal"), capacity=capacity,
                              reasoner=reasoner, journal_refresh_interval=0.0)
             m = _AgentWMTM(cfg)
@@ -150,11 +152,11 @@ class WMTMMemory:
         # Do 2: check what WMTM itself resolves (defaults < flags file < env), not just what we wrote
         from wmtm import runtime_config as _rc
         self.wmtm_effective = {}
+        want = {"bounded_stimulus": True, "composite_eviction": False, "wm_turnover": self.wm_turnover}
         for a, sd in self.state_dirs.items():
             eff = _rc.resolve(str(sd))
-            self.wmtm_effective[a] = {"bounded_stimulus": bool(eff["bounded_stimulus"]),
-                                      "composite_eviction": bool(eff["composite_eviction"])}
-            if self.wmtm_effective[a] != {"bounded_stimulus": True, "composite_eviction": False}:
+            self.wmtm_effective[a] = {k: bool(eff[k]) for k in want}
+            if self.wmtm_effective[a] != want:
                 raise RuntimeError(f"WMTM memory run refused: agent {a} resolves {self.wmtm_effective[a]}")
 
     @staticmethod
@@ -221,6 +223,7 @@ class WMTMMemory:
                 "reasoner": self.reasoner, "recall_semantic": self.semantic, "recall_semantic_min_sim": self.min_sim,
                 "embedder": self.embedder_name,
                 "bounded_stimulus": self.bounded_stimulus, "composite_eviction": self.composite_eviction,
+                "wm_turnover": self.wm_turnover,
                 "wmtm_effective": self.wmtm_effective,
                 "state_dirs": {a: str(p) for a, p in self.state_dirs.items()},
                 "wmtm_env_overrides": {k: v for k, v in os.environ.items() if k.startswith("WMTM_") or k == "JOURNAL_DIR"}}
