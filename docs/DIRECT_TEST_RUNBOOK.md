@@ -26,7 +26,7 @@ The launcher holds the run list, the settings, the 3 GB rule and the first-R-run
 
 - Lasting 429s on vm3: `echo 1 > runs/direct/slots`.
 - Launcher gone, runs still going: start it again with the same command; it picks them up.
-- Exit 4, a failed check: nothing new starts. Tell cos. Keep the folder and do not repeat the run.
+- Exit 4, a failed check: the test has ended (plan section 10). Run `touch runs/direct/stop` on the other machine too, so nothing new starts there. Tell cos. Keep the folder and do not repeat the run.
 - Run killed, machine down, endpoint outage or error exit before round 200: check that this is the cause, then start the launcher with `--restart NAME` added. It restarts from round 0, keeps the old folder and refuses a third restart. Never restart a finished run.
 
 **4. Bring the vm2 folders to vm3**, after each batch, finished runs only:
@@ -44,9 +44,9 @@ vm3: git fetch origin data/direct-test-vm2, take the files into an empty folder,
 $PY -m tools.direct_test.guard --results runs/direct_all --cache-dir runs/cache --base-url "$EMBEDDING_BASE_URL" --out runs/guard.json
 ```
 
-Exit 0: run batch 2 (step 2 with `--batch 2 --guard runs/guard.json`; send that file to vm2). Exit 3: stop, go to step 6. Exit 2: nothing was computed; tell cos.
+Exit 0: run batch 2 (step 2 with `--batch 2 --guard runs/guard.json`; send that file to vm2). Exit 3: stop, go to step 6. Exit 2: nothing was computed; the message says why. An invalid run means the test has ended with "no answer" to both questions; tell cos.
 
-**6. Final step, once**, after all 24 runs, or after a stop:
+**6. Final step, once**, after all 24 runs, after a stop, or after an invalid run in batch 2:
 
 ```
 $PY -m tools.direct_test.decide --results runs/direct_all --guard runs/guard.json --cache-dir runs/cache --base-url "$EMBEDDING_BASE_URL" --out runs/decision.json

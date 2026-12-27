@@ -7,6 +7,7 @@ Needs WMTM_PATH, GC_V2_PYTHON and HF_HOME. Starts nothing if code, models or pac
 results/direct_test/ (versions.py), or for batch 2 without a guard.json that says "run batch 2".
 A run starts only with 3 GB free. No second memory arm (R, D2) starts beside another before a finished R run has given
 the peak memory, and then only if two such peaks and 3 GB fit. Any failed check ends all further starts (exit 4).
+A file DIR/stop does the same, for a failed check on the other machine.
 DIR/slots, if it holds "1", limits the machine to one run at a time (after lasting 429s). Runs survive the launcher:
 start it again with the same arguments and it picks them up. It reads no score.
 """
@@ -165,7 +166,7 @@ def loop(root, runs, slots, mock, rounds, poll):
                 bad = run_check(root, name, arm, rounds)
                 log(f"END {name} {'ok' if not bad else 'FAILED ' + '; '.join(bad)}")
             bad_any |= not json.loads(check_file.read_text())["ok"]
-        if bad_any:
+        if bad_any or (root / "stop").exists():
             pending = []
         if not pending and not running:
             return 4 if bad_any else 0

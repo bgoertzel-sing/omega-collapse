@@ -156,6 +156,8 @@ No primary score, Vendi, lexical score or judge result is computed or read befor
 
 **Length check (secondary, changes no pass or fail).** The primary score again in the equal-utterance view, with every utterance cut to its first **250 words**. Rule for the number: the lower quartile of the utterance lengths of the R and D2g runs in the 12-21 look, rounded to the nearest 10 (it is 249 over 2,940 utterances). It was chosen without computing any score. If the trimmed R - B is below 0.03, a Q1 pass is reported with "may partly come from reply length".
 
+**An invalid run ends the test.** Nothing new starts on either machine, runs already going finish, and cos is told. Q1 and Q2 are answered only if both arms of the question have six valid runs; otherwise "no answer". So an invalid run in batch 1 means no batch 2 and "no answer" to both. If B is short of runs, Q2's continuity guard uses the valid B runs.
+
 **Valid runs.** The gate, the Vendi quality check and the existing 2% limit on failed controller turns. For D2g the failed moves are read from its own log (d2/controller_log.jsonl), where a failed move is marked by its disposition; the older evaluation code did not count those. The limit is unchanged. A question that uses the arm of an invalid run gets "no answer".
 
 **Judge step:** write the equal-utterance folders with `omega_harness.s2_eval --write-equalized DIR`, after the final step because that command also computes scores, then `python -m omega_collapse.eval.judge_runs` on them, arguments as in results/prefreeze/final/eval_final.sh plus `--model minimax/minimax-m3`.

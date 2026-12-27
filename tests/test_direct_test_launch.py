@@ -104,6 +104,11 @@ def test_failed_check_ends_all_starts(quick, tmp_path, capsys):
     assert go(tmp_path) == 4 and "START" not in capsys.readouterr().out
 
 
+def test_stop_file_ends_all_starts(quick, tmp_path, capsys):
+    (tmp_path / "stop").touch()
+    assert go(tmp_path) == 0 and "START" not in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("content", [None, {"decision": "stop", "arms": {"R": {"jumps": 0.2}}},
                                      {"decision": "run batch 2", "arms": {"R": {"jumps": 0.2}}}])
 def test_batch_2_needs_the_guard_step(quick, tmp_path, content):

@@ -4,7 +4,7 @@ usage: python -m tools.direct_test.decide --results DIR --guard guard.json --cac
            --base-url U --key-env K --out decision.json
 
 guard.json is the batch-1 guard step's output. If it says "run batch 2", all 24 runs must be there and the rules of
-rules.py give the answers. If it says "stop", only the 12 batch-1 runs may be there; the answers are the fixed ones for
+rules.py give the answers; runs may be missing only if an invalid run ended the test. If it says "stop", only the 12 batch-1 runs may be there; the answers are the fixed ones for
 a stopped test and the scores are descriptive. It refuses to run if the output file exists. A run that is invalid or
 cannot be scored is left out, and every question that uses its arm gets "no answer".
 """
@@ -31,7 +31,7 @@ SECONDARY = (("R", "P"), ("D2", "P"), ("B", "P"), ("D2", "B"))
 
 
 def collect(results, seeds):
-    """{(arm, seed): folder}; ValueError unless exactly the planned runs are there."""
+    """({(arm, seed): folder}, [planned runs not there]); ValueError for doubled or unplanned runs."""
     seen, bad = {}, []
     for d in s2_eval.find_runs(Path(results)):
         key = (continuity_eval.run_arm(d), json.loads((d / "flags.json").read_text(encoding="utf-8"))["seed"])
@@ -39,11 +39,10 @@ def collect(results, seeds):
             bad.append(f"two folders for {key[0]} seed {key[1]}")
         seen[key] = d
     want = {(a, s) for a in guard.ARMS for s in seeds}
-    bad += [f"missing {a} seed {s}" for a, s in sorted(want - set(seen))]
     bad += [f"not a planned run: {a} seed {s}" for a, s in sorted(set(seen) - want)]
     if bad:
         raise ValueError("; ".join(bad))
-    return seen
+    return seen, sorted(want - set(seen))
 
 
 def trim(run_dir, dest_root, words=TRIM_WORDS):
@@ -178,12 +177,16 @@ def main(argv=None):
         if g["decision"] != guard.decide(g["arms"]["R"]["jumps"]):
             raise ValueError("guard.json: the decision does not follow from its jump rate")
         stop = g["decision"] == "stop"
-        runs = collect(a.results, guard.BATCH1 if stop else SEEDS)
+        runs, missing = collect(a.results, guard.BATCH1 if stop else SEEDS)
+        ended = not stop and any(guard.run_problems(d, arm) for (arm, _), d in runs.items())
+        if missing and not ended:
+            raise ValueError("missing " + ", ".join(f"{x} seed {s}" for x, s in missing))
     except (ValueError, OSError, KeyError) as e:
         print(f"refused, nothing computed: {e}")
         return 2
     with tempfile.TemporaryDirectory() as tmp:
         m = measure(runs, s2_eval.make_embedder(a), tmp)
+    m["invalid"].update({k: ["not run: an invalid run had ended the test"] for k in missing})
     if stop:
         res = {"stopped_after_batch_1": True, "answers": rules.stopped(),
                "note": "scores below are descriptive only", "arms": m["guards"]}
@@ -191,7 +194,7 @@ def main(argv=None):
         res = {"stopped_after_batch_1": False, **answers(m)}
     res["runs"] = {f"{x} seed {s}": {"full": m["full"].get((x, s)), "equal": m["equal"].get((x, s)),
                                      "trimmed": m["trimmed"].get((x, s)), "invalid": m["invalid"].get((x, s))}
-                   for x, s in sorted(runs)}
+                   for x, s in sorted(set(runs) | set(missing))}
     a.out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print("\n".join(res["answers"].values() if stop else [res["Q1"]["headline"], res["Q2"]["headline"]]))
     return 0

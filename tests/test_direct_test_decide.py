@@ -106,6 +106,20 @@ def test_command_after_a_stop(tmp_path):
     assert res["stopped_after_batch_1"] and res["answers"] == rules.stopped() and "Q1" not in res
 
 
+def test_an_invalid_run_that_ended_batch_2(tmp_path):
+    import shutil
+    args, out = command(tmp_path, D.SEEDS, 0.05)
+    root = tmp_path / "runs"
+    shutil.rmtree(root / "D2_s15")
+    make_run(root, "D2", 15, turnover=False)
+    shutil.rmtree(root / "D2_s16")                      # never started
+    assert D.main(args) == 0
+    res = json.loads(out.read_text())
+    assert rules.NO_ANSWER in res["Q2"]["headline"] and "memory" in res["Q2"]["headline"]
+    assert "conclusion" in res["Q1"]                    # R and B have all six
+    assert res["runs"]["D2 seed 16"]["invalid"] and res["runs"]["D2 seed 16"]["equal"] is None
+
+
 @pytest.mark.parametrize("seeds,jumps,decision", [
     (guard.BATCH1, 0.05, None),                 # batch 2 missing
     (D.SEEDS, 0.20, None),                      # stopped, but batch 2 was run
