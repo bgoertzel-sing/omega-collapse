@@ -18,5 +18,6 @@ Compared with docs/DIRECT_TEST_PLAN.md at d9a8a2c. See it with `git diff d9a8a2c
 | 10 | the guard step and the final step are their own commands; s2_eval's score run is no longer the route to the answer |
 | 10 | length check: utterances cut to 250 words, secondary, changes no pass or fail |
 | 10 | failed D2g moves are now counted, under the existing 2% limit |
-| 10 | new: an invalid run ends the test; a question is answered only if both its arms have six valid runs |
+| 8 | memory mark raised to 25 items after round 100 and 10 from the last 10 rounds (was 10 and 1), from two mock runs |
+| 10 | new: an invalid R or B run ends the test; an invalid D2g run costs Q2, an invalid P run only secondary comparisons; a question needs six valid runs in both its arms |
 | 10 | judge folders are written after the final step |

@@ -104,6 +104,16 @@ def test_failed_check_ends_all_starts(quick, tmp_path, capsys):
     assert go(tmp_path) == 4 and "START" not in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("arm,bad,done,ends", [
+    ("R", "gate: x", 200, True), ("B", "gate: x", 200, True), ("D2", "engine", 200, False), ("P", "gate: x", 200, False),
+    ("D2", "memory: ada: x", 200, True), ("D2", "unreadable: x", 200, True), ("P", "gate: short run", 50, True)])
+def test_which_failed_checks_end_all_starts(tmp_path, arm, bad, done, ends):
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "gate.json").write_text(json.dumps({"status": "ok", "rounds_done": done, "rounds_target": 200}))
+    assert L.stops(tmp_path, "x", arm, [bad]) is ends
+    assert not L.stops(tmp_path, "x", arm, []) or done < 200
+
+
 def test_stop_file_ends_all_starts(quick, tmp_path, capsys):
     (tmp_path / "stop").touch()
     assert go(tmp_path) == 0 and "START" not in capsys.readouterr().out

@@ -13,8 +13,8 @@ import os
 import re
 import sys
 
-LATE_AFTER, MIN_LATE = 100, 10
-LAST_ROUNDS, MIN_LAST = 10, 1
+LATE_AFTER, MIN_LATE = 100, 25          # both minimums lie between two mock runs, flag off and on (plan section 8)
+LAST_ROUNDS, MIN_LAST = 10, 10
 AGENTS = 3
 ROUND = re.compile(r"\[round (\d+)\]")
 

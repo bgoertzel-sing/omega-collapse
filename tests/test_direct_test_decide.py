@@ -63,6 +63,14 @@ def test_invalid_run_takes_its_questions(arm, no_answer):
         assert (rules.NO_ANSWER in a[q]["headline"]) == (q in no_answer)
 
 
+def test_an_arm_with_one_valid_run_has_no_jump_rate():
+    m = numbers(invalid={("P", s): ["gate: x"] for s in D.SEEDS[1:]})
+    m["guards"]["P"]["jumps"] = None
+    a = D.answers(m)
+    assert "P" not in a["arms"] and a["Q1"]["conclusion"] == a["Q2"]["conclusion"] == rules.PASS
+    assert "not_computed" in a["secondary"]["R - P"]
+
+
 def test_memory_failure_is_named():
     a = D.answers(numbers(invalid={("R", 12): ["memory: ada: wm_turnover is False"]}))
     assert "memory did not work as intended" in a["Q1"]["headline"]
@@ -118,6 +126,15 @@ def test_an_invalid_run_that_ended_batch_2(tmp_path):
     assert rules.NO_ANSWER in res["Q2"]["headline"] and "memory" in res["Q2"]["headline"]
     assert "conclusion" in res["Q1"]                    # R and B have all six
     assert res["runs"]["D2 seed 16"]["invalid"] and res["runs"]["D2 seed 16"]["equal"] is None
+
+
+def test_an_invalid_p_run_does_not_excuse_missing_runs(tmp_path, monkeypatch):
+    import shutil
+    monkeypatch.setattr(D, "measure", lambda *a: pytest.fail("computed"))
+    args, out = command(tmp_path, D.SEEDS, 0.05)
+    (tmp_path / "runs" / "P_s15" / "gate.json").unlink()
+    shutil.rmtree(tmp_path / "runs" / "D2_s16")
+    assert D.main(args) == 2 and not out.exists()
 
 
 @pytest.mark.parametrize("seeds,jumps,decision", [

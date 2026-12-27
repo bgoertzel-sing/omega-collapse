@@ -4,7 +4,8 @@ usage: python -m tools.direct_test.decide --results DIR --guard guard.json --cac
            --base-url U --key-env K --out decision.json
 
 guard.json is the batch-1 guard step's output. If it says "run batch 2", all 24 runs must be there and the rules of
-rules.py give the answers; runs may be missing only if an invalid run ended the test. If it says "stop", only the 12 batch-1 runs may be there; the answers are the fixed ones for
+rules.py give the answers; runs may be missing only if an invalid run stopped the launches
+(guard.ends_launches). If it says "stop", only the 12 batch-1 runs may be there; the answers are the fixed ones for
 a stopped test and the scores are descriptive. It refuses to run if the output file exists. A run that is invalid or
 cannot be scored is left out, and every question that uses its arm gets "no answer".
 """
@@ -128,7 +129,7 @@ def _compare(m, x, y):
 def answers(m):
     """The answers from measure()'s numbers; no file is read here."""
     out = {"arms": {a: dict(g, **rules.guards(g["jumps"], g["continuity"], m["guards"]["B"]["continuity"]))
-                    for a, g in m["guards"].items() if "B" in m["guards"]}}
+                    for a, g in m["guards"].items() if "B" in m["guards"] and g["jumps"] is not None}}
     try:
         out["B_decline"] = rules.declines(list(m["decline"].values()))
     except ValueError as e:
@@ -178,7 +179,7 @@ def main(argv=None):
             raise ValueError("guard.json: the decision does not follow from its jump rate")
         stop = g["decision"] == "stop"
         runs, missing = collect(a.results, guard.BATCH1 if stop else SEEDS)
-        ended = not stop and any(guard.run_problems(d, arm) for (arm, _), d in runs.items())
+        ended = any(guard.ends_launches(arm, guard.run_problems(d, arm)) for (arm, _), d in runs.items())
         if missing and not ended:
             raise ValueError("missing " + ", ".join(f"{x} seed {s}" for x, s in missing))
     except (ValueError, OSError, KeyError) as e:
@@ -186,7 +187,7 @@ def main(argv=None):
         return 2
     with tempfile.TemporaryDirectory() as tmp:
         m = measure(runs, s2_eval.make_embedder(a), tmp)
-    m["invalid"].update({k: ["not run: an invalid run had ended the test"] for k in missing})
+    m["invalid"].update({k: ["not run: an invalid run had stopped the launches"] for k in missing})
     if stop:
         res = {"stopped_after_batch_1": True, "answers": rules.stopped(),
                "note": "scores below are descriptive only", "arms": m["guards"]}

@@ -112,7 +112,7 @@ R and D2g use the same code and differ only in how the move kind is chosen. **No
 
 ## 8. Memory check (every R and D2g run, no scores involved)
 
-Mark, for every agent: (a) WMTM itself reports `wm_turnover` on; (b) at the end, at least 10 of the up to 60 held items come from messages after round 100, and at least one from the last 10 rounds. A memory that fills early and freezes gives 0. The 10 is a chosen low bar. Before launch the checker must fail a mock run with the flag off and pass one with it on; if not, stop and ask.
+Mark, for every agent: (a) WMTM itself reports `wm_turnover` on; (b) at the end, at least 25 of the up to 60 held items come from messages after round 100, and at least 10 from the last 10 rounds. Both numbers come from two 200-round mock runs, one per setting, and lie between them: with the flag off the agents held 16-20 and 2-3 such items, with it on 38-40 and 30-31. So a memory without the fix still takes in some late items; it does not give 0. Before launch the checker must fail a mock run with the flag off and pass one with it on; if not, stop and ask.
 
 Checked as each run ends. A failure stops new launches and goes to cos. The failed run is kept and not repeated, and every question that uses its arm (R: Q1 and Q2; D2g: Q2) gets "no answer: memory did not work as intended".
 
@@ -143,20 +143,27 @@ Batch 1 is seeds 11-13, batch 2 seeds 14-16. The two seeds on vm3 take turns dow
 
 ## 10. Analysis, fixed
 
-**Guard step, once, after batch 1 has finished and passed the memory check:** `python -m tools.direct_test.guard` computes jumps and continuity for all four arms in the equal-utterance view and nothing else. It applies the validity rules without computing a score, and refuses if any batch-1 run is missing or invalid; that goes to cos.
+**Guard step, once, after batch 1 has finished and passed the memory check:** `python -m tools.direct_test.guard` computes jumps and continuity for all four arms in the equal-utterance view and nothing else. It applies the validity rules without computing a score, and needs three valid R and three valid B runs; otherwise it refuses, and that goes to cos. It leaves out invalid D2g and P runs, names them, and reports what the others give (a jump rate needs two valid runs of the arm). A D2g or P run may be missing only if a failed memory check had stopped the launches.
 
 - Mean jump rate of R above 16%: stop. Q1 is "not a pass: too much jumping", Q2 is "no answer". The batch-1 scores are then computed once and are descriptive only.
 - Otherwise batch 2 runs, whatever the numbers. No early pass is possible.
 
 The 16% is a fixed rule, not a proof that R would fail: a jump is measured against the arm's other runs, and those change when there are six.
 
-No primary score, Vendi, lexical score or judge result is computed or read before that decision. If batch 2 runs, none is computed before all 24 runs have finished, or, if an invalid run has ended the test, before the runs already going have finished. Until then only status, round, memory, 429 counts, faults and the section 8 mark are read, plus the guard step's output.
+No primary score, Vendi, lexical score or judge result is computed or read before that decision. If batch 2 runs, none is computed before all 24 runs have finished, or, if an invalid run has stopped the launches, before the runs already going have finished. Until then only status, round, memory, 429 counts, faults and the section 8 mark are read, plus the guard step's output.
 
 **Final step, once:** `python -m tools.direct_test.decide` computes the primary score, Vendi and lexical measures in both views, the guards over all six runs, the section 4 decline and the length check, and applies sections 2 to 5. It refuses to run a second time. omega_harness.s2_eval's own D2-based verdict is not used.
 
 **Length check (secondary, changes no pass or fail).** The primary score again in the equal-utterance view, with every utterance cut to its first **250 words**. Rule for the number: the lower quartile of the utterance lengths of the R and D2g runs in the 12-21 look, rounded to the nearest 10 (it is 249 over 2,940 utterances). It was chosen without computing any score. If the trimmed R - B is below 0.03, a Q1 pass is reported with "may partly come from reply length".
 
-**An invalid run ends the test.** Nothing new starts on either machine, runs already going finish, and cos is told. Q1 and Q2 are answered only if both arms of the question have six valid runs; otherwise "no answer". So an invalid run in batch 1 means no batch 2 and "no answer" to both. If B is short of runs, Q2's continuity guard uses the valid B runs.
+**What an invalid run does.** A question is answered only if both its arms have six valid runs; otherwise "no answer".
+
+- R or B: the test ends, since Q1 can no longer be answered. Nothing new starts on either machine, runs already going finish, and cos is told.
+- D2g: Q2 gets "no answer"; the rest goes on.
+- P: only the secondary comparisons are affected; they use the valid P runs. The rest goes on.
+- A failed memory check in R or D2g always stops new launches and goes to cos (section 8).
+
+If B is short of runs, Q2's continuity guard uses the valid B runs.
 
 **Valid runs.** The gate, the Vendi quality check and the existing 2% limit on failed controller turns. For D2g the failed moves are read from its own log (d2/controller_log.jsonl), where a failed move is marked by its disposition; the older evaluation code did not count those. The limit is unchanged. A question that uses the arm of an invalid run gets "no answer".
 
