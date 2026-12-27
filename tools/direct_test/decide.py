@@ -4,7 +4,8 @@ usage: python -m tools.direct_test.decide --results DIR --guard guard.json --cac
            --base-url U --key-env K --out decision.json
 
 guard.json is the batch-1 guard step's output. If it says "run batch 2", all 24 runs must be there and the rules of
-rules.py give the answers; runs may be missing only if an invalid run ended the test. If it says "stop", only the 12 batch-1 runs may be there; the answers are the fixed ones for
+rules.py give the answers; runs may be missing only if an invalid run stopped the launches
+(guard.ends_launches). If it says "stop", only the 12 batch-1 runs may be there; the answers are the fixed ones for
 a stopped test and the scores are descriptive. It refuses to run if the output file exists. A run that is invalid or
 cannot be scored is left out, and every question that uses its arm gets "no answer".
 """
@@ -23,7 +24,7 @@ from omega_harness import s2_eval
 
 from . import guard, rules
 
-SEEDS = (11, 12, 13, 14, 15, 16)
+SEEDS = guard.ALL_SEEDS
 TRIM_WORDS = 250                        # lower quartile (249) of R and D2g utterance lengths in the 12-21 look
 EARLY, LATE = (2, 3, 4, 5), (17, 18, 19, 20)
 QUESTIONS = {"Q1": ("R", "B"), "Q2": ("D2", "R")}
@@ -32,12 +33,7 @@ SECONDARY = (("R", "P"), ("D2", "P"), ("B", "P"), ("D2", "B"))
 
 def collect(results, seeds):
     """({(arm, seed): folder}, [planned runs not there]); ValueError for doubled or unplanned runs."""
-    seen, bad = {}, []
-    for d in s2_eval.find_runs(Path(results)):
-        key = (continuity_eval.run_arm(d), json.loads((d / "flags.json").read_text(encoding="utf-8"))["seed"])
-        if key in seen:
-            bad.append(f"two folders for {key[0]} seed {key[1]}")
-        seen[key] = d
+    seen, bad = guard.find(results)
     want = {(a, s) for a in guard.ARMS for s in seeds}
     bad += [f"not a planned run: {a} seed {s}" for a, s in sorted(set(seen) - want)]
     if bad:
@@ -128,7 +124,7 @@ def _compare(m, x, y):
 def answers(m):
     """The answers from measure()'s numbers; no file is read here."""
     out = {"arms": {a: dict(g, **rules.guards(g["jumps"], g["continuity"], m["guards"]["B"]["continuity"]))
-                    for a, g in m["guards"].items() if "B" in m["guards"]}}
+                    for a, g in m["guards"].items() if "B" in m["guards"] and g["jumps"] is not None}}
     try:
         out["B_decline"] = rules.declines(list(m["decline"].values()))
     except ValueError as e:
@@ -139,6 +135,9 @@ def answers(m):
             memory = any(w.startswith("memory: ") for why in bad.values() for w in why)
             reason = "memory did not work as intended" if memory else "a run is invalid or cannot be scored"
             out[q] = {"headline": f"{q}: {rules.NO_ANSWER}: {reason}.", "runs": bad}
+            continue
+        if x not in out["arms"]:            # every B run is invalid: nothing to hold the continuity of this arm against
+            out[q] = {"headline": f"{q}: {rules.NO_ANSWER}: no valid B run for the continuity guard."}
             continue
         c = _compare(m, x, y)
         v = rules.with_views(c["equal"], c["full"], out["arms"][x]["ok"])
@@ -178,7 +177,7 @@ def main(argv=None):
             raise ValueError("guard.json: the decision does not follow from its jump rate")
         stop = g["decision"] == "stop"
         runs, missing = collect(a.results, guard.BATCH1 if stop else SEEDS)
-        ended = not stop and any(guard.run_problems(d, arm) for (arm, _), d in runs.items())
+        ended = any(guard.ends_launches(arm, guard.run_problems(d, arm)) for (arm, _), d in runs.items())
         if missing and not ended:
             raise ValueError("missing " + ", ".join(f"{x} seed {s}" for x, s in missing))
     except (ValueError, OSError, KeyError) as e:
@@ -186,7 +185,7 @@ def main(argv=None):
         return 2
     with tempfile.TemporaryDirectory() as tmp:
         m = measure(runs, s2_eval.make_embedder(a), tmp)
-    m["invalid"].update({k: ["not run: an invalid run had ended the test"] for k in missing})
+    m["invalid"].update({k: ["not run: an invalid run had stopped the launches"] for k in missing})
     if stop:
         res = {"stopped_after_batch_1": True, "answers": rules.stopped(),
                "note": "scores below are descriptive only", "arms": m["guards"]}

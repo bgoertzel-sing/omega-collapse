@@ -63,6 +63,14 @@ def test_invalid_run_takes_its_questions(arm, no_answer):
         assert (rules.NO_ANSWER in a[q]["headline"]) == (q in no_answer)
 
 
+def test_an_arm_with_one_valid_run_has_no_jump_rate():
+    m = numbers(invalid={("P", s): ["gate: x"] for s in D.SEEDS[1:]})
+    m["guards"]["P"]["jumps"] = None
+    a = D.answers(m)
+    assert "P" not in a["arms"] and a["Q1"]["conclusion"] == a["Q2"]["conclusion"] == rules.PASS
+    assert "not_computed" in a["secondary"]["R - P"]
+
+
 def test_memory_failure_is_named():
     a = D.answers(numbers(invalid={("R", 12): ["memory: ada: wm_turnover is False"]}))
     assert "memory did not work as intended" in a["Q1"]["headline"]
@@ -120,6 +128,15 @@ def test_an_invalid_run_that_ended_batch_2(tmp_path):
     assert res["runs"]["D2 seed 16"]["invalid"] and res["runs"]["D2 seed 16"]["equal"] is None
 
 
+def test_an_invalid_p_run_does_not_excuse_missing_runs(tmp_path, monkeypatch):
+    import shutil
+    monkeypatch.setattr(D, "measure", lambda *a: pytest.fail("computed"))
+    args, out = command(tmp_path, D.SEEDS, 0.05)
+    (tmp_path / "runs" / "P_s15" / "gate.json").unlink()
+    shutil.rmtree(tmp_path / "runs" / "D2_s16")
+    assert D.main(args) == 2 and not out.exists()
+
+
 @pytest.mark.parametrize("seeds,jumps,decision", [
     (guard.BATCH1, 0.05, None),                 # batch 2 missing
     (D.SEEDS, 0.20, None),                      # stopped, but batch 2 was run
@@ -129,3 +146,22 @@ def test_command_refuses(tmp_path, monkeypatch, seeds, jumps, decision):
     monkeypatch.setattr(D, "measure", lambda *a: pytest.fail("computed"))
     args, out = command(tmp_path, seeds, jumps, decision)
     assert D.main(args) == 2 and not out.exists()
+
+
+def test_no_valid_b_run_gives_no_answer_and_no_error():
+    m = numbers(invalid={("B", s): ["gate: x"] for s in D.SEEDS})
+    del m["guards"]["B"]
+    m["decline"] = {}
+    a = D.answers(m)
+    assert all(rules.NO_ANSWER in a[q]["headline"] for q in ("Q1", "Q2"))
+    assert a["B_decline"]["declines"] is False and "not_computed" in a["secondary"]["B - P"]
+    assert "equal" in a["secondary"]["R - P"]
+
+
+def test_command_when_every_b_run_is_invalid(tmp_path):
+    args, out = command(tmp_path, D.SEEDS, 0.05)
+    for s in D.SEEDS:
+        (tmp_path / "runs" / f"B_s{s}" / "gate.json").unlink()
+    assert D.main(args) == 0
+    res = json.loads(out.read_text())
+    assert all(rules.NO_ANSWER in res[q]["headline"] for q in ("Q1", "Q2"))

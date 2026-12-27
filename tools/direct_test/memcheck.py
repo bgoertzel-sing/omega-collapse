@@ -5,6 +5,7 @@ usage: python -m tools.direct_test.memcheck RUN_DIR [--rounds 200]     exit 0 pa
 For every agent: (a) WMTM itself resolved wm_turnover on (flags.json provider_flags.wmtm_effective, written from
 wmtm.runtime_config.resolve); (b) of the items held at the end (_wmtm_state.json), at least MIN_LATE come from messages
 after round 100 and at least MIN_LAST from the last 10 rounds. Anything missing or unreadable is a failure.
+The two minimums are for 200 rounds; a mock trial with another number of rounds is checked for the rest only.
 """
 import argparse
 import glob
@@ -13,9 +14,10 @@ import os
 import re
 import sys
 
-LATE_AFTER, MIN_LATE = 100, 10
-LAST_ROUNDS, MIN_LAST = 10, 1
+LATE_AFTER, MIN_LATE = 100, 25          # what they separate in four mock runs: plan section 8
+LAST_ROUNDS, MIN_LAST = 10, 10
 AGENTS = 3
+ROUNDS = 200
 ROUND = re.compile(r"\[round (\d+)\]")
 
 
@@ -28,7 +30,7 @@ def held_rounds(state_file):
     return [int(m.group(1)) if m else None for m in found]
 
 
-def check(run_dir, rounds=200, agents=AGENTS):
+def check(run_dir, rounds=ROUNDS, agents=AGENTS):
     bad, rows = [], {}
     try:
         with open(os.path.join(run_dir, "flags.json"), encoding="utf-8") as f:
@@ -53,6 +55,8 @@ def check(run_dir, rounds=200, agents=AGENTS):
         late = sum(r is not None and r > LATE_AFTER for r in rs)
         last = sum(r is not None and r > rounds - LAST_ROUNDS for r in rs)
         rows[a] = {"wm_turnover": on, "held": len(rs), "after_round_100": late, "last_10_rounds": last}
+        if rounds != ROUNDS:
+            continue
         if late < MIN_LATE:
             bad.append(f"{a}: {late} held items from after round {LATE_AFTER}, needs {MIN_LATE}")
         if last < MIN_LAST:
@@ -63,7 +67,7 @@ def check(run_dir, rounds=200, agents=AGENTS):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
-    ap.add_argument("--rounds", type=int, default=200)
+    ap.add_argument("--rounds", type=int, default=ROUNDS)
     a = ap.parse_args(argv)
     r = check(a.run_dir, a.rounds)
     print(json.dumps({"check": "memory", **r}))

@@ -6,7 +6,11 @@ usage: python -m tools.direct_test.launch --machine vm3|vm2 --batch 1|2 --out-ro
 Needs WMTM_PATH, GC_V2_PYTHON and HF_HOME. Starts nothing if code, models or packages differ from
 results/direct_test/ (versions.py), or for batch 2 without a guard.json that says "run batch 2".
 A run starts only with 3 GB free. No second memory arm (R, D2) starts beside another before a finished R run has given
-the peak memory, and then only if two such peaks and 3 GB fit. Any failed check ends all further starts (exit 4).
+the peak memory, and then only if two such peaks and 3 GB fit.
+A failed check of a finished R or B run, or a failed memory check, ends all further starts (exit 4). So does a run that
+died before its last round, with exit 5: restart it, or after two restarts tell cos. After two restarts a dead D2 or P
+run no longer ends the starts. A finished D2 or P run that is invalid for another reason is logged; the rest goes on.
+On vm2 the launcher gives up after 60 minutes of waiting for 3 GB with nothing started (exit 6); cos moves the seed.
 A file DIR/stop does the same, for a failed check on the other machine.
 DIR/slots, if it holds "1", limits the machine to one run at a time (after lasting 429s). Runs survive the launcher:
 start it again with the same arguments and it picks them up. It reads no score.
@@ -27,6 +31,7 @@ ROUNDS, MAX_TOKENS = 200, 512
 FREE = 3 * 1000 ** 3
 SLOTS = {"vm3": 2, "vm2": 1}
 MAX_RESTARTS = 2
+GIVE_UP = {"vm3": None, "vm2": 3600}     # seconds of waiting for memory before the first run
 SEEDS = {("vm3", 1): (11, 12), ("vm2", 1): (13,), ("vm3", 2): (14, 15), ("vm2", 2): (16,)}
 ORDER = {11: ("R", "B", "D2", "P"), 12: ("P", "D2", "B", "R"), 13: ("R", "B", "P", "D2"),
          14: ("P", "D2", "R", "B"), 15: ("B", "P", "D2", "R"), 16: ("D2", "R", "B", "P")}
@@ -95,20 +100,32 @@ def run_rss(pid):
     return sum(procs[q][2] for q in tree)
 
 
-def finished(run_dir):
+def read_pid(root, name):
+    f = root / f"{name}.pid"
     try:
-        g = json.loads((run_dir / "gate.json").read_text())
+        return int(f.read_text())
     except (OSError, ValueError):
-        return False
-    return g.get("status") == "ok" and g.get("rounds_done") == g.get("rounds_target")
+        raise Refuse(f"REFUSE: {f} is missing or holds no process number, so it is not known whether {name} is still "
+                     f"running. Look for its process (ps -ef | grep {name}). If there is none, write 0 into that file "
+                     "and start again; otherwise write its process number.") from None
+
+
+def stops(root, name, arm, bad):
+    """Does this failed check end all further starts? A run that died early does while it may still be restarted."""
+    died = not guard.reached_end(root / name) and len(list(root.glob(f"stopped*_{name}"))) < MAX_RESTARTS
+    return bool(bad) and (died or guard.ends_launches(arm, bad))
+
+
+def nothing_ran(root, runs):
+    return not any(list(root.glob(f"{p}{run_name(*r)}.pid")) for r in runs for p in ("", "stopped*_"))
 
 
 def restart(root, name):
     """Keep the old folder under another name; refuse for a finished run and after MAX_RESTARTS."""
     d = root / name
-    if not d.exists() or finished(d):
+    if not d.exists() or guard.reached_end(d):
         raise Refuse(f"REFUSE: {name} is finished or was never started; no run is repeated for its content")
-    if run_rss(int((root / f"{name}.pid").read_text())):
+    if run_rss(read_pid(root, name)):
         raise Refuse(f"REFUSE: {name} is still running")
     n = len(list(root.glob(f"stopped*_{name}"))) + 1
     if n > MAX_RESTARTS:
@@ -130,7 +147,7 @@ def run_check(root, name, arm, rounds):
                        capture_output=True, text=True)
     bad = [] if c.returncode == 0 else [f"check_run: {(c.stdout or c.stderr).strip()[-400:]}"]
     try:
-        bad += guard.run_problems(d, arm)
+        bad += guard.run_problems(d, arm, rounds)
     except (OSError, ValueError, KeyError) as e:
         bad.append(f"unreadable: {type(e).__name__}: {e}")
     (root / f"{name}.check").write_text(json.dumps({"ok": not bad, "bad": bad}) + "\n")
@@ -141,20 +158,20 @@ def log(m):
     print(f"{time.strftime('%m-%d %H:%M:%S', time.gmtime())} {m}", flush=True)
 
 
-def loop(root, runs, slots, mock, rounds, poll):
+def loop(root, runs, slots, mock, rounds, poll, give_up=None):
     env = {**{k: v for k, v in os.environ.items() if k != "PYTHONPATH"}, **MALLOC, "HF_HUB_OFFLINE": "1"}
-    children, peaks, bad_any = {}, {}, False
+    children, peaks, code, began = {}, {}, 0, time.monotonic()
     while True:
         running, pending = [], []
         for arm, seed in runs:
             name = run_name(arm, seed)
             pid_file, check_file = root / f"{name}.pid", root / f"{name}.check"
-            if not pid_file.exists():
+            if not pid_file.exists() and not (root / name).exists():
                 pending.append((arm, seed))
                 continue
             if name in children:
                 children[name].poll()
-            rss = run_rss(int(pid_file.read_text()))
+            rss = run_rss(read_pid(root, name))
             if rss:
                 running.append(arm)
                 if rss > peaks.get(name, 0):
@@ -165,11 +182,12 @@ def loop(root, runs, slots, mock, rounds, poll):
             if not check_file.exists():
                 bad = run_check(root, name, arm, rounds)
                 log(f"END {name} {'ok' if not bad else 'FAILED ' + '; '.join(bad)}")
-            bad_any |= not json.loads(check_file.read_text())["ok"]
-        if bad_any or (root / "stop").exists():
+            if stops(root, name, arm, json.loads(check_file.read_text())["bad"]):
+                code = 4 if code == 4 or guard.reached_end(root / name) else 5
+        if code or (root / "stop").exists():
             pending = []
         if not pending and not running:
-            return 4 if bad_any else 0
+            return code
         r_peaks = [int((root / f"{p.stem}.peak").read_text()) for p in root.glob("R_s*.check")
                    if json.loads(p.read_text())["ok"] and (root / f"{p.stem}.peak").exists()]
         f = root / "slots"
@@ -184,6 +202,9 @@ def loop(root, runs, slots, mock, rounds, poll):
             (root / f"{name}.pid").write_text(str(p.pid))
             children[name] = p
             log(f"START {name} pid={p.pid} free={free / 1e9:.1f}GB")
+        elif give_up is not None and time.monotonic() - began >= give_up and nothing_ran(root, runs):
+            log(f"GIVE UP: nothing started in {give_up / 60:.0f} minutes, free={free / 1e9:.1f}GB; tell cos")
+            return 6
         time.sleep(poll)
 
 
@@ -222,7 +243,7 @@ def main(argv=None):
         restart(root, a.restart)
     runs = run_list(seeds)
     log(f"LIST {[run_name(*r) for r in runs]} slots={SLOTS[a.machine]}")
-    rc = loop(root, runs, SLOTS[a.machine], a.mock, a.rounds, a.poll)
+    rc = loop(root, runs, SLOTS[a.machine], a.mock, a.rounds, a.poll, GIVE_UP[a.machine])
     log(f"DONE rc={rc}")
     return rc
 
