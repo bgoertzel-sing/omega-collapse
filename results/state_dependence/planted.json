@@ -1,0 +1,188 @@
+{
+ "commit": "5aabd57df74ad0699d565f426e00b94ef94509de",
+ "seed": 20261228,
+ "step1_max_diff": 4.299711475752588e-09,
+ "turns": {
+  "dev1_s0": 289,
+  "dev1_s1": 290,
+  "dev2_s0": 587,
+  "dev2_s1": 591,
+  "dev3_s0": 591,
+  "dev3_s1": 591,
+  "dev4_s0": 589,
+  "dev4_s1": 588,
+  "dev5_s0": 591,
+  "dev5_s1": 592,
+  "dev6_s0": 589,
+  "dev6_s1": 590
+ },
+ "draw_check": {
+  "dev1": {
+   "moves": 598,
+   "used": {
+    "connect_clusters": 92,
+    "develop_neglected": 102,
+    "far_recall": 105,
+    "objection": 108,
+    "predict": 101,
+    "revive_stale": 90
+   },
+   "expected": {
+    "connect_clusters": 100.7,
+    "develop_neglected": 100.7,
+    "far_recall": 99.7,
+    "objection": 100.7,
+    "predict": 100.7,
+    "revive_stale": 95.5
+   },
+   "p": 0.8660669665167416
+  },
+  "dev2": {
+   "moves": 1198,
+   "used": {
+    "connect_clusters": 215,
+    "develop_neglected": 227,
+    "far_recall": 224,
+    "objection": 218,
+    "predict": 211,
+    "revive_stale": 103
+   },
+   "expected": {
+    "connect_clusters": 218.8,
+    "develop_neglected": 220.6,
+    "far_recall": 219.3,
+    "objection": 219.4,
+    "predict": 219.1,
+    "revive_stale": 100.7
+   },
+   "p": 0.9750124937531235
+  },
+  "dev3": {
+   "moves": 1198,
+   "used": {
+    "connect_clusters": 219,
+    "develop_neglected": 226,
+    "far_recall": 246,
+    "objection": 230,
+    "predict": 217,
+    "revive_stale": 60
+   },
+   "expected": {
+    "connect_clusters": 227.1,
+    "develop_neglected": 227.1,
+    "far_recall": 226.1,
+    "objection": 227.1,
+    "predict": 227.1,
+    "revive_stale": 63.7
+   },
+   "p": 0.7381309345327336
+  },
+  "dev4": {
+   "moves": 1198,
+   "used": {
+    "connect_clusters": 208,
+    "develop_neglected": 217,
+    "far_recall": 258,
+    "objection": 218,
+    "predict": 212,
+    "revive_stale": 85
+   },
+   "expected": {
+    "connect_clusters": 219.6,
+    "develop_neglected": 219.6,
+    "far_recall": 218.6,
+    "objection": 219.6,
+    "predict": 219.6,
+    "revive_stale": 101.0
+   },
+   "p": 0.051974012993503245
+  },
+  "dev5": {
+   "moves": 1198,
+   "used": {
+    "connect_clusters": 204,
+    "develop_neglected": 212,
+    "far_recall": 218,
+    "objection": 214,
+    "predict": 207,
+    "revive_stale": 143
+   },
+   "expected": {
+    "connect_clusters": 211.6,
+    "develop_neglected": 211.6,
+    "far_recall": 209.8,
+    "objection": 210.8,
+    "predict": 211.6,
+    "revive_stale": 142.7
+   },
+   "p": 0.975512243878061
+  },
+  "dev6": {
+   "moves": 1198,
+   "used": {
+    "connect_clusters": 204,
+    "develop_neglected": 210,
+    "far_recall": 229,
+    "objection": 215,
+    "predict": 208,
+    "revive_stale": 132
+   },
+   "expected": {
+    "connect_clusters": 212.5,
+    "develop_neglected": 212.5,
+    "far_recall": 211.3,
+    "objection": 212.5,
+    "predict": 212.5,
+    "revive_stale": 136.5
+   },
+   "p": 0.8320839580209896
+  }
+ },
+ "planted": [
+  {
+   "planted_gain": 0.0,
+   "sets": 100,
+   "yes": 6,
+   "p_below_05": 8,
+   "G_at_least_05": 9,
+   "runs_ok": 27,
+   "G_mean": -0.0007497568325392157,
+   "G_sd": 0.035147847461434324,
+   "outcome_sd_after_planting": 1.0
+  },
+  {
+   "planted_gain": 0.05,
+   "sets": 100,
+   "yes": 46,
+   "p_below_05": 49,
+   "G_at_least_05": 63,
+   "runs_ok": 80,
+   "G_mean": 0.06296964808595433,
+   "G_sd": 0.05143426557969458,
+   "outcome_sd_after_planting": 1.0056589601059
+  },
+  {
+   "planted_gain": 0.1,
+   "sets": 100,
+   "yes": 93,
+   "p_below_05": 94,
+   "G_at_least_05": 97,
+   "runs_ok": 98,
+   "G_mean": 0.14266449893647848,
+   "G_sd": 0.05289805816205244,
+   "outcome_sd_after_planting": 1.014518993916529
+  },
+  {
+   "planted_gain": 0.2,
+   "sets": 100,
+   "yes": 100,
+   "p_below_05": 100,
+   "G_at_least_05": 100,
+   "runs_ok": 100,
+   "G_mean": 0.2836835528583483,
+   "G_sd": 0.0689801021032839,
+   "outcome_sd_after_planting": 1.038505936209187
+  }
+ ],
+ "seconds": 358
+}
