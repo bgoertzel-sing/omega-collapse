@@ -196,7 +196,7 @@ too, so a smaller gap alone doesn't mean that the first score was wrong.
   in B, 4-word repetition (B about 0.27-0.50), lexical plateaus, jumps, continuity, all contrasts.
 - S1: within-run distance from intervals 1 and 2, slopes, neighbour distance, cross-run distance, late Vendi and judge
   scores for A0, A, B and P, on both models. A0 to 400: DeepSeek seed 0 levels off near 0.19 and seed 1 rises from 0.093
-  to 0.125; OpenAI seed 0 rises from 0.356 to 0.395 and seed 1 stays near 0.156.
+  to 0.125; OpenAI seed 0 rises from 0.356 to 0.395 and seed 1 stays near 0.156 from round 250.
 - So the author knew that several A0 runs flatten and that B's late Vendi is low. The thresholds are round numbers that
   were not tried on any run. Not seen by the author: any all-text value, equal-length value, Vendi by interval set against a
   reference, nearest-earlier distance or uptake.
