@@ -118,10 +118,12 @@ paper's regression (value on arm plus interval, errors clustered by run, 95% int
 over arms), over all intervals and over the last 5 as in the paper.
 
 Where it doesn't apply: the no-topic sets have one arm, so no contrast. Cross-run distance has one value per arm and
-interval, so it is shown as a curve without an interval. A measure that is constant is marked "not run".
+interval, so it is shown as a curve without an interval. A measure that is constant, or has no value for an arm, is marked
+"not run" with the reason.
 
 What few runs can't show: with 2-3 runs per arm the clustered errors are too small and only a very large difference
-would mean anything. Those intervals are printed with that warning and support no conclusion. Even 6 runs per arm, one
+would mean anything. Those intervals carry that
+warning in regression.csv and support no conclusion. Even 6 runs per arm, one
 topic and one model say nothing about other topics or models.
 
 ## 5. Part 2: is anything new still said?
@@ -211,10 +213,10 @@ version may stand beside it only if marked "chosen after seeing the values".
 
 Reads the committed files (archives are checked against SHA256SUMS) and writes, per set, result.json, runs.csv,
 curves.csv, regression.csv, contrasts_B.csv and one figure per view, then answers.json and sensitivity_main_score.json.
-tokenizer.json is that of BAAI/bge-small-en-v1.5. Pieces are sent in requests of at most
-256 texts and 19,000 tokens, and the script waits when the endpoint's rate limit refuses one; neither changes a value.
-Embeddings are cached, so a stopped run goes on from where it was. `--synthetic` in place of `--real-runs` does the same for made-up
-conversations: one that narrows, one that drifts without narrowing, one that stays varied, three runs of each.
+tokenizer.json is that of BAAI/bge-small-en-v1.5. Pieces are sent in requests of
+at most 256 texts and 19,000 tokens, and the script waits when the endpoint's rate limit refuses one; the rules don't
+depend on either. Embeddings are cached, so a stopped run goes on from where it was. `--synthetic` in place of
+`--real-runs` does the same for made-up conversations: one that narrows, one that drifts without narrowing, one that stays varied, three runs of each.
 
 The generator was changed once after a first look at its output: subjects got 15 words instead of 60, and the drift was
 slowed to last the whole run. Before that, one narrowing run missed the fall limit in one view (0.801 against 0.80). The

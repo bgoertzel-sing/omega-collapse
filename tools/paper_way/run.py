@@ -141,9 +141,11 @@ def write_set(out, name, res, arm):
             t = s["equal_token_vendi"]
             runs.append({"view": view, "run": n, **{k: x for k, x in s.items() if k != "equal_token_vendi"},
                          **{f"equal_token_vendi_{k}": x for k, x in t.items()}})
+        few = min(sum(x == a for x in arm.values()) for a in arm.values()) < 6
+        note = "3 runs per arm: supports no conclusion" if few else ""
         for key, rows in v["regression"].items():
             reg += [{"view": view, "measure/span": key, "note": rows}] if isinstance(rows, str) else \
-                [{"view": view, "measure/span": key, "note": "", **r} for r in rows]
+                [{"view": view, "measure/span": key, "note": note, **r} for r in rows]
         con += [{"view": view, "contrast": k, "label": c["label"], **{f"{m}_{x}": c[m][x] for m in ("late_rise", "low")
                  for x in ("gap", "low", "high")}} for k, c in v["contrasts"].items()]
         ms = list(next(iter(v["curves"].values()))) + ["cross_run"]
@@ -179,6 +181,7 @@ def main(argv=None, client=None):
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--synthetic", action="store_true")
     g.add_argument("--real-runs", action="store_true", help="step 2 only: computes on the committed runs")
+    ap.add_argument("--seeds", default="0,1,2", help="made-up conversations only")
     ap.add_argument("--root", default=".")
     ap.add_argument("--tokenizer", required=True)
     ap.add_argument("--cache-dir", required=True)
@@ -197,7 +200,7 @@ def main(argv=None, client=None):
     create = lambda texts: [d.embedding for d in cache.create(model=cache.model, input=texts).data]
     count, encode = load_counter(a.tokenizer), load_encoder(a.tokenizer)
     if a.synthetic:
-        sets = {"made_up": (200, {f"{k}_{s}": conversation(k, s) for k in KINDS for s in range(3)})}
+        sets = {"made_up": (200, {f"{k}_{s}": conversation(k, s) for k in KINDS for s in map(int, a.seeds.split(","))})}
     else:
         sets = {n: (r, {k: read_run(a.root, p) for k, p in places.items()}) for n, (r, places) in SETS.items()}
     answers = {}

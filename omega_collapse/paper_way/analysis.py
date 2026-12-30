@@ -64,9 +64,14 @@ def analyse(runs: Dict[str, List[dict]], arm: Dict[str, str], create: Callable, 
                 rows = [{"arm": arm[n], "run_id": n, "window": w + 1, "y": v} for n in data
                         for w, v in enumerate(curves[n][y]) if np.isfinite(v)]
                 for span, ws in (("all", None), ("last5", range(rounds // 10 - 4, rounds // 10 + 1))):
-                    used = {r["y"] for r in rows if ws is None or r["window"] in ws}
-                    regression[f"{y}/{span}"] = _regression(rows, ref_arm, ws) if len(used) > 1 else \
-                        "not run: the value is constant"
+                    used = [r for r in rows if ws is None or r["window"] in ws]
+                    if {r["arm"] for r in used} != set(arms):
+                        got = "not run: an arm has no value in these intervals"
+                    elif len({r["y"] for r in used}) == 1:
+                        got = "not run: the value is constant"
+                    else:
+                        got = _regression(rows, ref_arm, ws)
+                    regression[f"{y}/{span}"] = got
         k = {len(ix) for r in data.values() for ix in M.by_window(r).values()}
         out["views"][view] = {"messages_per_interval": k.pop(), "reference_vendi": ref, "curves": curves,
                               "runs": summary, "cross_run": cross, "contrasts": contrasts, "regression": regression}
