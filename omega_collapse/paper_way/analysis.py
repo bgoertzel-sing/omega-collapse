@@ -25,8 +25,9 @@ def _regression(rows, ref_arm, windows):
 
 
 def analyse(runs: Dict[str, List[dict]], arm: Dict[str, str], create: Callable, count: Callable, encode: Callable,
-            rounds: int = 200) -> dict:
-    """runs: name -> records; arm: name -> arm. Only rounds 1..rounds are used; every run must reach that round."""
+            rounds: int = 200, ours=OURS, bases=BASES) -> dict:
+    """runs: name -> records; arm: name -> arm. Only rounds 1..rounds are used; every run must reach that round.
+    Contrasts are made for every arm in `ours` against every arm in `bases`."""
     cut = {n: [r for r in recs if int(r["round"]) <= rounds] for n, recs in runs.items()}
     short = [n for n, recs in cut.items() if max(int(r["round"]) for r in recs) < rounds]
     if short:
@@ -51,12 +52,12 @@ def analyse(runs: Dict[str, List[dict]], arm: Dict[str, str], create: Callable, 
         cross = {a: M.cross_run({n: Ws[n] for n in data if arm[n] == a}) for a in arms
                  if sum(arm[n] == a for n in data) > 1}
         contrasts = {}
-        for ours in OURS:
-            for base in BASES:
-                if ours in arms and base in arms:
-                    g = {k: R.welch([s[k] for s in summary.values() if s["arm"] == ours],
+        for own in ours:
+            for base in bases:
+                if own in arms and base in arms:
+                    g = {k: R.welch([s[k] for s in summary.values() if s["arm"] == own],
                                     [s[k] for s in summary.values() if s["arm"] == base]) for k in ("late_rise", "low")}
-                    contrasts[f"{ours}-{base}"] = {**g, "label": R.label_contrast(g["late_rise"], g["low"])}
+                    contrasts[f"{own}-{base}"] = {**g, "label": R.label_contrast(g["late_rise"], g["low"])}
         regression = {}
         if len(arms) > 1 and all(sum(arm[n] == a for n in data) >= R.MIN_RUNS for a in arms):
             ref_arm = "B" if "B" in arms else arms[0]
@@ -73,8 +74,10 @@ def analyse(runs: Dict[str, List[dict]], arm: Dict[str, str], create: Callable, 
                         got = _regression(rows, ref_arm, ws)
                     regression[f"{y}/{span}"] = got
         k = {len(ix) for r in data.values() for ix in M.by_window(r).values()}
-        out["views"][view] = {"messages_per_interval": k.pop(), "reference_vendi": ref, "curves": curves,
-                              "runs": summary, "cross_run": cross, "contrasts": contrasts, "regression": regression}
+        least = min(sum(M.words(r[i]) for i in ix) for r in data.values() for ix in M.by_window(r).values())
+        out["views"][view] = {"messages_per_interval": k.pop(), "fewest_words_in_an_interval": least,
+                              "reference_vendi": ref, "curves": curves, "runs": summary, "cross_run": cross,
+                              "contrasts": contrasts, "regression": regression}
     a, b = (out["views"][v] for v in VIEWS)
     runs_a = {n: R.both_views(a["runs"][n]["label"], b["runs"][n]["label"]) for n in runs}
     first = {n: R.both_views(*(v["runs"][n]["label_first_100_rounds"] for v in (a, b))) for n in runs}
