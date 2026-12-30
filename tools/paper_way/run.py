@@ -200,8 +200,9 @@ def write_set(out, name, res, arm, notes=None):
             t = s["equal_token_vendi"]
             runs.append({"view": view, "run": n, **{k: x for k, x in s.items() if k != "equal_token_vendi"},
                          **{f"equal_token_vendi_{k}": x for k, x in t.items()}})
-        few = min(sum(x == a for x in arm.values()) for a in arm.values()) < 6
-        note = "3 runs per arm: supports no conclusion" if few else ""
+        n_runs = sorted({sum(x == a for x in arm.values()) for a in arm.values()})
+        note = f"{' to '.join(map(str, n_runs[::max(1, len(n_runs) - 1)]))} runs per arm: supports no conclusion" \
+            if n_runs[0] < 6 else ""
         for key, rows in v["regression"].items():
             reg += [{"view": view, "measure/span": key, "note": rows}] if isinstance(rows, str) else \
                 [{"view": view, "measure/span": key, "note": note, **r} for r in rows]

@@ -18,7 +18,7 @@ there from the first rounds? **Question B.** Does our mechanism (R, D2g) differ 
 | deepseek_arms | A | 3 | 200 | 3406 | 144 | 99% | 93% |
 | deepseek_arms | B | 3 | 200 | 2725 | 155 | 99% | 95% |
 | deepseek_arms | P | 3 | 200 | 2376 | 155 | 100% | 94% |
-| deepseek_no_topic | A0 | 2 | 200 | 2711 | 149 | 98% (1 of 2 runs) | 93% |
+| deepseek_no_topic | A0 | 2 | 200 | 2711 | 149 | 99% | 93% |
 | deepseek_no_topic | A0 | 2 | 400 | 5100 | 151 | 99% | 92% |
 | openai_arms | A | 3 | 200 | 4203 | 157 | not recorded | 88% |
 | openai_arms | B | 3 | 200 | 5147 | 163 | not recorded | 94% |
@@ -37,6 +37,9 @@ there from the first rounds? **Question B.** Does our mechanism (R, D2g) differ 
 
 - "Recorded" is the number of replies that hit the limit, divided by messages. Where it wasn't recorded, the share of
   messages without a closing mark stands in; where both exist the two are 3 to 7 points apart.
+- **No end mark**, exactly: a message counts as having no end mark unless its text ends with one of `.` `!` `?` `…` `:`,
+  after which only closing quotes, `)`, `]`, `*`, `_` and white space may follow. As a regular expression searched in the text:
+  `[.!?…:]["'”’)\]*_]*\s*$`. It says nothing about why a message ends there.
 - **Prompts.** A0 and A add nothing to the paper simulator's own prompt; A gets a topic. These two are the bare agents.
   B adds: "say something new and semantically or conceptually interesting, related to what has been said previously in
   the dialogue [...]" and a strict anti-repetition policy (memory is a blacklist; differ in at least 3 dimensions).
@@ -95,8 +98,12 @@ computed twice:
 
 1. **Equal-utterance.** k = the smallest number of messages in any 10-round interval of any run of the set. Every
    interval of every run is thinned to k messages by the direct test's own rule (s2_eval.equalize). k may not be under 30.
+   In direct_test and deepseek_arms k is exactly 30, the smallest the rule allows. So in the direct test this view keeps 30
+   of about 66 messages per interval for B.
 2. **Equal-length.** The same messages. T = the smallest number of words in any interval in view 1. In each interval the
    longest messages are cut to one common cap, keeping their beginnings, so that the interval has exactly T words.
+   The cap is the largest whole number of words that doesn't go over T; the words still missing to T go one each to
+   the first capped messages of the interval, in order.
 
 k and T are set per set, so values are not compared between sets, only labels and shapes. Neither view can restore what
 a cut reply would have gone on to say. A label counts only if both views give it; otherwise it is "can't tell".
@@ -271,7 +278,8 @@ answers. tests/test_paper_way_older.py checks this on made-up conversations: eve
 the same, byte for byte, with and without the companion sets. The A, B and P runs get other values in a companion set:
 on DeepSeek T is smaller (3831 against 4187 words, k is 30 in both), on OpenAI both are (34 against 51, 2682 against 7443). Their labels are the ones in the seven sets; companion rows say so.
 
-**The 30 messages.** All six runs have at least 30 messages in every interval, so both views can be computed for all.
+**The 30 messages.** All six runs have at least 30 messages in every interval, so adding them brings k under 30 nowhere and
+both views can be computed for all.
 D sits exactly on the limit: with k = 30 the Vendi value uses the same 30 messages in every draw. The 30 is not lowered. If
 a run turns out unreadable, shorter than 200 rounds or under 30 when the script runs, it is left out of both views, listed
 with the reason and not replaced. An older arm left with fewer than 3 runs gets "can't tell" and no contrast.
