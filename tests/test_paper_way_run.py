@@ -12,7 +12,7 @@ from omega_collapse.metrics import semantic
 from omega_collapse.metrics.fake_embed import FakeEmbeddingsClient, fake_embedding
 from omega_collapse.metrics.utterances import read_transcript_jsonl
 from omega_collapse.paper_way import measures as M
-from omega_collapse.paper_way.alltext import embed_all, pieces
+from omega_collapse.paper_way.alltext import batches, embed_all, pieces
 from omega_collapse.paper_way.synth import conversation
 from tools.paper_way import run
 
@@ -111,4 +111,11 @@ def test_rate_limit_is_waited_out():
             return "ok"
 
     slept = []
-    assert run.Patient(Busy(), sleep=slept.append).create(input=["a"]) == "ok" and slept == [15, 30]
+    assert run.Patient(Busy(), sleep=slept.append).create(input=["a"]) == "ok" and slept == [5, 10]
+
+
+def test_batches_cover_all_within_limits():
+    sizes = [16] * 700 + [480] * 90 + [16] * 3
+    b = batches(sizes)
+    assert [i for x, y in b for i in range(x, y)] == list(range(len(sizes)))
+    assert all(y - x <= 256 and sum(sizes[x:y]) <= 19000 for x, y in b) and batches([]) == []

@@ -34,7 +34,7 @@ there from the first rounds? **Question B.** Does our mechanism (R, D2g) differ 
 | openai_no_topic | gpt-4o-mini | none | 200 tokens |
 
 - "Recorded" is the number of replies that hit the limit, divided by messages. Where it wasn't recorded, the share of
-  messages without a closing mark stands in; where both exist the two are 1 to 8 points apart.
+  messages without a closing mark stands in; where both exist the two are 3 to 7 points apart.
 - **Prompts.** A0 and A add nothing to the paper simulator's own prompt; A gets a topic. These two are the bare agents.
   B adds: "say something new and semantically or conceptually interesting, related to what has been said previously in
   the dialogue [...]" and a strict anti-repetition policy (memory is a blacklist; differ in at least 3 dimensions).
@@ -108,6 +108,11 @@ a cut reply would have gone on to say. A label counts only if both views give it
 | Vendi equal-token: 16-token blocks, 10 blocks, 200 draws, by thirds of the run | vendi_analysis/ | blocks cut with the BERT tokenizer, not cl100k_base; our embedder |
 | Vocabulary growth: different words so far | compute_lexical_diversity.py | equal views |
 
+With the departures switched off, each measure gives the same numbers as the paper's vendored code on made-up input:
+tests/test_paper_way_vendor.py (Vendi per utterance, vocabulary, cross-run distance), tests/test_paper_way_blocks.py
+(equal-token Vendi), tests/test_paper_way_run.py with tests/test_semantic.py (the two within-run distances), and
+tools/ref_diff/out/stats_ref.log (the regression).
+
 Shown for each: the curve of every run, the arm mean, and in `direct_test`, `deepseek_arms` and `openai_arms` the
 paper's regression (value on arm plus interval, errors clustered by run, 95% interval; reference arm B; Holm correction
 over arms), over all intervals and over the last 5 as in the paper.
@@ -136,12 +141,12 @@ These measures describe; they don't enter the labels in section 6.
 
 ## 6. The labels, in numbers
 
-Chosen by reasoning, before any value was seen under this page's method. W = the last interval.
+Chosen by reasoning, before any value was seen under this page's method.
 
 **Per run and view**, d = distance to interval 1, v = Vendi effective number minus 1:
 
 - *Late rise* = the rise of a line fitted to d over the last half of the intervals, divided by the mean of d there.
-  At most 0.10: **levels off**. At least 0.20: **still moving**. Between: unclear.
+  At most 0.10, a falling line included: **levels off**. At least 0.20: **still moving**. Between: unclear.
 - *Fall* = mean v over the last quarter of the intervals, divided by mean v over intervals 1-4.
 - *Low* = mean v over the last quarter, divided by the set's reference: v of 30 messages, each from a different
   interval or run of the set (200 draws).
@@ -206,7 +211,9 @@ version may stand beside it only if marked "chosen after seeing the values".
 
 Reads the committed files (archives are checked against SHA256SUMS) and writes, per set, result.json, runs.csv,
 curves.csv, regression.csv, contrasts_B.csv and one figure per view, then answers.json and sensitivity_main_score.json.
-tokenizer.json is that of BAAI/bge-small-en-v1.5. `--synthetic` in place of `--real-runs` does the same for made-up
+tokenizer.json is that of BAAI/bge-small-en-v1.5. Pieces are sent in requests of at most
+256 texts and 19,000 tokens, and the script waits when the endpoint's rate limit refuses one; neither changes a value.
+Embeddings are cached, so a stopped run goes on from where it was. `--synthetic` in place of `--real-runs` does the same for made-up
 conversations: one that narrows, one that drifts without narrowing, one that stays varied, three runs of each.
 
 The generator was changed once after a first look at its output: subjects got 15 words instead of 60, and the drift was

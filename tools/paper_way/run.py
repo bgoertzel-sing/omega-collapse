@@ -99,8 +99,8 @@ def sensitivity(root, scores):
 
 
 class Patient:
-    """Waits out the endpoint's rate limit: one request at a time, 15 s to 2 min between tries, then gives up."""
-    def __init__(self, client, waits=(15, 30, 60, 120, 120, 120), sleep=time.sleep):
+    """Waits out the endpoint's rate limit: one request at a time, 5 s to 2 min between tries, then gives up."""
+    def __init__(self, client, waits=(5, 10, 20, 40, 80, 120, 120), sleep=time.sleep):
         self.client, self.waits, self.sleep, self.waited = client, waits, sleep, 0
 
     def create(self, **kw):

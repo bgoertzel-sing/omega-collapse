@@ -12,7 +12,7 @@ from typing import Callable, List, Sequence, Tuple
 import numpy as np
 
 PIECE_TOKENS = 480          # below the model's 512, which include two special tokens
-BATCH = 16
+BATCH_TEXTS, BATCH_TOKENS = 256, 19000  # per request; the endpoint limits requests per minute, so send few large ones
 
 
 def load_counter(tokenizer_json: str) -> Callable[[Sequence[str]], List[int]]:
@@ -50,14 +50,25 @@ def pieces(text: str, count, limit: int = PIECE_TOKENS) -> List[Tuple[str, int]]
     return [(p, max(1, k)) for (p, _), k in zip(out, real)]
 
 
+def batches(sizes: Sequence[int]) -> List[Tuple[int, int]]:
+    """Consecutive [start, stop) ranges within both request limits (a single text always fits)."""
+    out, start, total = [], 0, 0
+    for i, n in enumerate(sizes):
+        if i > start and (i - start >= BATCH_TEXTS or total + n > BATCH_TOKENS):
+            out.append((start, i))
+            start, total = i, 0
+        total += n
+    return out + [(start, len(sizes))] if len(sizes) else out
+
+
 def embed_all(create, texts: Sequence[str], count, limit: int = PIECE_TOKENS) -> np.ndarray:
     """create(list of str) -> rows. One unit row per text, every piece read in full."""
     cut = [pieces(t, count, limit) for t in texts]
     flat = [p for c in cut for p, _ in c]
     rows = []
-    for i in range(0, len(flat), BATCH):
-        v = np.asarray(create(flat[i:i + BATCH]), dtype=np.float64)
-        if v.ndim != 2 or len(v) != len(flat[i:i + BATCH]) or not np.isfinite(v).all():
+    for a, b in batches([n for c in cut for _, n in c]):
+        v = np.asarray(create(flat[a:b]), dtype=np.float64)
+        if v.ndim != 2 or len(v) != b - a or not np.isfinite(v).all():
             raise ValueError("bad embedding response")
         rows.append(v)
     e = np.vstack(rows)
