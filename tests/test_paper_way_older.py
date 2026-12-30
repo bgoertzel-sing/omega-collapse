@@ -76,13 +76,16 @@ def test_a_run_that_cannot_be_used_is_listed_not_replaced(tmp_path):
     root = tmp_path
     good = conversation("varied", 1)
     places = {"D_s0": "a/D_s0", "D_s1": "a/D_s1", "D_s2": "a/D_s2"}
-    thin = [r for i, r in enumerate(good) if r["round"] > 10 or i < 29]
+    first = [r for r in good if r["round"] <= 10]
+    extra = [r for i, r in enumerate(first) if i and first[i - 1]["round"] == r["round"]]     # not a round's first message
+    drop = {id(r) for r in extra[:len(first) - 29]}                                            # 29 left, no round empty
+    thin = [r for r in good if id(r) not in drop]
     for p, recs in (("a/D_s0", good), ("a/D_s1", thin)):
         (root / p).mkdir(parents=True)
         (root / p / "transcript.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
     runs, left_out = run.companion_runs(root, "deepseek_arms", places)
     assert set(runs) == {"D_s0"}
-    assert "under 30" in left_out["D_s1"] and "FileNotFoundError" in left_out["D_s2"] and "A_s0" in left_out
+    assert "29 messages, under 30" in left_out["D_s1"] and "FileNotFoundError" in left_out["D_s2"] and "A_s0" in left_out
 
 
 def test_companion_places():
