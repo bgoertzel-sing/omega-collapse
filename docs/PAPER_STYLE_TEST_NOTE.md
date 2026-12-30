@@ -52,6 +52,7 @@ Scoring also needs chunks of at most 512 tokens: the hive's UAE-Large reads only
 
 - In the 12-21 look (two runs per arm, equal-utterance view) the standard deviation between runs was B 0.003, P 0.017, R 0.018, D2g 0.041, pooled 0.024 (`docs/DIRECT_TEST_PLAN.md`). The two earlier bare runs scored 0.116 and 0.133 late in the run.
 - Two runs give a poor estimate, and topic-free agents with our mechanism have never been run, so I assume 0.03, as the direct test did. Its power table, with its rule (difference at least 0.03 and shown above 0), gives 61% for 3 runs and 92% for 6 at a true difference of 0.058; 25% and 43% at 0.03. The jump and continuity checks lower these.
+- The direct test has since finished with six runs per arm, so its spread is better evidence than the look's. I did not use it: for this note I was limited to that folder's run times and settings. Check 0.03 against it before fixing the number of runs.
 - The bare scores were made with the 25,000-character chunks, so their spread may change under full-text scoring. Set the margin and recheck the spread before the runs.
 
 ## Machine time
