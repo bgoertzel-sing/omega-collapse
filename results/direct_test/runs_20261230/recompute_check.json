@@ -1,0 +1,626 @@
+{
+ "meta": {
+  "seconds": 91,
+  "cache_files_before": 40556,
+  "cache_files_after": 40556,
+  "hits": 75142,
+  "api_calls": 0,
+  "api_texts": 0
+ },
+ "comparison": {
+  "only_in_recompute": [],
+  "only_in_decision": [],
+  "per_run": {
+   "values": 240,
+   "numbers": 168,
+   "not_equal": 0,
+   "largest_difference": 0.0,
+   "differences": []
+  },
+  "arms_and_answers": {
+   "values": 128,
+   "numbers": 80,
+   "not_equal": 0,
+   "largest_difference": 0.0,
+   "differences": []
+  }
+ },
+ "result": {
+  "stopped_after_batch_1": false,
+  "arms": {
+   "B": {
+    "jumps": 0.009933774834437087,
+    "continuity": 0.9180701661144478,
+    "jumps_ok": true,
+    "continuity_ok": true,
+    "ok": true
+   },
+   "P": {
+    "jumps": 0.002207505518763797,
+    "continuity": 0.8984877874540077,
+    "jumps_ok": true,
+    "continuity_ok": true,
+    "ok": true
+   },
+   "R": {
+    "jumps": 0.0684326710816777,
+    "continuity": 0.8609772035758766,
+    "jumps_ok": true,
+    "continuity_ok": false,
+    "ok": false
+   },
+   "D2": {
+    "jumps": 0.018211920529801324,
+    "continuity": 0.8626339556876363,
+    "jumps_ok": true,
+    "continuity_ok": false,
+    "ok": false
+   }
+  },
+  "B_decline": {
+   "mean_decline": 0.0017957340522159217,
+   "p": 0.29890898781212233,
+   "declines": false
+  },
+  "Q1": {
+   "headline": "Q1: diverse, but by jumping; not a pass.",
+   "conclusion": "diverse, but by jumping; not a pass",
+   "note": null,
+   "equal": {
+    "difference": 0.05629188517729446,
+    "n": [
+     6,
+     6
+    ],
+    "p_above_0": 0.000992709369053438,
+    "above_0": true,
+    "p_above_margin": 0.040707634073183646,
+    "above_margin": true
+   },
+   "full": {
+    "difference": 0.0747478485107422,
+    "n": [
+     6,
+     6
+    ],
+    "p_above_0": 0.00028375406920203505,
+    "above_0": true,
+    "p_above_margin": 0.007009679840407455,
+    "above_margin": true
+   },
+   "trimmed_to_250_words": {
+    "difference": 0.0509871979554494,
+    "n": [
+     6,
+     6
+    ],
+    "p_above_0": 0.007184312432659939,
+    "above_0": true,
+    "p_above_margin": 0.12576646818090004,
+    "above_margin": false
+   }
+  },
+  "Q2": {
+   "headline": "Q2: no answer. Goals not shown to add anything.",
+   "conclusion": "no answer",
+   "note": null,
+   "equal": {
+    "difference": 0.006049827734629282,
+    "n": [
+     6,
+     6
+    ],
+    "p_above_0": 0.3702680420131276,
+    "above_0": false,
+    "p_above_margin": 0.8962872564124973,
+    "above_margin": false
+   },
+   "full": {
+    "difference": -0.010628349582354257,
+    "n": [
+     6,
+     6
+    ],
+    "p_above_0": 0.7164595517936198,
+    "above_0": false,
+    "p_above_margin": 0.9764154390826467,
+    "above_margin": false
+   },
+   "trimmed_to_250_words": {
+    "difference": -0.003646166125933298,
+    "n": [
+     6,
+     6
+    ],
+    "p_above_0": 0.5547963734597412,
+    "above_0": false,
+    "p_above_margin": 0.8893192589273187,
+    "above_margin": false
+   }
+  },
+  "secondary": {
+   "R - P": {
+    "equal": {
+     "difference": 0.005060242613156657,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.37962273645289124,
+     "above_0": false,
+     "p_above_margin": 0.9241971193903042,
+     "above_margin": false
+    },
+    "full": {
+     "difference": 0.029307535290718084,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.03251364260945577,
+     "above_0": true,
+     "p_above_margin": 0.5190441094730812,
+     "above_margin": false
+    }
+   },
+   "D2 - P": {
+    "equal": {
+     "difference": 0.011110070347785939,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.26366914462425484,
+     "above_0": false,
+     "p_above_margin": 0.8542110903785018,
+     "above_margin": false
+    },
+    "full": {
+     "difference": 0.018679185708363827,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.1024706820540553,
+     "above_0": false,
+     "p_above_margin": 0.7848247834938777,
+     "above_margin": false
+    }
+   },
+   "B - P": {
+    "equal": {
+     "difference": -0.0512316425641378,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.9989247799244579,
+     "above_0": false,
+     "p_above_margin": 0.9999654421956795,
+     "above_margin": false
+    },
+    "full": {
+     "difference": -0.04544031322002412,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.9995685027113873,
+     "above_0": false,
+     "p_above_margin": 0.9999924519689394,
+     "above_margin": false
+    }
+   },
+   "D2 - B": {
+    "equal": {
+     "difference": 0.06234171291192374,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.0008281166364505795,
+     "above_0": true,
+     "p_above_margin": 0.02572124569037948,
+     "above_margin": true
+    },
+    "full": {
+     "difference": 0.06411949892838795,
+     "n": [
+      6,
+      6
+     ],
+     "p_above_0": 0.0007142477514613411,
+     "above_0": true,
+     "p_above_margin": 0.02144815680476813,
+     "above_margin": true
+    }
+   }
+  },
+  "runs": {
+   "B seed 11": {
+    "full": {
+     "primary": 0.07158459424972534,
+     "vendi_late": 0.07569935897601535,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.4258102160192675
+    },
+    "equal": {
+     "primary": 0.0872337281703949,
+     "vendi_late": 0.07452173499544039,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.37513540592244354
+    },
+    "trimmed": 0.11362452507019043,
+    "invalid": null
+   },
+   "B seed 12": {
+    "full": {
+     "primary": 0.06310822963714599,
+     "vendi_late": 0.0829880140985129,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.32814350878258863
+    },
+    "equal": {
+     "primary": 0.09517688751220703,
+     "vendi_late": 0.08116530255552354,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.2671052801765145
+    },
+    "trimmed": 0.10215000510215759,
+    "invalid": null
+   },
+   "B seed 13": {
+    "full": {
+     "primary": 0.0746648371219635,
+     "vendi_late": 0.0800176822304922,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.502200810773431
+    },
+    "equal": {
+     "primary": 0.0928619384765625,
+     "vendi_late": 0.0789598192522344,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.4281119592516096
+    },
+    "trimmed": 0.12308328747749328,
+    "invalid": null
+   },
+   "B seed 14": {
+    "full": {
+     "primary": 0.1005927324295044,
+     "vendi_late": 0.06912637483703372,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.4612573316487129
+    },
+    "equal": {
+     "primary": 0.1103110671043396,
+     "vendi_late": 0.06773849395656537,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3936043610680501
+    },
+    "trimmed": 0.1818869411945343,
+    "invalid": null
+   },
+   "B seed 15": {
+    "full": {
+     "primary": 0.07018864154815674,
+     "vendi_late": 0.07879181689315215,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.47797495683045704
+    },
+    "equal": {
+     "primary": 0.1014761507511139,
+     "vendi_late": 0.07795049310299297,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.4016718654323802
+    },
+    "trimmed": 0.1318441867828369,
+    "invalid": null
+   },
+   "B seed 16": {
+    "full": {
+     "primary": 0.041586941480636595,
+     "vendi_late": 0.0723011376988645,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.4137865829698719
+    },
+    "equal": {
+     "primary": 0.06413601040840149,
+     "vendi_late": 0.07177389608282983,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.33632888769821173
+    },
+    "trimmed": 0.09363734126091003,
+    "invalid": null
+   },
+   "D2 seed 11": {
+    "full": {
+     "primary": 0.13102184534072875,
+     "vendi_late": 0.10709425626615487,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.0396956022436197
+    },
+    "equal": {
+     "primary": 0.18390704989433287,
+     "vendi_late": 0.10753201499932516,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.03896814588829679
+    },
+    "trimmed": 0.1504862666130066,
+    "invalid": null
+   },
+   "D2 seed 12": {
+    "full": {
+     "primary": 0.15785014629364014,
+     "vendi_late": 0.1163803152680372,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.014206453697373883
+    },
+    "equal": {
+     "primary": 0.18703773021697997,
+     "vendi_late": 0.11632151726986337,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.012182866458848581
+    },
+    "trimmed": 0.2545307159423828,
+    "invalid": null
+   },
+   "D2 seed 13": {
+    "full": {
+     "primary": 0.08597774505615234,
+     "vendi_late": 0.09015219024745398,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.14218133221059837
+    },
+    "equal": {
+     "primary": 0.09763073325157165,
+     "vendi_late": 0.09107294434130661,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.13574448901059352
+    },
+    "trimmed": 0.09572415351867676,
+    "invalid": null
+   },
+   "D2 seed 14": {
+    "full": {
+     "primary": 0.11234737038612366,
+     "vendi_late": 0.11567444357733007,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.04622203699247145
+    },
+    "equal": {
+     "primary": 0.15415579080581665,
+     "vendi_late": 0.11773124110705405,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.044307867902271716
+    },
+    "trimmed": 0.13610846996307374,
+    "invalid": null
+   },
+   "D2 seed 15": {
+    "full": {
+     "primary": 0.16268930435180665,
+     "vendi_late": 0.12317690135624662,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.017142772237747104
+    },
+    "equal": {
+     "primary": 0.1498773515224457,
+     "vendi_late": 0.12280009655671217,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.016547155874283865
+    },
+    "trimmed": 0.18326823711395263,
+    "invalid": null
+   },
+   "D2 seed 16": {
+    "full": {
+     "primary": 0.1565565586090088,
+     "vendi_late": 0.10915643836451128,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.03253288164859761
+    },
+    "equal": {
+     "primary": 0.15263740420341493,
+     "vendi_late": 0.10874815366315198,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.03220031245609633
+    },
+    "trimmed": 0.2101546347141266,
+    "invalid": null
+   },
+   "P seed 11": {
+    "full": {
+     "primary": 0.10165036916732788,
+     "vendi_late": 0.08929448713716301,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.35141707435577785
+    },
+    "equal": {
+     "primary": 0.12031815052032471,
+     "vendi_late": 0.08949156318078164,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3216918194726192
+    },
+    "trimmed": 0.1347994327545166,
+    "invalid": null
+   },
+   "P seed 12": {
+    "full": {
+     "primary": 0.139351886510849,
+     "vendi_late": 0.09290880117893244,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3699897772085848
+    },
+    "equal": {
+     "primary": 0.18900882601737976,
+     "vendi_late": 0.09261703933921929,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3404836641000629
+    },
+    "trimmed": 0.18522146940231324,
+    "invalid": null
+   },
+   "P seed 13": {
+    "full": {
+     "primary": 0.12496498227119446,
+     "vendi_late": 0.08806989625702037,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.34451872807987893
+    },
+    "equal": {
+     "primary": 0.13852061629295348,
+     "vendi_late": 0.08794400952062295,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.31173809376208644
+    },
+    "trimmed": 0.16380096077919007,
+    "invalid": null
+   },
+   "P seed 14": {
+    "full": {
+     "primary": 0.11501174569129943,
+     "vendi_late": 0.08383747999747451,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3311764514872054
+    },
+    "equal": {
+     "primary": 0.15719111561775206,
+     "vendi_late": 0.08372529219717566,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.29445018741211715
+    },
+    "trimmed": 0.1600375294685364,
+    "invalid": null
+   },
+   "P seed 15": {
+    "full": {
+     "primary": 0.10814791917800903,
+     "vendi_late": 0.08739121228225724,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3518832063236653
+    },
+    "equal": {
+     "primary": 0.13284916877746583,
+     "vendi_late": 0.08668886695430458,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.3095461918733393
+    },
+    "trimmed": 0.15137850046157836,
+    "invalid": null
+   },
+   "P seed 16": {
+    "full": {
+     "primary": 0.10524095296859741,
+     "vendi_late": 0.08678964519623199,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.32418378189440045
+    },
+    "equal": {
+     "primary": 0.12069776058197021,
+     "vendi_late": 0.086176855839308,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.2761832269481272
+    },
+    "trimmed": 0.1523139238357544,
+    "invalid": null
+   },
+   "R seed 11": {
+    "full": {
+     "primary": 0.15333192944526672,
+     "vendi_late": 0.10859352044188375,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.019531229909960944
+    },
+    "equal": {
+     "primary": 0.15856583118438722,
+     "vendi_late": 0.1076908342119249,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.01738298846714323
+    },
+    "trimmed": 0.19118911027908325,
+    "invalid": null
+   },
+   "R seed 12": {
+    "full": {
+     "primary": 0.14029735326766968,
+     "vendi_late": 0.11682923667207283,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.01469915792348902
+    },
+    "equal": {
+     "primary": 0.1135004222393036,
+     "vendi_late": 0.11597605679992076,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.014370145254129307
+    },
+    "trimmed": 0.1591432809829712,
+    "invalid": null
+   },
+   "R seed 13": {
+    "full": {
+     "primary": 0.18975335955619813,
+     "vendi_late": 0.11325925601219108,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.017894218392651186
+    },
+    "equal": {
+     "primary": 0.18730377554893493,
+     "vendi_late": 0.11274262952966048,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.017979264546410148
+    },
+    "trimmed": 0.20808804035186768,
+    "invalid": null
+   },
+   "R seed 14": {
+    "full": {
+     "primary": 0.09183818697929383,
+     "vendi_late": 0.09719947558332422,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.05738151710588931
+    },
+    "equal": {
+     "primary": 0.12665341496467591,
+     "vendi_late": 0.09803469132580969,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.045318323602695866
+    },
+    "trimmed": 0.138099068403244,
+    "invalid": null
+   },
+   "R seed 15": {
+    "full": {
+     "primary": 0.1528569996356964,
+     "vendi_late": 0.11709884644833138,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.021705160735079082
+    },
+    "equal": {
+     "primary": 0.17340702414512635,
+     "vendi_late": 0.1174749606324621,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.022533153140028576
+    },
+    "trimmed": 0.1552681565284729,
+    "invalid": null
+   },
+   "R seed 16": {
+    "full": {
+     "primary": 0.14213523864746094,
+     "vendi_late": 0.12157913695630926,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.017115248947099506
+    },
+    "equal": {
+     "primary": 0.1295166254043579,
+     "vendi_late": 0.12316945535704793,
+     "lexical_plateau": false,
+     "ngram4_repetition_late": 0.015556440454296067
+    },
+    "trimmed": 0.20036181807518005,
+    "invalid": null
+   }
+  }
+ }
+}
