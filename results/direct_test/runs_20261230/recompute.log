@@ -1,0 +1,35 @@
+Wed Dec 30 15:36:48 UTC 2026
+HEAD 8160741 wmtm 8bfbef9
+runs/decision.json: OK
+folder /tmp/dtv_recompute.HaDc
+sums ok
+unpacked 24
+scoring start Wed Dec 30 15:36:57 UTC 2026
+{"seconds": 91, "cache_files_before": 40556, "cache_files_after": 40556, "hits": 75142, "api_calls": 0, "api_texts": 0}
+scoring end Wed Dec 30 15:38:29 UTC 2026
+runs/decision.json: OK
+{
+ "meta": {
+  "seconds": 91,
+  "cache_files_before": 40556,
+  "cache_files_after": 40556,
+  "hits": 75142,
+  "api_calls": 0,
+  "api_texts": 0
+ },
+ "only_in_recompute": [],
+ "only_in_decision": [],
+ "per_run": {
+  "values": 240,
+  "numbers": 168,
+  "not_equal": 0,
+  "largest_difference": 0.0
+ },
+ "arms_and_answers": {
+  "values": 128,
+  "numbers": 80,
+  "not_equal": 0,
+  "largest_difference": 0.0
+ }
+}
+Wed Dec 30 15:38:29 UTC 2026
