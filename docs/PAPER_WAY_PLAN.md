@@ -218,6 +218,24 @@ at most 256 texts and 19,000 tokens, and the script waits when the endpoint's ra
 depend on either. Embeddings are cached, so a stopped run goes on from where it was. `--synthetic` in place of
 `--real-runs` does the same for made-up conversations: one that narrows, one that drifts without narrowing, one that stays varied, three runs of each.
 
-The generator was changed once after a first look at its output: subjects got 15 words instead of 60, and the drift was
-slowed to last the whole run. Before that, one narrowing run missed the fall limit in one view (0.801 against 0.80). The
-limits were not changed. Six further seeds, not used for that change, were then labelled as intended.
+**How the test was reached.** The limits in section 6 were never changed. The made-up text was, twice, after seeing results:
+
+1. Stand-in embedder (bag of words), first text: one narrowing run missed the fall limit in one view (0.801 against
+   0.80). Subjects then got 15 code words instead of 60, and the drift was slowed to last the whole run.
+2. Real embedder, that text: **failed**. The narrowing and the varied conversations both came out as "can't tell" (5 of
+   those 6 runs); only the drifting ones got their label. The embedder sees code words as nearly the same (reference v
+   0.48 and 0.95 in the two views), so there was hardly any variety to measure. The text then became plain English
+   sentences on 40 everyday subjects, with the same three behaviours.
+3. Real embedder, plain English, seeds 0-2: 9 of 9 runs labelled as intended in both views.
+4. Real embedder, plain English, six unseen seeds (20-25), run once with nothing changed: 18 of 18 runs labelled as
+   intended in both views. All three arm labels were as intended.
+
+What the test doesn't show:
+
+- The drifting runs are "not seen" mainly because their variety is fine. Their distance was "still moving" in only
+  10 of 18 run-views (a run in one view); it was "unclear" in 6 and "levels off" in 2.
+- Chance moves the numbers. In 30 varied conversations with the stand-in embedder, *fall* had mean 1.00 and standard
+  deviation 0.06; 1 of 30 was under 0.90 and none at or under 0.80. In the unit test, which uses that embedder, one varied
+  run is "can't tell" for this reason, so that test asks for the right arm labels and no opposite run label.
+- If a set's reference v is small, the ratios are mostly noise, as in step 2 above. The report prints it for every set and
+  view.
