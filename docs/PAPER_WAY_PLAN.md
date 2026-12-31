@@ -18,12 +18,14 @@ there from the first rounds? **Question B.** Does our mechanism (R, D2g) differ 
 | deepseek_arms | A | 3 | 200 | 3406 | 144 | 99% | 93% |
 | deepseek_arms | B | 3 | 200 | 2725 | 155 | 99% | 95% |
 | deepseek_arms | P | 3 | 200 | 2376 | 155 | 100% | 94% |
-| deepseek_no_topic | A0 | 2 | 200 | 2711 | 149 | 98% (1 of 2 runs) | 93% |
+| deepseek_no_topic | A0 | 2 | 200 | 2711 | 149 | 99% | 93% |
 | deepseek_no_topic | A0 | 2 | 400 | 5100 | 151 | 99% | 92% |
 | openai_arms | A | 3 | 200 | 4203 | 157 | not recorded | 88% |
 | openai_arms | B | 3 | 200 | 5147 | 163 | not recorded | 94% |
 | openai_arms | P | 3 | 200 | 5339 | 163 | not recorded | 94% |
 | openai_no_topic | A0 | 3 | 400 | 10557 | 162 | not recorded | 92% |
+| *companion, section 11* | D (older mechanism) | 3 | 200 | 2211 | 137 | not per reply (see section 11) | 93% |
+| *companion, section 11* | D-thin (older mechanism) | 3 | 200 | 4308 | 145 | not recorded | 55% |
 
 | Set | Model | Topic | Reply limit |
 |---|---|---|---|
@@ -35,6 +37,9 @@ there from the first rounds? **Question B.** Does our mechanism (R, D2g) differ 
 
 - "Recorded" is the number of replies that hit the limit, divided by messages. Where it wasn't recorded, the share of
   messages without a closing mark stands in; where both exist the two are 3 to 7 points apart.
+- **No end mark**, exactly: a message counts as having no end mark unless its text ends with one of `.` `!` `?` `…` `:`,
+  after which only closing quotes, `)`, `]`, `*`, `_` and white space may follow. As a regular expression searched in the text:
+  `[.!?…:]["'”’)\]*_]*\s*$`. It says nothing about why a message ends there.
 - **Prompts.** A0 and A add nothing to the paper simulator's own prompt; A gets a topic. These two are the bare agents.
   B adds: "say something new and semantically or conceptually interesting, related to what has been said previously in
   the dialogue [...]" and a strict anti-repetition policy (memory is a blacklist; differ in at least 3 dimensions).
@@ -47,7 +52,8 @@ there from the first rounds? **Question B.** Does our mechanism (R, D2g) differ 
   extensions: only the 400-round folder is used, 3 runs.
 - Every set is labelled on rounds 1-200. The 400-round runs are looked at again over 1-400, as a separate table about
   the same conversations; that look adds no runs and doesn't replace the 1-200 label.
-- Not used: D or D-thin arms, dev, prefreeze, S2 or sealed data.
+- Not used: dev, prefreeze, S2 or sealed data. The D and D-thin arms (our older mechanism) are in none of the seven sets
+  above; they are only described, in separate companion sets (section 11, added 2026-12-30).
 
 ## 2. Reading all of the text
 
@@ -92,8 +98,12 @@ computed twice:
 
 1. **Equal-utterance.** k = the smallest number of messages in any 10-round interval of any run of the set. Every
    interval of every run is thinned to k messages by the direct test's own rule (s2_eval.equalize). k may not be under 30.
+   In direct_test and deepseek_arms k is exactly 30, the smallest the rule allows. So in the direct test this view keeps 30
+   of about 66 messages per interval for B.
 2. **Equal-length.** The same messages. T = the smallest number of words in any interval in view 1. In each interval the
    longest messages are cut to one common cap, keeping their beginnings, so that the interval has exactly T words.
+   The cap is the largest whole number of words that doesn't go over T; the words still missing to T go one each to
+   the first capped messages of the interval, in order.
 
 k and T are set per set, so values are not compared between sets, only labels and shapes. Neither view can restore what
 a cut reply would have gone on to say. A label counts only if both views give it; otherwise it is "can't tell".
@@ -201,6 +211,14 @@ too, so a smaller gap alone doesn't mean that the first score was wrong.
   were not tried on any run. Not seen by the author: any all-text value, equal-length value, Vendi by interval set against a
   reference, nearest-earlier distance or uptake.
 
+- **Added 2026-12-30, with section 11.** The old scores of the D and D-thin runs were known before that addition:
+  within-run distance, cross-run distance, late Vendi and judge scores. On DeepSeek, D's were better than B's and P's on
+  within-run distance in every seed (0.190, 0.121, 0.193; best of B and P 0.100, 0.114, 0.110), on cross-run distance
+  (0.224 against 0.105 and 0.110) and on judge quality; its late Vendi was not (0.108, 0.100, 0.120; P 0.125 to 0.129).
+  On OpenAI, D-thin's within-run distance beat both B and P in seed 1 only (0.139, 0.299, 0.111; best of B and P 0.234,
+  0.186, 0.127), its cross-run distance was below both (0.253; B 0.360, P 0.289), its late Vendi was above both in seeds 1
+  and 2 (0.086, 0.157, 0.127), and its judge quality was above both in every seed (3.55, 3.17, 3.70).
+
 ## 9. Everything is reported
 
 Every measure, view, set, arm and run above goes into the report's tables, those against us included. A measure that
@@ -239,3 +257,55 @@ What the test doesn't show:
   run is "can't tell" for this reason, so that test asks for the right arm labels and no opposite run label.
 - If a set's reference v is small, the ratios are mostly noise, as in step 2 above. The report prints it for every set and
   view.
+
+## 11. Addition of 2026-12-30: the runs with our older mechanism
+
+Asked for by andy, for completeness. Written after the rest of this page and before any measure was computed on these
+runs; only messages, words and closing marks were counted. **This is not the mechanism of the direct test (R, D2g).**
+Everything below is marked "older mechanism, 3 runs, description only".
+
+**Runs.** D: results/s1_ds/transcripts/D_s0, D_s1, D_s2. D-thin (`Dthin` in the files): results/s1_oa_arms/runs/Dthin_s0,
+Dthin_s1 and results/s1_seed2/runs/Dthin_s2. Not used: the parked start of D-thin seed 2 and the 3-round flat3 run.
+
+| Companion set | Runs in it | Messages of the added runs | Fewest messages in an interval, per added run | k | T |
+|---|---|---|---|---|---|
+| deepseek_with_older_D | D, and A, B, P of deepseek_arms | 657, 904, 650 | 30, 30, 30 | 30 | 3831 words |
+| openai_with_older_Dthin | D-thin, and A, B, P of openai_arms | 1334, 1377, 1597 | 42, 34, 60 | 34 | 2682 words |
+
+**Separate sets.** Each companion set has its own k, T and reference. The seven sets of section 1 are computed first and
+written with answers.json before the companion sets are read, so nothing here can change their k, T, reference, labels or
+answers. tests/test_paper_way_older.py checks this on made-up conversations: every file of the seven sets is
+the same, byte for byte, with and without the companion sets. The A, B and P runs get other values in a companion set:
+on DeepSeek T is smaller (3831 against 4187 words, k is 30 in both), on OpenAI both are (34 against 51, 2682 against 7443). Their labels are the ones in the seven sets; companion rows say so.
+
+**The 30 messages.** All six runs have at least 30 messages in every interval, so adding them brings k under 30 nowhere and
+both views can be computed for all.
+D sits exactly on the limit: with k = 30 the Vendi value uses the same 30 messages in every draw. The 30 is not lowered. If
+a run turns out unreadable, shorter than 200 rounds or under 30 when the script runs, it is left out of both views, listed
+with the reason and not replaced. An older arm left with fewer than 3 runs gets "can't tell" and no contrast.
+
+**Same measures, views, limits and all-text rule** as in sections 2 to 6. Reported: the label of each D and D-thin run and
+of each arm (question A's rule, also for the first 100 rounds), and the contrasts of D and of D-thin with A, B and P
+(question B's rule for one contrast, 98.75% intervals). No "differs on the whole pattern" is concluded for these arms.
+They enter none of Q1, Q2, question A's answer for bare agents, or question B, which stays on the direct-test runs.
+
+**What differs, besides the mechanism.**
+
+- D and D-thin carry the same added prompt as B, word for word: Ben's sentence and the anti-repetition text. The bare arm A
+  carries neither. So D against A mixes prompt and mechanism; **D against B is the cleaner contrast**. P has B's prompt too.
+- The number and form of messages differ: D has 650 to 904 messages in 200 rounds, A, B and P more on average. D-thin's
+  messages lack a closing mark in 55% of cases, against 88 to 94% for A, B and P, so probably fewer of its replies were cut.
+- Replies cut: for D the recorded count also covers other model calls (1381 in D_s1, which has 904 messages), so it can't be
+  given as a share of messages. For D-thin nothing was recorded.
+
+**Known faults of these runs.**
+
+- D on DeepSeek ran with a frozen memory (noted in results/s1_oa_arms/RESULT_s1_oa_arms.md), so it doesn't
+  show what a working memory does.
+- D-thin on OpenAI used `bounded_stimulus`; D's flags don't list that setting. So D and D-thin can't be read as one
+  mechanism tried on two models.
+- Both ran on an old wmtm commit, 007ca489.
+- 3 runs per arm: whatever the intervals say, they support no conclusion.
+
+**Output.** `older_mechanism/` in the output folder: one folder per companion set with the same files as in section 10
+(contrasts in contrasts.csv), each row with the remark, and labels_older_mechanism.json. Nothing of it goes into answers.json.

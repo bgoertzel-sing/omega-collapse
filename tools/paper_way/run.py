@@ -18,12 +18,14 @@ import numpy as np
 
 from omega_collapse.metrics import semantic
 from omega_collapse.metrics.embed import CachedEmbeddings
+from omega_collapse.metrics.vendi import RAREFACTION_M
 from omega_collapse.metrics.utterances import normalize_message_text, read_transcript_jsonl
 from omega_collapse.eval.pipeline import render_paper_log
 from omega_collapse.paper_way import rules
 from omega_collapse.paper_way.alltext import embed_all, load_counter
 from omega_collapse.paper_way.analysis import analyse
 from omega_collapse.paper_way.blocks import load_encoder
+from omega_collapse.paper_way.measures import by_window
 from omega_collapse.paper_way.synth import KINDS, conversation
 from omega_harness import s2_eval
 from tools.direct_test.guard import SCORING_DIM, SCORING_MODEL
@@ -44,6 +46,16 @@ SETS = {
     "openai_arms": (200, {f"{a}_s{s}": f"{OA2 if s == 2 else OA}/{a}_s{s}" for a in "ABP" for s in range(3)}),
     "openai_no_topic": (200, OA_A0),
     "openai_no_topic_to_400": (400, OA_A0),
+}
+# Addition of 2026-12-30 (section 11): companion sets with our OLDER mechanism, never part of SETS or of answers.json.
+# set name -> (older arm, reviewed set whose A, B and P stand beside it, {run name: committed place})
+OLDER = "older_mechanism"
+OLDER_NOTE = "older mechanism, 3 runs, description only"
+BESIDE_NOTE = "stands beside the older mechanism only; this arm's own label is in the set "
+COMPANIONS = {
+    "deepseek_with_older_D": ("D", "deepseek_arms", {f"D_s{s}": f"{DS}/D_s{s}" for s in range(3)}),
+    "openai_with_older_Dthin": ("Dthin", "openai_arms",
+                                {f"Dthin_s{s}": f"{OA2 if s == 2 else OA}/Dthin_s{s}" for s in range(3)}),
 }
 
 
@@ -122,8 +134,55 @@ def _csv(path, rows):
         w.writerows(rows)
 
 
-def write_set(out, name, res, arm):
-    """result.json has everything; the CSV files are the same numbers as flat tables; one figure per view."""
+def companion_runs(root, base, places, rounds=200):
+    """Usable runs of a companion set, and the reason for every run left out. Nothing is replaced."""
+    runs, left_out = {}, {}
+    for n, place in {**SETS[base][1], **places}.items():
+        try:
+            recs = [r for r in read_run(root, place) if int(r["round"]) <= rounds]
+            if max(int(r["round"]) for r in recs) < rounds:
+                raise ValueError(f"ends before round {rounds}")
+            fewest = min(map(len, by_window([r for r in recs if r["text"].strip()]).values()))
+            if fewest < RAREFACTION_M:
+                raise ValueError(f"an interval has {fewest} messages, under {RAREFACTION_M}")
+            runs[n] = recs
+        except (OSError, ValueError, KeyError, IndexError) as e:
+            left_out[n] = f"{type(e).__name__}: {e}".replace(str(root), "")
+    return runs, left_out
+
+
+def older_mechanism(root, out, create, count, encode):
+    """The companion sets, in their own folder. Called after the reviewed sets and answers.json are on disk."""
+    answers = {}
+    for name, (older, base, places) in COMPANIONS.items():
+        runs, left_out = companion_runs(root, base, places)
+        arm = {n: n.split("_")[0] for n in runs}
+        size = {a: sum(x == a for x in arm.values()) for a in (older, "A", "B", "P")}
+        ans = {"note": OLDER_NOTE, "runs_left_out": left_out}
+        answers[name] = ans
+        if not size[older]:
+            ans["not_run"] = f"no usable run of {older}"
+            continue
+        bases = [b for b in "ABP" if min(size[b], size[older]) >= rules.MIN_RUNS]
+        res = analyse(runs, arm, create, count, encode, 200, ours=(older,), bases=bases)
+        a, b = res.pop("question_A"), res.pop("question_B")
+        ans["runs"] = {n: x for n, x in a["runs"].items() if arm[n] == older}
+        ans["runs_first_100_rounds"] = {n: x for n, x in a["runs_first_100_rounds"].items() if arm[n] == older}
+        ans["arm"] = a["arms"][older]
+        ans["arm_first_100_rounds"] = a["arms_first_100_rounds"][older]
+        ans["contrasts"] = b["contrasts"]
+        ans["contrasts_not_run"] = [f"{older}-{x}: fewer than 3 usable runs" for x in "ABP" if x not in bases]
+        res["older_mechanism"] = ans
+        write_set(Path(out) / OLDER, name, res, arm,
+                  {x: OLDER_NOTE if x == older else BESIDE_NOTE + base for x in size})
+        print(OLDER, name, len(runs), "runs, left out", len(left_out), flush=True)
+    (Path(out) / OLDER).mkdir(exist_ok=True)
+    (Path(out) / OLDER / "labels_older_mechanism.json").write_text(json.dumps(answers, indent=1))
+
+
+def write_set(out, name, res, arm, notes=None):
+    """result.json has everything; the CSV files are the same numbers as flat tables; one figure per view.
+    notes (companion sets only): arm -> remark, put on every row."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -141,8 +200,9 @@ def write_set(out, name, res, arm):
             t = s["equal_token_vendi"]
             runs.append({"view": view, "run": n, **{k: x for k, x in s.items() if k != "equal_token_vendi"},
                          **{f"equal_token_vendi_{k}": x for k, x in t.items()}})
-        few = min(sum(x == a for x in arm.values()) for a in arm.values()) < 6
-        note = "3 runs per arm: supports no conclusion" if few else ""
+        n_runs = sorted({sum(x == a for x in arm.values()) for a in arm.values()})
+        note = f"{' to '.join(map(str, n_runs[::max(1, len(n_runs) - 1)]))} runs per arm: supports no conclusion" \
+            if n_runs[0] < 6 else ""
         for key, rows in v["regression"].items():
             reg += [{"view": view, "measure/span": key, "note": rows}] if isinstance(rows, str) else \
                 [{"view": view, "measure/span": key, "note": note, **r} for r in rows]
@@ -164,11 +224,16 @@ def write_set(out, name, res, arm):
         axes.flat[0].legend()
         for ax in list(axes.flat)[len(ms):]:
             ax.axis("off")
-        fig.suptitle(f"{name}, {view} view")
+        fig.suptitle(f"{name}, {view} view" + (f" ({OLDER_NOTE})" if notes else ""))
         fig.tight_layout()
         fig.savefig(d / f"curves_{view}.png", dpi=90)
         plt.close(fig)
-    for f, rows in (("curves", curves), ("runs", runs), ("contrasts_B", con)):
+    if notes:
+        curves = [{**r, "remark": notes[r["arm"]]} for r in curves]
+        runs = [{**r, "remark": notes[r["arm"]]} for r in runs]
+        con = [{**r, "remark": OLDER_NOTE} for r in con]
+        reg = [{**r, "remark": OLDER_NOTE} for r in reg]
+    for f, rows in (("curves", curves), ("runs", runs), ("contrasts" if notes else "contrasts_B", con)):
         if rows:
             _csv(d / f"{f}.csv", rows)
     if reg:
@@ -215,6 +280,8 @@ def main(argv=None, client=None):
         (out / "sensitivity_main_score.json").write_text(
             json.dumps(sensitivity(a.root, main_score_all_text(sets["direct_test"][1], create, count)), indent=1))
     (out / "answers.json").write_text(json.dumps(answers, indent=1))
+    if a.real_runs:
+        older_mechanism(a.root, out, create, count, encode)
     if a.synthetic:
         wrong = [k for k, want in KINDS.items() if answers["made_up"]["question_A"]["arms"][k] != want]
         print("made-up conversations:", "WRONG " + ", ".join(wrong) if wrong else "all labelled as intended")
