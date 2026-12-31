@@ -24,7 +24,7 @@ repeat. P: B plus the paper's diversity-based choice of memories. R: our memory,
 moves picked by GoalChainer (`D2` in the files).
 
 **The measures.** *Late rise*: how much the distance from the start still grows in the second half, relative to its mean
-there. *Fall*: variety (Vendi) in the last quarter divided by variety in the first 40 rounds. *Low*: late variety divided by
+there. *Fall*: variety (Vendi minus 1) in the last quarter divided by variety in the first 40 rounds. *Low*: late variety divided by
 that of 30 messages drawn from different intervals or runs of the same set (reference values in TABLES.md). An arm is
 "seen" if at least two thirds of its runs are and none is "not seen".
 
