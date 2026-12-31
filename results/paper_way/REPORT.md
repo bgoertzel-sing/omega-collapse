@@ -22,6 +22,11 @@ Three things to keep in mind:
 repeat. P: B plus the paper's diversity-based choice of memories. R: our memory, moves picked at random. D2g: the same,
 moves picked by GoalChainer (`D2` in the files).
 
+**The measures.** *Late rise*: how much the distance from the start still grows in the second half, relative to its mean
+there. *Fall*: variety (Vendi) in the last quarter divided by variety in the first 40 rounds. *Low*: late variety divided by
+that of 30 messages drawn from different intervals or runs of the same set (reference values in TABLES.md). An arm is "seen" if at least two
+thirds of its runs are and none is "not seen".
+
 ## A. Do bare agents show the pattern?
 
 Mean over runs [lowest, highest run], rounds 1-200, equal-utterance view. The answers use both views
@@ -38,13 +43,12 @@ The rows differ in model or topic, so they are not contrasts. All have a 200-tok
 per message.
 
 - **DeepSeek without a topic shows half the pattern**: variety falls in all 4 runs, but all 4 keep moving away from the start.
-- DeepSeek with a topic: one run of three shows the pattern, in one view only.
 - gpt-4o-mini without a topic: run s0 sits at the 0.10 limit, so its label changes with the view.
 - **To 400 rounds** (the same conversations, no added runs): gpt-4o-mini without a topic has 2 of 3 runs "seen" and one
   "not seen", so can't tell. DeepSeek has only 2 runs, which the rule always calls can't tell.
 - Prompted arms are not part of answer A. On gpt-4o-mini, B and P are can't tell, with one run of three "seen" in each;
   on DeepSeek with 200-token replies both are not seen. In the direct test B and P are can't tell (one run of six "seen"
-  in each); R and D2g are not seen. In most of those B runs variety is low rather than falling.
+  in each); R and D2g are not seen.
 
 **The paper's scale.** Its own decline is small: normalized equal-token Vendi goes from 0.7163 to 0.6959 over 1,000
 rounds. Its larger contrast is with human Reddit threads (+0.313). Its embedder differs from ours, so absolute values
@@ -83,7 +87,8 @@ and P average 403 and 375, with 92% and 94% cut.
 ## Is anything new still said late?
 
 Yes, but less, and in most arms with more repeated wording. Means of intervals 2-6, then of the last 5 with a value,
-rounds 1-200, equal-utterance view. Compare arms only within a set.
+rounds 1-200, equal-utterance view. Compare arms only within a set: the sets differ in model, topic and reply limit (512 tokens
+in direct_test, 200 elsewhere), and in direct_test R and D2g write shorter replies than B and P.
 
 | Set | Arm | Distance to nearest earlier message (fixed pool) | New words per message | Repeated 4-word phrases |
 |---|---|---|---|---|
@@ -95,7 +100,6 @@ rounds 1-200, equal-utterance view. Compare arms only within a set.
 | deepseek_arms | A (bare) | 0.135 to 0.123 | 9.4 to 3.2 | 4% to 19% |
 | deepseek_no_topic | A0 (bare) | 0.133 to 0.109 | 6.6 to 1.5 | 6% to 32% |
 
-- gpt-4o-mini without a topic also moves closer to what was said before, in 3 of 3 runs (all values in TABLES.md).
 - Repeated phrases rise with the amount said, so compare them between arms, not along a run.
 - **Against us:** fewer of the new words are taken up by another agent. In the last 5 intervals the gap to B is -0.048
   [-0.067, -0.028] for D2g, clear in both views, and -0.030 [-0.053, -0.007] for R, clear in this view only.
@@ -104,8 +108,8 @@ rounds 1-200, equal-utterance view. Compare arms only within a set.
 
 Not the mechanism of the direct test; it changes none of Q1, Q2, A or B. D on DeepSeek: can't tell (runs: not seen, seen,
 seen). D-thin on gpt-4o-mini: can't tell (seen, can't tell, can't tell). First 100 rounds: not seen for both. All six
-contrasts with A, B and P are can't tell. D ran with a frozen memory, D-thin with a setting D's flags don't list, both on an
-old commit; D and D-thin have B's prompt, so D against B is the cleaner contrast. The companion result.json files also
+contrasts with A, B and P are can't tell. D ran with a frozen memory
+and D-thin with a setting D's flags don't list, so they aren't one mechanism on two models. The companion result.json files also
 hold labels for A, B and P under other word counts; **only the labels in the seven sets count**.
 
 ## What this can't show
@@ -124,5 +128,4 @@ Tables from the committed files: `python results/paper_way/make_tables.py result
 
 The run: `python -m tools.paper_way.run --real-runs --tokenizer tokenizer.json --cache-dir C --out DIR`, reviewed script
 from f97e6b2 unchanged, run once, 2026-12-31 00:32:36 to 01:33:57 UTC (61 minutes), exit code 0, $0. A made-up check
-through the same path ran first: 9 of 9 runs labelled as intended. No measure failed. Interval 1 has no value for
-distances to earlier text, nor the last interval for uptake, by definition. make_tables.py is new and only formats the output.
+through the same path ran first: 9 of 9 runs labelled as intended. No measure failed. make_tables.py is new and only formats.

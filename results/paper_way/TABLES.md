@@ -1,5 +1,12 @@
 ## deepseek_arms
 
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 3.984 | 30 | 4187 |
+| equal_length | 4.141 | 30 | 4187 |
+
 ### Labels per run
 
 | view | run | arm | late_rise | fall | low | distance | variety | label | label_first_100_rounds | equal_token_vendi_early | equal_token_vendi_middle | equal_token_vendi_late | equal_token_vendi_late_minus_early |
@@ -275,6 +282,13 @@
 
 ## deepseek_no_topic
 
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 3.185 | 45 | 6511 |
+| equal_length | 3.249 | 45 | 6511 |
+
 ### Labels per run
 
 | view | run | arm | late_rise | fall | low | distance | variety | label | label_first_100_rounds | equal_token_vendi_early | equal_token_vendi_middle | equal_token_vendi_late | equal_token_vendi_late_minus_early |
@@ -369,6 +383,13 @@
 
 ## deepseek_no_topic_to_400
 
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 2.943 | 38 | 5157 |
+| equal_length | 3.064 | 38 | 5157 |
+
 ### Labels per run
 
 | view | run | arm | late_rise | fall | low | distance | variety | label | label_first_100_rounds | equal_token_vendi_early | equal_token_vendi_middle | equal_token_vendi_late | equal_token_vendi_late_minus_early |
@@ -422,6 +443,13 @@
 | vocabulary | equal_utterance | A0 | A0_s1_long | 2102.2000 | 5321.6000 |
 
 ## direct_test
+
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 4.128 | 30 | 5656 |
+| equal_length | 4.910 | 30 | 5656 |
 
 ### Labels per run
 
@@ -1049,6 +1077,13 @@
 
 ## older_mechanism/deepseek_with_older_D
 
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 4.630 | 30 | 3831 |
+| equal_length | 4.914 | 30 | 3831 |
+
 ### Labels per run
 
 | view | run | arm | late_rise | fall | low | distance | variety | label | label_first_100_rounds | equal_token_vendi_early | equal_token_vendi_middle | equal_token_vendi_late | equal_token_vendi_late_minus_early | remark |
@@ -1421,6 +1456,13 @@
 | equal_length | taken_up/last5 | P | B | -0.0207 | -0.0536 | 0.0122 | 0.5814 | 3 runs per arm: supports no conclusion |
 
 ## older_mechanism/openai_with_older_Dthin
+
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 5.901 | 34 | 2682 |
+| equal_length | 6.754 | 34 | 2682 |
 
 ### Labels per run
 
@@ -1795,6 +1837,13 @@
 
 ## openai_arms
 
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 5.338 | 51 | 7443 |
+| equal_length | 5.441 | 51 | 7443 |
+
 ### Labels per run
 
 | view | run | arm | late_rise | fall | low | distance | variety | label | label_first_100_rounds | equal_token_vendi_early | equal_token_vendi_middle | equal_token_vendi_late | equal_token_vendi_late_minus_early |
@@ -2070,6 +2119,13 @@
 
 ## openai_no_topic
 
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 4.249 | 71 | 10928 |
+| equal_length | 4.312 | 71 | 10928 |
+
 ### Labels per run
 
 | view | run | arm | late_rise | fall | low | distance | variety | label | label_first_100_rounds | equal_token_vendi_early | equal_token_vendi_middle | equal_token_vendi_late | equal_token_vendi_late_minus_early |
@@ -2143,6 +2199,13 @@
 | vocabulary | equal_utterance | A0 | A0_s2 | 2855.4000 | 4548.8000 |
 
 ## openai_no_topic_to_400
+
+### Reference Vendi (effective number) and interval size
+
+| view | reference Vendi | messages per interval | fewest words in an interval |
+|---|---|---|---|
+| equal_utterance | 4.384 | 71 | 10828 |
+| equal_length | 4.451 | 71 | 10828 |
 
 ### Labels per run
 

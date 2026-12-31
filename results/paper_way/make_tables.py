@@ -1,6 +1,6 @@
 """Report tables from the CSV files written by tools.paper_way.run. Computes no new measure.
 Usage: python make_tables.py OUT_DIR > TABLES.md"""
-import csv, math, sys
+import csv, json, math, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -32,7 +32,11 @@ def mean(xs):
 
 out = Path(sys.argv[1])
 for d in sorted({p.parent for p in out.rglob("runs.csv")}):
-    print(f"## {d.relative_to(out)}\n\n### Labels per run\n")
+    print(f"## {d.relative_to(out)}\n\n### Reference Vendi (effective number) and interval size\n")
+    views = json.loads((d / "result.json").read_text())["views"]
+    table(["view", "reference Vendi", "messages per interval", "fewest words in an interval"],
+          [[k, num(v["reference_vendi"]), v["messages_per_interval"], v["fewest_words_in_an_interval"]] for k, v in views.items()])
+    print("### Labels per run\n")
     rs = rows(d / "runs.csv")
     cols = [c for c in rs[0] if c not in ("view", "run", "arm")]
     table(["view", "run", "arm"] + cols, [[r["view"], r["run"], r["arm"]] + [num(r[c]) for c in cols] for r in rs])
