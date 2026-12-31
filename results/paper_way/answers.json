@@ -1,0 +1,258 @@
+{
+ "direct_test": {
+  "question_A": {
+   "runs": {
+    "B_s11": "can't tell",
+    "B_s12": "can't tell",
+    "B_s13": "can't tell",
+    "B_s14": "can't tell",
+    "B_s15": "can't tell",
+    "B_s16": "seen",
+    "P_s11": "can't tell",
+    "P_s12": "not seen",
+    "P_s13": "not seen",
+    "P_s14": "can't tell",
+    "P_s15": "can't tell",
+    "P_s16": "seen",
+    "R_s11": "not seen",
+    "R_s12": "can't tell",
+    "R_s13": "not seen",
+    "R_s14": "not seen",
+    "R_s15": "not seen",
+    "R_s16": "not seen",
+    "D2_s11": "not seen",
+    "D2_s12": "not seen",
+    "D2_s13": "not seen",
+    "D2_s14": "not seen",
+    "D2_s15": "not seen",
+    "D2_s16": "not seen"
+   },
+   "runs_first_100_rounds": {
+    "B_s11": "can't tell",
+    "B_s12": "can't tell",
+    "B_s13": "not seen",
+    "B_s14": "not seen",
+    "B_s15": "not seen",
+    "B_s16": "can't tell",
+    "P_s11": "seen",
+    "P_s12": "not seen",
+    "P_s13": "not seen",
+    "P_s14": "not seen",
+    "P_s15": "can't tell",
+    "P_s16": "not seen",
+    "R_s11": "not seen",
+    "R_s12": "not seen",
+    "R_s13": "not seen",
+    "R_s14": "can't tell",
+    "R_s15": "not seen",
+    "R_s16": "not seen",
+    "D2_s11": "not seen",
+    "D2_s12": "not seen",
+    "D2_s13": "seen",
+    "D2_s14": "not seen",
+    "D2_s15": "not seen",
+    "D2_s16": "not seen"
+   },
+   "arms": {
+    "B": "can't tell",
+    "D2": "not seen",
+    "P": "can't tell",
+    "R": "not seen"
+   },
+   "arms_first_100_rounds": {
+    "B": "can't tell",
+    "D2": "can't tell",
+    "P": "can't tell",
+    "R": "not seen"
+   }
+  },
+  "question_B": {
+   "contrasts": {
+    "R-B": "differs (less collapse)",
+    "R-P": "can't tell",
+    "D2-B": "differs (less collapse)",
+    "D2-P": "can't tell"
+   },
+   "arms": {
+    "R": "can't tell",
+    "D2": "can't tell"
+   }
+  }
+ },
+ "deepseek_arms": {
+  "question_A": {
+   "runs": {
+    "A_s0": "not seen",
+    "A_s1": "can't tell",
+    "A_s2": "can't tell",
+    "B_s0": "not seen",
+    "B_s1": "not seen",
+    "B_s2": "not seen",
+    "P_s0": "not seen",
+    "P_s1": "not seen",
+    "P_s2": "not seen"
+   },
+   "runs_first_100_rounds": {
+    "A_s0": "not seen",
+    "A_s1": "can't tell",
+    "A_s2": "not seen",
+    "B_s0": "not seen",
+    "B_s1": "not seen",
+    "B_s2": "can't tell",
+    "P_s0": "not seen",
+    "P_s1": "not seen",
+    "P_s2": "not seen"
+   },
+   "arms": {
+    "A": "can't tell",
+    "B": "not seen",
+    "P": "not seen"
+   },
+   "arms_first_100_rounds": {
+    "A": "not seen",
+    "B": "not seen",
+    "P": "not seen"
+   }
+  },
+  "question_B": {
+   "contrasts": {},
+   "arms": {}
+  }
+ },
+ "deepseek_no_topic": {
+  "question_A": {
+   "runs": {
+    "A0_s0": "not seen",
+    "A0_s1": "not seen",
+    "A0_s0_long": "not seen",
+    "A0_s1_long": "not seen"
+   },
+   "runs_first_100_rounds": {
+    "A0_s0": "can't tell",
+    "A0_s1": "not seen",
+    "A0_s0_long": "not seen",
+    "A0_s1_long": "can't tell"
+   },
+   "arms": {
+    "A0": "not seen"
+   },
+   "arms_first_100_rounds": {
+    "A0": "can't tell"
+   }
+  },
+  "question_B": {
+   "contrasts": {},
+   "arms": {}
+  }
+ },
+ "deepseek_no_topic_to_400": {
+  "question_A": {
+   "runs": {
+    "A0_s0_long": "can't tell",
+    "A0_s1_long": "can't tell"
+   },
+   "runs_first_100_rounds": {
+    "A0_s0_long": "not seen",
+    "A0_s1_long": "can't tell"
+   },
+   "arms": {
+    "A0": "can't tell"
+   },
+   "arms_first_100_rounds": {
+    "A0": "can't tell"
+   }
+  },
+  "question_B": {
+   "contrasts": {},
+   "arms": {}
+  }
+ },
+ "openai_arms": {
+  "question_A": {
+   "runs": {
+    "A_s0": "seen",
+    "A_s1": "seen",
+    "A_s2": "seen",
+    "B_s0": "not seen",
+    "B_s1": "can't tell",
+    "B_s2": "seen",
+    "P_s0": "not seen",
+    "P_s1": "can't tell",
+    "P_s2": "seen"
+   },
+   "runs_first_100_rounds": {
+    "A_s0": "not seen",
+    "A_s1": "can't tell",
+    "A_s2": "not seen",
+    "B_s0": "not seen",
+    "B_s1": "not seen",
+    "B_s2": "seen",
+    "P_s0": "not seen",
+    "P_s1": "can't tell",
+    "P_s2": "can't tell"
+   },
+   "arms": {
+    "A": "seen",
+    "B": "can't tell",
+    "P": "can't tell"
+   },
+   "arms_first_100_rounds": {
+    "A": "not seen",
+    "B": "can't tell",
+    "P": "can't tell"
+   }
+  },
+  "question_B": {
+   "contrasts": {},
+   "arms": {}
+  }
+ },
+ "openai_no_topic": {
+  "question_A": {
+   "runs": {
+    "A0_s0": "can't tell",
+    "A0_s1": "not seen",
+    "A0_s2": "can't tell"
+   },
+   "runs_first_100_rounds": {
+    "A0_s0": "not seen",
+    "A0_s1": "not seen",
+    "A0_s2": "seen"
+   },
+   "arms": {
+    "A0": "can't tell"
+   },
+   "arms_first_100_rounds": {
+    "A0": "can't tell"
+   }
+  },
+  "question_B": {
+   "contrasts": {},
+   "arms": {}
+  }
+ },
+ "openai_no_topic_to_400": {
+  "question_A": {
+   "runs": {
+    "A0_s0": "seen",
+    "A0_s1": "seen",
+    "A0_s2": "not seen"
+   },
+   "runs_first_100_rounds": {
+    "A0_s0": "not seen",
+    "A0_s1": "not seen",
+    "A0_s2": "seen"
+   },
+   "arms": {
+    "A0": "can't tell"
+   },
+   "arms_first_100_rounds": {
+    "A0": "can't tell"
+   }
+  },
+  "question_B": {
+   "contrasts": {},
+   "arms": {}
+  }
+ }
+}
