@@ -1,0 +1,46 @@
+{
+ "deepseek_with_older_D": {
+  "note": "older mechanism, 3 runs, description only",
+  "runs_left_out": {},
+  "runs": {
+   "D_s0": "not seen",
+   "D_s1": "seen",
+   "D_s2": "seen"
+  },
+  "runs_first_100_rounds": {
+   "D_s0": "not seen",
+   "D_s1": "not seen",
+   "D_s2": "not seen"
+  },
+  "arm": "can't tell",
+  "arm_first_100_rounds": "not seen",
+  "contrasts": {
+   "D-A": "can't tell",
+   "D-B": "can't tell",
+   "D-P": "can't tell"
+  },
+  "contrasts_not_run": []
+ },
+ "openai_with_older_Dthin": {
+  "note": "older mechanism, 3 runs, description only",
+  "runs_left_out": {},
+  "runs": {
+   "Dthin_s0": "seen",
+   "Dthin_s1": "can't tell",
+   "Dthin_s2": "can't tell"
+  },
+  "runs_first_100_rounds": {
+   "Dthin_s0": "not seen",
+   "Dthin_s1": "not seen",
+   "Dthin_s2": "can't tell"
+  },
+  "arm": "can't tell",
+  "arm_first_100_rounds": "not seen",
+  "contrasts": {
+   "Dthin-A": "can't tell",
+   "Dthin-B": "can't tell",
+   "Dthin-P": "can't tell"
+  },
+  "contrasts_not_run": []
+ }
+}
