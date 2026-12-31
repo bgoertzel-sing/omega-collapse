@@ -8,7 +8,8 @@ We asked whether long conversations between AI agents show the paper's pattern: 
 began (distance levels off) AND its variety is low or falling. **A. Bare agents:** seen in one of four sets, gpt-4o-mini
 with a topic, but not from the first rounds. The other sets give "can't tell" twice and "not seen" once, which doesn't
 mean the pattern is absent. **B. Our mechanism** (R and D2g): can't tell. Both differ from B (less collapse), but against
-P only variety is clearly higher, and the rule asks for both measures.
+P only variety is clearly higher, and the rule asks for both measures. **Is anything new still said late?** Yes, but
+less: every arm adds fewer new words per message late in the run than early.
 
 Three things to keep in mind:
 
@@ -24,8 +25,8 @@ moves picked by GoalChainer (`D2` in the files).
 
 **The measures.** *Late rise*: how much the distance from the start still grows in the second half, relative to its mean
 there. *Fall*: variety (Vendi) in the last quarter divided by variety in the first 40 rounds. *Low*: late variety divided by
-that of 30 messages drawn from different intervals or runs of the same set (reference values in TABLES.md). An arm is "seen" if at least two
-thirds of its runs are and none is "not seen".
+that of 30 messages drawn from different intervals or runs of the same set (reference values in TABLES.md). An arm is
+"seen" if at least two thirds of its runs are and none is "not seen".
 
 ## A. Do bare agents show the pattern?
 
@@ -43,12 +44,13 @@ The rows differ in model or topic, so they are not contrasts. All have a 200-tok
 per message.
 
 - **DeepSeek without a topic shows half the pattern**: variety falls in all 4 runs, but all 4 keep moving away from the start.
+- DeepSeek with a topic: one run of three shows the pattern, in one view only.
 - gpt-4o-mini without a topic: run s0 sits at the 0.10 limit, so its label changes with the view.
 - **To 400 rounds** (the same conversations, no added runs): gpt-4o-mini without a topic has 2 of 3 runs "seen" and one
   "not seen", so can't tell. DeepSeek has only 2 runs, which the rule always calls can't tell.
 - Prompted arms are not part of answer A. On gpt-4o-mini, B and P are can't tell, with one run of three "seen" in each;
   on DeepSeek with 200-token replies both are not seen. In the direct test B and P are can't tell (one run of six "seen"
-  in each); R and D2g are not seen.
+  in each); R and D2g are not seen. In most of those B runs variety is low rather than falling.
 
 **The paper's scale.** Its own decline is small: normalized equal-token Vendi goes from 0.7163 to 0.6959 over 1,000
 rounds. Its larger contrast is with human Reddit threads (+0.313). Its embedder differs from ours, so absolute values
