@@ -125,6 +125,8 @@ hold labels for A, B and P under other word counts; **only the labels in the sev
 
 ## Files and how to repeat this
 
+The measures follow the paper's own code; docs/PAPER_WAY_PLAN.md, section 4, names each source file and where we depart from it.
+
 TABLES.md has every measure for every run, arm and view; the curves are in each set's folder (`curves_*.png`, `curves.csv`).
 Tables from the committed files: `python results/paper_way/make_tables.py results/paper_way > TABLES.md`.
 
